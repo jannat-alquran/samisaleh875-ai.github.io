@@ -1,2 +1,2 @@
-# jannat-alquran.github.io
+# samisaleh875-ai.github.io
 جنة القرءان - القرآن والتفسير والأذكار ومواقيت الصلاة

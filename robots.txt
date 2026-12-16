@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://jannat-alquran.github.io/sitemap.xml
-Sitemap: https://jannat-alquran.github.io/sitemap-ayah.xml
+Sitemap: https://samisaleh875-ai.github.io/sitemap.xml
+Sitemap: https://samisaleh875-ai.github.io/sitemap-ayah.xml

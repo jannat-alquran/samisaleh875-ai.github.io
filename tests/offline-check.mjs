@@ -2,7 +2,7 @@
    التشغيل: node tests/offline-check.mjs   (محتاج puppeteer-core + كروم، مش جزء من تشغيل الموقع) */
 import fs from 'fs';
 import puppeteer from 'puppeteer-core';
-const SITE = 'https://jannat-alquran.github.io';
+const SITE = 'https://samisaleh875-ai.github.io';
 const xml = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
 const urls = [...new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(SITE, '')))];
 const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', userDataDir: '/tmp/jq-offline-profile', args: ['--no-sandbox', '--lang=ar'] });

@@ -12,7 +12,7 @@
 2. `git revert --no-edit <hash>` (أو `git reset --hard <tag>` محليًا للمعاينة فقط)
 3. `node --check` على أي ملف JS اتغيّر + استخراج بلوكات index.html وفحصها
 4. `git push origin main` وانتظار ١–٣ دقايق
-5. تحقّق على اللايف: `curl -s https://jannat-alquran.github.io/ | grep -c '<marker>'` + فتح الصفحة وفحص بصري
+5. تحقّق على اللايف: `curl -s https://samisaleh875-ai.github.io/ | grep -c '<marker>'` + فتح الصفحة وفحص بصري
 6. لو الموقع بايظ: ارجع لـ`pre-csp-phase1` (آخر حالة مستقرة متحقَّقة) وارفع فورًا
 
 ## نسخ احتياطية
