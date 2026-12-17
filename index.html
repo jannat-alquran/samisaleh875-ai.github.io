@@ -566,6 +566,40 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.addEventListener('load',function(){setTimeout(fix,1800)});
 setInterval(fix,3000);
 })();</script>
-</body></html>
+<style id="jtypo">@font-face{font-family:'JNaskh';src:url('/fonts/noto-naskh.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+.dhikr,.tayt,.v,#hb{font-family:'JNaskh','Noto Naskh Arabic',Amiri,'Traditional Arabic',serif!important;font-weight:600!important;color:#1a1a1a!important;line-height:1.95!important;letter-spacing:normal!important}
+.dhikr,#hb{font-size:21px!important}
+.tayt{font-size:22px!important}
+.v{font-size:21px!important}
+@media(min-width:900px){.dhikr,#hb{font-size:22px!important}.tayt{font-size:24px!important}.v{font-size:23px!important}}
+</style><script>/* ورد باختيار: مفيش رقم قبل ما المستخدم يحدد */
+(function(){
+function g(){try{return localStorage.getItem('jq_goal')}catch(e){return null}}
+function ar(){return (document.documentElement.lang||'ar').indexOf('en')!==0}
+function build(){
+  if(g()!==null)return;
+  var w=document.getElementById('wird');if(!w)return;
+  if(w.getAttribute('data-ngoal')==='1')return;
+  w.setAttribute('data-ngoal','1');
+  w.innerHTML='';
+  var h=document.createElement('div');
+  h.style.cssText='font-size:19px;font-weight:800;margin-bottom:10px';
+  h.textContent=ar()?'حدّد وردك اليومي':'Choose your daily portion';
+  var sel=document.createElement('select');
+  sel.id='ngoalsel';sel.setAttribute('aria-label',ar()?'عدد الآيات في وردك اليومي':'Verses per day');
+  sel.style.cssText='font-size:18px;padding:10px 14px;border-radius:12px;border:1px solid #cfe3ec;font-family:inherit';
+  var opt0=document.createElement('option');opt0.value='';opt0.textContent=ar()?'اختار العدد…':'Choose…';sel.appendChild(opt0);
+  [5,10,20,50,100,200].forEach(function(n){var o=document.createElement('option');o.value=String(n);o.textContent=String(n);sel.appendChild(o)});
+  sel.onchange=function(){if(!sel.value)return;try{localStorage.setItem('jq_goal',sel.value)}catch(e){}w.removeAttribute('data-ngoal');try{window.drawWird()}catch(e){}};
+  var hint=document.createElement('div');
+  hint.className='src';hint.style.cssText='font-size:15px;margin-top:8px';
+  hint.textContent=ar()?'اختار عدد الآيات، وهنحسب لك الباقي كل يوم.':'Pick a number of verses; we will track the rest each day.';
+  w.appendChild(h);w.appendChild(sel);w.appendChild(hint);
+}
+function tick(){try{build()}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(tick,1400)});else setTimeout(tick,1400);
+window.addEventListener('load',function(){setTimeout(tick,2000)});
+setInterval(tick,3000);
+})();</script></body></html>
 
 
