@@ -312,19 +312,58 @@
   var NAMES = [['fajr', 'الفجر'], ['sunrise', 'الشروق'], ['dhuhr', 'الظهر'], ['asr', 'العصر'], ['maghrib', 'المغرب'], ['isha', 'العشاء']];
   /* اسم الصلاة بالعربية افتراضيًا، وبترجمة الواجهة لو اللغة ليست عربية */
   function pName(key) { var l = (window.QI ? QI.lang : 'ar'); return l === 'ar' ? pn(ALERT_AR[key] || key) : T(key); }
+  /* مدينة افتراضية معروفة تُعرض باسمها صراحةً (لا تخمين مخفي)، لحد ما نعرف مكان الزائر */
+  var DEFAULT_CITY = 'القاهرة';
+  function defaultCityIx() {
+    for (var di = 0; di < CITIES.length; di++) if (CITIES[di][0] === DEFAULT_CITY) return di;
+    return 0;
+  }
   var cityIx = 0;
-  /* لا مدينة افتراضية: تُحدَّد المدينة باختيار الزائر أول مرة، لا «دسوق» */
   var cityChosen = false;
+  var cityAuto = false;   /* true = المدينة جاية من تحديد الموقع أو من الافتراضي، مش اختيار يدوي */
 
   function cityLoad() {
-    cityIx = 0; cityChosen = false;
+    /* البداية: القاهرة بالاسم الظاهر — العدّاد بيشتغل من أول ثانية بدل ما يفضل فاضي */
+    cityIx = defaultCityIx(); cityChosen = true; cityAuto = true;
     try {
       var raw = localStorage.getItem('qapp2.city');
       if (raw !== null) {
         var v = parseInt(raw, 10);
-        if (v >= 0 && v < CITIES.length) { cityIx = v; cityChosen = true; }
+        if (v >= 0 && v < CITIES.length) {
+          cityIx = v; cityChosen = true;
+          cityAuto = (localStorage.getItem('qapp2.cityauto') === '1');
+        }
       }
     } catch (e) {}
+  }
+  /* المسافة بالكيلومتر — لاختيار أقرب مدينة لما ييجي تحديد الموقع */
+  function havKm(la1, lo1, la2, lo2) {
+    var R = 6371, dLa = (la2 - la1) * Math.PI / 180, dLo = (lo2 - lo1) * Math.PI / 180;
+    var a = Math.sin(dLa / 2) * Math.sin(dLa / 2) +
+      Math.cos(la1 * Math.PI / 180) * Math.cos(la2 * Math.PI / 180) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+  /* تحديد الموقع التلقائي: بيشتغل بس لو مفيش اختيار يدوي، وبيغيّر المدينة فورًا من غير سؤال */
+  function autoLocate() {
+    if (!navigator.geolocation) return;
+    var saved = null, auto = null;
+    try { saved = localStorage.getItem('qapp2.city'); auto = localStorage.getItem('qapp2.cityauto'); } catch (e) {}
+    if (saved !== null && auto !== '1') return;
+    function go() {
+      try {
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          try { localStorage.setItem('qapp2.cityauto', '1'); } catch (e) {}
+          if (window.QAPP && QAPP.setCityByCoord) QAPP.setCityByCoord(pos.coords.latitude, pos.coords.longitude);
+        }, function () {}, { enableHighAccuracy: false, timeout: 9000, maximumAge: 900000 });
+      } catch (e) {}
+    }
+    if (navigator.permissions && navigator.permissions.query) {
+      try {
+        navigator.permissions.query({ name: 'geolocation' }).then(function (p) {
+          if (p.state === 'granted') go();
+        }).catch(function () {});
+      } catch (e) {}
+    }
   }
   /* الاسم المعروض: لا «دسوق» افتراضية حتى يختار الزائر بنفسه */
   function cityName() { return cityChosen ? clabel(cityIx) : T('pickCity'); }
@@ -441,7 +480,8 @@
       CITIES.map(function (c, i) { return '<option value="' + i + '"' + (cityChosen && i === cityIx ? ' selected' : '') + '>' + clabel(i) + '</option>'; }).join('');
     sel.addEventListener('change', function () {
       if (+sel.value < 0) return;
-      cityIx = +sel.value; cityChosen = true; try { localStorage.setItem('qapp2.city', String(cityIx)); } catch (e) {}
+      cityIx = +sel.value; cityChosen = true; cityAuto = false;
+      try { localStorage.setItem('qapp2.city', String(cityIx)); localStorage.removeItem('qapp2.cityauto'); } catch (e) {}
       var ms = $('#methSel'); if (ms) ms.value = cityMethod(cityIx);
       renderPray(); renderQibla();
       if ($('#home') && !$('#home').hidden) renderHome();
@@ -883,7 +923,7 @@
     buildJuz();
     window.QSURAS = SURAS; window.AYTEXT = AY.map(function (x) { return x[2]; }); window.QPAGES = PAGES;
     window.qGoAyah = goAyah; window.qGoPage = goPage;
-    load(); cityLoad(); buildIndex(); buildSettings(); buildPray(); wire(); applyLook(); renderWard(); renderPage(); wireHome(); showView('home');
+    load(); cityLoad(); buildIndex(); buildSettings(); buildPray(); wire(); applyLook(); renderWard(); renderPage(); wireHome(); showView('home'); autoLocate();
     var guided = wireGuide();
     if (!guided && !cityChosen) {
       try { if (localStorage.getItem(GUIDE_KEY) !== '1') openOnly('#praySheet'); } catch (e) {}
@@ -1393,6 +1433,21 @@
       return { deg: window.QPRAY.qibla(c[1], c[2]), lat: c[1], lon: c[2], name: cityName() };
     },
     cityName: function () { return cityName(); },
+    /* يُنادى بعد تحديد الموقع: أقرب مدينة + تحديث فوري للعدّاد والقبلة */
+    setCityByCoord: function (lat, lon) {
+      var best = cityIx, bd = Infinity;
+      for (var i = 0; i < CITIES.length; i++) {
+        var d = havKm(lat, lon, CITIES[i][1], CITIES[i][2]);
+        if (d < bd) { bd = d; best = i; }
+      }
+      cityIx = best; cityChosen = true; cityAuto = true;
+      try { localStorage.setItem('qapp2.city', String(cityIx)); localStorage.setItem('qapp2.cityauto', '1'); } catch (e) {}
+      var sel = $('#citySel'); if (sel) sel.value = String(cityIx);
+      var ms = $('#methSel'); if (ms) ms.value = cityMethod(cityIx);
+      try { renderPray(); renderQibla(); } catch (e) {}
+      if ($('#home') && !$('#home').hidden) { try { renderHome(); } catch (e) {} }
+      return cityName();
+    },
     state: st,
     toast: function (m) {
       var t = document.getElementById('qtoast'); if (!t) return;
