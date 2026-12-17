@@ -600,6 +600,33 @@ function tick(){try{build()}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(tick,1400)});else setTimeout(tick,1400);
 window.addEventListener('load',function(){setTimeout(tick,2000)});
 setInterval(tick,3000);
+})();</script><script>/* خط النصوص: Noto Naskh 600 محلي + أسود + مقاسات واضحة (inline !important لضمان الأولوية) */
+(function(){
+var F="'JNaskh','Noto Naskh Arabic',Amiri,'Traditional Arabic',serif";
+function big(){return window.innerWidth>=900}
+function set(el,size){
+  if(!el||!el.style)return;
+  var s=el.style;
+  s.setProperty('font-family',F,'important');
+  s.setProperty('font-weight','600','important');
+  s.setProperty('color','#1a1a1a','important');
+  s.setProperty('line-height','1.95','important');
+  s.setProperty('letter-spacing','normal','important');
+  s.setProperty('font-size',size,'important');
+}
+function run(){
+  var b=big();
+  var had=document.querySelectorAll('.dhikr, #hb');
+  for(var i=0;i<had.length;i++)set(had[i], b?'22px':'21px');
+  var taf=document.querySelectorAll('.tayt');
+  for(var j=0;j<taf.length;j++)set(taf[j], b?'24px':'22px');
+  var ay=document.querySelectorAll('.v');
+  for(var k=0;k<ay.length;k++)set(ay[k], b?'23px':'21px');
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,900)});else setTimeout(run,900);
+window.addEventListener('load',function(){setTimeout(run,1200)});
+window.addEventListener('resize',function(){setTimeout(run,300)});
+setInterval(run,2500);
 })();</script></body></html>
 
 
