@@ -87,13 +87,14 @@
     var nt = document.getElementById('aNextTime');
     if (nt && nt.innerHTML !== tm) nt.innerHTML = tm;
     txt('hCount', clock(c.secs));
-    fill('aHeroFill', c.pct);
+    /* الشريط بيعدّ تنازلي مع العدّاد: يبدأ ممتلئ ويفضى، وبيسيب حد أدنى باين */
+    fill('aHeroFill', Math.max(3, 100 - c.pct));
     if (hero) { hero.classList.toggle('aNight', !!c.night); hero.classList.toggle('aDay', !c.night); }
     if (pName2) txt('pName2', L('صلاة ', '') + nm);
     if (pCount) txt('pCount', clock(c.secs));
     var pt = document.getElementById('pTime2');
     if (pt && pt.innerHTML !== tm) pt.innerHTML = tm;
-    fill('pFill', c.pct);
+    fill('pFill', Math.max(3, 100 - c.pct));
     var ph = document.getElementById('aPrayHero');
     if (ph) { ph.classList.toggle('aNight', !!c.night); ph.classList.toggle('aDay', !c.night); }
   }
