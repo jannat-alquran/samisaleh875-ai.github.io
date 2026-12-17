@@ -497,6 +497,36 @@
   }
 
   /* ================= الضغط المطوّل ================= */
+  /* ------------------------------------------------------------------
+     زرار «استمع للآية» ظاهر في شاشة التفسير — الضغط العادي مش ضغطة طويلة
+     ------------------------------------------------------------------ */
+  var tafG = null;
+  function tafListenInit() {
+    var reader = document.getElementById('reader');
+    if (!reader || reader.__tl) return;
+    reader.__tl = 1;
+    reader.addEventListener('click', function (e) {
+      var p = e.target.closest ? e.target.closest('.ayah') : null;
+      if (!p) return;
+      tafG = +p.getAttribute('data-i');
+      var box = document.getElementById('tafAyah');
+      if (!box || document.getElementById('tafListen')) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.id = 'tafListen'; b.className = 'aBtn tafListen';
+      b.textContent = L('استمع للآية', 'Listen to the verse');
+      b.addEventListener('click', function () {
+        var a = ayahs()[tafG];
+        if (!a) return;
+        if (ayPl.on && ayPl.s === a[0] && ayPl.a === a[1]) {
+          ayStop(); b.textContent = L('استمع للآية', 'Listen to the verse'); return;
+        }
+        ayPlay(a[0], a[1]);
+        b.textContent = L('إيقاف', 'Stop');
+      });
+      box.parentNode.insertBefore(b, box.nextSibling);
+    }, true);
+  }
+
   function bindLongPress() {
     var reader = document.getElementById('reader');
     if (!reader || reader.__lp) return;
@@ -579,6 +609,7 @@
     try { ayRecLoad(); } catch (e) {}
     try { ayahs(); } catch (e) {}
     try { bindLongPress(); } catch (e) {}
+    try { tafListenInit(); } catch (e) {}
     try { wire(); } catch (e) { if (window.console) console.warn('extra wire', e); }
     document.addEventListener('click', function () { setTimeout(function () { try { bindLongPress(); } catch (e) {} }, 400); }, true);
     window.QEXTRA = { markSheet: markSheet, renderMarks: renderMarks, renderKhatma: renderKhatma, renderAzkar: renderAzkar, ayahImage: ayahImage };

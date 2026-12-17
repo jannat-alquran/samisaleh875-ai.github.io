@@ -237,3 +237,6 @@ html[data-night="1"] .aTafTabs button.on{color:#04191f}
 .qtoast.top.on{transform:translate(-50%,0)}
 
 .aTasNum.word{font-size:28px;font-weight:700;letter-spacing:0}
+
+/* زرار الاستماع الظاهر في شاشة التفسير */
+.tafListen{width:100%;margin:8px 0 10px;font-size:16px}
