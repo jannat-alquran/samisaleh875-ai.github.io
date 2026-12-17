@@ -486,53 +486,50 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.addEventListener('load',function(){setTimeout(function(){try{tickNow()}catch(e){}},300)});
 function watch(){var nx=document.getElementById('pnext');if(!nx){setTimeout(watch,700);return}try{new MutationObserver(function(){try{tickNow()}catch(e){}}).observe(nx,{childList:true,childList:true,subtree:true})}catch(e){}}watch();
 })();</script>
-<script>/* (١) مفيش تسجيل قراءة قبل تفاعل حقيقي (٢) ورد من غير اختيار (٣) شيل الورد المكرر (٤) موضع القراءة */
+<script>/* ورد باختيار + شيل التكرار + موضع القراءة */
 (function(){
 function lget(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function ar(){return (document.documentElement.lang||'ar').indexOf('en')!==0}
-function num(n){try{return ar()?String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}):String(n)}catch(e){return String(n)}}
-
+function txt(el){return (el&&el.textContent)||''}
 function goalFix(){
   if(lget('jq_goal')!==null)return;
   var w=document.getElementById('wird');if(!w)return;
-  if(w.getAttribute('data-ngoal')==='1')return;
-  w.setAttribute('data-ngoal','1');
-  var srcs=w.querySelectorAll('.src');var bar=w.querySelectorAll('.bar');
-  for(var i=0;i<srcs.length;i++){srcs[i].style.display='none'}
-  for(var j=0;j<bar.length;j++){bar[j].style.display='none'}
-  var sel=w.querySelector('select');
-  if(sel){sel.style.fontSize='17px';sel.style.padding='8px 12px';sel.style.borderRadius='10px'}
-  var head=document.createElement('div');
-  head.style.cssText='font-size:18px;font-weight:800;margin-bottom:8px';
-  head.textContent=ar()?'حدّد وردك اليومي':'Choose your daily portion';
-  var hint=document.createElement('div');
-  hint.className='src';hint.style.cssText='font-size:15px;opacity:.9;margin-top:6px';
-  hint.textContent=ar()?'اختار عدد الآيات من القائمة، وهنحسب لك الباقي كل يوم.':'Pick a number of verses; we will track the rest each day.';
-  w.insertBefore(head,w.firstChild);w.appendChild(hint);
-}
-
-function dedupeWird(){
-  var c=document.getElementById('mydayc');if(!c)return;
-  var src=c.querySelector('.src');
-  if(src&&src.getAttribute('data-dedup')!=='1'){
-    src.setAttribute('data-dedup','1');
-    var divs=src.querySelectorAll('div');
-    for(var i=0;i<divs.length;i++){if(/آيات اليوم|Today's verses/.test(divs[i].textContent)){divs[i].style.display='none'}}
+  var kids=w.children;
+  for(var i=0;i<kids.length;i++){
+    var k=kids[i];
+    if(/باقي|ما شاء الله|آية على وردك/.test(txt(k))&&!/select/.test(k.innerHTML))k.style.display='none';
   }
-  var bs=c.querySelectorAll('button');
-  for(var j=0;j<bs.length;j++){if(/وردك اليوم|Your portion/.test(bs[j].textContent))bs[j].style.display='none'}
+  var bars=w.querySelectorAll('.bar');for(var b=0;b<bars.length;b++)bars[b].style.display='none';
+  var first=kids[0];
+  if(first&&!w.querySelector('#ngoalh')){
+    var head=document.createElement('div');head.id='ngoalh';
+    head.style.cssText='font-size:18px;font-weight:800;margin-bottom:8px';
+    head.textContent=ar()?'حدّد وردك اليومي':'Choose your daily portion';
+    w.insertBefore(head,first);
+    var hint=document.createElement('div');hint.id='ngoalx';
+    hint.className='src';hint.style.cssText='font-size:15px;margin-top:6px';
+    hint.textContent=ar()?'اختار عدد الآيات من القائمة، وهنحسب لك الباقي كل يوم.':'Pick a number of verses; we will track the rest each day.';
+    w.appendChild(hint);
+  }
+  if(first){var sel=first.querySelector('select');var bd=first.querySelectorAll('bdi');
+    for(var q=0;q<bd.length;q++)bd[q].style.display='none';
+    var bs=first.querySelectorAll('b');for(var z=0;z<bs.length;z++)bs[z].style.display='none';
+    if(sel){sel.style.fontSize='17px';sel.style.padding='8px 12px';sel.style.borderRadius='10px'}}
 }
-
+function dedupe(){
+  var c=document.getElementById('mydayc');if(!c)return;
+  var divs=c.querySelectorAll('div');
+  for(var i=0;i<divs.length;i++){if(/آيات اليوم|باقي .*آية على وردك|Your portion/.test(txt(divs[i]))&&divs[i].children.length<3)divs[i].style.display='none'}
+  var bs=c.querySelectorAll('button');
+  for(var j=0;j<bs.length;j++){if(/وردك اليوم|Your portion/.test(txt(bs[j])))bs[j].style.display='none'}
+}
 function pos(){
   function j(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
-  var a=j('jq_read_pos'),b=j('jq_last');
-  var p=null;
-  if(a&&a.s&&b&&b.s){p=(Number(a.ts||0)>=Number(b.ts||0))?a:b}
-  else if(a&&a.s){p=a}else if(b&&b.s){p=b}
-  if(!p)return;
-  var el=document.getElementById('jqres');if(!el)return;
-  var key=p.s+':'+(p.a||1);
-  if(el.getAttribute('data-pos')===key)return;
+  var a=j('jq_read_pos'),b=j('jq_last'),p=null;
+  if(a&&a.s&&b&&b.s)p=(Number(a.ts||0)>=Number(b.ts||0))?a:b;
+  else if(a&&a.s)p=a;else if(b&&b.s)p=b;
+  if(!p)return;var el=document.getElementById('jqres');if(!el)return;
+  var key=p.s+':'+(p.a||1);if(el.getAttribute('data-pos')===key)return;
   var lab=document.createTextNode(ar()?'أكمل القراءة من سورة ':'Continue from Surah ');
   var bb=document.createElement('b');bb.textContent=(p.n||('سورة '+p.s));
   el.textContent='';el.appendChild(lab);el.appendChild(bb);
@@ -540,16 +537,9 @@ function pos(){
   el.onclick=function(){location.href='/surah/'+p.s+'.html'+((p.a&&p.a>1)?'#a'+p.a:'')};
   el.style.display='block';
 }
-
 var TM=null;
-function all(){
-  var el=document.getElementById('jqres');
-  if(!el){if(TM){clearInterval(TM);TM=null}}
-  try{goalFix()}catch(e){}
-  try{dedupeWird()}catch(e){}
-  try{pos()}catch(e){}
-}
-function boot(){all();if(!TM)TM=setInterval(all,4000)}
+function all(){try{goalFix()}catch(e){}try{dedupe()}catch(e){}try{pos()}catch(e){}}
+function boot(){all();if(!TM)TM=setInterval(all,3000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,1500)});else setTimeout(boot,1500);
 window.addEventListener('load',function(){setTimeout(all,2200)});
 })();</script>
