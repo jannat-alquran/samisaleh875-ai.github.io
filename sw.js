@@ -1,13 +1,14 @@
 /* جنة القرءان — service worker
    القاعدة: صفحات HTML دائمًا من الشبكة (network-first) عشان أي تحديث يوصل فورًا،
    والكاش للملفات الثابتة بس (css/js/صور/خطوط)، والفشل بيرجع للكاش. */
-const V = 'jannat-v389';
+const V = 'jannat-v390';
 /* كل أسماء الكاشات المستخدمة في الموقع. أي كاش مش في القايمة دي بيتشال عند التحديث.
    قايمة صريحة بالمسموح، مش استثناءات — عشان محدش ينسى اسم ويتمسح تنزيل الزوار. */
 const KEEP = [V, V + '-api', 'jq-audio-v1', 'jq-audio'];
 const CORE = [
   './manifest.webmanifest', 'icon.svg', 'share.js', 'nav.js?v=2', 'i18n.js',
-  'sami-a11y.js?v=2.2', 'app_vayah.js', 'adhkar.js?v=ak1', 'tasmi3.json'
+  'sami-a11y.js?v=2.2', 'app_vayah.js', 'adhkar.js?v=ak1', 'tasmi3.json',
+  'js/app-core.js'
 ];
 
 self.addEventListener('install', e => {
@@ -57,7 +58,20 @@ self.addEventListener('fetch', e => {
       );
       return;
     }
-    /* ملفات ثابتة: كاش أولًا مع تحديث في الخلفية */
+    /* كود وبيانات (js/css/json): شبكة أولًا — الموقع بيتغير كل يوم،
+       والكاش احتياطي بس لو الشبكة قطعت. */
+    if (/\.(js|css|json)$/i.test(u.pathname)) {
+      e.respondWith(
+        fetch(r, { cache: 'no-store' })
+          .then(x => {
+            if (x && x.ok) caches.open(V).then(c => c.put(r, x.clone()));
+            return x;
+          })
+          .catch(() => caches.match(r, { ignoreSearch: true }))
+      );
+      return;
+    }
+    /* صور وخطوط: كاش أولًا مع تحديث في الخلفية */
     e.respondWith(
       caches.match(r, { ignoreSearch: true }).then(m => {
         const net = fetch(r).then(x => {
