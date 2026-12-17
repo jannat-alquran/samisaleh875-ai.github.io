@@ -643,6 +643,7 @@ function soon(){if(tm)return;tm=setTimeout(function(){tm=null;run()},350)}
 function boot(){run();try{new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true,characterData:true})}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,600)});else setTimeout(boot,600);
 window.addEventListener('load',function(){setTimeout(run,900)});
+setInterval(run,1200);
 })();</script></body></html>
 
 
