@@ -1,0 +1,599 @@
+/* كبسولة «إذاعة القرآن الكريم» + كبسولة «كل روابطي»
+   قائمة إذاعات وقرّاء — كل بث هنا فُحص وشُغِّل فعليًا قبل إدراجه:
+   200 · audio/mpeg · frame sync FF FB · https · شغّال في المتصفح.
+   إذاعة القرآن الكريم من القاهرة أول واحدة دايمًا، فوق البحث. */
+(function () {
+  'use strict';
+  var CAIRO = { n: 'إذاعة القرآن الكريم من القاهرة', u: 'https://stream.zeno.fm/tv0x28xvyc9uv' };
+  var RADIOS = [
+    {
+        "n": "تفسير القرآن الكريم",
+        "u": "https://backup.qurango.net/radio/tafseer"
+    },
+    {
+        "n": "المختصر في تفسير القرآن الكريم",
+        "u": "https://backup.qurango.net/radio/mukhtasartafsir"
+    },
+    {
+        "n": "أذكار الصباح",
+        "u": "https://backup.qurango.net/radio/athkar_sabah"
+    },
+    {
+        "n": "أذكار المساء",
+        "u": "https://backup.qurango.net/radio/athkar_masa"
+    },
+    {
+        "n": "الرقية الشرعية",
+        "u": "https://backup.qurango.net/radio/roqiah"
+    },
+    {
+        "n": "آيات السكينة",
+        "u": "https://backup.qurango.net/radio/sakeenah"
+    }
+];
+  var QURRA = [
+    {
+        "n": "إبراهيم الأخضر",
+        "u": "https://backup.qurango.net/radio/ibrahim_alakdar"
+    },
+    {
+        "n": "ابراهيم الدوسري",
+        "u": "https://backup.qurango.net/radio/ibrahim_aldosari"
+    },
+    {
+        "n": "أبو بكر الشاطري",
+        "u": "https://backup.qurango.net/radio/shaik_abu_bakr_al_shatri"
+    },
+    {
+        "n": "أحمد الحواشي",
+        "u": "https://backup.qurango.net/radio/ahmad_alhawashi"
+    },
+    {
+        "n": "أحمد العجمي",
+        "u": "https://backup.qurango.net/radio/ahmad_alajmy"
+    },
+    {
+        "n": "أحمد خضر الطرابلسي",
+        "u": "https://backup.qurango.net/radio/ahmad_khader_altarabulsi"
+    },
+    {
+        "n": "أحمد خليل شاهين",
+        "u": "https://backup.qurango.net/radio/ahmad_shaheen"
+    },
+    {
+        "n": "أحمد ديبان",
+        "u": "https://backup.qurango.net/radio/ahmad_deban"
+    },
+    {
+        "n": "أحمد صابر",
+        "u": "https://backup.qurango.net/radio/ahmad_saber"
+    },
+    {
+        "n": "أحمد طالب بن حميد",
+        "u": "https://backup.qurango.net/radio/a_binhameed"
+    },
+    {
+        "n": "أحمد عامر",
+        "u": "https://backup.qurango.net/radio/ahmed_amer"
+    },
+    {
+        "n": "أحمد نعينع",
+        "u": "https://backup.qurango.net/radio/ahmad_nauina"
+    },
+    {
+        "n": "إدريس أبكر",
+        "u": "https://backup.qurango.net/radio/idrees_abkr"
+    },
+    {
+        "n": "أكرم العلاقمي",
+        "u": "https://backup.qurango.net/radio/akram_alalaqmi"
+    },
+    {
+        "n": "الدوكالي محمد العالم",
+        "u": "https://backup.qurango.net/radio/addokali_mohammad_alalim"
+    },
+    {
+        "n": "الزين محمد أحمد",
+        "u": "https://backup.qurango.net/radio/alzain_mohammad_ahmad"
+    },
+    {
+        "n": "العيون الكوشي",
+        "u": "https://backup.qurango.net/radio/aloyoon_alkoshi"
+    },
+    {
+        "n": "الفاتح محمد الزبير",
+        "u": "https://backup.qurango.net/radio/alfateh_alzubair"
+    },
+    {
+        "n": "القارئ ياسين",
+        "u": "https://backup.qurango.net/radio/alqaria_yassen"
+    },
+    {
+        "n": "بدر التركي",
+        "u": "https://backup.qurango.net/radio/bader"
+    },
+    {
+        "n": "بندر بليلة",
+        "u": "https://backup.qurango.net/radio/bandar_balilah"
+    },
+    {
+        "n": "توفيق الصايغ",
+        "u": "https://backup.qurango.net/radio/tawfeeq_assayegh"
+    },
+    {
+        "n": "جمال شاكر عبد الله",
+        "u": "https://backup.qurango.net/radio/jamal_shaker_abdullah"
+    },
+    {
+        "n": "جمعان العصيمي",
+        "u": "https://backup.qurango.net/radio/jamaan_alosaimi"
+    },
+    {
+        "n": "حاتم فريد الواعر",
+        "u": "https://backup.qurango.net/radio/hatem_fareed_alwaer"
+    },
+    {
+        "n": "خالد الجليل",
+        "u": "https://backup.qurango.net/radio/khalid_aljileel"
+    },
+    {
+        "n": "خالد القحطاني",
+        "u": "https://backup.qurango.net/radio/khaled_alqahtani"
+    },
+    {
+        "n": "خالد المهنا",
+        "u": "https://backup.qurango.net/radio/khalid_almohana"
+    },
+    {
+        "n": "خالد عبدالكافي",
+        "u": "https://backup.qurango.net/radio/khalid_abdulkafi"
+    },
+    {
+        "n": "خليفة الطنيجي",
+        "u": "https://backup.qurango.net/radio/khalifa_altunaiji"
+    },
+    {
+        "n": "زكي داغستاني",
+        "u": "https://backup.qurango.net/radio/zaki_daghistani"
+    },
+    {
+        "n": "سعد الغامدي",
+        "u": "https://backup.qurango.net/radio/saad_alghamdi"
+    },
+    {
+        "n": "سعود الشريم",
+        "u": "https://backup.qurango.net/radio/saud_alshuraim"
+    },
+    {
+        "n": "سهل ياسين",
+        "u": "https://backup.qurango.net/radio/sahl_yassin"
+    },
+    {
+        "n": "سيد رمضان",
+        "u": "https://backup.qurango.net/radio/sayeed_ramadan"
+    },
+    {
+        "n": "شيرزاد عبد الرحمن طاهر",
+        "u": "https://backup.qurango.net/radio/shirazad_taher"
+    },
+    {
+        "n": "صابر عبدالحكم",
+        "u": "https://backup.qurango.net/radio/saber_abdulhakm"
+    },
+    {
+        "n": "صالح الهبدان",
+        "u": "https://backup.qurango.net/radio/saleh_alhabdan"
+    },
+    {
+        "n": "صلاح البدير",
+        "u": "https://backup.qurango.net/radio/salah_albudair"
+    },
+    {
+        "n": "صلاح الهاشم",
+        "u": "https://backup.qurango.net/radio/salah_alhashim"
+    },
+    {
+        "n": "صلاح بو خاطر",
+        "u": "https://backup.qurango.net/radio/slaah_bukhatir"
+    },
+    {
+        "n": "طارق عبد الغني دعوب",
+        "u": "https://backup.qurango.net/radio/tareq_abdulgani_daawob"
+    },
+    {
+        "n": "عادل الكلباني",
+        "u": "https://backup.qurango.net/radio/adel_alkhalbany"
+    },
+    {
+        "n": "عادل ريان",
+        "u": "https://backup.qurango.net/radio/adel_ryyan"
+    },
+    {
+        "n": "عبد البارئ الثبيتي",
+        "u": "https://backup.qurango.net/radio/abdelbari_altoubayti"
+    },
+    {
+        "n": "عبد البارئ محمد",
+        "u": "https://backup.qurango.net/radio/abdulbari_mohammad"
+    },
+    {
+        "n": "عبد الباسط عبدالصمد",
+        "u": "https://backup.qurango.net/radio/abdulbasit_abdulsamad"
+    },
+    {
+        "n": "عبد الرحمن السديس",
+        "u": "https://backup.qurango.net/radio/abdulrahman_alsudaes"
+    },
+    {
+        "n": "عبد الرحمن الشحات",
+        "u": "https://backup.qurango.net/radio/a_alshahhat"
+    },
+    {
+        "n": "عبد الرحمن الماجد",
+        "u": "https://backup.qurango.net/radio/abdulrahman_almajed"
+    },
+    {
+        "n": "عبد الرشيد صوفي",
+        "u": "https://backup.qurango.net/radio/abdulrasheed_soufi_khalaf"
+    },
+    {
+        "n": "عبد العزيز الأحمد",
+        "u": "https://backup.qurango.net/radio/abdul_aziz_alahmad"
+    },
+    {
+        "n": "عبد العزيز سحيم",
+        "u": "https://backup.qurango.net/radio/a_sheim"
+    },
+    {
+        "n": "عبد الله البعيجان",
+        "u": "https://backup.qurango.net/radio/buajan"
+    },
+    {
+        "n": "عبد الله الخلف",
+        "u": "https://backup.qurango.net/radio/abdullah_alkhalaf"
+    },
+    {
+        "n": "عبد الله الكندري",
+        "u": "https://backup.qurango.net/radio/abdullah_alkandari"
+    },
+    {
+        "n": "عبد الله المطرود",
+        "u": "https://backup.qurango.net/radio/abdullah_almattrod"
+    },
+    {
+        "n": "عبد الله الموسى",
+        "u": "https://backup.qurango.net/radio/abdullah_almousa"
+    },
+    {
+        "n": "عبد الله بصفر",
+        "u": "https://backup.qurango.net/radio/abdullah_basfer"
+    },
+    {
+        "n": "عبد الله خياط",
+        "u": "https://backup.qurango.net/radio/abdullah_khayyat"
+    },
+    {
+        "n": "عبد الله عواد الجهني",
+        "u": "https://backup.qurango.net/radio/abdullah_aljohany"
+    },
+    {
+        "n": "عبد المحسن الحارثي",
+        "u": "https://backup.qurango.net/radio/abdulmohsin_alharthy"
+    },
+    {
+        "n": "عبد المحسن العبيكان",
+        "u": "https://backup.qurango.net/radio/abdulmohsin_alobaikan"
+    },
+    {
+        "n": "عبد المحسن القاسم",
+        "u": "https://backup.qurango.net/radio/abdulmohsen_alqasim"
+    },
+    {
+        "n": "عبد الهادي أحمد كناكري",
+        "u": "https://backup.qurango.net/radio/abdulhadi_kanakeri"
+    },
+    {
+        "n": "عبد الودود حنيف",
+        "u": "https://backup.qurango.net/radio/abdulwadood_haneef"
+    },
+    {
+        "n": "علي بن عبد الرحمن الحذيفي",
+        "u": "https://backup.qurango.net/radio/ali_alhuthaifi"
+    },
+    {
+        "n": "علي جابر",
+        "u": "https://backup.qurango.net/radio/ali_jaber"
+    },
+    {
+        "n": "علي حجاج السويسي",
+        "u": "https://backup.qurango.net/radio/ali_hajjaj_alsouasi"
+    },
+    {
+        "n": "عماد زهير حافظ",
+        "u": "https://backup.qurango.net/radio/emad_hafez"
+    },
+    {
+        "n": "عمر القزابري",
+        "u": "https://backup.qurango.net/radio/omar_alqazabri"
+    },
+    {
+        "n": "فارس عباد",
+        "u": "https://backup.qurango.net/radio/fares_abbad"
+    },
+    {
+        "n": "ماجد الزامل",
+        "u": "https://backup.qurango.net/radio/majed_alzamel"
+    },
+    {
+        "n": "ماهر المعيقلي",
+        "u": "https://backup.qurango.net/radio/maher"
+    },
+    {
+        "n": "ماهر شخاشيرو",
+        "u": "https://backup.qurango.net/radio/maher_shakhashero"
+    },
+    {
+        "n": "محمد الأمين قنيوة",
+        "u": "https://backup.qurango.net/radio/qeniwa"
+    },
+    {
+        "n": "محمد الطبلاوي",
+        "u": "https://backup.qurango.net/radio/mohammad_altablaway"
+    },
+    {
+        "n": "محمد اللحيدان",
+        "u": "https://backup.qurango.net/radio/mohammed_allohaidan"
+    },
+    {
+        "n": "محمد أيوب",
+        "u": "https://backup.qurango.net/radio/mohammed_ayyub"
+    },
+    {
+        "n": "محمد جبريل",
+        "u": "https://backup.qurango.net/radio/mohammed_jibreel"
+    },
+    {
+        "n": "محمد رشاد الشريف",
+        "u": "https://backup.qurango.net/radio/mohammad_rashad_alshareef"
+    },
+    {
+        "n": "محمد صالح عالم شاه",
+        "u": "https://backup.qurango.net/radio/mohammad_saleh_alim_shah"
+    },
+    {
+        "n": "محمد صديق المنشاوي",
+        "u": "https://backup.qurango.net/radio/mohammed_siddiq_alminshawi"
+    },
+    {
+        "n": "محمد عبدالحكيم سعيد العبد الله",
+        "u": "https://backup.qurango.net/radio/mohammad_alabdullah_albizi"
+    },
+    {
+        "n": "محمد عبدالكريم",
+        "u": "https://backup.qurango.net/radio/mohammad_abdullkarem"
+    },
+    {
+        "n": "محمد عثمان خان",
+        "u": "https://backup.qurango.net/radio/mohammed_osman_khan"
+    },
+    {
+        "n": "محمود الرفاعي",
+        "u": "https://backup.qurango.net/radio/mahmood_al_rifai"
+    },
+    {
+        "n": "محمود الشيمي",
+        "u": "https://backup.qurango.net/radio/mahmood_alsheimy"
+    },
+    {
+        "n": "محمود خليل الحصري",
+        "u": "https://backup.qurango.net/radio/mahmoud_khalil_alhussary"
+    },
+    {
+        "n": "محمود علي البنا",
+        "u": "https://backup.qurango.net/radio/mahmoud_ali__albanna"
+    },
+    {
+        "n": "مشاري العفاسي",
+        "u": "https://backup.qurango.net/radio/mishary_alafasi"
+    },
+    {
+        "n": "مصطفى إسماعيل",
+        "u": "https://backup.qurango.net/radio/mustafa_ismail"
+    },
+    {
+        "n": "مصطفى اللاهوني",
+        "u": "https://backup.qurango.net/radio/mustafa_allahoni"
+    },
+    {
+        "n": "مصطفى رعد العزاوي",
+        "u": "https://backup.qurango.net/radio/mustafa_raad_alazawy"
+    },
+    {
+        "n": "معيض الحارثي",
+        "u": "https://backup.qurango.net/radio/moeedh_alharthi"
+    },
+    {
+        "n": "موسى بلال",
+        "u": "https://backup.qurango.net/radio/mousa_bilal"
+    },
+    {
+        "n": "ناصر العصفور",
+        "u": "https://backup.qurango.net/radio/nasser_alosfor"
+    },
+    {
+        "n": "ناصر القطامي",
+        "u": "https://backup.qurango.net/radio/nasser_alqatami"
+    },
+    {
+        "n": "ناصر الماجد",
+        "u": "https://backup.qurango.net/radio/nasser_almajed"
+    },
+    {
+        "n": "نبيل الرفاعي",
+        "u": "https://backup.qurango.net/radio/nabil_al_rifay"
+    },
+    {
+        "n": "نعمة الحسان",
+        "u": "https://backup.qurango.net/radio/neamah_alhassan"
+    },
+    {
+        "n": "هاني الرفاعي",
+        "u": "https://backup.qurango.net/radio/hani_arrifai"
+    },
+    {
+        "n": "هزاع البلوشي",
+        "u": "https://backup.qurango.net/radio/hazza"
+    },
+    {
+        "n": "هيثم الجدعاني",
+        "u": "https://backup.qurango.net/radio/hitham_aljadani"
+    },
+    {
+        "n": "وليد النائحي",
+        "u": "https://backup.qurango.net/radio/waleed_alnaehi"
+    },
+    {
+        "n": "ياسر الدوسري",
+        "u": "https://backup.qurango.net/radio/yasser_aldosari"
+    },
+    {
+        "n": "ياسر القرشي",
+        "u": "https://backup.qurango.net/radio/yasser_alqurashi"
+    },
+    {
+        "n": "ياسر المزروعي",
+        "u": "https://backup.qurango.net/radio/yasser_almazroyee"
+    },
+    {
+        "n": "يحيى حوا",
+        "u": "https://backup.qurango.net/radio/yahya_hawwa"
+    },
+    {
+        "n": "يوسف الشويعي",
+        "u": "https://backup.qurango.net/radio/yousef_alshoaey"
+    },
+    {
+        "n": "يوسف بن نوح أحمد",
+        "u": "https://backup.qurango.net/radio/yousef_bin_noah_ahmad"
+    }
+];
+  var SRC = 'https://mp3quran.net/api/v3/radios';
+  var T = function (k, v) { return window.QI ? QI.t(k, v) : k; };
+  var L = function (a, e) { return (window.QI && QI.lang && QI.lang !== 'ar') ? e : a; };
+  var CHUNK = 24;
+  var box = document.createElement('div');
+  box.className = 'pills';
+  box.innerHTML =
+    '<button class="radio-pill" type="button" id="radioBtn"><span class="play" aria-hidden="true">\u25B6</span><span>' + T('radio') + '</span></button>' +
+    '<a class="lnk all-links" href="https://sami-links.pages.dev" target="_blank" rel="noopener"><span>' + T('allLinks') + '</span><span class="go">\u2197</span></a>' +
+    '<div class="rsheet" id="rSheet" hidden><div class="rpanel">' +
+      '<div class="rhead"><h2>' + T('radio') + '</h2><button class="rx" id="rClose" aria-label="إغلاق">✕</button></div>' +
+      '<audio id="rAudio" controls preload="none"></audio>' +
+      '<p class="rstat" id="rStat">' + L('اختر إذاعة أو قارئًا من القائمة أدناه.', 'Pick a station or reciter below.') + '</p>' +
+      '<div class="rpin" id="rPin"></div>' +
+      '<input class="rsearch" id="rSearch" type="search" inputmode="search" autocomplete="off" placeholder="' + L('ابحث عن قارئ…', 'Search a reciter…') + '">' +
+      '<div class="rlist" id="rList"></div>' +
+      '<button class="rmore" type="button" id="rMore" hidden>' + L('عرض المزيد', 'Show more') + '</button>' +
+      '<p class="rnote">' + L('بث مباشر من mp3quran.net — جميع الإذاعات والقرّاء هنا متحقَّقون ويعملون.', 'Live streams from mp3quran.net, every one checked and working.') +
+        ' <a href="' + SRC + '" target="_blank" rel="noopener">mp3quran.net</a></p>' +
+    '</div></div>';
+  var RIGHTS = { ar: '\u00A9 2026 \u0633\u0627\u0645\u064A \u0635\u0627\u0644\u062D \u2014 \u062C\u0645\u064A\u0639 \u0627\u0644\u062D\u0642\u0648\u0642 \u0645\u062D\u0641\u0648\u0638\u0629',
+    en: '\u00A9 2026 Sami Saleh \u2014 All rights reserved.' };
+  var lg = (window.QI && QI.lang) || 'ar';
+  var own = document.getElementById('ownerLine');
+  if (own) { own.textContent = RIGHTS[lg] || RIGHTS.en; own.setAttribute('dir', lg === 'ar' || lg === 'ur' ? 'rtl' : 'ltr'); }
+  var anchor = document.getElementById('installSec') || document.querySelector('footer.foot');
+  if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor);
+  else document.body.appendChild(box);
+
+  function norm(s) {
+    return (s || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064A')
+      .replace(/\u0629/g, '\u0647').replace(/\s+/g, ' ').trim();
+  }
+  var ITEMS = [{ n: CAIRO.n, u: CAIRO.u, k: 1 }]
+    .concat(RADIOS.map(function (r) { return { n: r.n, u: r.u, k: 1 }; }))
+    .concat(QURRA.map(function (r) { return { n: r.n, u: r.u, k: 0 }; }));
+  ITEMS.forEach(function (it) { it.s = norm(it.n); });
+
+  var sh = box.querySelector('#rSheet');
+  var au = box.querySelector('#rAudio');
+  var stat = box.querySelector('#rStat');
+  var pin = box.querySelector('#rPin');
+  var list = box.querySelector('#rList');
+  var more = box.querySelector('#rMore');
+  var search = box.querySelector('#rSearch');
+  var cur = -1, view = [], shown = 0, timer = 0;
+
+  function say(msg) { stat.textContent = msg; }
+  function rowHTML(it) {
+    var on = (cur >= 0 && ITEMS[cur].u === it.u) ? ' on' : '';
+    return '<button class="rrow' + on + '" type="button" data-u="' + it.u + '">' +
+      '<span class="rnm">' + it.n + '</span><span class="rgo">\u25B6</span></button>';
+  }
+  function paint() {
+    shown = Math.min(CHUNK, view.length);
+    list.innerHTML = view.slice(0, shown).map(rowHTML).join('');
+    more.hidden = shown >= view.length;
+  }
+  var REST = ITEMS.slice(1);
+  function filter() {
+    var q = norm(search.value);
+    view = q ? REST.filter(function (it) { return it.s.indexOf(q) >= 0; })
+             : REST.filter(function (it) { return it.k === 1; }).concat(REST.filter(function (it) { return it.k === 0; }));
+    paint();
+    if (!q) list.scrollTop = 0;
+  }
+  function pick(u) {
+    var i = -1;
+    for (var k = 0; k < ITEMS.length; k++) { if (ITEMS[k].u === u) { i = k; break; } }
+    if (i < 0) return;
+    cur = i;
+    [].forEach.call(list.querySelectorAll('.rrow'), function (r) {
+      r.classList.toggle('on', r.getAttribute('data-u') === u);
+    });
+    [].forEach.call(pin.querySelectorAll('.rrow'), function (r) {
+      r.classList.toggle('on', r.getAttribute('data-u') === u);
+    });
+    say(L('جارٍ التحميل: ', 'Loading: ') + ITEMS[i].n);
+    au.src = u; au.load();
+    var pr = au.play();
+    if (pr && pr.catch) pr.catch(function () { say(L('اضغط زر التشغيل في المشغّل.', 'Press play in the player.')); });
+  }
+
+  pin.innerHTML = rowHTML(ITEMS[0]);
+  view = REST.filter(function (it) { return it.k === 1; }).concat(REST.filter(function (it) { return it.k === 0; }));
+  paint();
+
+  pin.addEventListener('click', function (e) {
+    var b = e.target.closest('.rrow'); if (b) pick(b.getAttribute('data-u'));
+  });
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('.rrow'); if (b) pick(b.getAttribute('data-u'));
+  });
+  more.addEventListener('click', function () {
+    var prev = shown;
+    shown = Math.min(shown + CHUNK, view.length);
+    list.insertAdjacentHTML('beforeend', view.slice(prev, shown).map(rowHTML).join(''));
+    more.hidden = shown >= view.length;
+  });
+  search.addEventListener('input', function () {
+    clearTimeout(timer); timer = setTimeout(filter, 120);
+  });
+
+  au.addEventListener('playing', function () { if (cur >= 0) say(L('يُبثّ الآن: ', 'Playing: ') + ITEMS[cur].n); });
+  au.addEventListener('waiting', function () { say(L('جارٍ التحميل…', 'Buffering…')); });
+  au.addEventListener('error', function () {
+    if (cur >= 0) say(L('تعذّر تشغيل هذا البث الآن — جرّب غيره.', 'This stream is not responding — try another.'));
+  });
+
+  box.querySelector('#radioBtn').addEventListener('click', function () {
+    sh.hidden = false;
+    if (cur < 0) pick(ITEMS[0].u);
+    else { var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  });
+  box.querySelector('#rClose').addEventListener('click', function () {
+    sh.hidden = true; try { au.pause(); } catch (e) {}
+  });
+  sh.addEventListener('click', function (e) { if (e.target === sh) { sh.hidden = true; try { au.pause(); } catch (e2) {} } });
+})();

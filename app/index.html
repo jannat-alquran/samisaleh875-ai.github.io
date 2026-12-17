@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>القرآن والقبلة</title>
+<meta name="theme-color" content="#0e7490">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css?v=20261217g">
+<link rel="stylesheet" href="css/extra2.css?v=20261217g">
+<link rel="stylesheet" href="css/alive.css?v=20261217a">
+</head>
+<body>
+<div class="alertbar" id="alertBar" hidden><div class="abtxt" id="alertText"></div><button class="abx" id="alertClose" aria-label="إغلاق">✕</button></div>
+<dialog id="guideDialog" class="guide" aria-labelledby="guideTitle" aria-describedby="guideBody">
+  <div class="guideinner">
+    <p id="guideStep" class="guidestep"></p>
+    <h2 id="guideTitle" tabindex="-1"></h2>
+    <p id="guideBody"></p>
+    <button id="guideNext" class="guideprimary" type="button" autofocus>التالي</button>
+    <div class="guideactions">
+      <button id="guideBack" type="button" data-i18n="guideBack" hidden>السابق</button>
+      <button id="guideSkip" type="button" data-i18n="guideSkip">تخطَّ التعريف</button>
+    </div>
+  </div>
+</dialog>
+<header class="hdr">
+  <button class="hbtn" id="btnIndex" data-i18n="index" data-i18n-aria="indexTitle" aria-label="فهرس السور">فهرس</button>
+  <h1 data-i18n="appTitle">القرآن الكريم</h1>
+  <div class="hright"><button class="hbtn hicon" id="btnListen" aria-label="استمع للسورة" data-i18n-aria="listenTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2" y="13" width="4" height="7" rx="1.4"/><rect x="18" y="13" width="4" height="7" rx="1.4"/></svg></button><button class="hbtn hicon" id="nightBtn" aria-label="الوضع الليلي" aria-pressed="false">
+  <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 108.8 8.8 6.9 6.9 0 01-8.8-8.8z"/></svg>
+  <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+</button>
+  <button class="hbtn" id="btnSearch" data-i18n="search" data-i18n-aria="searchTitle" aria-label="بحث في المصحف">بحث</button>
+  <button class="hbtn" id="btnSet" data-i18n-aria="settings" aria-label="الإعدادات">Aa</button></div>
+</header>
+
+<section id="home" class="home" hidden>
+
+  <!-- ١ · الصلاة القادمة: بطاقة حيّة بعدّاد تنازلي -->
+  <div class="aHero aIn" id="aHero">
+    <div class="aHeroIn">
+      <div class="aHeroTop"><b id="hCity">…</b><span id="hDate">…</span></div>
+      <div class="aHeroMain">
+        <span class="aHeroLbl" id="aHeroLbl" data-a="الصلاة القادمة|Next prayer">الصلاة القادمة</span>
+        <div class="aHeroName" id="aNextName">…</div>
+        <div class="aHeroTime" id="aNextTime"></div>
+        <div class="aHeroCount" id="hCount" dir="ltr">--:--</div>
+        <div class="aHeroBar"><i id="aHeroFill"></i></div>
+        <div class="aHeroCur" id="hCur" hidden></div>
+      </div>
+      <div class="aChips" id="hTimes"></div>
+      <div class="aHeroFoot">
+        <span id="hHijri" hidden></span>
+        <button class="aLinkBtn" id="hPrayBtn">مواقيت الصلاة كاملة</button>
+      </div>
+    </div>
+  </div>
+  <div class="aSr" aria-hidden="true"><span id="hNext"></span><span id="hResume"></span><span id="hAyah"></span><button id="hAyahBtn"></button></div>
+
+  <!-- ٢ · متابعة القراءة -->
+  <div class="aCard aResume aIn">
+    <div>
+      <span class="aKicker" data-a="متابعة القراءة|Continue reading">متابعة القراءة</span>
+      <div class="aResumePos" id="aResumePos">…</div>
+      <div class="aResumeSub" id="aResumeSub">…</div>
+    </div>
+    <div class="aResumeBtns">
+      <button class="aBtn primary" id="aResumeOpen" data-a="افتح|Open">افتح</button>
+      <button class="aBtn" id="aSavePos" data-a="حفظ موضع القراءة|Save position">حفظ موضع القراءة</button>
+    </div>
+  </div>
+
+  <!-- ٣ · رفيق اليوم -->
+  <div class="aCard aComp aIn">
+    <div class="aCompHead">
+      <span class="aKicker" data-a="رفيق اليوم|Companion of the day">رفيق اليوم</span>
+      <div class="aSeg" id="aCompSeg">
+        <button type="button" data-c="ayah" class="on" data-a="آية|Verse">آية</button>
+        <button type="button" data-c="hadith" data-a="حديث|Hadith">حديث</button>
+        <button type="button" data-c="dhikr" data-a="دعاء|Dua">دعاء</button>
+      </div>
+    </div>
+    <div class="aCompBody" id="aCompBody">…</div>
+    <div class="aCompFoot"><button class="aBtn" id="aCompOpen" data-a="افتح الآية|Open the verse">افتح الآية</button></div>
+  </div>
+
+  <!-- ٤ · الأقسام -->
+  <div class="aSecHead" data-a="الأقسام|Sections">الأقسام</div>
+  <div class="aTiles">
+    <button type="button" class="aTile t1" data-tile="reader">
+      <span class="atIc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.4 5 4.4v13.2c3.5 0 5.5.6 7 2.1 1.5-1.5 3.5-2.1 7-2.1V4.4c-3.5 0-5.5.6-7 2.1z"/><path d="M12 6.5v13.2"/></svg></span>
+      <span class="atTx"><b data-a="المصحف|Mushaf">المصحف</b><i data-a="صفحتك التي وقفت عندها|The page you stopped at">صفحتك التي وقفت عندها</i></span>
+    </button>
+    <button type="button" class="aTile t7" data-more="pray">
+      <span class="atIc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+      <span class="atTx"><b data-a="مواقيت الصلاة|Prayer times">مواقيت الصلاة</b><i data-a="العدّاد والتنبيه|Countdown and alerts">العدّاد والتنبيه</i></span>
+    </button>
+    <button type="button" class="aTile t2" data-more="index">
+      <span class="atIc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+      <span class="atTx"><b data-a="فهرس السور|Surah index">فهرس السور</b><i data-a="١١٤ سورة|114 surahs">١١٤ سورة</i></span>
+    </button>
+    <button type="button" class="aTile t3" data-more="lib">
+      <span class="atIc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v15H4zM14 5h6v15h-6z"/><path d="M10 8h4M10 12h4"/></svg></span>
+      <span class="atTx"><b data-a="المكتبة الإسلامية|Islamic library">المكتبة الإسلامية</b><i data-a="حديث وتفسير وسيرة|Hadith, tafsir, seerah">حديث وتفسير وسيرة</i></span>
+    </button>
+    <button type="button" class="aTile t5" data-more="khatma">
+      <span class="atIc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span>
+      <span class="atTx"><b data-a="الختمة|Completion">الختمة</b><i data-a="تقدّمك في المصحف|Your progress in the mushaf">تقدّمك في المصحف</i></span>
+    </button>
+    <button type="button" class="aTile t4" data-more="recite">
+      <span class="atIc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="2" y="14" width="4" height="6" rx="1.4"/><rect x="18" y="14" width="4" height="6" rx="1.4"/></svg></span>
+      <span class="atTx"><b data-a="التلاوات|Recitations">التلاوات</b><i data-a="استمع لقارئ|Listen to a reciter">استمع لقارئ</i></span>
+    </button>
+    <button type="button" class="aTile t6" data-more="tasbih">
+      <span class="atIc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="20.5" cy="12" r="1.6"/><circle cx="18" cy="18" r="1.6"/><circle cx="12" cy="20.5" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="3.5" cy="12" r="1.6"/><circle cx="6" cy="6" r="1.6"/></svg></span>
+      <span class="atTx"><b data-a="المسبحة|Tasbih">المسبحة</b><i data-a="عدّ وذكر|Count and dhikr">عدّ وذكر</i></span>
+    </button>
+    <button type="button" class="aTile t2" data-more="adhkar">
+      <span class="atIc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.9"/><circle cx="18" cy="12" r="1.9"/><circle cx="12" cy="18.5" r="1.9"/><circle cx="6" cy="12" r="1.9"/></svg></span>
+      <span class="atTx"><b data-a="الأذكار|Adhkar">الأذكار</b><i data-a="حصن المسلم|Hisn al-Muslim">حصن المسلم</i></span>
+    </button>
+    <button type="button" class="aTile t8" data-more="hifz">
+      <span class="atIc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span>
+      <span class="atTx"><b data-a="خطة الحفظ|Memorisation plan">خطة الحفظ</b><i data-a="٣ أو ٥ آيات|3 or 5 verses">٣ أو ٥ آيات</i></span>
+    </button>
+    <button type="button" class="aTile t1" data-more="qibla">
+      <span class="atIc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/></svg></span>
+      <span class="atTx"><b data-a="القبلة|Qibla">القبلة</b><i data-a="اتجاه الكعبة|Direction of the Kaaba">اتجاه الكعبة</i></span>
+    </button>
+    <button type="button" class="aTile t3" data-more="hcal">
+      <span class="atIc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span>
+      <span class="atTx"><b data-a="التقويم الهجري|Hijri calendar">التقويم الهجري</b><i data-a="التاريخ والمناسبات|Dates and occasions">التاريخ والمناسبات</i></span>
+    </button>
+    <button type="button" class="aTile t4" data-more="kids">
+      <span class="atIc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg></span>
+      <span class="atTx"><b data-a="ركن الأطفال|Kids corner">ركن الأطفال</b><i data-a="نجوم وتكرار|Stars and repetition">نجوم وتكرار</i></span>
+    </button>
+  </div>
+
+  <!-- ٥ · الورد -->
+  <div class="aCard aIn">
+    <span class="aKicker" style="color:var(--brand)" data-a="ورد اليوم|Today’s portion">ورد اليوم</span>
+    <div class="aResumeSub" id="hWard" style="margin:6px 0 10px">…</div>
+    <div class="aResumeBtns"><button class="aBtn" id="hWardOpen" data-a="افتح الورد|Open portion">افتح الورد</button><button class="aBtn primary" id="hWardDone" data-a="تم الورد|Done">تم الورد</button></div>
+  </div>
+
+  <!-- ٦ · الختمة -->
+  <div class="aCard aIn">
+    <span class="aKicker" style="color:var(--brand)" data-a="ختمة القرآن|Quran completion">ختمة القرآن</span>
+    <div class="aResumeSub" id="hKhTxt" style="margin:6px 0 4px">…</div>
+    <div class="aBar"><i id="hKhBar" style="width:0%"></i></div>
+    <div style="font-size:17px;font-weight:700;color:var(--muted)" id="hKhPct">٠٪</div>
+    <div class="aResumeBtns" style="margin-top:10px"><button class="aBtn" id="hKhOpen" data-a="افتح وردي|Open my portion">افتح وردي</button><button class="aBtn primary" id="hKhDone" data-a="تم|Done">تم</button></div>
+  </div>
+
+  <!-- ٧ · ركن الأطفال -->
+  <div class="aCard kidscard aIn">
+    <span class="aKicker" style="color:var(--brand)" data-a="ركن الأطفال|Kids corner">ركن الأطفال</span>
+    <div class="kidsrow"><span class="kidsstar" id="hKidsStars" aria-hidden="true">★</span><span class="kidstxt" data-a="استمع إلى السور القصيرة، وكرّر الآيات، وجرّب التمارين.|Listen to short surahs, repeat the verses, and try the exercises.">استمع إلى السور القصيرة، وكرّر الآيات، وجرّب التمارين.</span></div>
+    <button class="aBtn primary" id="hKidsBtn" style="width:100%;margin-top:10px" data-a="افتح ركن الأطفال|Open kids corner">افتح ركن الأطفال</button>
+  </div>
+
+  <!-- ٨ · دليل البداية -->
+  <div class="hguide" id="hGuide">
+    <div class="hglbl">ابدأ من هنا</div>
+    <ol class="hgl">
+      <li>القراءة: افتح المصحف، وقلّب الصفحات بزرار «السابقة» و«التالية» تحت.</li>
+      <li>الحفظ: من «خطة الحفظ» اختر 3 أو 5 آيات في اليوم، ويتذكّر التطبيق موضعك.</li>
+      <li>المواقيت والقبلة: من البطاقات أعلاه، ويُحدَّث الموعد تلقائيًا كل ثانية.</li>
+    </ol>
+    <button id="hGuideX">حسنًا، أزل هذه البطاقة</button>
+  </div>
+</section>
+
+
+<main id="reader" class="reader" tabindex="-1" aria-live="polite"></main>
+
+<nav class="bar">
+  <button class="nbtn" id="prevPage" data-i18n="prev">‹ السابقة</button>
+  <div class="pinfo" id="pinfo">—</div>
+  <button class="nbtn" id="nextPage" data-i18n="next">التالية ›</button>
+</nav>
+<div class="miniPl" id="miniPl" hidden>
+  <button class="mpbtn mpbig" id="mpToggle" aria-label="تشغيل">▶</button>
+  <div class="mpinfo"><b id="mpTitle">—</b><i id="mpSub"></i></div>
+  <button class="mpbtn" id="mpNext" aria-label="السورة التالية">⏭</button>
+  <button class="mpbtn" id="mpClose" aria-label="إغلاق المشغل">✕</button>
+  <div class="mpbar"><i id="mpFill"></i></div>
+</div>
+<audio id="mpAudio" preload="none"></audio>
+<nav class="tabs" id="tabs" aria-label="التنقل">
+  <button class="tab on" data-view="home"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg></span>الرئيسية</button>
+  <button class="tab" data-view="reader"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.4 5 4.4v13.2c3.5 0 5.5.6 7 2.1 1.5-1.5 3.5-2.1 7-2.1V4.4c-3.5 0-5.5.6-7 2.1z"/><path d="M12 6.5v13.2"/></svg></span>المصحف</button>
+  <button class="tab" data-view="qibla"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.4 8.6l-2 4.8-4.8 2 2-4.8z"/></svg></span>القبلة</button>
+  <button class="tab" data-view="more"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></span>المزيد</button>
+</nav>
+
+<div class="sheet" id="moreSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>المزيد</h2><button class="x" data-close>✕</button></div>
+    <div class="morelist">
+      <button data-more="hcal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>التقويم الهجري</span></button>
+      <button data-more="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9l2 2 4-4"/><path d="M9 16h6"/></svg><span>جدول المراجعة والتقارير</span></button>
+      <button data-more="lib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v15H4zM14 5h6v15h-6z"/><path d="M10 8h4M10 12h4"/></svg><span>المكتبة الإسلامية</span></button>
+      <button data-more="juz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="7" cy="6" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>فهرس الأجزاء والأحزاب</span></button>
+      <button data-more="index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>فهرس السور</span></button>
+      <button data-more="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><span>بحث في المصحف</span></button>
+      <button data-more="adhkar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.9"/><circle cx="18" cy="12" r="1.9"/><circle cx="12" cy="18.5" r="1.9"/><circle cx="6" cy="12" r="1.9"/></svg><span>الأذكار</span></button>
+      <button data-more="tasbih"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="20.5" cy="12" r="1.6"/><circle cx="18" cy="18" r="1.6"/><circle cx="12" cy="20.5" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="3.5" cy="12" r="1.6"/><circle cx="6" cy="6" r="1.6"/></svg><span>المسبحة</span></button>
+      <button data-more="fasting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg><span>صيام التطوع</span></button>
+      <button data-more="qada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 108-8"/><path d="M12 8v4l3 2"/><path d="M4 4v4h4"/></svg><span>قضاء الصلوات</span></button>
+      <button data-more="asma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8.5h14M6.5 8.5l-2 6a2.5 2.5 0 004 0zM17.5 8.5l-2 6a2.5 2.5 0 004 0z"/></svg><span>أسماء الله الحسنى</span></button>
+      <button data-more="tsm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0"/><path d="M12 18v3"/></svg><span>التسميع (تجريبي)</span></button><button data-more="kids"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg><span>ركن الأطفال</span></button><button data-more="dl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span>تنزيل الصوت</span></button>
+      <button data-more="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l2 2 3-4"/></svg><span>اختبار الحفظ</span></button>
+      <button data-more="mut"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.4"/><rect x="13" y="4" width="7" height="7" rx="1.4"/><rect x="4" y="13" width="7" height="7" rx="1.4"/><rect x="13" y="13" width="7" height="7" rx="1.4"/></svg><span>متشابهات الآيات</span></button>
+      <button data-more="mem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg><span>خريطة المحفوظ</span></button>
+      <button data-more="hifz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>خطة الحفظ</span></button>
+      <button data-more="recite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="2" y="14" width="4" height="6" rx="1.4"/><rect x="18" y="14" width="4" height="6" rx="1.4"/></svg><span>تلاوة</span></button>
+      <button data-more="pray"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>مواقيت الصلاة</span></button>
+      <button data-more="qibla"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/></svg><span>اتجاه القبلة</span></button>
+      <button data-more="src"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M9 9h6M9 12.5h6M9 16h4"/></svg><span>النص والمصادر</span></button>
+      <button data-more="marks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>محفوظاتي</span></button>
+      <button data-more="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>فهرس الصفحات (٦٠٤)</span></button>
+      <button data-more="khatma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>ختمة القرآن</span></button>
+      <button data-more="libsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>بحث شامل</span></button>
+      <button data-more="azidx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>فهرس الأذكار (١٣٣ باب)</span></button>
+      <button data-more="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><span>الإعدادات</span></button>
+    </div>
+  </div>
+</div>
+
+
+<!-- فهرس السور -->
+<div class="sheet" id="indexSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2 data-i18n="indexTitle">فهرس السور</h2><button class="x" data-close>✕</button></div>
+    <div class="tools">
+      <button id="btnPray" class="toolbtn" data-i18n="pray">مواقيت الصلاة</button>
+      <button id="btnQibla" class="toolbtn" data-i18n="qibla">اتجاه القبلة</button>
+      <button id="btnRecite" class="toolbtn" data-i18n="recite">تلاوة</button>
+      <button id="btnHifz" class="toolbtn" data-i18n="hifzBtn">خطة الحفظ</button>
+      <button id="btnAdhkar" class="toolbtn" data-i18n="adhkarBtn">الأذكار</button>
+    </div>
+    <div class="ward" id="wardCard">
+      <div class="wtxt" id="wardText">…</div>
+      <div class="wbtns"><button id="wardOpen" data-i18n="wardOpen">افتح الورد</button><button id="wardDone" class="primary" data-i18n="wardDone">تم الورد</button></div>
+    </div>
+    <div class="jump">
+      <input id="jumpInput" inputmode="numeric" data-i18n="jumpPh" data-i18n-ph="1" placeholder="انتقل: رقم السورة أو سورة:آية (مثال 2:255)">
+      <button id="jumpGo" data-i18n="jumpBtn">انتقال</button>
+    </div>
+    <ul class="suralist" id="suraList"></ul>
+  </div>
+</div>
+
+<!-- الإعدادات -->
+<div class="sheet" id="setSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2 data-i18n="setTitle">الإعدادات</h2><button class="x" data-close>✕</button></div>
+    <div class="setrow"><span data-i18n="fontSize">حجم خط المصحف</span>
+      <div class="seg" id="sizeSeg"></div></div>
+    <div class="setrow"><span data-i18n="fontName">الخط</span>
+      <div class="seg" id="fontSeg">
+        <button data-font="Scheherazade New">شهرزاد</button>
+        <button data-font="Amiri Quran">أميري</button>
+      </div></div>
+    <div class="setrow"><span>خط الواجهة</span>
+      <div class="seg" id="uiFontSeg">
+        <button data-uifont="tajawal">تجوال</button>
+        <button data-uifont="naskh">نسخ</button>
+        <button data-uifont="system">النظام</button>
+      </div></div>
+    <div class="setrow"><span data-i18n="digits">الأرقام</span>
+      <div class="seg" id="digitSeg">
+        <button data-digits="ar">٠١٢٣</button>
+        <button data-digits="lat">0123</button>
+      </div></div>
+    <div class="setrow"><span data-i18n="guideLabel">دليل البدء</span><button class="toggle" id="guideReplay" type="button" data-i18n="guideReplay">اعرض الدليل</button></div>
+    <div class="setrow"><span data-i18n="installLbl">تثبيت التطبيق</span><button class="toggle" id="installGo">آخر الصفحة ↓</button></div>
+    <p class="note" data-i18n="sourceNote">يُوزَّع التطبيق من موقعه الرسمي فقط، لا من أي متجر تطبيقات.</p>
+    <div class="setrow"><span data-i18n="shareLbl">مشاركة</span><button class="toggle" id="shareBtn" data-i18n="shareBtn">شارك</button></div>
+    <div class="setrow"><span data-i18n="clockLbl">نظام الوقت</span>
+      <div class="seg" id="clockSeg">
+        <button data-clock="12">12</button>
+        <button data-clock="24">24</button>
+      </div></div>
+    <div class="setrow"><span data-i18n="lang">اللغة</span>
+      <select id="langSel" aria-label="language"></select></div>
+    <div class="setrow"><span data-i18n="night">الوضع الليلي</span>
+      <button class="toggle" id="nightToggle" aria-pressed="false">تشغيل</button></div>
+    <div class="setrow"><span data-i18n="alertLbl">تنبيه الصلاة</span>
+      <button class="toggle" id="alertToggle" aria-pressed="false">مغلق</button></div>
+    <div class="setrow setcol"><span data-i18n="alertBefore">التنبيه قبل الصلاة</span>
+      <div class="seg" id="alertSeg">
+        <button data-adv="0" data-i18n="alertAtAdhan">مع الأذان</button>
+        <button data-adv="5">5 د</button>
+        <button data-adv="10">10 د</button>
+        <button data-adv="15">15 د</button>
+      </div></div>
+    <div class="setrow"><span data-i18n="alertTestLbl">جرّب التنبيه</span><button class="toggle" id="alertTestBtn" data-i18n="alertTestBtn">جرّب</button></div>
+    <div class="setrow"><span data-i18n="adhanOnLbl">تشغيل الأذان عند دخول الوقت</span>
+      <button class="toggle" id="adhanToggle" aria-pressed="false">مغلق</button></div>
+    <div class="setrow setcol"><span data-i18n="adhanLbl">صوت الأذان</span>
+      <div class="seg" id="adhanSeg">
+        <button data-adhan="1" data-i18n="adhanN1">هادئ</button>
+        <button data-adhan="2" data-i18n="adhanN2">مقامات</button>
+        <button data-adhan="3" data-i18n="adhanN3">مسجد</button>
+        <button data-adhan="4" data-i18n="adhanN4">المسجد النبوي</button>
+      </div></div>
+    <div class="setrow"><span data-i18n="adhanTestLbl">تجربة صوت الأذان</span><button class="toggle" id="adhanTestBtn" data-i18n="adhanPlay">تشغيل</button></div>
+    <p class="note" id="adhanLic"></p>
+    <p class="note" id="adhanStatus" hidden></p>
+    <div class="setrow"><span data-i18n="backupLbl">نسخة احتياطية</span>
+      <div class="bkbtns"><button id="bkExport" data-i18n="bkExport">صدّر</button><button id="bkImport" data-i18n="bkImport">استورد</button></div></div>
+    <input type="file" id="bkFile" accept="application/json,.json" hidden>
+    <p class="note" id="bkStat" hidden></p>
+    <p class="note" data-i18n="bkNote">تشمل النسخة الإعدادات والورد وخطة الحفظ والمسبحة والمدينة والتنبيه، ولا تشمل التلاوات المحمَّلة.</p>
+    <p class="note" id="adhanNote" data-i18n="adhanNote">يُشغَّل صوت الأذان عند دخول وقت الصلاة ما دام التطبيق مفتوحًا أو في تبويب في الخلفية، وهو مستقل عن تنبيه الصلاة. الملفات ١–٣ تُنزَّل مرة واحدة عند أول اختيار ثم تعمل دون إنترنت؛ وملف المسجد النبوي محفوظ داخل التطبيق.</p>
+    <p class="note" id="alertNote" data-i18n="alertNote">يعمل التنبيه والتطبيق مفتوح أو في تبويب في الخلفية. وإذا أُغلق التطبيق تمامًا فلا يسمح المتصفح بأي تنبيه دون خادم، وهذا حدُّ المتصفح لا التطبيق.</p>
+    <p class="note" id="langNote" data-i18n="langNote">نص المصحف والتفسير وأسماء السور بالعربية.</p>
+    <p class="note" data-i18n="noteTanzil">نص المصحف بالرسم العثماني من مشروع تنزيل (tanzil.net) بدون تغيير.</p>
+  </div>
+</div>
+
+<div class="sheet" id="tafSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2 id="tafTitle" data-i18n="tafTitle">تفسير الجلالين</h2><button class="x" data-close>✕</button></div>
+    <p class="aybox" id="tafAyah"></p>
+    <div class="taftext" id="tafText"></div>
+    <p class="note" data-i18n="tafNote">تفسير الجلالين (المحلّي والسيوطي، القرن 15م) — النص من تنزيل (tanzil.net)، للاستخدام غير التجاري.</p>
+    <div id="asbabWrap" hidden>
+      <h3 class="asb-h" data-i18n="asbabTitle">سبب النزول</h3>
+      <div class="taftext" id="asbabText"></div>
+      <button type="button" class="asb-more" id="asbabMore" hidden data-i18n="asbabMore">اقرأ بقية النص</button>
+      <p class="note" data-i18n="asbabNote">أسباب نزول القرآن — الواحدي (ت 468هـ) — النص من الموسوعة القرآنية (quranpedia.net).</p>
+    </div>
+    <p class="shnote" data-i18n="shnote">الموقع لا يُفتي، يُرجى الرجوع إلى أهل العلم.</p>
+  </div>
+</div>
+
+<div class="sheet" id="searchSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2 data-i18n="searchTitle">بحث في المصحف</h2><button class="x" data-close>✕</button></div>
+    <div class="jump">
+      <input id="q" data-i18n="searchPh" data-i18n-ph="1" placeholder="اكتب كلمة أو جزء من آية (بدون تشكيل)">
+      <button id="qGo" data-i18n="searchBtn">بحث</button>
+    </div>
+    <p class="note" id="qInfo"></p>
+    <ul class="suralist" id="qList"></ul>
+  </div>
+</div>
+
+
+<div class="sheet" id="recSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2 data-i18n="reciteTitle">تلاوة</h2><button class="x" data-close>✕</button></div>
+    <div class="setrow"><span data-i18n="reciterLbl">المقرئ</span><select id="recSel"></select></div>
+    <div class="setrow"><span data-i18n="surahLbl">السورة</span><select id="recSura"></select></div>
+    <audio id="recAudio" controls preload="none" class="recaudio"></audio>
+    <div class="dlwrap">
+      <button id="recDl" class="dlbtn">حمّل السورة على الجهاز</button>
+      <div class="dlbar" id="recDlBar" hidden><i id="recDlFill"></i></div>
+      <p class="dlstat" id="recStat">…</p>
+      <button id="recClear" class="dlclear" hidden>امسح التلاوات المحملة</button>
+    </div>
+    <p class="note" data-i18n="reciteNote">التلاوات من mp3quran.net. ويمكنك تنزيل السورة على الجهاز مرة واحدة ثم سماعها دون اتصال. المصدر: mp3quran.net</p>
+  </div>
+</div>
+
+
+<div class="sheet" id="langSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2 data-i18n="lang">اللغة</h2><button class="x" data-close>✕</button></div>
+    <div class="langlist" id="langList"></div>
+    <p class="note" data-i18n="langNote">نص المصحف والتفسير وأسماء السور بالعربية.</p>
+  </div>
+</div>
+<div class="sheet" id="hifzSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2 data-i18n="hifzTitle">خطة الحفظ</h2><button class="x" data-close>✕</button></div>
+    <div class="hgrid">
+      <div class="hcell"><span data-i18n="hifzPer">كم آية في اليوم؟</span><b id="hifzPer"></b></div>
+      <div class="hcell"><span data-i18n="hifzDone">المحفوظ</span><b id="hifzDone"></b></div>
+      <div class="hcell"><span data-i18n="hifzLast">آخر موضع</span><b id="hifzLast"></b></div>
+    </div>
+    <p class="hward" id="hifzWard"></p>
+    <div class="hbtns">
+      <button id="hifzOpen" class="primary" data-i18n="hifzOpen">افتح السورة واقرأ</button>
+      <button id="hifzMark" data-i18n="hifzMark">حفظت وِرد اليوم</button>
+      <button id="hifzReset" data-i18n="hifzReset">ابدأ من جديد</button>
+    </div>
+    <div class="hzsec">
+      <h3 class="hzh">تحفيظ مدى بالتكرار</h3>
+      <div class="hzrow">
+        <label class="hzf"><span>السورة</span><select id="hzSura"></select></label>
+        <label class="hzf sm"><span>من آية</span><input id="hzFrom" type="number" inputmode="numeric" min="1" value="1"></label>
+        <label class="hzf sm"><span>إلى آية</span><input id="hzTo" type="number" inputmode="numeric" min="1" value="5"></label>
+      </div>
+      <div class="hzrow">
+        <label class="hzf"><span>القارئ</span><select id="hzEd"></select></label>
+        <button id="hzHide" class="hzswitch" aria-pressed="false">مقفول</button>
+      </div>
+      <div class="hzrow hzwrap">
+        <span class="hzlbl">التكرار</span>
+        <div class="hzbts" id="hzRep"><button data-rep="1">١</button><button data-rep="3" class="on">٣</button><button data-rep="5">٥</button><button data-rep="7">٧</button><button data-rep="10">١٠</button></div>
+      </div>
+      <div class="hztext" id="hzText"></div>
+      <div class="hzctrl">
+        <button id="hzPlay" class="primary">▶ اسمع وكرّر</button>
+        <button id="hzStop" disabled>⏹ وقف</button>
+        <button id="hzDone">حفظت المدى</button>
+      </div>
+      <p class="hzprog" id="hzProg"></p>
+      <audio id="hzAudio" preload="none"></audio>
+      <p class="note">التلاوة آية بآية من everyayah.com (تلاوات مجانية متاحة للاستخدام). يُنزَّل المقطع مرة واحدة ويُحفظ على الجهاز، ثم يعمل دون اتصال.</p>
+    </div>
+    <p class="note" id="hifzTips"></p>
+  </div>
+</div>
+
+<div class="sheet" id="adhSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2 data-i18n="adhkarTitle">الأذكار</h2><button class="x" data-close>✕</button></div>
+    <p class="anote" id="adhNote"></p>
+    <a class="lnk" id="adhLink" href="https://hisnmuslim.com" target="_blank" rel="noopener"><span>hisnmuslim.com</span><span class="go">↗</span></a>
+  </div>
+</div>
+<div class="sheet" id="fastingSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2 data-i18n="fastingTitle">صيام التطوع</h2><button class="x" data-close>✕</button></div>
+    <p class="note" data-i18n="fastingNote">الأيام المستحبة: الاثنان والخميس، والأيام البيض 13 و14 و15 من كل شهر هجري. هذه مواعيد لا فتوى، والأحاديث بمصادرها أسفل القائمة.</p>
+    <ul class="flist" id="fdList"></ul>
+    <div class="fsrc">
+      <p class="fsrch" data-i18n="fastingSrcH">المصادر</p>
+      <p class="fsrcl"><a href="https://sunnah.com/muslim:1162" target="_blank" rel="noopener" data-i18n="fastingSrc1">صحيح مسلم 1162 — صيام الاثنين والخميس وثلاثة أيام من كل شهر وعرفة وعاشوراء</a></p>
+      <p class="fsrcl"><a href="https://sunnah.com/abudawud:2449" target="_blank" rel="noopener" data-i18n="fastingSrc2">سنن أبي داود 2449 — الأيام البيض: ⁦13، 14، 15⁩ (صححه الألباني)</a></p>
+    </div>
+    <p class="shnote" data-i18n="shnote">الموقع لا يُفتي، يُرجى الرجوع إلى أهل العلم.</p>
+  </div>
+</div>
+
+<div class="sheet" id="qadaSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2 data-i18n="qadaTitle">قضاء الصلوات</h2><button class="x" data-close>✕</button></div>
+    <p class="note" data-i18n="qadaNote">اكتب ما فاتك دون حسابات معقدة: السنة 354 يومًا والشهر 30 يومًا. الحساب تقريبي، فاضبطه على ما تتأكد منه.</p>
+    <div class="qgrid">
+      <label><span data-i18n="qadaYears">سنين</span><input id="qdY" type="number" inputmode="numeric" min="0" max="80" value="0"></label>
+      <label><span data-i18n="qadaMonths">شهور</span><input id="qdM" type="number" inputmode="numeric" min="0" max="11" value="0"></label>
+      <label><span data-i18n="qadaDays">أيام</span><input id="qdD" type="number" inputmode="numeric" min="0" max="29" value="0"></label>
+    </div>
+    <p class="qtot" id="qdTot">…</p>
+    <ul class="qlist" id="qdList"></ul>
+    <button class="qreset" id="qdReset" type="button" data-i18n="qadaReset">ابدأ من جديد</button>
+  </div>
+</div>
+
+<div class="sheet" id="asmaSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2 data-i18n="asmaTitle">أسماء الله الحسنى</h2><button class="x" data-close>✕</button></div>
+    <div class="assrc">
+      <p class="asattribution" data-i18n="asmaAttribution">قال رسول الله صلى الله عليه وسلم:</p>
+      <blockquote class="ashadith" data-i18n="asmaHadith">«إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا، مِائَةً إِلَّا وَاحِدًا، مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ».</blockquote>
+      <div class="assrct">
+        <a href="https://sunnah.com/bukhari:2736" target="_blank" rel="noopener" data-i18n="asmaBukhari">البخاري (٢٧٣٦)</a>
+        <a href="https://sunnah.com/muslim:2677a" target="_blank" rel="noopener" data-i18n="asmaMuslim">مسلم (٢٦٧٧)</a>
+      </div>
+    </div>
+    <p class="asnotice" data-i18n="asmaNotice">لم يَسْرُد الحديثُ الصحيحُ الأسماءَ واحدًا واحدًا. والقائمةُ الآتيةُ من روايةِ الترمذي (٣٥٠٧)، وقد اختلف أهلُ العلم في ثبوتِ سردِ الأسماءِ فيها.</p>
+    <p class="note" data-i18n="asmaNote">اضغط على أي اسم للبحث عنه في المصحف.</p>
+    <ul class="asmalist" id="asmaList"></ul>
+    <p class="shnote" data-i18n="shnote">الموقع لا يُفتي، يُرجى الرجوع إلى أهل العلم.</p>
+  </div>
+</div>
+
+<div class="sheet" id="tasbihSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2 data-i18n="tasbihTitle">المسبحة</h2><button class="x" data-close>✕</button></div>
+    <div class="aTasTabs" id="aTasMode">
+      <button type="button" data-mode="sunna" class="on" data-a="التسبيح المسنون|Prescribed dhikr">التسبيح المسنون</button>
+      <button type="button" data-mode="free" data-a="التسبيح الحر|Free dhikr">التسبيح الحر</button>
+    </div>
+    <div class="aTasDhikr" id="aTasDhikr">سُبْحَانَ اللهِ</div>
+    <input class="aFreeTxt" id="aFreeTxt" type="text" value="سبحان الله وبحمده" hidden aria-label="ذكرك">
+    <div class="aTasStage">
+      <div class="aBeads" id="aBeads" aria-hidden="true"></div>
+      <button class="aTasPad" id="tasbihPad" aria-label="عدّ التسبيح">
+        <span class="aTasNum" id="tasbihNum" dir="ltr">٠</span>
+        <span class="aTasOf" id="aTasOf">من ٣٣</span>
+      </button>
+    </div>
+    <div class="aSeg" id="tasbihSeg" style="margin:0 0 10px;display:flex">
+      <button type="button" data-dk="0" class="on">سبحان الله</button>
+      <button type="button" data-dk="1">الحمد لله</button>
+      <button type="button" data-dk="2">الله أكبر</button>
+    </div>
+    <span class="aSr" id="tasbihCountLabel"></span>
+    <span class="aSr" id="tasbihHint"></span>
+    <div class="aTasRow"><span data-a="صوت العدّ|Count sound">صوت العدّ</span><button type="button" class="aSwitch on" id="aTasSound" aria-pressed="true"><i></i></button></div>
+    <div class="aTasRow"><span data-a="الاهتزاز|Vibration">الاهتزاز</span><button type="button" class="aSwitch on" id="aTasVib" aria-pressed="true"><i></i></button></div>
+    <div class="aTasRow"><span data-a="الشكل|Design">الشكل</span></div>
+    <div class="aDesigns" id="aDesigns">
+      <button type="button" class="aDesign on" data-design="circle">
+        <svg viewBox="0 0 120 64" aria-hidden="true"><circle cx="60" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/></svg>
+        <span data-a="دائرة|Circle">دائرة</span>
+      </button>
+      <button type="button" class="aDesign" data-design="beads">
+        <svg viewBox="0 0 120 64" aria-hidden="true"><path d="M10 50C30 10 90 10 110 50" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/><circle cx="10" cy="50" r="4"/><circle cx="30" cy="26" r="4"/><circle cx="52" cy="17" r="4"/><circle cx="68" cy="17" r="4"/><circle cx="90" cy="26" r="4"/><circle cx="110" cy="50" r="4"/></svg>
+        <span data-a="خرز|Beads">خرز</span>
+      </button>
+    </div>
+    <div class="trow"><span id="tasbihRound">…</span><b id="tasbihTotal">…</b></div>
+    <div class="tbtns"><button id="tasbihReset" data-a="ابدأ من جديد|Start over">ابدأ من جديد</button></div>
+    <p class="note" data-i18n="tasbihNote">المسبحة أداة عدّ فقط. وصيغة الأذكار كما هي في «حصن المسلم» على hisnmuslim.com</p>
+  </div>
+</div>
+
+<div class="sheet" id="praySheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2 data-i18n="prayTitle">مواقيت الصلاة</h2><button class="x" data-close>✕</button></div>
+    <div class="aPrayHero" id="aPrayHero"><div class="aPrayHeroIn">
+      <span class="aHeroLbl" id="pLbl" data-a="الصلاة القادمة|Next prayer">الصلاة القادمة</span>
+      <div class="aHeroName" id="pName2">…</div>
+      <div class="aHeroTime" id="pTime2"></div>
+      <div class="aHeroCount" id="pCount" dir="ltr">--:--</div>
+      <div class="aHeroBar"><i id="pFill"></i></div>
+    </div></div>
+    <div class="setrow"><span data-i18n="city">المدينة</span><select id="citySel"></select></div>
+    <div class="setrow"><span>الطريقة</span><select id="methSel"></select></div>
+    <p class="dateline" id="dateLine"></p>
+    <p class="nextpray" id="nextPray">…</p>
+    <ul class="plist" id="prayList"></ul>
+    <div class="pmid" id="prayMid" hidden></div>
+    <p class="methline" id="methLine"></p>
+    <p class="note highlat" id="highLatNote" hidden data-i18n="highLatNote">لا يوجد ليل حقيقي في هذه الفترة — اتبع مسجدك المحلي.</p>
+    <p class="note" data-i18n="prayNote">الحساب على الجهاز بطريقة الهيئة المصرية العامة للمساحة (الفجر 19.5°، العشاء 17.5°، العصر ظل 1). قُورنت النتائج بـ AlAdhan لأربع مدن مصرية، والفرق الأقصى دقيقة واحدة.</p>
+  </div>
+</div>
+
+<div class="sheet" id="qiblaSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2 data-i18n="qiblaTitle">اتجاه القبلة</h2><button class="x" data-close>✕</button></div>
+    <div class="qwrap"><div class="qdial" id="qdial">
+      <div class="qring" id="qring"><span class="qn">N</span><span class="qe">E</span><span class="qs">S</span><span class="qw">W</span></div>
+      <span class="qarrow"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10 L66 66 L50 56 L34 66 Z" fill="currentColor"/><circle cx="50" cy="50" r="3.2" fill="currentColor"/></svg></span></div></div>
+    <p class="qdeg" id="qdeg">…</p>
+    <div class="qlive" id="qlive"></div>
+    <p class="note" data-i18n="qiblaNote">هذا الرقم زاوية القبلة من الشمال الحقيقي لمدينتك. وجّه الهاتف بالبوصلة حتى يكون الشمال أعلى الشاشة، ثم أدره حتى تصل إلى هذه الزاوية.</p>
+  </div>
+</div>
+
+<section class="installsec" id="installSec">
+  <div class="insh">ثبّت التطبيق على جهازك</div>
+  <p class="instxt">ثبّته مرة واحدة، ثم يُفتح من الشاشة الرئيسية ويعمل دون اتصال.</p>
+  <button class="insbtn" id="installBtn" data-i18n="installBtn">ثبّت التطبيق</button>
+</section>
+
+<footer class="foot">
+  <p class="flinks"><a href="https://tanzil.net" target="_blank" rel="noopener" data-i18n="footer">نص القرآن من مشروع تنزيل — رسم عثماني، نسخة 1.1</a></p>
+  <p class="flinks"><a href="privacy.html">سياسة الخصوصية</a> · <a href="contact.html">تواصل معنا</a></p>
+  <p class="owner-line" id="ownerLine" dir="rtl">© 2026 سامي صالح — جميع الحقوق محفوظة</p>
+  <div class="stslot" id="stSlot"></div>
+</footer>
+<script src="js/i18n.js?v=20261217f"></script>
+<script src="js/prayer.js?v=20261216a"></script>
+<script src="js/pwa.js?v=20261207p" defer></script>
+<script src="js/recite.js?v=20261208d" defer></script>
+<script src="js/links.js?v=20261208b" defer></script>
+<script src="js/stats2.js" defer></script>
+<script src="js/juzhizb.js?v=20261208v"></script>
+<script src="js/player.js?v=20261208v" defer></script>
+<script src="js/hifz.js?v=20261217f" defer></script>
+<script src="js/quiz.js?v=20261208v" defer></script>
+<script src="js/mutash.js?v=20261217f" defer></script>
+<script src="js/mem.js?v=20261208v" defer></script>
+<script src="js/tasme.js?v=20261217d" defer></script>
+<script src="js/tasmeui.js?v=20261217f" defer></script>
+<script src="js/kids.js?v=20261217g" defer></script>
+<script src="js/dl.js?v=20261208w" defer></script>
+<script src="app.js?v=20261217f"></script>
+<script>
+/* داخل التطبيق (localhost) لا يوجد Service Worker إطلاقًا: الملفات جوّه الـAPK، وأي كاش قديم
+   بيمنع التحديثات الجديدة من الظهور. بره التطبيق (الموقع) بيسجل عادي. */
+(function(){
+  var local = (location.hostname === '127.0.0.1' || location.hostname === 'localhost' || location.protocol === 'file:');
+  if (!("serviceWorker" in navigator)) return;
+  if (local) {
+    try { navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ try { r.unregister(); } catch(e){} }); }); } catch(e){}
+    try { if (window.caches && caches.keys) caches.keys().then(function(ks){ ks.forEach(function(k){ try { caches.delete(k); } catch(e){} }); }); } catch(e){}
+    return;
+  }
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}) });
+})();
+</script>
+
+<div class="sheet" id="srcSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>النص والمصادر</h2><button class="x" data-close>✕</button></div>
+    <div class="srclist">
+      <div class="srcitem"><b>نص المصحف</b><p>المصحف العثماني من <a href="https://tanzil.net" target="_blank" rel="noopener">تنزيل — Tanzil.net</a>، مستخدم كما هو بدون تغيير في الرسم ولا في الترقيم، مع الإسناد. تحققنا من مطابقة الآيات ٦٢٣٦ كلها ملفَّ تنزيل الرسمي حرفًا بحرف (الإصدار ١٫١).</p></div>
+      <div class="srcitem"><b>الصفحات والأجزاء والأحزاب</b><p>ملف بيانات تنزيل <code>quran-data.xml</code> بترخيص <b>CC-BY</b>: ٦٠٤ صفحة، ٣٠ جزءًا، ٦٠ حزبًا، ٢٤٠ ربعًا. <a href="https://tanzil.net/res/text/metadata/quran-data.xml" target="_blank" rel="noopener">الملف الأصلي</a></p></div>
+      <div class="srcitem"><b>التفسير</b><p>تفسير الجلالين (جلال الدين المحلّي وجلال الدين السيوطي) — نص الكتاب في الملك العام.</p></div>
+      <div class="srcitem"><b>أسباب النزول</b><p>أسباب نزول القرآن للإمام الواحدي — نص الكتاب في الملك العام، ٥٦٤ رواية مربوطة بآياتها.</p></div>
+      <div class="srcitem"><b>أسماء الله الحسنى</b><p><span data-i18n="asmaSrcHadith">أصل الحديث في</span> <a href="https://sunnah.com/bukhari:2736" target="_blank" rel="noopener" data-i18n="asmaBukhari">البخاري (٢٧٣٦)</a> <span data-i18n="asmaSrcAnd">و</span><a href="https://sunnah.com/muslim:2677a" target="_blank" rel="noopener" data-i18n="asmaMuslim">مسلم (٢٦٧٧)</a>. <a href="https://sunnah.com/tirmidhi:3507" target="_blank" rel="noopener" data-i18n="asmaSource">رواية الترمذي (٣٥٠٧)</a>.</p></div>
+      <div class="srcitem"><b>التلاوات</b><p>السور الكاملة من <a href="https://mp3quran.net" target="_blank" rel="noopener">mp3quran.net</a>، والتلاوة آية بآية في شاشة التحفيظ من <a href="https://everyayah.com" target="_blank" rel="noopener">everyayah.com</a> (تلاوات متاحة مجانًا للاستخدام).</p></div>
+      <div class="srcitem"><b>الخطوط</b><p>Scheherazade New وAmiri Quran — ترخيص SIL Open Font License.</p></div>
+      <div class="srcitem"><b>مواقيت الصلاة</b><p>حساب فلكي على الجهاز نفسه (دون خادم) حسب المدينة التي تختارها.</p></div>
+      <div class="srcitem"><b>الخصوصية</b><p>لا إعلانات ولا اشتراكات ولا تتبع شخصي. عدّاد الزوار رقم مجمَّع على خادمنا فقط.</p></div>
+    </div>
+    <p class="note">إذا وجدت أي خطأ في نص أو مصدر، فأخبرنا ونصلحه فورًا.</p>
+  </div>
+</div>
+
+<div class="sheet" id="kidsSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>ركن الأطفال</h2><button class="x" data-close>✕</button></div>
+    <div class="kidsbar"><span class="kstars" id="kStars" aria-hidden="true">★</span><span class="ksub" id="kSub">اختر سورة</span></div>
+    <div id="kidsBody"></div>
+  </div>
+</div>
+
+<div class="sheet" id="dlSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>تنزيل الصوت</h2><button class="x" data-close>✕</button></div>
+    <div class="hzrow">
+      <label class="hzf"><span>النوع</span><select id="dlMode"><option value="surah">السورة كاملة (للاستماع)</option><option value="ayah">آية بآية (للتحفيظ)</option></select></label>
+      <label class="hzf sm"><span>السورة</span><select id="dlSura"></select></label>
+    </div>
+    <div class="hzrow" id="dlRecRow"><label class="hzf"><span>القارئ</span><select id="dlRec"></select></label></div>
+    <div class="hzrow" id="dlEdRow"><label class="hzf"><span>القارئ</span><select id="dlEd"></select></label></div>
+    <p class="hzprog" id="dlInfo"></p>
+    <div class="dlbar" id="dlBar" hidden><i id="dlFill"></i></div>
+    <p class="hzprog" id="dlProg"></p>
+    <div class="dlbtns">
+      <button id="dlCalc">احسب الحجم</button>
+      <button id="dlGo" class="primary">تنزيل</button>
+      <button id="dlStop">إيقاف</button>
+    </div>
+    <p class="note" id="dlUsed"></p>
+    <p class="note">التنزيل مرة واحدة ويبقى على الجهاز، ويعمل التطبيق بعدها دون اتصال.</p>
+  </div>
+</div>
+
+<div class="sheet" id="quizSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>اختبار الحفظ</h2><button class="x" data-close>✕</button></div>
+    <div class="hzrow">
+      <label class="hzf"><span>الأسئلة من</span>
+        <select id="qzSrc"><option value="mem">محفوظي</option><option value="sura">السورة الحالية</option><option value="all">القرآن كله</option></select>
+      </label>
+      <button id="qzStart" class="primary" style="flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-size:15px;font-weight:700;line-height:1;font-family:inherit;cursor:pointer">ابدأ اختبار</button>
+    </div>
+    <div id="qzBody" class="qzbody"><p class="hznone">اختر المصدر واضغط «ابدأ الاختبار» — ستة أسئلة مما حفظته.</p></div>
+    <p class="hzprog" id="qzProg"></p>
+    <p class="note">تُولَّد الأسئلة من نص المصحف على جهازك: أكمل الآية، الآية التالية، في أي سورة، الكلمة الناقصة، وترتيب الآيات. وتُسجَّل الأخطاء وتظهر في «خريطة المحفوظ».</p>
+  </div>
+</div>
+
+<div class="sheet" id="mutSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>متشابهات الآيات</h2><button class="x" data-close>✕</button></div>
+    <div class="hzrow">
+      <label class="hzf"><span>السورة</span><select id="mutSura"></select></label>
+      <label class="hzf sm"><span>الآية</span><select id="mutAya"></select></label>
+    </div>
+    <div id="mutList" class="mutlist"></div>
+    <p class="note" id="mutNote">تُحسب المتشابهات من نص المصحف نفسه على جهازك — لا خدمة خارجية.</p>
+  </div>
+</div>
+
+<div class="sheet" id="memSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>خريطة المحفوظ</h2><button class="x" data-close>✕</button></div>
+    <p class="memstat" id="memStat">…</p>
+    <div class="memgrid" id="memGrid"></div>
+    <h3 class="hzh">المدى الذي حفظته</h3>
+    <div class="memlist" id="memRanges"></div>
+    <h3 class="hzh">أخطائي</h3>
+    <div class="memlist" id="memErrs"></div>
+    <p class="note">الصفحة التي مضى عليها أسبوع دون مراجعة تتحول إلى البرتقالي. سجّل مقدارًا من شاشة التحفيظ لتتحرك الخريطة.</p>
+  </div>
+</div>
+
+<div class="sheet" id="tsmSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>التسميع</h2><button class="x" data-close>✕</button></div>
+    <div id="tsmIntro">
+      <p class="tsmintro" data-i18n="tsmIntro">التسميع اختياري. يقارن التطبيق ما يتعرّف عليه من تلاوتك بنص الآيات، على جهازك دون إرسال الصوت.</p>
+      <div class="tsmchoice">
+        <button id="tsmDl" class="tsmbig" type="button" data-tsm-model="light" data-i18n="tsmLight">تنزيل النموذج الخفيف</button>
+        <p data-i18n="tsmLightInfo">نحو ٦٣ ميغابايت للنموذج. ابدأ به لتجربة التسميع بأقل تنزيل.</p>
+      </div>
+      <div class="tsmchoice">
+        <button id="tsmDlFull" class="tsmbig tsmsecondary" type="button" data-tsm-model="full" data-i18n="tsmFull">تنزيل النموذج الأكبر</button>
+        <p data-i18n="tsmFullInfo">نحو ١٠٣ ميغابايت للنموذج. خيار إضافي، ولا يلزم تنزيله مع النموذج الخفيف.</p>
+      </div>
+      <p class="tsmextra" data-i18n="tsmRuntime">قد يتطلّب التشغيل الأول تنزيل ملفات مساندة أيضًا. يُفضّل استخدام شبكة لاسلكية.</p>
+      <button id="tsmSkip" type="button" class="tsmbig tsmsecondary" data-i18n="tsmSkip">المتابعة دون تنزيل</button>
+      <div class="dlbar" id="tsmBar" hidden><i id="tsmFill"></i></div>
+      <p class="hzprog" id="tsmProg" role="status"></p>
+    </div>
+    <div id="tsmRec" hidden>
+      <p id="tsmUsing" class="tsmintro"></p>
+      <button id="tsmSwitch" type="button" class="tsmbig tsmsecondary" data-i18n="tsmSwitch">اختيار نموذج آخر</button>
+      <div class="hzrow">
+        <label class="hzf"><span>السورة</span><select id="tsmSura"></select></label>
+        <label class="hzf sm"><span>من آية</span><input id="tsmFrom" type="number" inputmode="numeric" min="1" value="1"></label>
+        <label class="hzf sm"><span>إلى آية</span><input id="tsmTo" type="number" inputmode="numeric" min="1" value="1"></label>
+      </div>
+      <div class="hztext" id="tsmText"></div>
+      <p class="tsmnotice" id="tsmNotice"><strong data-i18n="tsmNoticeLead">الملاحظات آلية.</strong> <span data-i18n="tsmNotice">قد يخطئ التطبيق في التعرّف على الكلمات. لا يقيّم التجويد، ولا يغني عن معلّمٍ يستمع إلى تلاوتك.</span></p>
+      <button id="tsmRecBtn" class="tsmbig" aria-describedby="tsmNotice">ابدأ التسميع</button>
+      <p class="hzprog" id="tsmState"></p>
+      <div id="tsmResult" class="tsmres"></div>
+    </div>
+  </div>
+</div>
+
+<!-- محفوظاتي / ورقة الآية -->
+<div class="sheet" id="ayahSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2 id="ayahTitle">الآية</h2><button class="x" data-close>✕</button></div>
+    <div id="ayahBody"></div>
+    <div class="aytaf" id="ayTafOut"></div>
+  </div>
+</div>
+<div class="sheet" id="marksSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>محفوظاتي</h2><button class="x" data-close>✕</button></div>
+    <div id="marksBody"></div>
+  </div>
+</div>
+<div class="sheet" id="khatmaSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>ختمة القرآن</h2><button class="x" data-close>✕</button></div>
+    <div id="khBody"></div>
+  </div>
+</div>
+<div class="sheet" id="azidxSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>فهرس الأذكار</h2><button class="x" data-close>✕</button></div>
+    <input id="azkSearch" class="azksearch" type="search" placeholder="ابحث في أبواب الأذكار…" autocomplete="off">
+    <div id="azkList" class="azklist"></div>
+    <p class="note">يفتح كل باب على صفحته الرسمية في hisnmuslim.com — والنصوص نفسها غير محفوظة داخل التطبيق.</p>
+  </div>
+</div>
+<div class="sheet" id="hcalSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>التقويم الهجري</h2><button class="x" data-close>✕</button></div>
+    <div id="hcBody"></div>
+  </div>
+</div>
+<div class="sheet" id="reviewSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>جدول المراجعة والتقارير</h2><button class="x" data-close>✕</button></div>
+    <button class="rmore" type="button" id="revImg">تقرير الحفظ كصورة</button>
+    <div id="rvBody"></div>
+  </div>
+</div>
+<div class="sheet" id="juzSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>فهرس الأجزاء والأحزاب</h2><button class="x" data-close>✕</button></div>
+    <div id="jzBody"></div>
+  </div>
+</div>
+<div class="sheet" id="libSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>المكتبة الإسلامية</h2><button class="x" data-close>✕</button></div>
+    <div id="libBodyOuter"></div>
+    <p class="shnote" data-i18n="shnote">الموقع لا يُفتي، يُرجى الرجوع إلى أهل العلم.</p>
+  </div>
+</div>
+<div id="qtoast" class="qtoast" role="status" aria-live="polite"></div>
+<script src="data/azkar-index.js"></script>
+<script src="js/qibla-live.js?v=20261217a" defer></script>
+<script src="js/hcal.js?v=20261217f" defer></script>
+<script src="js/badges.js?v=20261217g" defer></script>
+<script src="js/review.js?v=20261217g" defer></script>
+<script src="js/juzindex.js?v=20261217a" defer></script>
+<script src="js/library.js?v=20261217c" defer></script>
+<script src="js/extra.js?v=20261217f" defer></script>
+<script src="js/finder.js?v=20261217f" defer></script>
+<script src="js/imgcard.js?v=20261217f" defer></script>
+<script src="js/alive.js?v=20261217a" defer></script>
+
+<div class="sheet" id="pagesSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>فهرس الصفحات</h2><button class="x" data-close onclick="this.closest('.sheet').hidden=true">✕</button></div>
+    <div class="jump">
+      <input id="pgJump" type="text" inputmode="numeric" placeholder="رقم الصفحة (١–٦٠٤)">
+      <button id="pgGo">افتح</button>
+    </div>
+    <div class="pggrid" id="pgGrid"></div>
+    <button class="rmore" type="button" id="pgMore">اعرض المزيد</button>
+  </div>
+</div>
+
+<div class="sheet" id="lsSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>بحث شامل</h2><button class="x" data-close onclick="this.closest('.sheet').hidden=true">✕</button></div>
+    <div class="jump">
+      <input id="lsQ" type="text" placeholder="اكتب كلمة: صبر، مطر، الكعبة…">
+    </div>
+    <div class="lsres" id="lsRes"></div>
+    <p class="note">يبحث في: القرآن · الصحيحين والسنن · الأدعية · الأنبياء · السيرة · الموسوعة · أسماء الله · الأذكار. كل نتيجة مكتوب تحت مصدرها.</p>
+  </div>
+</div>
+</body>
+</html>
