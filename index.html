@@ -559,6 +559,8 @@ function fix(){
   var p=personal.querySelector('p');if(p)p.textContent='اختيار شخصي من صاحب الموقع، ليس سنة ولا حديثًا.';
   card.insertBefore(sunnah,personal);
   card.insertBefore(personal,famous||null);
+  var sa=document.getElementById('sa_list');
+  if(sa&&sa.previousSibling!==sunnah){sunnah.parentNode.insertBefore(sa,sunnah.nextSibling)}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(fix,1200)});else setTimeout(fix,1200);
 window.addEventListener('load',function(){setTimeout(fix,1800)});
