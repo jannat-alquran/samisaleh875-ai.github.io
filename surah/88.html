@@ -28,10 +28,23 @@ footer{margin:18px 0 8px;font-size:15px;color:#4a6572;text-align:center}
 </main>
 <div class="nav2"><a href="/surah/87.html">← سورة الأعلى</a><a href="/surah/89.html">سورة الفجر →</a></div>
 <footer>النص بالرسم العثماني كما في المصحف · جنة القرءان</footer>
-</div><script>/* متابعة القراءة: يسجّل آخر سورة/آية وصل لها الزائر (نفس مفتاح الموقع jq_last) */
+</div><script>/* متابعة القراءة: يسجّل آخر سورة/آية + شريط كمّل من آية */
 (function(){var S=88,NM="الغاشية";
+function get(){try{return JSON.parse(localStorage.getItem('jq_last')||'null')}catch(e){return null}}
 function save(a){try{localStorage.setItem('jq_last',JSON.stringify({s:S,n:NM,a:a||1,ts:Date.now()}))}catch(e){}}
-save(1);
+function ar(x){var d='٠١٢٣٤٥٦٧٨٩';return String(x).replace(/[0-9]/g,function(c){return d[+c]})}
 var ay=[].slice.call(document.querySelectorAll('.a'));
+var prev=get();var startA=(prev&&Number(prev.s)===S&&Number(prev.a)>1)?Number(prev.a):1;
+save(startA);
+if(startA>1){var bar=document.createElement('div');bar.id='jqr';
+bar.style.position='fixed';bar.style.bottom='14px';bar.style.insetInlineStart='12px';bar.style.zIndex='9999';
+bar.style.display='flex';bar.style.alignItems='center';bar.style.gap='10px';bar.style.background='#0e7490';bar.style.color='#fff';
+bar.style.borderRadius='14px';bar.style.padding='10px 14px';bar.style.font='700 16px/1.4 system-ui,Tahoma,sans-serif';bar.style.boxShadow='0 6px 18px rgba(0,0,0,.25)';
+var go=document.createElement('span');go.id='jqg';go.style.cursor='pointer';go.textContent='↩ كمّل من آية '+ar(startA);
+var cl=document.createElement('span');cl.id='jqx';cl.style.cursor='pointer';cl.style.opacity='.8';cl.style.fontSize='20px';cl.textContent='×';
+bar.appendChild(go);bar.appendChild(cl);document.body.appendChild(bar);
+go.onclick=function(){var el=document.getElementById('a'+startA);if(el){el.scrollIntoView({behavior:'smooth',block:'center'})}bar.remove()};
+cl.onclick=function(){bar.remove()};
+}
 if(ay.length){var t=null;window.addEventListener('scroll',function(){if(t)return;t=setTimeout(function(){t=null;var y=140,best=1;for(var i=0;i<ay.length;i++){var r=ay[i].getBoundingClientRect();if(r.bottom>y){best=i+1;break}}save(best)},500)},{passive:true})}
 })();</script></body></html>
