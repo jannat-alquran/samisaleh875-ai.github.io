@@ -463,6 +463,27 @@ try{fetch('https://sami-stats.samisaleh875.workers.dev/n?site=jannat',{cache:'no
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){wait(120)});else wait(120);
 window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(apply,5000)});
 })();</script>
+<script>/* عدّاد حي لمواقيت الصلاة: باقي كام على الصلاة الجاية، بيتحدّث كل ثانية */
+(function(){var T=null,rows=null,tick=null;
+function ar(){try{return (document.documentElement.lang||'ar').slice(0,2)==='ar'}catch(e){return true}}
+function dg(n){var s=String(n);return ar()?s.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}):s}
+function p2(n){return ('0'+n).slice(-2)}
+function tz(){var e=document.getElementById('hj');if(!e)return null;var t=e.textContent||'';var i=t.indexOf('•');if(i<0)return null;var z=t.slice(i+1).trim();return /^[A-Za-z]+\/[A-Za-z_]+$/.test(z)?z:null}
+function nowSec(z){try{var f=new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});var p=f.format(new Date()).split(':');return (+p[0])*3600+(+p[1])*60+(+p[2])}catch(e){var d=new Date();return d.getHours()*3600+d.getMinutes()*60+d.getSeconds()}}
+function readRows(){var box=document.getElementById('ptimes');if(!box)return null;var out=[];var els=box.children;for(var i=0;i<els.length;i++){var el=els[i];var sp=el.querySelector('span');var nm=el.id?el.id.replace('p_',''):'';if(!sp||!nm)continue;var v=(sp.textContent||'').trim();if(!/^[0-9]{1,2}:[0-9]{2}$/.test(v))continue;var q=v.split(':');out.push({id:el.id,name:nm,sec:(+q[0])*3600+(+q[1])*60})}return out.length?out:null}
+function tickNow(){var nx=document.getElementById('pnext');if(!nx)return;rows=readRows();if(!rows)return;var z=tz();var ns=nowSec(z);var pick=null;for(var i=0;i<rows.length;i++){var r=rows[i];if(r.name==='Sunrise')continue;if(r.sec>ns){pick=r;break}}if(!pick){for(var j=0;j<rows.length;j++){if(rows[j].name==='Fajr'){pick={id:rows[j].id,name:rows[j].name,sec:rows[j].sec+86400};break}}}
+ if(!pick)return;var left=pick.sec-ns;if(left<0)left+=86400;var hh=Math.floor(left/3600),mm=Math.floor((left%3600)/60),ss=left%60;
+ var nmEl=document.getElementById(pick.id);var label=nmEl?((nmEl.querySelector('b')||{}).textContent||pick.name):pick.name;
+ var txt=(ar()?'الصلاة القادمة: ':'Next prayer: ')+label+' • '+(ar()?'باقي ':'in ')+dg(p2(hh))+':'+dg(p2(mm))+':'+dg(p2(ss));
+ if(nx.textContent!==txt)nx.textContent=txt;
+ if(nx.getAttribute('data-live')!=='1'){nx.setAttribute('data-live','1');try{nx.style.cssText='font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:0'}catch(e){}}
+ var marked=document.querySelector('#ptimes .nx');if(marked&&marked.id!==pick.id)marked.classList.remove('nx');if(nmEl&&!nmEl.classList.contains('nx'))nmEl.classList.add('nx')}
+function start(){if(tick)return;tick=setInterval(function(){try{tickNow()}catch(e){}},1000);try{tickNow()}catch(e){}}
+document.addEventListener('visibilitychange',function(){try{if(!document.hidden)tickNow()}catch(e){}});
+window.addEventListener('load',function(){setTimeout(function(){try{tickNow();start()}catch(e){}},600)});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){try{tickNow();start()}catch(e){}},1200)});else setTimeout(function(){try{tickNow();start()}catch(e){}},1200);
+var mo=null;function watch(){var nx=document.getElementById('pnext');if(!nx){setTimeout(watch,700);return}try{new MutationObserver(function(){try{tickNow()}catch(e){}}).observe(nx,{childList:true,characterData:true,subtree:true})}catch(e){}}watch();
+})();</script>
 </body></html>
 
 
