@@ -89,7 +89,7 @@ html[data-night="1"] .qwarn{background:rgba(224,184,74,.12);border-color:rgba(22
 .hitem span{display:block;font-size:15px;line-height:1.85;margin:5px 0 4px}
 .hitem i{font-style:normal;font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
 .hdetail{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px}
-.hdtxt{font-size:15.5px;line-height:2;text-align:justify}
+.hdtxt{font-family:'Noto Naskh Arabic',serif;font-size:20px;font-weight:600;line-height:1.95;color:#0f1a14;text-align:justify}
 .hdref{margin-top:10px;font-size:15px;color:var(--muted)}
 .hdref b{color:var(--brand)}
 .hdlink{display:inline-block;margin:10px 0;font-size:15px;color:var(--link)}

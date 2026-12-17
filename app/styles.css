@@ -24,8 +24,8 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
   color:var(--ink);font-weight:700;font-size:15px;line-height:1;font-family:inherit;cursor:pointer}
 .hbtn:active{background:var(--line)}
 .hright{display:flex;gap:6px}
-.aybox{font-family:var(--mushaf-font);font-size:calc(var(--mushaf-size) * .78);line-height:2;margin:0 0 12px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
-.taftext{font-size:16px;line-height:1.95;text-align:justify}
+.aybox{font-family:var(--mushaf-font);font-weight:600;color:#0f1a14;font-size:calc(var(--mushaf-size) * .78);line-height:2;margin:0 0 12px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.taftext{font-family:'Noto Naskh Arabic',serif;font-size:20px;font-weight:600;line-height:1.95;color:#0f1a14;text-align:justify}
 .qhit{cursor:pointer}
 .qhit .sn{font-weight:700}
 .qhit .qt{display:block;font-family:var(--mushaf-font);font-size:19px;line-height:1.9;color:var(--ink);margin-top:4px}
