@@ -449,12 +449,13 @@ setTimeout(state,1500);
 (function(){var V=null,T=null,UPD=null,EL=null;
 function stamp(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function find(){return document.getElementById('sami-counter')||document.querySelector('.sami-counts')}
+function A(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
 function apply(){var el=find();if(!el)return;
  if(el!==EL){EL=el;try{new MutationObserver(apply).observe(el,{childList:true,subtree:true,characterData:true})}catch(e){}}
  if(V===null)return;
  var bs=el.querySelectorAll('b');
- if(bs[0]&&bs[0].textContent!==Number(V).toLocaleString('en-US'))bs[0].textContent=Number(V).toLocaleString('en-US');
- if(bs[1]&&T!==null&&bs[1].textContent!==Number(T).toLocaleString('en-US'))bs[1].textContent=Number(T).toLocaleString('en-US');
+ if(bs[0]&&bs[0].textContent!==A(V))bs[0].textContent=A(V);
+ if(bs[1]&&T!==null&&bs[1].textContent!==A(T))bs[1].textContent=A(T);
  var tx='· آخر تحديث '+UPD,s=el.querySelector('.sami-upd');
  if(!s){s=document.createElement('span');s.className='sep sami-upd';s.setAttribute('dir','rtl');s.textContent=tx;el.appendChild(s)}
  else if(s.textContent!==tx)s.textContent=tx}
