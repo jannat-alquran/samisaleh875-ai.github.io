@@ -79,7 +79,7 @@ html[data-night="1"] .aSeg button.on{color:#04191f}
 .aCompBody{font-size:19px;line-height:1.9}
 .aCompBody .aAyahTxt{font-family:var(--mushaf-font);font-size:26px;line-height:2.05;margin:0 0 8px}
 .aCompBody .aSrc{display:block;font-size:15px;font-weight:700;color:var(--muted);margin-top:6px}
-.aCompBody .aHad{font-size:18px;line-height:1.95;margin:0 0 8px}
+.aCompBody .aHad{font-family:'Noto Naskh Arabic',serif;font-size:20px;font-weight:600;line-height:1.95;color:#0f1a14;margin:0 0 8px}
 .aCompFoot{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 
 /* الأقسام */
