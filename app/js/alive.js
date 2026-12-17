@@ -113,9 +113,21 @@
   /* ------------------------------------------------------------------
      ٢ · متابعة القراءة: آخر موضع + حفظ موضع
      ------------------------------------------------------------------ */
-  var POS = 'qapp2.pos';
+  /* مفتاح خاص بطبقة الحياة — التطبيق الأصلي بيكتب {page} على qapp2.pos فبنتعارض لو كتبنا عليه */
+  var POS = 'qapp2.alive.pos';
+  var APP_POS = 'qapp2.pos';
 
-  function posGet() { var p = read(POS, null); return (p && p.s) ? p : null; }
+  function posGet() {
+    var p = read(POS, null);
+    if (p && p.s) return p;
+    /* موضع التطبيق الأصلي محفوظ كرقم صفحة — نحوّله لأول آية في الصفحة */
+    var a = read(APP_POS, null);
+    if (a && a.page) {
+      var f = pageFirstAyah(a.page);
+      if (f) return { s: f.s, a: f.a, ts: a.ts || Date.now(), pin: null, page: a.page };
+    }
+    return null;
+  }
   function posSave(o) { store(POS, o); renderResume(); }
 
   function pageFirstAyah(pg) {
