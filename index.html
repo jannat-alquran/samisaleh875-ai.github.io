@@ -627,6 +627,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.addEventListener('load',function(){setTimeout(run,1200)});
 window.addEventListener('resize',function(){setTimeout(run,300)});
 setInterval(run,2500);
+})();</script><script>/* أرقام عربية-هندية في كل نص ظاهر (بدون لمس الأكواد أو الخصائص) */
+(function(){
+var M='٠١٢٣٤٥٦٧٨٩';
+function conv(s){return s.replace(/[0-9]/g,function(d){return M[+d]})}
+function walk(n){
+  for(var c=n.firstChild;c;c=c.nextSibling){
+    if(c.nodeType===3){var t=c.nodeValue;if(t&&/[0-9]/.test(t))c.nodeValue=conv(t)}
+    else if(c.nodeType===1){var g=c.tagName;if(g==='SCRIPT'||g==='STYLE'||g==='NOSCRIPT'||g==='TEXTAREA')continue;walk(c)}
+  }
+}
+var tm=null;
+function run(){try{walk(document.body||document.documentElement)}catch(e){}}
+function soon(){if(tm)return;tm=setTimeout(function(){tm=null;run()},350)}
+function boot(){run();try{new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true,characterData:true})}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,600)});else setTimeout(boot,600);
+window.addEventListener('load',function(){setTimeout(run,900)});
 })();</script></body></html>
 
 
