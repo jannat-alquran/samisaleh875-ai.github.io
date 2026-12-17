@@ -118,7 +118,7 @@ function loadMod(){
  if(window.__siP)return window.__siP;
  window.__siP=new Promise(function(res){
   if(!document.querySelector('link[href$="install-app.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='install-app.css';document.head.appendChild(l)}
-  if(!window.SAMI_INSTALL)window.SAMI_INSTALL={name:'جنة القرءان',apk:'https://github.com/jannat-alquran/jannat-alquran.github.io/releases/latest',web:'./',manifest:'manifest.webmanifest',sw:'sw.js'};
+  if(!window.SAMI_INSTALL)window.SAMI_INSTALL={name:'جنة القرءان',apk:'https://samisaleh875-ai.github.io/app/quran-qibla.apk',web:'./',manifest:'manifest.webmanifest',sw:'sw.js'};
   var s=document.createElement('script');s.src='install-app.js';s.onload=function(){res()};s.onerror=function(){res()};document.head.appendChild(s);
  });
  return window.__siP;

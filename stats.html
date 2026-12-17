@@ -52,7 +52,7 @@ footer.jfoot .flinks a#si_links .si_cap_lbl{display:none!important}</style>
 <h2>تحميلات كل ملف</h2>
 <ul id="files"><li>…</li></ul>
 <p class="note">الزائر يُحسب مرة واحدة في اليوم: بصمة مشفّرة تُبنى من الشبكة والمتصفح ولا يُخزَّن منها عنوان IP. الروبوتات وأدوات الفحص لا تُحسب، وفتح هذه الصفحة نفسها لا يُحسب.</p>
-<footer class="jfoot" id="foot"><div class="fapp"><a class="fdl" href="https://github.com/jannat-alquran/jannat-alquran.github.io/releases/download/v1.5/Jannat-Alquran-1.5.apk" rel="noopener">⬇ تحميل تطبيق جنة القرءان (APK)</a><div style="margin-top:8px;font-size:15px;line-height:1.8;text-align:right"><div>تطبيق جنة القرءان هو نفس الموسوعة في جيبك، على أندرويد.</div><div>بخط كبير يناسب العين، ويفتح دائمًا على أحدث نسخة من الموقع.</div><div>حمّله مرة واحدة، واقرأ واستمع في أي وقت.</div></div></div><nav class="flinks" aria-label="روابط الموقع"><a href="/">الرئيسية</a><a href="/about/">حول المشروع</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="/contact.html">اتصل بنا</a><a id="si_links" href="https://rawabti.pages.dev/" target="_blank" rel="noopener" aria-label="روابطي" title="روابطي">روابطي</a></nav><div class="fcopy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</div></footer>
+<footer class="jfoot" id="foot"><div class="fapp"><a class="fdl" href="https://samisaleh875-ai.github.io/app/quran-qibla.apk" rel="noopener">⬇ تحميل تطبيق جنة القرءان (APK)</a><div style="margin-top:8px;font-size:15px;line-height:1.8;text-align:right"><div>تطبيق جنة القرءان هو نفس الموسوعة في جيبك، على أندرويد.</div><div>بخط كبير يناسب العين، ويفتح دائمًا على أحدث نسخة من الموقع.</div><div>حمّله مرة واحدة، واقرأ واستمع في أي وقت.</div></div></div><nav class="flinks" aria-label="روابط الموقع"><a href="/">الرئيسية</a><a href="/about/">حول المشروع</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="/contact.html">اتصل بنا</a><a id="si_links" href="https://rawabti.pages.dev/" target="_blank" rel="noopener" aria-label="روابطي" title="روابطي">روابطي</a></nav><div class="fcopy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</div></footer>
 </div>
 </div>
 <script>
@@ -70,7 +70,7 @@ fetch('https://jannat-counter.samisaleh875.workers.dev/stats?t='+encodeURICompon
  .then(function(r){if(!r.ok)throw 0;return r.json()})
  .then(function(d){set('today',d.today||0);set('total',(d.views!==undefined?d.views:d.total)||0)})
  .catch(function(){document.getElementById('upd').textContent='تعذّر قراءة العدّاد.'});
-fetch('https://api.github.com/repos/jannat-alquran/jannat-alquran.github.io/releases?per_page=100',{cache:'no-store'})
+fetch('https://api.github.com/repos/samisaleh875-ai/samisaleh875-ai.github.io/releases?per_page=100',{cache:'no-store'})
  .then(function(r){return r.json()})
  .then(function(ls){
    var items=[],tot=0;
@@ -80,7 +80,7 @@ fetch('https://api.github.com/repos/jannat-alquran/jannat-alquran.github.io/rele
    })});
    set('dl',tot);
    var ul=document.getElementById('files');ul.innerHTML='';
-   if(!items.length){ul.innerHTML='<li>لا ملفات بعد</li>';return}
+   if(!items.length){ul.innerHTML='<li>لا إصدار منشور في المستودع بعد — التحميل من صفحة التطبيق.</li>';return}
    items.sort(function(a,b){return b.c-a.c});
    items.forEach(function(it){
      var li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('b');
