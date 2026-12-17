@@ -44,7 +44,7 @@
 </script><script>(function(){var o="jq_bm",u="jq_last";function c(){try{return JSON.parse(localStorage.getItem(o)||"[]")}catch{return[]}}function i(e,t){try{localStorage.setItem(e,JSON.stringify(t))}catch{}}function s(e){var t=S.find(function(n){return n.number==e});return t?t.name.replace("سُورَةُ ",""):"سورة "+e}window.drawMine=function(){var e=null;try{e=JSON.parse(localStorage.getItem(u)||"null")}catch{}document.getElementById("lastb").innerHTML=e?'<button class="b" onclick="openTaf('+e.s+","+e.a+')">▶ أكمل من حيث توقفت: '+s(e.s)+" آية "+e.a+"</button>":'<div class="src">ستظهر هنا آخر آية قرأتها.</div>';var t=c();document.getElementById("bms").innerHTML=t.map(function(n,a){return'<span class="bmi"><button class="b" onclick="openTaf('+n.s+","+n.a+')">'+s(n.s)+" : "+n.a+'</button><button onclick="delBm('+a+')" aria-label="حذف" style="border:0;background:none;font-size:18px;cursor:pointer">✕</button></span>'}).join("")},window.addBm=function(){var e=+document.getElementById("tsur").value,t=+document.getElementById("tay").value,n=c();n.some(function(a){return a.s==e&&a.a==t})||(n.unshift({s:e,a:t}),n=n.slice(0,20),i(o,n)),toast("تم حفظ العلامة"),drawMine()},window.delBm=function(e){var t=c();t.splice(e,1),i(o,t),drawMine()};var l=window.tafLoad;window.tafLoad=function(){var e=l.apply(this,arguments);try{window.__jqTafUser&&i(u,{s:+document.getElementById("tsur").value,a:+document.getElementById("tay").value}),drawMine()}catch{}return e},window.vsearch=async function(){var e=document.getElementById("vq").value.trim(),t=document.getElementById("vres");if(e){t.textContent="...";try{var n=(await j(API+"search/"+encodeURIComponent(e)+"/all/quran-simple")).data,a=n.matches.slice(0,30);t.innerHTML='<div class="src">'+n.count+" نتيجة"+(n.count>30?" (أول 30)":"")+"</div>"+a.map(function(r){return'<div class="dhikr" style="cursor:pointer" onclick="openTaf('+r.surah.number+","+r.numberInSurah+')"><b>'+r.surah.name.replace("سُورَةُ ","")+" : "+r.numberInSurah+'</b><div class="ayah" style="font-size:22px;line-height:2">'+r.text.replace(/</g,"&lt;")+"</div></div>"}).join("")}catch{t.textContent="لا توجد نتائج"}}},document.addEventListener("DOMContentLoaded",drawMine),drawMine()})();
 </script><script>function mbAr(n){return String(n).replace(/[0-9]/g,function(r){return"٠١٢٣٤٥٦٧٨٩"[r]})}
 </script>
-<script>(function(){var u="jq_read",v="jq_goal",g="jq_days",l=6236;function b(t,r){try{var n=localStorage.getItem(t);return n??r}catch{return r}}function c(t,r){try{localStorage.setItem(t,r)}catch{}}function s(t){var r=new Date;return r.setDate(r.getDate()+(t||0)),r.getFullYear()+"-"+("0"+(r.getMonth()+1)).slice(-2)+"-"+("0"+r.getDate()).slice(-2)}function m(){var t=b(u,"");return t.length!=l&&(t=new Array(l+1).join("0")),t}function f(){try{return JSON.parse(b(g,"{}"))}catch{return{}}}function y(t,r){for(var n=0,i=0;i<t-1;i++)n+=S[i].numberOfAyahs;return n+r-1}function p(t,r,n){if(!(!S||!S.length)){var i=y(t,r);if(!(i<0||i>=l)){var a=m();if(a.charAt(i)=="0"){a=a.slice(0,i)+"1"+a.slice(i+1),c(u,a);var d=f(),e=s();d[e]=(d[e]||0)+1,c(g,JSON.stringify(d))}}}}function w(){var t=f(),r=+b(v,10),n=0,i=0;for((t[s(0)]||0)<r&&(i=-1);(t[s(i)]||0)>=r;)n++,i--;return n}window.drawWird=function(){var t=document.getElementById("wird");if(t){var r=m(),n=(r.match(/1/g)||[]).length,i=+b(v,10),a=f()[s()]||0,d=Math.min(100,Math.round(a*100/i)),e=(n*100/l).toFixed(1);t.innerHTML='<div style="margin-bottom:8px"><b>'+icE("🎯")+" وردك اليوم:</b> <bdi>"+mbAr(a)+"</bdi> من <bdi>"+mbAr(i)+'</bdi> آية <select id="goalsel" onchange="setGoal(this.value)" style="font-size:15px;padding:2px 8px">'+[5,10,20,50,100,200].map(function(o){return'<option value="'+o+'"'+(o==i?" selected":"")+">"+mbAr(o)+"</option>"}).join("")+'</select></div><div class="bar"><i style="width:'+d+'%"></i></div><div class="src" style="text-align:right">'+(a>=i?"ما شاء الله، أتممت وردك اليوم":i-a==1?"باقي آية واحدة على وردك":"باقي <bdi>"+mbAr(i-a)+"</bdi> آية على وردك")+" &nbsp;|&nbsp; "+icE("🔥")+(w()?" سلسلة <bdi>"+mbAr(w())+"</bdi> "+(w()==1?"يوم":"يومًا"):" سلسلة: لم تبدأ بعد")+'</div><div style="margin-top:8px"><b>'+icE("📗")+" ختمتك:</b> <bdi>"+mbAr(n)+"</bdi> من <bdi>"+mbAr(l)+"</bdi> آية "+(n?"(<bdi>"+mbAr(String(e).replace(".","٫"))+"</bdi>٪)":"— لم تبدأ بعد")+'</div><div class="bar"><i style="width:'+e+'%;background:var(--gold)"></i></div>'+(n?'<button class="b" style="font-size:14px;padding:4px 12px;background:#8a99a3" onclick="resetKh()">بدء ختمة جديدة</button>':"")}},window.setGoal=function(t){c(v,t),drawWird()},window.resetKh=function(){confirm("تبدأ ختمة جديدة؟ سيُصفَّر شريط الختمة (وردك اليومي يبقى).")&&(c(u,""),drawWird())},window.markSur=function(){var t=cur;if(!(!S||!S[t-1])){for(var r=m(),n=0,i=0,a=0;a<t-1;a++)i+=S[a].numberOfAyahs;for(var d=S[t-1].numberOfAyahs,e=0;e<d;e++)r.charAt(i+e)=="0"&&(r=r.slice(0,i+e)+"1"+r.slice(i+e+1),n++);c(u,r);var o=f(),h=s();o[h]=(o[h]||0)+n,c(g,JSON.stringify(o)),toast("تم تسجيل السورة"+(n?" (+"+n+" آية)":"")),drawWird()}};var A=window.tafLoad;window.tafLoad=function(){var t=A.apply(this,arguments);try{p(+document.getElementById("tsur").value,+document.getElementById("tay").value),drawWird()}catch{}return t};var k=window.tafInit;window.tafInit=function(){var t=k.apply(this,arguments);try{drawMine(),drawWird()}catch{}return t},drawWird()})();
+<script>(function(){var u="jq_read",v="jq_goal",g="jq_days",l=6236;function b(t,r){try{var n=localStorage.getItem(t);return n??r}catch{return r}}function c(t,r){try{localStorage.setItem(t,r)}catch{}}function s(t){var r=new Date;return r.setDate(r.getDate()+(t||0)),r.getFullYear()+"-"+("0"+(r.getMonth()+1)).slice(-2)+"-"+("0"+r.getDate()).slice(-2)}function m(){var t=b(u,"");return t.length!=l&&(t=new Array(l+1).join("0")),t}function f(){try{return JSON.parse(b(g,"{}"))}catch{return{}}}function y(t,r){for(var n=0,i=0;i<t-1;i++)n+=S[i].numberOfAyahs;return n+r-1}function p(t,r,n){if(!(!S||!S.length)){var i=y(t,r);if(!(i<0||i>=l)){var a=m();if(a.charAt(i)=="0"){a=a.slice(0,i)+"1"+a.slice(i+1),c(u,a);var d=f(),e=s();d[e]=(d[e]||0)+1,c(g,JSON.stringify(d))}}}}function w(){var t=f(),r=+b(v,10),n=0,i=0;for((t[s(0)]||0)<r&&(i=-1);(t[s(i)]||0)>=r;)n++,i--;return n}window.drawWird=function(){var t=document.getElementById("wird");if(t){var r=m(),n=(r.match(/1/g)||[]).length,i=+b(v,10),a=f()[s()]||0,d=Math.min(100,Math.round(a*100/i)),e=(n*100/l).toFixed(1);t.innerHTML='<div style="margin-bottom:8px"><b>'+icE("🎯")+" وردك اليوم:</b> <bdi>"+mbAr(a)+"</bdi> من <bdi>"+mbAr(i)+'</bdi> آية <select id="goalsel" onchange="setGoal(this.value)" style="font-size:15px;padding:2px 8px">'+[5,10,20,50,100,200].map(function(o){return'<option value="'+o+'"'+(o==i?" selected":"")+">"+mbAr(o)+"</option>"}).join("")+'</select></div><div class="bar"><i style="width:'+d+'%"></i></div><div class="src" style="text-align:right">'+(a>=i?"ما شاء الله، أتممت وردك اليوم":i-a==1?"باقي آية واحدة على وردك":"باقي <bdi>"+mbAr(i-a)+"</bdi> آية على وردك")+" &nbsp;|&nbsp; "+icE("🔥")+(w()?" سلسلة <bdi>"+mbAr(w())+"</bdi> "+(w()==1?"يوم":"يومًا"):" سلسلة: لم تبدأ بعد")+'</div><div style="margin-top:8px"><b>'+icE("📗")+" ختمتك:</b> <bdi>"+mbAr(n)+"</bdi> من <bdi>"+mbAr(l)+"</bdi> آية "+(n?"(<bdi>"+mbAr(String(e).replace(".","٫"))+"</bdi>٪)":"— لم تبدأ بعد")+'</div><div class="bar"><i style="width:'+e+'%;background:var(--gold)"></i></div>'+(n?'<button class="b" style="font-size:14px;padding:4px 12px;background:#8a99a3" onclick="resetKh()">بدء ختمة جديدة</button>':"")}},window.setGoal=function(t){c(v,t),drawWird()},window.resetKh=function(){confirm("تبدأ ختمة جديدة؟ سيُصفَّر شريط الختمة (وردك اليومي يبقى).")&&(c(u,""),drawWird())},window.markSur=function(){var t=cur;if(!(!S||!S[t-1])){for(var r=m(),n=0,i=0,a=0;a<t-1;a++)i+=S[a].numberOfAyahs;for(var d=S[t-1].numberOfAyahs,e=0;e<d;e++)r.charAt(i+e)=="0"&&(r=r.slice(0,i+e)+"1"+r.slice(i+e+1),n++);c(u,r);var o=f(),h=s();o[h]=(o[h]||0)+n,c(g,JSON.stringify(o)),toast("تم تسجيل السورة"+(n?" (+"+n+" آية)":"")),drawWird()}};var A=window.tafLoad;window.tafLoad=function(){var t=A.apply(this,arguments);try{window.__jqTafUser&&p(+document.getElementById("tsur").value,+document.getElementById("tay").value),drawWird()}catch{}return t};var k=window.tafInit;window.tafInit=function(){var t=k.apply(this,arguments);try{drawMine(),drawWird()}catch{}return t},drawWird()})();
 </script><script>(function(){var o=new Audio,t=0;o.preload="none";function m(){for(var e=+document.getElementById("tsur").value,u=+document.getElementById("tay").value,r=0,a=0;a<e-1;a++)r+=S[a].numberOfAyahs;return r+u}function n(e){document.getElementById("astat").textContent=e||""}window.audPlay=function(){t=0,c()};function c(){try{var e=+document.getElementById("tay").value;mqSeg(o,MQ[document.getElementById("arec").value]||MQ["ar.alafasy"],+document.getElementById("tsur").value,e,e,d).then(function(){var u=+document.getElementById("arep").value;n("يُتلى الآن"+(u?" (المرة "+(t+1)+" من "+u+")":" (تكرار مستمر: "+(t+1)+")"))}).catch(function(){n("تعذر تشغيل الصوت، تأكد من الإنترنت")})}catch{n("تعذر التشغيل")}}window.audStop=function(){mqStop(o),o.pause(),t=0,n("")};var d=function(){t++;var e=+document.getElementById("arep").value;if(!e||t<e){c();return}if(t=0,document.getElementById("aauto").checked){var u=+document.getElementById("tsur").value,r=+document.getElementById("tay").value;if(u==114&&r==S[113].numberOfAyahs){n("انتهت السورة الأخيرة");return}tafGo(1),setTimeout(function(){c();try{var a=document.getElementById("tayt");a&&a.scrollIntoView({block:"center",behavior:"smooth"})}catch{}},600)}else n("انتهى التكرار")};o.onerror=function(){n("تعذر تحميل الصوت")}})();
 </script><script>window.arNum=window.arNum||function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})};</script><script>(function(){
  var SEL='#quran button,#quran .src,#quran bdi,#quran select option,#hadith option,#kids small,#kids .jqk_bn,#kids .jqk_sub,#kids button.jqk_p,#kids b#jls,#akpr,#akn1,.tsb_n,#adhkar small,#mk_n';
@@ -485,6 +485,73 @@ function boot(){setTimeout(function(){try{tickNow();start()}catch(e){}},900)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 window.addEventListener('load',function(){setTimeout(function(){try{tickNow()}catch(e){}},300)});
 function watch(){var nx=document.getElementById('pnext');if(!nx){setTimeout(watch,700);return}try{new MutationObserver(function(){try{tickNow()}catch(e){}}).observe(nx,{childList:true,childList:true,subtree:true})}catch(e){}}watch();
+})();</script>
+<script>/* (١) مفيش تسجيل قراءة قبل تفاعل حقيقي (٢) ورد من غير اختيار (٣) شيل الورد المكرر (٤) موضع القراءة */
+(function(){
+function lget(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function ar(){return (document.documentElement.lang||'ar').indexOf('en')!==0}
+function num(n){try{return ar()?String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}):String(n)}catch(e){return String(n)}}
+
+function goalFix(){
+  if(lget('jq_goal')!==null)return;
+  var w=document.getElementById('wird');if(!w)return;
+  if(w.getAttribute('data-ngoal')==='1')return;
+  w.setAttribute('data-ngoal','1');
+  var srcs=w.querySelectorAll('.src');var bar=w.querySelectorAll('.bar');
+  for(var i=0;i<srcs.length;i++){srcs[i].style.display='none'}
+  for(var j=0;j<bar.length;j++){bar[j].style.display='none'}
+  var sel=w.querySelector('select');
+  if(sel){sel.style.fontSize='17px';sel.style.padding='8px 12px';sel.style.borderRadius='10px'}
+  var head=document.createElement('div');
+  head.style.cssText='font-size:18px;font-weight:800;margin-bottom:8px';
+  head.textContent=ar()?'حدّد وردك اليومي':'Choose your daily portion';
+  var hint=document.createElement('div');
+  hint.className='src';hint.style.cssText='font-size:15px;opacity:.9;margin-top:6px';
+  hint.textContent=ar()?'اختار عدد الآيات من القائمة، وهنحسب لك الباقي كل يوم.':'Pick a number of verses; we will track the rest each day.';
+  w.insertBefore(head,w.firstChild);w.appendChild(hint);
+}
+
+function dedupeWird(){
+  var c=document.getElementById('mydayc');if(!c)return;
+  var src=c.querySelector('.src');
+  if(src&&src.getAttribute('data-dedup')!=='1'){
+    src.setAttribute('data-dedup','1');
+    var divs=src.querySelectorAll('div');
+    for(var i=0;i<divs.length;i++){if(/آيات اليوم|Today's verses/.test(divs[i].textContent)){divs[i].style.display='none'}}
+  }
+  var bs=c.querySelectorAll('button');
+  for(var j=0;j<bs.length;j++){if(/وردك اليوم|Your portion/.test(bs[j].textContent))bs[j].style.display='none'}
+}
+
+function pos(){
+  function j(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+  var a=j('jq_read_pos'),b=j('jq_last');
+  var p=null;
+  if(a&&a.s&&b&&b.s){p=(Number(a.ts||0)>=Number(b.ts||0))?a:b}
+  else if(a&&a.s){p=a}else if(b&&b.s){p=b}
+  if(!p)return;
+  var el=document.getElementById('jqres');if(!el)return;
+  var key=p.s+':'+(p.a||1);
+  if(el.getAttribute('data-pos')===key)return;
+  var lab=document.createTextNode(ar()?'أكمل القراءة من سورة ':'Continue from Surah ');
+  var bb=document.createElement('b');bb.textContent=(p.n||('سورة '+p.s));
+  el.textContent='';el.appendChild(lab);el.appendChild(bb);
+  el.setAttribute('data-pos',key);
+  el.onclick=function(){location.href='/surah/'+p.s+'.html'+((p.a&&p.a>1)?'#a'+p.a:'')};
+  el.style.display='block';
+}
+
+var TM=null;
+function all(){
+  var el=document.getElementById('jqres');
+  if(!el){if(TM){clearInterval(TM);TM=null}}
+  try{goalFix()}catch(e){}
+  try{dedupeWird()}catch(e){}
+  try{pos()}catch(e){}
+}
+function boot(){all();if(!TM)TM=setInterval(all,4000)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,1500)});else setTimeout(boot,1500);
+window.addEventListener('load',function(){setTimeout(all,2200)});
 })();</script>
 </body></html>
 
