@@ -639,7 +639,7 @@ html.senior .v{font-size:27px!important;line-height:2.4!important}
 <div id="srres" style="margin-top:6px"></div>
 <div id="unires" style="margin-top:10px"></div>
 </div></section>
-<section id="fatwa"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v18M8 21h8M3 7h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 7l-3 6a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M18 7l-3 6a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> <span data-i="ftT">الفتاوى</span></h2>
+<section id="fatwa"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v18M8 21h8M3 7h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 7l-3 6a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M18 7l-3 6a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> <span data-i="ftT">جهات الفتوى الرسمية</span></h2>
 <p class="src" style="text-align:right;font-size:16px;line-height:1.7">هذه الصفحة لا تُصدر فتاوى ولا تنقلها؛ تنقلك إلى جهات الفتوى الرسمية المعتمدة لتقرأ الجواب من مصدره. اضغط الجهة، ثم اكتب موضوعك في خانة البحث عندها.</p>
 <div id="ftopic" style="margin-top:10px;text-align:right"></div>
 <div id="fbody" style="margin-top:8px"></div>
@@ -886,7 +886,7 @@ html.senior .v{font-size:27px!important;line-height:2.4!important}
 const SITE='https://samisaleh875-ai.github.io/';
 const API='https://api.alquran.cloud/v1/',HAD='had/';
 const $=id=>document.getElementById(id);
-const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','البحث'],['fatwa','⚖','الفتاوى'],['htopic','📜','حديث حسب الموضوع'],['quiz','❓','اختبارات ومعلومات'],['qaall','❓','أسئلة وأجوبة'],['ramadan','🌙','رمضان'],['hijri','📅','التاريخ الهجري'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى ومعانيها'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة'],['rights','©','المصادر والحقوق']];
+const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','البحث'],['fatwa','⚖','جهات الفتوى الرسمية'],['htopic','📜','حديث حسب الموضوع'],['quiz','❓','اختبارات ومعلومات'],['qaall','❓','أسئلة وأجوبة'],['ramadan','🌙','رمضان'],['hijri','📅','التاريخ الهجري'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى ومعانيها'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة'],['rights','©','المصادر والحقوق']];
 const SITES=[
 ['الخطب والدروس','خطب ودروس وسلاسل من القنوات الرسمية على يوتيوب','https://shuyukh.pages.dev/'],
 ['القرآن الكريم (Quran.com)','قراءة واستماع وتفسير بواجهة سهلة.','https://quran.com/ar'],
@@ -1928,7 +1928,7 @@ function uniScan(kw){
    var hp=(HTI[t2]||[])[0]||[];
    UNI.push({lab:'أحاديث في الموضوع',snip:'موضوع «'+t2+'» — '+(HTI[t2]||[]).length+' حديث',act:"keGoHt('"+t2.replace(/'/g,"")+"')",key:'h'+t2,book:hp[0],num:hp[1],need:'hadith'});}}}
  }catch(e){}
- var secs=[['hadith','الحديث'],['adhkar','الأذكار'],['lib','المكتبة'],['tafsir','التفسير'],['duaa','الأدعية'],['asma','أسماء الله الحسنى'],['ad3iya','الأدعية المأثورة'],['wasaya','الوصايا'],['rijal','رجال الحديث'],['seera','السيرة'],['tadabbur','التدبر'],['fatwa','الفتاوى']];
+ var secs=[['hadith','الحديث'],['adhkar','الأذكار'],['lib','المكتبة'],['tafsir','التفسير'],['duaa','الأدعية'],['asma','أسماء الله الحسنى'],['ad3iya','الأدعية المأثورة'],['wasaya','الوصايا'],['rijal','رجال الحديث'],['seera','السيرة'],['tadabbur','التدبر'],['fatwa','جهات الفتوى الرسمية']];
  var i=0;
  function step(){
   var end=Math.min(i+2,secs.length);
@@ -2104,7 +2104,7 @@ function initFt(){
    return '<div style="border:1px solid #cfe3ec;border-radius:12px;padding:12px;margin:8px 0;background:#fff">'+
     '<div style="font-weight:800;color:#0d4f5c;font-size:18px">'+f[0]+'</div>'+
     '<div class="src" style="font-size:15px;line-height:1.7;text-align:right;margin:4px 0 8px">'+f[1]+'</div>'+
-    '<button class="b" onclick="openExt(\''+f[2]+'\')">افتح صفحة الفتاوى</button></div>'}).join('')}
+    '<button class="b" onclick="openExt(\''+f[2]+'\')">افتح موقع الجهة</button></div>'}).join('')}
  if(!$('ftopic').innerHTML){
   $('ftopic').innerHTML='<div class="src" style="font-size:15px;line-height:1.7;margin-bottom:6px">كلمات جاهزة للنسخ: اضغط الكلمة لتنسخها ثم الصقها في بحث الجهة.</div>'+
    FTW.map(function(w){return '<button class="b" style="margin:3px;font-size:15px" onclick="ftCopy(this,\''+w+'\')">'+w+'</button>'}).join('')}
