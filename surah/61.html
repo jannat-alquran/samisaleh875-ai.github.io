@@ -28,4 +28,10 @@ footer{margin:18px 0 8px;font-size:15px;color:#4a6572;text-align:center}
 </main>
 <div class="nav2"><a href="/surah/60.html">← سورة الممتحنة</a><a href="/surah/62.html">سورة الجمعة →</a></div>
 <footer>النص بالرسم العثماني كما في المصحف · جنة القرءان</footer>
-</div></body></html>
+</div><script>/* متابعة القراءة: يسجّل آخر سورة/آية وصل لها الزائر (نفس مفتاح الموقع jq_last) */
+(function(){var S=61,NM="الصف";
+function save(a){try{localStorage.setItem('jq_last',JSON.stringify({s:S,n:NM,a:a||1,ts:Date.now()}))}catch(e){}}
+save(1);
+var ay=[].slice.call(document.querySelectorAll('.a'));
+if(ay.length){var t=null;window.addEventListener('scroll',function(){if(t)return;t=setTimeout(function(){t=null;var y=140,best=1;for(var i=0;i<ay.length;i++){var r=ay[i].getBoundingClientRect();if(r.bottom>y){best=i+1;break}}save(best)},500)},{passive:true})}
+})();</script></body></html>
