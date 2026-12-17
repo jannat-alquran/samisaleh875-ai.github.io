@@ -222,7 +222,7 @@
       });
     }
     var getIdx = tafIdx[ed.id] ? Promise.resolve(tafIdx[ed.id]) :
-      fetch('data/taf/' + ed.id + '/_index.json').then(function (r) { return r.json(); }).then(function (d) { tafIdx[ed.id] = d; return d; });
+      fetch('data/taf/' + ed.id + '/index.json').then(function (r) { return r.json(); }).then(function (d) { tafIdx[ed.id] = d; return d; });
     return getIdx.then(function (idx) {
       var arr = idx[String(s)] || [], pick = null;
       for (var i = 0; i < arr.length; i++) if (arr[i][0] <= a) pick = arr[i];
