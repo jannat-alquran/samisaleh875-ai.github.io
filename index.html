@@ -80,24 +80,7 @@ window.pgPrintHTML=function(){
    +"<div class='pgp-head'>"+(sura?sura+" · ":"")+"صفحة "+pg+" من ٦٠٤</div>"
    +"<div class='mus'>"+body+"</div>"
    +"<div class='pgp-foot'>جنة القرءان — samisaleh875-ai.github.io — صفحة "+pg+"</div>"
-   +"<script>/* عداد الزوار: الرقم الحقيقي من sami-stats مباشرة (no-store) + وقت آخر تحديث */
-(function(){var FRESH=null,UPD=null,EL=null;
-function stamp(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
-function find(){return document.getElementById('sami-counter')||document.querySelector('.sami-counts')}
-function apply(){var el=find();if(!el)return;
- if(el!==EL){EL=el;try{new MutationObserver(apply).observe(el,{childList:true,subtree:true,characterData:true})}catch(e){}}
- if(FRESH===null)return;
- var v=Number(FRESH).toLocaleString('en-US'),b=el.querySelector('b');
- if(b&&b.textContent!==v)b.textContent=v;
- var tx='· آخر تحديث '+UPD,s=el.querySelector('.sami-upd');
- if(!s){s=document.createElement('span');s.className='sep sami-upd';s.setAttribute('dir','rtl');s.textContent=tx;el.appendChild(s)}
- else if(s.textContent!==tx)s.textContent=tx}
-function wait(n){if(find()){apply();return}if(n>0)setTimeout(function(){wait(n-1)},300)}
-try{fetch('https://sami-stats.samisaleh875.workers.dev/n?site=jannat',{cache:'no-store',mode:'cors'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||d.ok===false)return;if(typeof d.total!=='number')return;FRESH=d.total;UPD=stamp();apply()}).catch(function(){})}catch(e){}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){wait(120)});else wait(120);
-window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(apply,5000)});
-})();</script>
-</body></html>";
+   +"</body></html>";
 };
 window.pgPrint=function(){
   var html=window.pgPrintHTML();
@@ -462,6 +445,22 @@ window.__micState=state;
 if(document.readyState!=="loading")state();else document.addEventListener("DOMContentLoaded",state);
 setTimeout(state,1500);
 })();</script>
-</body></html>
+<script>/* عداد الزوار: الرقم الحقيقي من sami-stats مباشرة (no-store) + وقت آخر تحديث */
+(function(){var FRESH=null,UPD=null,EL=null;
+function stamp(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function find(){return document.getElementById('sami-counter')||document.querySelector('.sami-counts')}
+function apply(){var el=find();if(!el)return;
+ if(el!==EL){EL=el;try{new MutationObserver(apply).observe(el,{childList:true,subtree:true,characterData:true})}catch(e){}}
+ if(FRESH===null)return;
+ var v=Number(FRESH).toLocaleString('en-US'),b=el.querySelector('b');
+ if(b&&b.textContent!==v)b.textContent=v;
+ var tx='· آخر تحديث '+UPD,s=el.querySelector('.sami-upd');
+ if(!s){s=document.createElement('span');s.className='sep sami-upd';s.setAttribute('dir','rtl');s.textContent=tx;el.appendChild(s)}
+ else if(s.textContent!==tx)s.textContent=tx}
+function wait(n){if(find()){apply();return}if(n>0)setTimeout(function(){wait(n-1)},300)}
+try{fetch('https://sami-stats.samisaleh875.workers.dev/n?site=jannat',{cache:'no-store',mode:'cors'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||d.ok===false)return;if(typeof d.total!=='number')return;FRESH=d.total;UPD=stamp();apply()}).catch(function(){})}catch(e){}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){wait(120)});else wait(120);
+window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(apply,5000)});
+})();</script></body></html>
 
 
