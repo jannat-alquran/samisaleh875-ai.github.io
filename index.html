@@ -541,6 +541,29 @@ function boot(){all();if(!TM)TM=setInterval(all,3000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,1500)});else setTimeout(boot,1500);
 window.addEventListener('load',function(){setTimeout(all,2200)});
 })();</script>
+<script>/* ترتيب آيات الصلاة: سنة النبي ﷺ أولًا، والاختيار الشخصي بعده ومكتوب إنه اختيار */
+(function(){
+function T(e){return (e&&e.textContent)||''}
+function fix(){
+  var sec=document.getElementById('salahayat');if(!sec)return;
+  var card=sec.querySelector('.card');if(!card)return;
+  if(card.getAttribute('data-order')==='1')return;
+  var divs=[].slice.call(card.children).filter(function(d){return d.querySelector&&d.querySelector('h3')});
+  var personal=null,famous=null,sunnah=null;
+  divs.forEach(function(d){var t=T(d.querySelector('h3'));
+    if(/مختارة/.test(t))personal=d;else if(/مشهورة/.test(t))famous=d;else if(/بالأحاديث/.test(t))sunnah=d;});
+  if(!sunnah||!personal)return;
+  card.setAttribute('data-order','1');
+  sunnah.querySelector('h3').textContent='ما كان النبي ﷺ يقرأه في الصلاة';
+  personal.querySelector('h3').textContent='آيات تختارها لنفسك';
+  var p=personal.querySelector('p');if(p)p.textContent='اختيار شخصي من صاحب الموقع، ليس سنة ولا حديثًا.';
+  card.insertBefore(sunnah,personal);
+  card.insertBefore(personal,famous||null);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(fix,1200)});else setTimeout(fix,1200);
+window.addEventListener('load',function(){setTimeout(fix,1800)});
+setInterval(fix,3000);
+})();</script>
 </body></html>
 
 
