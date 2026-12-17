@@ -447,7 +447,7 @@ setTimeout(state,1500);
 })();</script>
 <script>/* عداد الزوار: الأرقام الحقيقية من sami-stats مباشرة (no-store) + وقت آخر تحديث */
 (function(){var V=null,T=null,UPD=null,EL=null;
-function stamp(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function stamp(){var d=new Date();return (('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x]})}
 function find(){return document.getElementById('sami-counter')||document.querySelector('.sami-counts')}
 function A(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
 function apply(){var el=find();if(!el)return;
