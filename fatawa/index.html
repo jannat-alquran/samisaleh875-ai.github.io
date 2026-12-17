@@ -337,7 +337,7 @@ const q=document.getElementById('q'),c=document.getElementById('c'),arts=[...doc
 let T='';
 function apply(){const s=q.value.trim();let n=0;
  arts.forEach(a=>{const okT=!T||a.dataset.t===T;const okS=!s||a.dataset.s.includes(s);const show=okT&&okS;a.style.display=show?'':'none';if(show)n++;});
- c.textContent='الظاهر: '+n+' فتوى من '+arts.length;}
+ c.textContent='الظاهر: '+String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d])+' فتوى من '+String(arts.length).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);}
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');T=b.dataset.t;apply();}));
 q.addEventListener('input',apply);apply();
