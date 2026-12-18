@@ -518,10 +518,10 @@
         ' <a href="' + SRC + '" target="_blank" rel="noopener">mp3quran.net</a></p>' +
       '</div>' +
       '<div class="rbar" id="rBar">' +
-        '<button class="rbPlay" id="rbPlay" type="button" aria-label="' + L('تشغيل/إيقاف', 'Play/Stop') + '"><span id="rbI">' + IC.play + '</span></button>' +
+        '<input class="rbVol" id="rbVol" type="range" min="0" max="100" step="5" value="100" aria-label="' + L('مستوى الصوت', 'Volume') + '">' +
         '<div class="rbMeta"><b id="rbName">' + L('اختر محطة', 'Pick a station') + '</b><span id="rbStat">' + L('متوقف', 'Stopped') + '</span></div>' +
         '<button class="rbMute" id="rbMute" type="button" aria-label="' + L('كتم الصوت', 'Mute') + '">' + IC.vol + '</button>' +
-        '<input class="rbVol" id="rbVol" type="range" min="0" max="100" step="5" value="100" aria-label="' + L('مستوى الصوت', 'Volume') + '">' +
+        '<button class="rbPlay" id="rbPlay" type="button" aria-label="' + L('تشغيل/إيقاف', 'Play/Stop') + '"><span id="rbI">' + IC.play + '</span></button>' +
         '<button class="rbClose" id="rbClose" type="button" aria-label="' + L('إغلاق', 'Close') + '">' + IC.close + '</button>' +
       '</div>' +
     '</div></div>';
