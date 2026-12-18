@@ -241,9 +241,21 @@ html[data-night="1"] .aTafTabs button.on{color:#04191f}
 /* زرار الاستماع الظاهر في شاشة التفسير */
 .tafListen{width:100%;margin:8px 0 10px;font-size:16px}
 
-/* زرار تشغيل/إيقاف الإذاعة — ظاهر وكبير */
-.rplay{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:10px 0 4px;
-  padding:14px 16px;border:2px solid var(--brand);border-radius:14px;background:var(--brand);color:#fff;
-  font-family:inherit;font-size:18px;font-weight:800;cursor:pointer;min-height:52px}
-.rplay span:first-child{font-size:20px;line-height:1}
-.rplay.on{background:#fff;color:var(--brand)}
+/* ===== شاشة الإذاعة: شريط مشغّل ثابت تحت + تحكم في الصوت ===== */
+.rpanel audio{display:none}
+.rsheet .rpanel{display:flex;flex-direction:column;max-height:88vh;overflow-y:auto}
+.rbar{position:sticky;bottom:-1px;z-index:5;display:flex;align-items:center;gap:8px;
+  margin:10px -14px calc(-18px - env(safe-area-inset-bottom));padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.10)}
+.rbPlay{flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:0;background:var(--brand);color:#fff;
+  font:inherit;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rbPlay.on{background:#0b5c6b}
+.rbMeta{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rbMeta b{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbMeta span{font-size:12px;font-weight:600;color:var(--muted)}
+.rbMute{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rbVol{flex:0 1 96px;width:96px;accent-color:var(--brand);cursor:pointer}
+.rbClose{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+@media(max-width:400px){.rbVol{flex-basis:60px;width:60px}.rbPlay{width:48px;height:48px}.rbar{gap:6px;padding:8px 10px}}

@@ -488,8 +488,7 @@
     '<a class="lnk all-links" href="https://sami-links.pages.dev" target="_blank" rel="noopener"><span>' + T('allLinks') + '</span><span class="go">\u2197</span></a>' +
     '<div class="rsheet" id="rSheet" hidden><div class="rpanel">' +
       '<div class="rhead"><h2>' + T('radio') + '</h2><button class="rx" id="rClose" aria-label="إغلاق">✕</button></div>' +
-      '<audio id="rAudio" controls preload="none"></audio>' +
-      '<button class="rplay" type="button" id="rPlay" aria-pressed="false"><span id="rPlayI">\u25B6</span><span id="rPlayT">' + L('تشغيل', 'Play') + '</span></button>' +
+      '<audio id="rAudio" preload="none"></audio>' +
       '<p class="rstat" id="rStat">' + L('اختر إذاعة أو قارئًا من القائمة أدناه.', 'Pick a station or reciter below.') + '</p>' +
       '<div class="rpin" id="rPin"></div>' +
       '<input class="rsearch" id="rSearch" type="search" inputmode="search" autocomplete="off" placeholder="' + L('ابحث عن قارئ…', 'Search a reciter…') + '">' +
@@ -497,6 +496,13 @@
       '<button class="rmore" type="button" id="rMore" hidden>' + L('عرض المزيد', 'Show more') + '</button>' +
       '<p class="rnote">' + L('بث مباشر من mp3quran.net — جميع الإذاعات والقرّاء هنا متحقَّقون ويعملون.', 'Live streams from mp3quran.net, every one checked and working.') +
         ' <a href="' + SRC + '" target="_blank" rel="noopener">mp3quran.net</a></p>' +
+      '<div class="rbar" id="rBar">' +
+        '<button class="rbPlay" id="rbPlay" type="button" aria-label="' + L('تشغيل/إيقاف', 'Play/Stop') + '"><span id="rbI">\u25B6</span></button>' +
+        '<div class="rbMeta"><b id="rbName">' + L('اختر محطة', 'Pick a station') + '</b><span id="rbStat">' + L('متوقف', 'Stopped') + '</span></div>' +
+        '<button class="rbMute" id="rbMute" type="button" aria-label="' + L('كتم الصوت', 'Mute') + '">\uD83D\uDD0A</button>' +
+        '<input class="rbVol" id="rbVol" type="range" min="0" max="100" value="100" aria-label="' + L('مستوى الصوت', 'Volume') + '">' +
+        '<button class="rbClose" id="rbClose" type="button" aria-label="' + L('إغلاق', 'Close') + '">\u2715</button>' +
+      '</div>' +
     '</div></div>';
   var RIGHTS = { ar: '\u00A9 2026 \u0633\u0627\u0645\u064A \u0635\u0627\u0644\u062D \u2014 \u062C\u0645\u064A\u0639 \u0627\u0644\u062D\u0642\u0648\u0642 \u0645\u062D\u0641\u0648\u0638\u0629',
     en: '\u00A9 2026 Sami Saleh \u2014 All rights reserved.' };
@@ -525,15 +531,20 @@
   var more = box.querySelector('#rMore');
   var search = box.querySelector('#rSearch');
   var cur = -1, view = [], shown = 0, timer = 0;
-  var playBtn = box.querySelector('#rPlay');
-  var playI = box.querySelector('#rPlayI');
-  var playT = box.querySelector('#rPlayT');
+  var rbPlay = box.querySelector('#rbPlay'), rbI = box.querySelector('#rbI');
+  var rbName = box.querySelector('#rbName'), rbStat = box.querySelector('#rbStat');
+  var rbMute = box.querySelector('#rbMute'), rbVol = box.querySelector('#rbVol'), rbClose = box.querySelector('#rbClose');
   function setPlay(playing) {
-    if (!playBtn) return;
-    playBtn.classList.toggle('on', !!playing);
-    playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    if (playI) playI.textContent = playing ? '\u23F8' : '\u25B6';
-    if (playT) playT.textContent = playing ? L('إيقاف', 'Stop') : L('تشغيل', 'Play');
+    if (rbI) rbI.textContent = playing ? '\u23F8' : '\u25B6';
+    if (rbPlay) rbPlay.classList.toggle('on', !!playing);
+    if (rbStat) rbStat.textContent = playing ? L('يُبثّ الآن', 'Playing') : L('متوقف', 'Stopped');
+    /* علامة المحطة الشغالة في الصفوف: ▶ تصبح ⏸ */
+    [].forEach.call(box.querySelectorAll('.rrow'), function (r) {
+      var on = cur >= 0 && r.getAttribute('data-u') === ITEMS[cur].u;
+      r.classList.toggle('on', on);
+      var g = r.querySelector('.rgo');
+      if (g) g.textContent = (on && playing) ? '\u23F8' : '\u25B6';
+    });
   }
 
   function say(msg) { stat.textContent = msg; }
@@ -568,6 +579,7 @@
     [].forEach.call(pin.querySelectorAll('.rrow'), function (r) {
       r.classList.toggle('on', r.getAttribute('data-u') === u);
     });
+    if (rbName) rbName.textContent = ITEMS[i].n;
     say(L('جارٍ التحميل: ', 'Loading: ') + ITEMS[i].n);
     au.src = u; au.load();
     var pr = au.play();
@@ -594,7 +606,7 @@
     clearTimeout(timer); timer = setTimeout(filter, 120);
   });
 
-  if (playBtn) playBtn.addEventListener('click', function () {
+  if (rbPlay) rbPlay.addEventListener('click', function () {
     if (au.paused) {
       if (cur < 0) { pick(ITEMS[0].u); return; }
       var pr = au.play();
@@ -603,6 +615,20 @@
       try { au.pause(); } catch (e) {}
       say(L('تم الإيقاف.', 'Stopped.'));
     }
+  });
+  if (rbVol) rbVol.addEventListener('input', function () {
+    var v = Math.max(0, Math.min(100, +rbVol.value)) / 100;
+    try { au.volume = v; au.muted = v === 0; } catch (e) {}
+    if (rbMute) rbMute.textContent = au.muted ? '\uD83D\uDD07' : '\uD83D\uDD0A';
+  });
+  if (rbMute) rbMute.addEventListener('click', function () {
+    try { au.muted = !au.muted; } catch (e) {}
+    rbMute.textContent = au.muted ? '\uD83D\uDD07' : '\uD83D\uDD0A';
+    if (!au.muted && au.volume === 0) { try { au.volume = 0.6; } catch (e) {} if (rbVol) rbVol.value = 60; }
+  });
+  if (rbClose) rbClose.addEventListener('click', function () {
+    try { au.pause(); } catch (e) {}
+    sh.hidden = true;
   });
   au.addEventListener('pause', function () { setPlay(false); });
   au.addEventListener('ended', function () { setPlay(false); });
