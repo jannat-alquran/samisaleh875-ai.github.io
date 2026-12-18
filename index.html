@@ -80,48 +80,7 @@ window.pgPrintHTML=function(){
    +"<div class='pgp-head'>"+(sura?sura+" · ":"")+"صفحة "+pg+" من ٦٠٤</div>"
    +"<div class='mus'>"+body+"</div>"
    +"<div class='pgp-foot'>جنة القرءان — samisaleh875-ai.github.io — صفحة "+pg+"</div>"
-   +"<script src="/js/retry-hint.js?v=1"></script><script>
-/* زرار «القرآن» يفتح القراءة على آخر موضع محفوظ. لو مفيش موضع محفوظ، بيفضل يفتح الفهرس زي ما هو. */
-(function(){
-  function j(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
-  function target(){
-    var a=j('jq_read_pos'),b=j('jq_last'),p=null;
-    if(a&&a.s&&b&&b.s)p=(Number(a.ts||0)>=Number(b.ts||0))?a:b;
-    else if(a&&a.s)p=a;else if(b&&b.s)p=b;
-    if(!p||!p.s)return '/surah/1.html';  /* زائر جديد: يفتح على نص الفاتحة مباشرة، وفيها لينك الفهرس في الهيدر */
-    return '/surah/'+p.s+'.html'+((p.a&&p.a>1)?'#a'+p.a:'');
-  }
-  function wire(){
-    var u=target(); if(!u)return;
-    var bs=document.querySelectorAll('[onclick*="show(\'quran\')"]');
-    for(var i=0;i<bs.length;i++){(function(el){
-      if(el.dataset.jqgo)return; el.dataset.jqgo="1";
-      el.addEventListener('click',function(e){
-        if(e.shiftKey||e.metaKey||e.ctrlKey)return;
-        e.preventDefault(); e.stopPropagation(); location.href=u;
-      },true);
-    })(bs[i]);}
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
-  setInterval(wire,3000);
-})();
-</script>
-<script>
-/* لو الصفحة اتفتحت بلينك فيه #قسم، نعيد التثبيت بعد ما المحتوى يترسم — عشان القسم ما يطلعش فوق الشاشة */
-(function(){
-  function fix(){
-    var h=location.hash; if(!h||h.length<2) return;
-    /* لو القسم مخفي، نظهره الأول قبل التثبيت */
-    try{var id=h.slice(1); if(document.getElementById(id) && typeof show==='function') show(id);}catch(e){}
-    var el=null; try{el=document.querySelector(h)}catch(e){return}
-    if(!el) return;
-    var r=el.getBoundingClientRect();
-    if(r.top < 60 || r.top > 200){ el.scrollIntoView({block:"start"}); }
-  }
-  window.addEventListener('load',function(){setTimeout(fix,700);setTimeout(fix,2000);});
-})();
-</script>
-</body></html>";
+   +"</body></html>";
 };
 window.pgPrint=function(){
   var html=window.pgPrintHTML();
