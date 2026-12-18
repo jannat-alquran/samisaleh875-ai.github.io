@@ -26,4 +26,4 @@
 User-agent: *
 Allow: /app/
 
-Sitemap: https://samisaleh875-ai.github.io/sitemap.xml
+Sitemap: https://samisaleh875-ai.github.io/app/sitemap.xml
