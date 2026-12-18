@@ -1,0 +1,46 @@
+name: sitemap-check
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md', '.github/**']
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: فحص كل روابط الخرائط
+        run: |
+          set -euo pipefail
+          ORIGIN="https://samisaleh875-ai.github.io"
+          python3 - "$ORIGIN" <<'PYEOF'
+          import sys, urllib.request, re, xml.etree.ElementTree as ET
+          origin=sys.argv[1]
+          def get(u):
+              r=urllib.request.Request(u, headers={"User-Agent":"sitemap-check"})
+              return urllib.request.urlopen(r, timeout=30).read()
+          ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
+          idx=ET.fromstring(get(origin+"/sitemap-index.xml"))
+          maps=[e.text for e in idx.findall("s:sitemap/s:loc",ns)]
+          if not maps: sys.exit("لا توجد خرائط في الـindex")
+          locs=[]
+          for m in maps:
+              root=ET.fromstring(get(m))
+              locs += [e.text for e in root.findall("s:url/s:loc",ns)]
+          dupes=sorted({u for u in locs if locs.count(u)>1})
+          if dupes: sys.exit("روابط مكررة: %s" % dupes[:5])
+          bad=[]
+          for u in locs:
+              try:
+                  code=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"sitemap-check"}),timeout=30).status
+              except Exception as e:
+                  code=getattr(e,"code",0)
+              if code!=200: bad.append((u,code))
+          print("عدد الروابط:", len(locs))
+          if bad:
+              for u,c in bad[:20]: print("ميت:", c, u)
+              sys.exit("%d رابط مش 200" % len(bad))
+          print("كل الروابط 200")
+          PYEOF
