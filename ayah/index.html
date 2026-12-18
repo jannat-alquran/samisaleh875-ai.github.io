@@ -65,7 +65,8 @@ html.bm .ayah{font-size:34px}
     <button class="b" id="bimg" type="button">صورة للمشاركة</button>
   </div>
   <div id="amsg" class="src" aria-live="polite"></div>
-  <audio id="aud" controls preload="metadata"></audio>
+  <div style="margin:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="bdl" type="button" style="font-family:inherit;font-size:16px;font-weight:700;padding:8px 14px;border:0;border-radius:10px;background:#e6f4f6;color:#0c7f8a">تحميل صوت السورة للقراءة أوفلاين</button><span id="dlp" style="font-size:15px;color:#5b7784"></span></div>
+<audio id="aud" controls preload="metadata"></audio>
   <div class="src" id="asrc">الصوت: تلاوة مشاري راشد العفاسي من verses.quran.com، والموقع ما بيستضيفش أي ملف صوت.</div>
   <div class="nav">
     <button class="b" id="bprev" type="button">الآية السابقة</button>
@@ -347,4 +348,29 @@ getJSON('/ayah/meta.json').then(function(m){
 });
 })();
 </script>
-<div class="samisites" style="font-size:12px;opacity:.78;line-height:2;margin-top:10px;text-align:center">مواقع سامي: <a href="https://shuyukh.pages.dev">الشيوخ</a> · <a href="https://mawso3at-alshatranj.pages.dev">الشطرنج</a> · <a href="https://samisaleh875-ai.github.io">جنة القرءان</a> · <a href="https://miraj-7ng.pages.dev">مِعراج</a> · <a href="https://bawsala-tools.pages.dev">بوصلة</a> · <a href="https://rawafed-dio.pages.dev">روافد</a> · <a href="https://sanad-c19.pages.dev">سند</a> · <a href="https://mashro3ak.pages.dev">مشروعك</a> · <a href="https://withaq-ez4.pages.dev">وثاق</a> · <a href="https://eshtaghal-min-elbait.pages.dev">اشتغل من البيت</a> · <a href="https://rawabti.pages.dev">روابطي</a> · <a href="https://dalel-foras.blogspot.com">دليل فرص</a></div><script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script></body></html>
+<div class="samisites" style="font-size:12px;opacity:.78;line-height:2;margin-top:10px;text-align:center">مواقع سامي: <a href="https://shuyukh.pages.dev">الشيوخ</a> · <a href="https://mawso3at-alshatranj.pages.dev">الشطرنج</a> · <a href="https://samisaleh875-ai.github.io">جنة القرءان</a> · <a href="https://miraj-7ng.pages.dev">مِعراج</a> · <a href="https://bawsala-tools.pages.dev">بوصلة</a> · <a href="https://rawafed-dio.pages.dev">روافد</a> · <a href="https://sanad-c19.pages.dev">سند</a> · <a href="https://mashro3ak.pages.dev">مشروعك</a> · <a href="https://withaq-ez4.pages.dev">وثاق</a> · <a href="https://eshtaghal-min-elbait.pages.dev">اشتغل من البيت</a> · <a href="https://rawabti.pages.dev">روابطي</a> · <a href="https://dalel-foras.blogspot.com">دليل فرص</a></div><script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script><script>
+(function(){
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
+  function init(){
+    var btn=document.getElementById("bdl"), p=document.getElementById("dlp");
+    if(!btn||!window.JQC) return;
+    btn.onclick=async function(){
+      var S=+(new URLSearchParams(location.search).get("s")||1);
+      if(!(S>=1&&S<=114)) return;
+      var n=JQC[S-1], ok=0, bad=0;
+      btn.disabled=true;
+      var c=await caches.open("jq-audio-v1");
+      for(var a=1;a<=n;a++){
+        var path=("000"+S).slice(-3)+("000"+a).slice(-3);
+        var url="https://verses.quran.com/Alafasy/mp3/"+path+".mp3";
+        p.textContent="بيتحمّل "+ar(a)+" من "+ar(n)+"…";
+        try{var r=await fetch(url); if(r&&r.ok){await c.put(url,r.clone()); ok++;} else bad++;}catch(e){bad++;}
+      }
+      p.textContent="خلص: "+ar(ok)+" آية متخزنة على جهازك"+(bad?(" · "+ar(bad)+" فشلت"):"");
+      btn.disabled=false;
+    };
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+})();
+</script>
+</body></html>
