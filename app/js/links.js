@@ -538,6 +538,8 @@
     if (rbI) rbI.textContent = playing ? '\u23F8' : '\u25B6';
     if (rbPlay) rbPlay.classList.toggle('on', !!playing);
     if (rbStat) rbStat.textContent = playing ? L('يُبثّ الآن', 'Playing') : L('متوقف', 'Stopped');
+    var hb2 = document.getElementById('btnRadio');
+    if (hb2) hb2.classList.toggle('on', !!playing);
     /* علامة المحطة الشغالة في الصفوف: ▶ تصبح ⏸ */
     [].forEach.call(box.querySelectorAll('.rrow'), function (r) {
       var on = cur >= 0 && r.getAttribute('data-u') === ITEMS[cur].u;
@@ -638,12 +640,16 @@
     if (cur >= 0) say(L('تعذّر تشغيل هذا البث الآن — جرّب غيره.', 'This stream is not responding — try another.'));
   });
 
-  box.querySelector('#radioBtn').addEventListener('click', function () {
+  function openRadio() {
     sh.hidden = false;
     if (cur < 0) pick(ITEMS[0].u);
     else if (au.paused) { var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); }
     setPlay(!au.paused);
-  });
+  }
+  box.querySelector('#radioBtn').addEventListener('click', openRadio);
+  /* زرار «الإذاعة» في الشريط العلوي */
+  var hbtn = document.getElementById('btnRadio');
+  if (hbtn) hbtn.addEventListener('click', openRadio);
   box.querySelector('#rClose').addEventListener('click', function () {
     sh.hidden = true; try { au.pause(); } catch (e) {}
   });

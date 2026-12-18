@@ -259,3 +259,18 @@ html[data-night="1"] .aTafTabs button.on{color:#04191f}
 .rbClose{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;
   font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
 @media(max-width:400px){.rbVol{flex-basis:60px;width:60px}.rbPlay{width:48px;height:48px}.rbar{gap:6px;padding:8px 10px}}
+
+/* زرار «الإذاعة» في الشريط العلوي — نفس عائلة أزرار الهيدر */
+.hbtn.hradio{display:flex;align-items:center;gap:5px;padding:0 9px;font-size:13px;font-weight:800;white-space:nowrap}
+.hbtn.hradio svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hbtn.hradio.on{background:var(--brand);border-color:var(--brand);color:#fff}
+@media(max-width:400px){.hbtn.hradio{padding:0 7px;gap:4px;font-size:12px}.hbtn.hradio svg{width:15px;height:15px}}
+
+/* على الشاشات الضيقة: العنوان يفضل مقروء وأزرار الهيدر تنضغط */
+@media(max-width:430px){
+  .hdr h1{font-size:15px;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hdr .hbtn{padding:0 5px;font-size:12px}
+  .hdr .hbtn.hradio{padding:0 6px;gap:3px;font-size:12px}
+  .hdr .hbtn.hicon{width:40px;min-width:40px}
+  .hright{gap:4px}
+}
