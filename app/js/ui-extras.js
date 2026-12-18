@@ -6,12 +6,12 @@
 
   /* ===== ١) أزرار التنقل: أعلى · رجوع · تقدم · أسفل ===== */
   var css = ''
-    + '.nav4{position:fixed;left:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;gap:8px;direction:ltr}'
+    + '.nav4{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;gap:8px;direction:ltr}'
     + '.nav4 button{width:46px;height:46px;min-width:44px;min-height:44px;border-radius:14px;border:2px solid var(--brand);background:var(--card);color:var(--brand);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 2px 8px #0002;touch-action:manipulation}'
     + '.nav4 button svg{width:24px;height:24px;display:block;fill:currentColor}'
     + '.nav4 button:active{transform:scale(.96)}'
     + '.nav4 button[disabled]{opacity:.38;cursor:default;box-shadow:none}'
-    + '@media(max-width:400px){.nav4{left:8px;bottom:calc(70px + env(safe-area-inset-bottom));gap:6px}.nav4 button{width:44px;height:44px;border-radius:12px}.nav4 button svg{width:22px;height:22px}}'
+    + '@media(max-width:400px){.nav4{left:8px;bottom:calc(8px + env(safe-area-inset-bottom));gap:6px}.nav4 button{width:44px;height:44px;border-radius:12px}.nav4 button svg{width:22px;height:22px}}'
     + '@media print{.nav4{display:none}}'
     /* مبدّل الألوان */
     + '#thmBtn{display:flex;align-items:center;justify-content:center}'
