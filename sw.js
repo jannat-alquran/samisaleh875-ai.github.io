@@ -1,14 +1,14 @@
 /* جنة القرءان — service worker
    القاعدة: صفحات HTML دائمًا من الشبكة (network-first) عشان أي تحديث يوصل فورًا،
    والكاش للملفات الثابتة بس (css/js/صور/خطوط)، والفشل بيرجع للكاش. */
-const V = 'jannat-v412-20261218offline3';
+const V = 'jannat-v413-20261218font';
 /* كل أسماء الكاشات المستخدمة في الموقع. أي كاش مش في القايمة دي بيتشال عند التحديث.
    قايمة صريحة بالمسموح، مش استثناءات — عشان محدش ينسى اسم ويتمسح تنزيل الزوار. */
 const KEEP = [V, V + '-api', 'jq-audio-v1', 'jq-audio'];
 const CORE = [
   './manifest.webmanifest', 'icon.svg', 'share.js', 'nav.js?v=2', 'i18n.js',
   'sami-a11y.js?v=2.2', 'app_vayah.js', 'adhkar.js?v=ak1', 'tasmi3.json',
-  'js/app-core.js', 'index.html', 'quran.html', 'adhkar.html', 'tafsir.html'
+  'js/app-core.js', 'index.html', 'quran.html', 'adhkar.html', 'tafsir.html', 'fonts/noto-naskh.woff2'
 ];
 
 self.addEventListener('install', e => {
