@@ -25,6 +25,8 @@
   }
   var CSS = ''
      + 'html{scroll-padding-top:70px}'
+     + '@media (max-width:700px){body{padding-top:74px!important}}'
+     + 'body>.sami-headbar+*{scroll-margin-top:70px}'
      
     + '.sami-headbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:8px;z-index:2147482500;'
     + 'display:flex;flex-direction:row;gap:8px;align-items:center;direction:ltr}'
