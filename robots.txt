@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://samisaleh875-ai.github.io/sitemap.xml
-Sitemap: https://samisaleh875-ai.github.io/sitemap-surahs.xml
+Sitemap: https://samisaleh875-ai.github.io/sitemap-index.xml
