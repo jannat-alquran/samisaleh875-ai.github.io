@@ -21,7 +21,7 @@ function rRange(t){var o=[],p=String(t||"").split(","),i,j,s;for(i=0;i<p.length;
 function rRows(){
   var q=$("rq"),v=q?rKey(q.value):"",h=[],n=0,i,x,b;
   for(i=1;i<R.length;i++){x=R[i];if(v&&rKey(x[0]).indexOf(v)<0)continue;n++;if(h.length<RMAX)h.push(i)}
-  b=h.map(function(i){var x=R[i],pl=(i===RSEL&&RPLAY);return '<button class="rr'+(i===RSEL?" on":"")+'" onclick="playRadio('+i+')"><span class="rn">'+rEsc(x[0])+'</span><span class="rb">'+(pl?"⏹ إيقاف":(x[1]?"تلاوة متصلة":"بث مباشر"))+'</span></button>'}).join("");
+  b=h.map(function(i){var x=R[i],pl=(i===RSEL&&RPLAY),ac=(i===RSEL);return '<button class="rr'+(ac?" on":"")+'" onclick="playRadio('+i+')" aria-label="'+(pl?"إيقاف":"تشغيل")+' '+rEsc(x[0])+'"><span class="rn">'+rEsc(x[0])+(pl?'<span class="req"><i></i><i></i><i></i></span>':'')+'</span><span class="rb">'+(x[1]?"تلاوة متصلة":"بث مباشر")+'</span><span class="ric">'+(pl?"⏸":"▶")+'</span></button>'}).join("");
   if($("rlist"))$("rlist").innerHTML=b||'<p class="src" style="font-size:17px;text-align:right">مفيش قارئ بالاسم ده. اكتب حروفًا أقل.</p>';
   if($("rmore"))$("rmore").textContent=n>h.length?("ظهر "+rAr(h.length)+" من "+rAr(n)+" نتيجة — كمّل حروف الاسم لتصفية أسرع."):"";
 }
@@ -29,25 +29,66 @@ function rFilter(){RSEL=-1;rRows()}
 function drawR(){
   var c=$("rpin");
   if(c){if(!c.getAttribute("data-ok"))c.setAttribute("data-ok","1");
-    c.innerHTML='<button class="rr pin'+(RSEL===0?" on":"")+'" onclick="playRadio(0)"><span class="rn">'+rEsc(R[0][0])+'</span><span class="rb">'+((RSEL===0&&RPLAY)?"⏹ إيقاف":"بث مباشر")+'</span></button>'}
+    c.innerHTML='<button class="rr pin'+(RSEL===0?" on":"")+'" onclick="playRadio(0)" aria-label="'+((RSEL===0&&RPLAY)?"إيقاف":"تشغيل")+' '+rEsc(R[0][0])+'"><span class="rn">'+rEsc(R[0][0])+((RSEL===0&&RPLAY)?'<span class="req"><i></i><i></i><i></i></span>':'')+'</span><span class="rb">بث مباشر</span><span class="ric">'+((RSEL===0&&RPLAY)?"⏸":"▶")+'</span></button>'}
   rRows();
 }
 function initR(){drawR()}
-var RDEAD=[],RTOK=0,HABS=[["morning","أذكار الصباح"],["evening","أذكار المساء"],["wird","وردك اليوم"],["duha","صلاة الضحى"],["istighfar","استغفار مئة مرة"]],HK="jqc_hab";function habAr(a){return String(a).replace(/[0-9]/g,function(t){return"٠١٢٣٤٥٦٧٨٩"[+t]})}function habToday(){var a=new Date;return a.getFullYear()+"-"+(a.getMonth()+1)+"-"+a.getDate()}function habLoad(){try{var a=JSON.parse(localStorage.getItem(HK)||"{}");return a&&typeof a=="object"?a:{}}catch{return{}}}function habSave(a){try{localStorage.setItem(HK,JSON.stringify(a))}catch{}}function habState(){var a=habLoad(),t=habToday();if(a.date!==t){var e=a.streak||0;if(a.date){var n=new Date;n.setDate(n.getDate()-1);var r=n.getFullYear()+"-"+(n.getMonth()+1)+"-"+n.getDate();a.date!==r&&(e=0)}a={date:t,done:{},streak:e,counted:0},habSave(a)}return a.done||(a.done={}),a}function drawHabs(){var a=document.getElementById("habs");if(a){var t=habState();a.innerHTML=HABS.map(function(r){var o=t.done[r[0]];return'<button class="b" style="'+(o?"background:#8a99a3":"")+`" onclick="habTog('`+r[0]+`')">`+(o?"✓ ":"")+r[1]+"</button>"}).join("");var e=HABS.filter(function(r){return t.done[r[0]]}).length,n=document.getElementById("habp");n&&(n.innerHTML="أتممت اليوم: <b>"+habAr(e)+"</b> من <b>"+habAr(HABS.length)+"</b><br>سلسلة أيامك: <b>"+habAr(t.streak||0)+"</b>")}}function habTog(a){var t=habState();t.done[a]?delete t.done[a]:t.done[a]=1;var e=HABS.filter(function(n){return t.done[n[0]]}).length;e===HABS.length&&!t.counted?(t.streak=(t.streak||0)+1,t.counted=1):e<HABS.length&&t.counted&&(t.streak=Math.max(0,(t.streak||0)-1),t.counted=0),habSave(t),drawHabs()}drawHabs();var MOODS=[["سكينة وطمأنينة","https://backup.qurango.net/radio/sakeenah","آيات السكينة"],["قبل النوم","https://backup.qurango.net/radio/Surah_Al-Mulk","سورة الملك"],["حزن أو ضيق","https://backup.qurango.net/radio/salma","تلاوات خاشعة"],["صباحك","https://backup.qurango.net/radio/athkar_sabah","أذكار الصباح"],["مساؤك","https://backup.qurango.net/radio/athkar_masa","أذكار المساء"],["تريد فهم الآية","https://backup.qurango.net/radio/mukhtasartafsir","المختصر في التفسير"],["مرض أو همّ","https://backup.qurango.net/radio/roqiah","الرقية الشرعية"]];function drawMoods(){var a=document.getElementById("moods");a&&(a.innerHTML=MOODS.map(function(t,e){return'<button class="b" onclick="playMood('+e+')">'+t[0]+"</button>"}).join(""))}function playMood(a){var t=MOODS[a],e=document.getElementById("ra");RTOK++;try{e.pause()}catch{}e.src=t[1],e.play().catch(function(){});var n=document.getElementById("rmsg");n&&(n.textContent="يُبث الآن: "+t[2]+" — من mp3quran")}drawMoods();function radioList(){return R}var RPLAY=false;
-function rStopBtn(){var b=$("rstop");if(b)b.style.display=RPLAY?"block":"none"}
-function stopRadio(){
+var RDEAD=[],RTOK=0,HABS=[["morning","أذكار الصباح"],["evening","أذكار المساء"],["wird","وردك اليوم"],["duha","صلاة الضحى"],["istighfar","استغفار مئة مرة"]],HK="jqc_hab";function habAr(a){return String(a).replace(/[0-9]/g,function(t){return"٠١٢٣٤٥٦٧٨٩"[+t]})}function habToday(){var a=new Date;return a.getFullYear()+"-"+(a.getMonth()+1)+"-"+a.getDate()}function habLoad(){try{var a=JSON.parse(localStorage.getItem(HK)||"{}");return a&&typeof a=="object"?a:{}}catch{return{}}}function habSave(a){try{localStorage.setItem(HK,JSON.stringify(a))}catch{}}function habState(){var a=habLoad(),t=habToday();if(a.date!==t){var e=a.streak||0;if(a.date){var n=new Date;n.setDate(n.getDate()-1);var r=n.getFullYear()+"-"+(n.getMonth()+1)+"-"+n.getDate();a.date!==r&&(e=0)}a={date:t,done:{},streak:e,counted:0},habSave(a)}return a.done||(a.done={}),a}function drawHabs(){var a=document.getElementById("habs");if(a){var t=habState();a.innerHTML=HABS.map(function(r){var o=t.done[r[0]];return'<button class="b" style="'+(o?"background:#8a99a3":"")+`" onclick="habTog('`+r[0]+`')">`+(o?"✓ ":"")+r[1]+"</button>"}).join("");var e=HABS.filter(function(r){return t.done[r[0]]}).length,n=document.getElementById("habp");n&&(n.innerHTML="أتممت اليوم: <b>"+habAr(e)+"</b> من <b>"+habAr(HABS.length)+"</b><br>سلسلة أيامك: <b>"+habAr(t.streak||0)+"</b>")}}function habTog(a){var t=habState();t.done[a]?delete t.done[a]:t.done[a]=1;var e=HABS.filter(function(n){return t.done[n[0]]}).length;e===HABS.length&&!t.counted?(t.streak=(t.streak||0)+1,t.counted=1):e<HABS.length&&t.counted&&(t.streak=Math.max(0,(t.streak||0)-1),t.counted=0),habSave(t),drawHabs()}drawHabs();var MOODS=[["سكينة وطمأنينة","https://backup.qurango.net/radio/sakeenah","آيات السكينة"],["قبل النوم","https://backup.qurango.net/radio/Surah_Al-Mulk","سورة الملك"],["حزن أو ضيق","https://backup.qurango.net/radio/salma","تلاوات خاشعة"],["صباحك","https://backup.qurango.net/radio/athkar_sabah","أذكار الصباح"],["مساؤك","https://backup.qurango.net/radio/athkar_masa","أذكار المساء"],["تريد فهم الآية","https://backup.qurango.net/radio/mukhtasartafsir","المختصر في التفسير"],["مرض أو همّ","https://backup.qurango.net/radio/roqiah","الرقية الشرعية"]];function drawMoods(){var a=document.getElementById("moods");a&&(a.innerHTML=MOODS.map(function(t,e){return'<button class="b" onclick="playMood('+e+')">'+t[0]+"</button>"}).join(""))}function playMood(a){var t=MOODS[a],e=document.getElementById("ra");RTOK++;RPLAY=false;RSEL=-1;try{rBar();drawR()}catch(_){}try{e.pause()}catch{}e.src=t[1],e.play().catch(function(){});var n=document.getElementById("rmsg");n&&(n.textContent="يُبث الآن: "+t[2]+" — من mp3quran")}drawMoods();function radioList(){return R}var RPLAY=false,RVOL=1,RMUTE=false;
+try{var _jv=localStorage.getItem("jqc_vol");if(_jv!=null){RVOL=Math.max(0,Math.min(100,+_jv))/100;RMUTE=RVOL<=0}}catch(e){}
+function rVolIcon(){var m=$("rbm");if(m)m.textContent=(RMUTE||RVOL<=0)?"🔇":(RVOL<0.5?"🔉":"🔊")}
+function rBar(){
+  var b=$("rbar"),n=$("rbn"),t=$("rbs"),p=$("rbp"),a=$("ra"),x=(typeof RSEL=="number"&&RSEL>=0)?R[RSEL]:null;
+  if(a){a.volume=RVOL;a.muted=RMUTE}
+  if(!b)return;
+  if(x){b.classList.add("on");document.body.classList.add("rb-on")}else{b.classList.remove("on");document.body.classList.remove("rb-on")}
+  if(p)p.textContent=RPLAY?"⏸":"▶";
+  if(n&&x)n.textContent=x[0];
+  if(t&&x)t.textContent=RPLAY?(x[1]===1?"تلاوة متصلة":"بث مباشر"):"متوقف مؤقتًا";
+  var v=$("rbv");if(v&&Math.round(RVOL*100)!==+v.value)v.value=String(Math.round(RVOL*100));
+  rVolIcon();
+}
+function setVol(v){
+  var a=$("ra"),s2=$("rbv");
+  RVOL=Math.max(0,Math.min(100,parseInt(v,10)||0))/100;
+  if(a){a.volume=RVOL;a.muted=RVOL<=0}
+  RMUTE=RVOL<=0;
+  if(s2)s2.value=String(Math.round(RVOL*100));
+  try{localStorage.setItem("jqc_vol",String(Math.round(RVOL*100)))}catch(e){}
+  rVolIcon();
+}
+function muteRadio(){
+  var a=$("ra"),s2=$("rbv");
+  if(!a)return;
+  if(RVOL<=0){RVOL=.8;if(s2)s2.value="80";a.volume=RVOL;a.muted=false;RMUTE=false}
+  else{RMUTE=!a.muted;a.muted=RMUTE}
+  try{localStorage.setItem("jqc_vol",String(Math.round(RVOL*100)))}catch(e){}
+  rVolIcon();
+}
+function toggleRadio(){
   var a=$("ra"),m=$("rmsg");
-  RTOK++;
-  RPLAY=false;RSEL=-1;
+  if(!a||typeof RSEL!="number"||RSEL<0||!R[RSEL])return;
+  if(a.paused){
+    var pr=a.play();pr&&pr.catch&&pr.catch(function(){});
+    RPLAY=true;if(m)m.textContent="يعمل الآن: "+R[RSEL][0];
+  }else{
+    a.pause();RPLAY=false;
+    if(m)m.textContent="متوقف مؤقتًا — «"+R[RSEL][0]+"».";
+  }
+  rBar();drawR();
+}
+function closeRadio(){
+  var a=$("ra"),m=$("rmsg");
+  RTOK++;RPLAY=false;RSEL=-1;
   if(a){try{a.onended=null;a.onerror=null;a.onplaying=null;a.pause();a.removeAttribute("src");a.load()}catch(e){}}
   if(m)m.textContent="متوقف — اختر محطة أو قارئًا للتشغيل.";
-  rStopBtn();drawR();
+  rBar();drawR();
 }
+function stopRadio(){closeRadio()}
 function playRadio(i){
   var a=$("ra"),m=$("rmsg"),x=R[i||0],p,tok;
   if(!a||!x)return;
-  if((i||0)===RSEL&&RPLAY&&a&&!a.paused){stopRadio();return}
-  RSEL=i||0;tok=++RTOK;RPLAY=true;rStopBtn();
+  if((i||0)===RSEL&&typeof RSEL=="number"&&RSEL>=0){toggleRadio();return}
+  RSEL=i||0;tok=++RTOK;RPLAY=true;rBar();
   a.onended=null;a.onerror=null;a.onplaying=null;
   function say(t){if(m)m.textContent=t}
   if(x[1]===1){
@@ -66,7 +107,7 @@ function playRadio(i){
     a.src=x[2];
     say("جارٍ الاتصال بـ «"+x[0]+"»…");
     a.onplaying=function(){if(tok===RTOK)say("يعمل الآن: "+x[0])};
-    a.onerror=function(){if(tok===RTOK){RPLAY=false;rStopBtn();say("تعذّر تشغيل بث «"+x[0]+"» الآن. جرّب قارئًا آخر أو أعد المحاولة بعد قليل.")}};
+    a.onerror=function(){if(tok===RTOK){RPLAY=false;rBar();say("تعذّر تشغيل بث «"+x[0]+"» الآن. جرّب قارئًا آخر أو أعد المحاولة بعد قليل.")}};
     p=a.play();p&&p.catch&&p.catch(function(e){if(e&&e.name==="NotAllowedError")say("اضغط زر التشغيل في المشغل.")});
   }
   drawR();
