@@ -162,7 +162,7 @@
   function ayPlayerHtml() {
     return '<div class="aMiniPl" id="ayPlBar"><button type="button" id="ayPlBtn" aria-label="' + L('تشغيل', 'Play') + '">▶</button>' +
       '<b id="ayPlTxt">' + ayRecName() + '</b>' +
-      '<button type="button" id="ayPlRec" aria-label="' + L('تغيير القارئ', 'Change reciter') + '">⇄</button></div>';
+      '<button type="button" id="ayPlRec" aria-label="' + L('تغيير القارئ', 'Change reciter') + '"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
   }
 
   function ayStop() {
@@ -486,7 +486,7 @@
     var s = (q || '').trim();
     var out = s ? list.filter(function (x) { return x[1].indexOf(s) >= 0; }) : list;
     host.innerHTML = out.length ? out.map(function (x) {
-      return '<button type="button" class="azk" data-id="' + (x[0] - 1) + '"><b>' + ar(x[0]) + '</b><span>' + x[1] + '</span><i>↗</i></button>';
+      return '<button type="button" class="azk" data-id="' + (x[0] - 1) + '"><b>' + ar(x[0]) + '</b><span>' + x[1] + '</span><i><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.4 8H16v6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>';
     }).join('') : '<p class="empty">' + L('لا يوجد باب بهذا الاسم.','No chapter with that name.') + '</p>';
     host.querySelectorAll('.azk').forEach(function (b) {
       b.addEventListener('click', function () {
