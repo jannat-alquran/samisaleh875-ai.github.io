@@ -1,7 +1,7 @@
 /* جنة القرءان — service worker
    القاعدة: صفحات HTML دائمًا من الشبكة (network-first) عشان أي تحديث يوصل فورًا،
    والكاش للملفات الثابتة بس (css/js/صور/خطوط)، والفشل بيرجع للكاش. */
-const V = 'jannat-v411-20261218offline2';
+const V = 'jannat-v412-20261218offline3';
 /* كل أسماء الكاشات المستخدمة في الموقع. أي كاش مش في القايمة دي بيتشال عند التحديث.
    قايمة صريحة بالمسموح، مش استثناءات — عشان محدش ينسى اسم ويتمسح تنزيل الزوار. */
 const KEEP = [V, V + '-api', 'jq-audio-v1', 'jq-audio'];
@@ -113,6 +113,16 @@ self.addEventListener('fetch', e => {
       return m || n;
     })));
   }
+});
+
+
+/* تحميل تفسير سورة للقراءة أوفلاين (بيتبعت من الصفحة بعد ما التفسير يفتح) */
+self.addEventListener('message', e => {
+  const d = e.data || {};
+  if (d.type !== 'precache-tafsir' || !d.surah) return;
+  const n = ('00' + d.surah).slice(-3);
+  const urls = ['tafsir/m/' + n + '.json', 'tafsir/s/' + n + '.json', 'surah/' + d.surah + '.html'];
+  e.waitUntil(caches.open(V).then(c => Promise.all(urls.map(u => c.add(u).catch(() => null)))));
 });
 
 self.addEventListener('notificationclick', e => {
