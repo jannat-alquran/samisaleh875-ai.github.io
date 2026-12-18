@@ -516,8 +516,8 @@
       '<div class="rbar" id="rBar">' +
         '<button class="rbPlay" id="rbPlay" type="button" aria-label="' + L('تشغيل/إيقاف', 'Play/Stop') + '"><span id="rbI">' + IC.play + '</span></button>' +
         '<div class="rbMeta"><b id="rbName">' + L('اختر محطة', 'Pick a station') + '</b><span id="rbStat">' + L('متوقف', 'Stopped') + '</span></div>' +
-        '<button class="rbV" id="rbDn" type="button" aria-label="' + L('توطية الصوت', 'Volume down') + '">' + IC.minus + '</button>' +
-        '<button class="rbV" id="rbUp" type="button" aria-label="' + L('تعلي الصوت', 'Volume up') + '">' + IC.plus + '</button>' +
+        '<button class="rbMute" id="rbMute" type="button" aria-label="' + L('كتم الصوت', 'Mute') + '">' + IC.vol + '</button>' +
+        '<input class="rbVol" id="rbVol" type="range" min="0" max="100" step="5" value="100" aria-label="' + L('مستوى الصوت', 'Volume') + '">' +
         '<button class="rbClose" id="rbClose" type="button" aria-label="' + L('إغلاق', 'Close') + '">' + IC.close + '</button>' +
       '</div>' +
     '</div></div>';
@@ -550,12 +550,11 @@
   var cur = -1, view = [], shown = 0, timer = 0;
   var rbPlay = box.querySelector('#rbPlay'), rbI = box.querySelector('#rbI');
   var rbName = box.querySelector('#rbName'), rbStat = box.querySelector('#rbStat');
-  var rbDn = box.querySelector('#rbDn'), rbUp = box.querySelector('#rbUp'), rbClose = box.querySelector('#rbClose');
-  function volLevel() { return Math.round((au.muted ? 0 : au.volume) * 100); }
-  function setVol(v) {
-    v = Math.max(0, Math.min(100, Math.round(v / 10) * 10));
-    try { au.muted = false; au.volume = v / 100; } catch (e) {}
-    say(L('الصوت: ' + v + '٪', 'Volume: ' + v + '%'));
+  var rbMute = box.querySelector('#rbMute'), rbVol = box.querySelector('#rbVol'), rbClose = box.querySelector('#rbClose');
+  function paintMute() {
+    if (!rbMute) return;
+    var lvl = au.muted ? 0 : au.volume;
+    rbMute.innerHTML = lvl <= 0 ? IC.volMute : (lvl < 0.5 ? IC.volLow : IC.vol);
   }
   function setPlay(playing) {
     if (rbI) rbI.innerHTML = playing ? IC.pause : IC.play;
@@ -641,8 +640,16 @@
       say(L('تم الإيقاف.', 'Stopped.'));
     }
   });
-  if (rbUp) rbUp.addEventListener('click', function () { setVol(volLevel() + 10); });
-  if (rbDn) rbDn.addEventListener('click', function () { setVol(volLevel() - 10); });
+  if (rbVol) rbVol.addEventListener('input', function () {
+    var v = Math.max(0, Math.min(100, +rbVol.value)) / 100;
+    try { au.volume = v; au.muted = v === 0; } catch (e) {}
+    paintMute();
+  });
+  if (rbMute) rbMute.addEventListener('click', function () {
+    try { au.muted = !au.muted; } catch (e) {}
+    if (!au.muted && au.volume === 0) { try { au.volume = 0.6; } catch (e) {} if (rbVol) rbVol.value = 60; }
+    paintMute();
+  });
   if (rbClose) rbClose.addEventListener('click', function () { closeRadio(); });
   au.addEventListener('pause', function () { setPlay(false); });
   au.addEventListener('ended', function () { setPlay(false); });
