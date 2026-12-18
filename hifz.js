@@ -183,7 +183,7 @@
     if (!norm(ans)) { box.textContent = 'اكتب حاجة الأول، وبعدها اضغط «صحّح لي».'; return; }
     if (r.ok) {
       box.className = 'res ok';
-      box.innerHTML = 'صحيح <svg class='icn' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 12.5l4.6 4.6L19 7.4' fill='none' stroke='currentColor' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg> — طابقت ' + r.matched + ' من ' + r.total + ' كلمة. (التصحيح بيتسامح مع التشكيل وعلامات الوقف)';
+      box.innerHTML = 'صحيح <svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg> — طابقت ' + r.matched + ' من ' + r.total + ' كلمة. (التصحيح بيتسامح مع التشكيل وعلامات الوقف)';
       return;
     }
     if (r.pct >= 50) {
