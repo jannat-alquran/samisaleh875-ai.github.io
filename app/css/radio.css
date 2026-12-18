@@ -1,0 +1,39 @@
+/* ===== الإذاعة — شيت كامل الشاشة ===== */
+.rsheet{position:fixed;inset:0;z-index:9990;display:flex;height:100vh;height:100dvh;max-height:100dvh;background:var(--bg,#f7f3e9)}
+.rsheet[hidden]{display:none!important}
+.rsheet .rpanel{position:relative;display:flex;flex-direction:column;width:100%;height:100%;max-height:none;min-height:0;overflow:hidden;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.rhead{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top));background:var(--card);border-bottom:1px solid var(--line);position:relative;z-index:2}
+.rhead .rIcon{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--brand);color:#fff}
+.rhead .rIcon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rhead .rTitles{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.rhead .rTitles b{font-size:18px;font-weight:800;color:var(--ink);line-height:1.25}
+.rhead .rTitles i{font-style:normal;font-size:12.5px;color:var(--muted);margin-top:2px}
+.rx{flex:0 0 44px;width:44px;height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.rx:active{background:var(--line)}
+.rbody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 14px 18px;scrollbar-width:none;-ms-overflow-style:none}
+.rbody::-webkit-scrollbar{width:0;height:0;display:none}
+.rsheet audio{display:none!important}
+.rstat{margin:0 0 10px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.rpin{margin-bottom:10px}
+.rsearch{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;margin-bottom:10px;-webkit-appearance:none;appearance:none}
+.rsearch::-webkit-search-cancel-button,.rsearch::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.rsheet .rlist{display:flex;flex-direction:column;gap:8px;max-height:none;overflow:visible;padding:0}
+.rsheet .rrow{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:56px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;text-align:start;cursor:pointer;background-image:none}
+.rsheet .rrow .rnm{flex:1 1 auto;min-width:0;line-height:1.35}
+.rsheet .rrow .rgo{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff;font-size:13px}
+.rsheet .rrow.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.rsheet .rrow.on .rgo{background:#fff;color:var(--brand)}
+.rmore{width:100%;min-height:48px;margin-top:10px;border-radius:12px;border:1px dashed var(--line);background:var(--card);color:var(--brand);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.rnote{margin:12px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.rbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.rbar .rbPlay{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:var(--brand);color:#fff;border:0;font-size:16px;display:grid;place-items:center;cursor:pointer}
+.rbar .rbMeta{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.rbar .rbMeta b{font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbar .rbMeta span{font-size:11.5px;color:var(--muted)}
+.rbar .rbMute,.rbar .rbClose{flex:0 0 44px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;display:grid;place-items:center;cursor:pointer}
+.rbar .rbVol{width:70px;flex:0 0 70px}
+
+/* قاعدة عامة على كل مواقع سامي: مفيش سكرول بار ظاهر في أي نافذة أو كارت */
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+body.rsheetOpen{overflow:hidden}

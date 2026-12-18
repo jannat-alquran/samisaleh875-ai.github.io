@@ -487,7 +487,12 @@
     '<button class="radio-pill" type="button" id="radioBtn"><span class="play" aria-hidden="true">\u25B6</span><span>' + T('radio') + '</span></button>' +
     '<a class="lnk all-links" href="https://sami-links.pages.dev" target="_blank" rel="noopener"><span>' + T('allLinks') + '</span><span class="go">\u2197</span></a>' +
     '<div class="rsheet" id="rSheet" hidden><div class="rpanel">' +
-      '<div class="rhead"><h2>' + T('radio') + '</h2><button class="rx" id="rClose" aria-label="إغلاق">✕</button></div>' +
+      '<div class="rhead">' +
+        '<span class="rIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.5a10 10 0 010 5"/><path d="M7.2 7a14 14 0 010 10"/><circle cx="13.5" cy="12" r="2.6"/><path d="M16.8 7a14 14 0 010 10"/><path d="M20 9.5a10 10 0 010 5"/></svg></span>' +
+        '<span class="rTitles"><b>' + L('الإذاعة', 'Radio') + '</b><i>' + L('بث مباشر على مدار الساعة', 'Live around the clock') + '</i></span>' +
+        '<button class="rx" id="rClose" aria-label="إغلاق">✕</button>' +
+      '</div>' +
+      '<div class="rbody" id="rBody">' +
       '<audio id="rAudio" preload="none"></audio>' +
       '<p class="rstat" id="rStat">' + L('اختر إذاعة أو قارئًا من القائمة أدناه.', 'Pick a station or reciter below.') + '</p>' +
       '<div class="rpin" id="rPin"></div>' +
@@ -496,6 +501,7 @@
       '<button class="rmore" type="button" id="rMore" hidden>' + L('عرض المزيد', 'Show more') + '</button>' +
       '<p class="rnote">' + L('بث مباشر من mp3quran.net — جميع الإذاعات والقرّاء هنا متحقَّقون ويعملون.', 'Live streams from mp3quran.net, every one checked and working.') +
         ' <a href="' + SRC + '" target="_blank" rel="noopener">mp3quran.net</a></p>' +
+      '</div>' +
       '<div class="rbar" id="rBar">' +
         '<button class="rbPlay" id="rbPlay" type="button" aria-label="' + L('تشغيل/إيقاف', 'Play/Stop') + '"><span id="rbI">\u25B6</span></button>' +
         '<div class="rbMeta"><b id="rbName">' + L('اختر محطة', 'Pick a station') + '</b><span id="rbStat">' + L('متوقف', 'Stopped') + '</span></div>' +
@@ -628,10 +634,7 @@
     rbMute.textContent = au.muted ? '\uD83D\uDD07' : '\uD83D\uDD0A';
     if (!au.muted && au.volume === 0) { try { au.volume = 0.6; } catch (e) {} if (rbVol) rbVol.value = 60; }
   });
-  if (rbClose) rbClose.addEventListener('click', function () {
-    try { au.pause(); } catch (e) {}
-    sh.hidden = true;
-  });
+  if (rbClose) rbClose.addEventListener('click', function () { closeRadio(); });
   au.addEventListener('pause', function () { setPlay(false); });
   au.addEventListener('ended', function () { setPlay(false); });
   au.addEventListener('playing', function () { setPlay(true); if (cur >= 0) say(L('يُبثّ الآن: ', 'Playing: ') + ITEMS[cur].n); });
@@ -655,8 +658,16 @@
     else home.insertBefore(q, home.firstChild);
   }
 
+  function closeRadio() {
+    sh.hidden = true;
+    document.body.classList.remove('rsheetOpen');
+    try { au.pause(); } catch (e) {}
+  }
   function openRadio() {
     sh.hidden = false;
+    document.body.classList.add('rsheetOpen');
+    var rb = document.getElementById('rBody');
+    if (rb) rb.scrollTop = 0;
     if (cur < 0) pick(ITEMS[0].u);
     else if (au.paused) { var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); }
     setPlay(!au.paused);
@@ -666,8 +677,6 @@
   var hbtn = document.getElementById('btnRadio');
   if (hbtn) hbtn.addEventListener('click', openRadio);
   try { buildQuick(); } catch (e) {}
-  box.querySelector('#rClose').addEventListener('click', function () {
-    sh.hidden = true; try { au.pause(); } catch (e) {}
-  });
-  sh.addEventListener('click', function (e) { if (e.target === sh) { sh.hidden = true; try { au.pause(); } catch (e2) {} } });
+  box.querySelector('#rClose').addEventListener('click', function () { closeRadio(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sh.hidden) closeRadio(); });
 })();
