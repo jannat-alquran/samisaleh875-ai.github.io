@@ -228,6 +228,8 @@ function loadAyah(){
     var off=META.surahs[S-1].offset;
     var au=$('aud');
     var _q=jqAyahPath(off+A);au.src=_q?('https://verses.quran.com/Alafasy/mp3/'+_q.p+'.mp3'):'';
+    au.dataset.alt='https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+(off+A)+'.mp3';
+    au.dataset.altused='0';
     au.load();
   }).catch(function(){ $('atext').innerHTML='<span class="err">النص مش راضي يتحمّل. جرّب تحديث الصفحة.</span>'; });
 
@@ -369,6 +371,27 @@ getJSON('/ayah/meta.json').then(function(m){
       p.textContent="خلص: "+ar(ok)+" آية متخزنة على جهازك"+(bad?(" · "+ar(bad)+" فشلت"):"");
       btn.disabled=false;
     };
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+})();
+</script>
+<script>
+(function(){
+  function init(){
+    var au=document.getElementById("aud"); if(!au) return;
+    au.addEventListener("error", function(){
+      console.warn("[audio] فشل المصدر الأساسي:", au.currentSrc||au.src);
+      if(au.dataset.altused!=="1" && au.dataset.alt){
+        au.dataset.altused="1";
+        au.src=au.dataset.alt; au.load();
+        var p=document.getElementById("dlp"); if(p) p.textContent="المصدر الأول مش راضي يفتح — بجرّب مصدر تاني…";
+        return;
+      }
+      var p2=document.getElementById("dlp");
+      if(p2) p2.textContent="مش قادر أجيب التلاوة دلوقتي — جرّب تحدّث الصفحة أو تفتحها على نت أقوى.";
+      console.warn("[audio] فشل المصدر البديل كمان:", au.currentSrc||au.src);
+    });
+    au.addEventListener("stalled", function(){ console.warn("[audio] stalled:", au.currentSrc||au.src); });
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 })();
