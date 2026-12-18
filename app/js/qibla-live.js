@@ -6,7 +6,7 @@
   var K_CAL = 'qapp2.qcal';
   var sheet = null, live = null, ring = null, arrow = null;
   var heading = null, cal = 0, abs = false, samples = [], listening = false;
-  var denied = false, supported = null;
+  var denied = false, supported = null, stalled = false, stallT = null;
 
   function isAr() { return !window.QI || QI.lang === 'ar'; }
   function L(a, e) { return isAr() ? a : e; }
