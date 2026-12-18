@@ -263,7 +263,7 @@ function q(i,notes){
   if(a.n>0&&!p){
     var O={}, j=y(), b;
     for(b in d) if(b!=="h"&&b!=="w"){O[b]=d[b]; j=h(j,d[b])}
-    if(j.n>0){ for(b in O){var X=$(a,H(O[b],j)); d[b]=h(d[b],X)} N=true; a=n(0,1); }
+    if(j.n>0){ notes.push("الباقي بعد الفروض مش بيتوزّع تلقائيًا: عند جمهور العلماء يروح لذوي الأرحام أو بيت المال، وعند الحنفية يُرَدّ على أصحاب الفروض بنسبة فروضهم."); }
     else notes.push("مفيش صاحب فرض غير الزوج/الزوجة، والباقي بيروح لذوي الأرحام أو بيت المال.");
   }
   if(a.n<0){ var A=y(),E; for(E in d) A=h(A,d[E]); for(E in d) d[E]=H(d[E],A); J=true; }
