@@ -12,6 +12,11 @@
 }
 html[data-uifont="naskh"]{--ui-font:'Noto Naskh Arabic',"Segoe UI",system-ui,-apple-system,serif}
 html[data-uifont="system"]{--ui-font:"Segoe UI","Noto Kufi Arabic",system-ui,-apple-system,sans-serif}
+/* أربع لوحات ألوان للموقع — ذهبي / زمردي / برونزي (الافتراضي) / سماوي */
+html[data-jqt="gold"]{--bg:#f7f2e6;--card:#fffdf7;--ink:#2a2214;--muted:#6b5a41;--brand:#7d5430;--brand2:#b3893f;--gold:#b3893f;--line:#e7dcc2;--soft:#fbf6e9;--link:#7d5430}
+html[data-jqt="emerald"]{--bg:#f2f6f2;--card:#ffffff;--ink:#16241e;--muted:#54655c;--brand:#0b5a46;--brand2:#0d6b52;--gold:#a9824c;--line:#d9e5dc;--soft:#eef5f0;--link:#0b5a46}
+html[data-jqt="bronze"]{--bg:#f6f2e8;--card:#fffdf8;--ink:#1d2a24;--muted:#4c5b53;--brand:#0e7490;--brand2:#1595a8;--gold:#a9824c;--line:#e2dccb;--soft:#fbf7ee;--link:#0e7490}
+html[data-jqt="sky"]{--bg:#e6f4fd;--card:#ffffff;--ink:#16242c;--muted:#4a6070;--brand:#17607e;--brand2:#1b6d8c;--gold:#a9824c;--line:#cfe3ec;--soft:#f0f8fd;--link:#17607e}
 html[data-night="1"]{--bg:#081a23; --card:#0d2733; --ink:#e6f1f5; --muted:#b7d0da; --brand:#7fdfe0; --brand2:#9fe3ef; --gold:#e0b84a; --line:#215468; --soft:#10333f; --on-brand:#08171d; --link:#7fd0e0}
 *{box-sizing:border-box}
 button,select,input,textarea{font-family:inherit}
