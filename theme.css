@@ -96,3 +96,7 @@ html body.dark .jqtOpt{background:#0e2a38!important;border-color:#1d4a5c!importa
 html body.dark #jqtBox{background:#12303f!important}
 html body.dark #jqtBox h3{color:#e9f6f1!important}
 html body.dark #jqtBox p,html body.dark #jqtClose{color:#9bb8c4!important}
+
+/* ===== قاعدة عامة: السكرول شغال والبار مخفي — من غير أي قفل لسكرول الصفحة ===== */
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
