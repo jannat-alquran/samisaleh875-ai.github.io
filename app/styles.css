@@ -212,7 +212,7 @@ select#citySel,#methSel{min-height:44px;border-radius:10px;border:1px solid var(
 .hglbl{font-size:15.5px;font-weight:800;color:var(--brand);margin-bottom:8px}
 .hgl{margin:0 0 10px;padding-inline-start:20px;font-size:15px;line-height:2}
 #hGuideX{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font-weight:700;font-size:15px;line-height:1;font-family:inherit;cursor:pointer}
-.tabs{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;max-width:100vw;overflow:hidden;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;max-width:100%;overflow:hidden;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs .tab{flex:1 1 0;min-width:0;min-height:60px;border:0;background:none;color:var(--muted);font-weight:700;font-size:15px;line-height:1.25;font-family:inherit;padding:7px 2px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tabs .tab.on{color:var(--brand)}
 .tabs .tab .ic{display:block;font-size:19px;line-height:1.1;margin-bottom:2px}

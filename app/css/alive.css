@@ -261,16 +261,17 @@ html[data-night="1"] .aTafTabs button.on{color:#04191f}
 @media(max-width:400px){.rbVol{flex-basis:60px;width:60px}.rbPlay{width:48px;height:48px}.rbar{gap:6px;padding:8px 10px}}
 
 /* زرار «الإذاعة» في الشريط العلوي — نفس عائلة أزرار الهيدر */
-.hbtn.hradio{display:flex;align-items:center;gap:6px;padding:0 13px;font-size:15px;font-weight:700;white-space:nowrap;background:linear-gradient(135deg,#1595a8,#0e7490);color:#fff;border:0;border-radius:12px;box-shadow:0 1px 2px rgba(8,58,46,.18)}
-.hbtn.hradio svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.hbtn.hradio.on{background:var(--brand);border-color:var(--brand);color:#fff}
-@media(max-width:400px){.hbtn.hradio{padding:0 10px;gap:4px;font-size:13px}.hbtn.hradio svg{width:15px;height:15px}}
+.hbtn.hradio{display:flex;align-items:center;gap:6px;padding:6px 12px;font-size:16px;font-weight:700;white-space:nowrap;background:linear-gradient(135deg,#1595a8,#0e7490);color:#fff;border:2.5px solid #083a2e;border-radius:999px;box-shadow:0 1px 2px rgba(8,58,46,.18)}
+.hbtn.hradio svg{width:26px;height:26px;fill:currentColor;stroke:none;flex:0 0 auto}
+.hbtn.hradio.on{background:linear-gradient(135deg,#0e7490,#0b5f75);border-color:#083a2e;color:#fff}
+@media(max-width:430px){.hbtn.hradio{padding:5px 9px;gap:4px;font-size:13px}.hbtn.hradio svg{width:20px;height:20px}}
 
 /* على الشاشات الضيقة: العنوان يفضل مقروء وأزرار الهيدر تنضغط */
 @media(max-width:430px){
   .hdr h1{font-size:15px;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .hdr .hbtn{padding:0 5px;font-size:12px}
-  .hdr .hbtn.hradio{padding:0 8px;gap:3px;font-size:12px}
+  .hdr .hbtn.hradio{padding:4px 7px;gap:3px;font-size:12px}
+  .hdr .hbtn.hradio svg{width:17px;height:17px}
   .hdr .hbtn.hicon{width:40px;min-width:40px}
   .hright{gap:4px}
 }
@@ -286,3 +287,6 @@ html[data-night="1"] .aTafTabs button.on{color:#04191f}
 .rquick .rqP{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);
   display:flex;align-items:center;justify-content:center;font-size:16px}
 .pills #radioBtn{display:none}
+
+/* منع أي سكرول أفقي مهما كان عرض الشاشة أو الزووم */
+html,body{overflow-x:hidden;max-width:100%}
