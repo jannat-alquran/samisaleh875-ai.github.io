@@ -1,6 +1,6 @@
 /* Service Worker — بيتولّد آليًا. متعدّلوش بإيدك.
    اسم الكاش = بصمة SHA-256 لمحتوى كل ملفات الموقع. */
-const CACHE = 'qapp2-f2292492d05b';
+const CACHE = 'qapp2-a6f4a8795cd1';
 const ASSETS = [
   './',
   './app.js',
@@ -78,7 +78,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(ks => Promise.all(ks.filter(k => k !== CACHE && k.indexOf('qapp2-f2292492d05bhan-') !== 0).map(k => caches.delete(k))))
+    .then(ks => Promise.all(ks.filter(k => k !== CACHE && k.indexOf('qapp2-a6f4a8795cd1han-') !== 0).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
