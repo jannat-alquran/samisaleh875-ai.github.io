@@ -17,7 +17,7 @@
 
   function samiReserveTop(){
     try{
-      var need = 8 + 46 + 12;
+      var need = 8;
       var b = document.body; if(!b) return;
       var pt = parseFloat(getComputedStyle(b).paddingTop) || 0;
       if(pt < need) b.style.paddingTop = need + 'px';
@@ -26,7 +26,7 @@
   var CSS = ''
      + 'html{scroll-padding-top:70px}'
      
-    + '.sami-headbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:8px;z-index:2147482500;'
+    + '.sami-headbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);margin:8px 0 6px 8px;z-index:2147482500;'
     + 'display:flex;flex-direction:row;gap:8px;align-items:center;direction:ltr}'
     + '.sami-headbar a,.sami-headbar button{width:46px;height:46px;min-width:46px;display:flex;align-items:center;'
     + 'justify-content:center;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(12,20,30,.82);'
