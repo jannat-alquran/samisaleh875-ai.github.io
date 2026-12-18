@@ -28,7 +28,11 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
 .hdr .hdrh1{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
 .hdr .hdrh1>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .hlogo{width:26px;height:26px;border-radius:8px;flex:0 0 auto;display:block}
-@media (max-width:430px){.hlogo{width:24px;height:24px;border-radius:7px}.hdr .hdrh1{gap:5px}}
+@media (max-width:430px){.hlogo{width:26px;height:26px;border-radius:8px}.hdr .hdrh1{gap:6px}
+  /* الشعار + الاسم في صفّ كامل تحت الأزرار حتى لا يُقصّ الاسم على ٣٦٠ */
+  .hdr{flex-wrap:wrap;gap:6px}
+  .hdr .hdrh1{order:3;flex:1 0 100%;margin-top:2px;overflow:visible;text-overflow:clip}
+  .hdr .hdrh1>span{font-size:16px}}
 .hbtn{min-height:44px;padding:0 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);
   color:var(--ink);font-weight:700;font-size:15px;line-height:1;font-family:inherit;cursor:pointer}
 .hbtn:active{background:var(--line)}
