@@ -241,5 +241,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
   else wire();
-  window.QIMPACT = { open: openSheet, stop: stop };
+  window.QIMPACT = { open: openSheet, stop: stop, state: function () { return { on: pl.on, i: pl.i, t: pl.el ? +pl.el.currentTime.toFixed(2) : 0, blob: !!(pl.el && pl.el.src && pl.el.src.indexOf('blob:') === 0), paused: pl.el ? pl.el.paused : null }; } };
 })();
