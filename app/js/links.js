@@ -640,6 +640,21 @@
     if (cur >= 0) say(L('تعذّر تشغيل هذا البث الآن — جرّب غيره.', 'This stream is not responding — try another.'));
   });
 
+  /* صف الإذاعة في أول الرئيسية — الإذاعة أهم قسم بعد المصحف، مكانها مش آخر الصفحة */
+  function buildQuick() {
+    var home = document.getElementById('home');
+    if (!home || document.getElementById('rQuick')) return;
+    var q = document.createElement('button');
+    q.type = 'button'; q.className = 'rquick'; q.id = 'rQuick';
+    q.innerHTML = '<span class="rqI" aria-hidden="true">\uD83D\uDCFB</span>' +
+      '<span class="rqT"><b>' + L('الإذاعة', 'Radio') + '</b><i>' + L('بث مباشر للقرآن الكريم', 'Live Quran radio') + '</i></span>' +
+      '<span class="rqP" aria-hidden="true">\u25B6</span>';
+    q.addEventListener('click', openRadio);
+    var hero = document.getElementById('aHero');
+    if (hero && hero.parentNode === home) home.insertBefore(q, hero.nextSibling);
+    else home.insertBefore(q, home.firstChild);
+  }
+
   function openRadio() {
     sh.hidden = false;
     if (cur < 0) pick(ITEMS[0].u);
@@ -650,6 +665,7 @@
   /* زرار «الإذاعة» في الشريط العلوي */
   var hbtn = document.getElementById('btnRadio');
   if (hbtn) hbtn.addEventListener('click', openRadio);
+  try { buildQuick(); } catch (e) {}
   box.querySelector('#rClose').addEventListener('click', function () {
     sh.hidden = true; try { au.pause(); } catch (e) {}
   });

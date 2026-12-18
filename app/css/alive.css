@@ -274,3 +274,15 @@ html[data-night="1"] .aTafTabs button.on{color:#04191f}
   .hdr .hbtn.hicon{width:40px;min-width:40px}
   .hright{gap:4px}
 }
+
+/* صف الإذاعة في أول الرئيسية */
+.rquick{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:14px 16px;
+  border:2px solid var(--brand);border-radius:16px;background:linear-gradient(180deg,#0e7490,#0b5d6e);color:#fff;
+  font-family:inherit;text-align:start;cursor:pointer;min-height:64px}
+.rquick .rqI{font-size:24px;line-height:1}
+.rquick .rqT{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rquick .rqT b{font-size:17px;font-weight:800}
+.rquick .rqT i{font-size:12.5px;font-style:normal;font-weight:600;color:#d8f2f6}
+.rquick .rqP{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;font-size:16px}
+.pills #radioBtn{display:none}
