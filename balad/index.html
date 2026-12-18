@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوابة بلدك — جهة الفتوى الرسمية ومواقيت الصلاة — جنة القرءان</title>
+<meta name="description" content="اختر بلدك لتعرف جهة الفتوى الرسمية فيه ومواقيت الصلاة اليوم في عاصمته.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/balad/">
+<style>
+@font-face{font-family:JNaskh;src:url("/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#1a1a1a;--teal:#0c7f8a}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f9fa;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.95}
+header{background:var(--teal);color:#fff;padding:14px 16px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:10px 0 4px}
+.intro{font-size:18px;color:#33505e;margin:0 0 14px}
+.panel{background:#fff;border:1px solid #dde7ea;border-radius:14px;padding:14px 16px;margin:12px 0}
+label{font-size:16px;font-weight:700;display:block;margin-bottom:6px}
+select{font-family:inherit;font-size:18px;padding:9px 12px;border:1px solid #c8d8dd;border-radius:10px;background:#fff;color:var(--ink);min-width:220px}
+.card{background:#fff;border:1px solid #dde7ea;border-radius:14px;padding:14px 16px;margin:12px 0}
+.card h2{font-size:20px;margin:0 0 6px}
+.card a{color:#0e7490;font-weight:700;font-size:17px}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px}
+.t{background:#f2f8f9;border-radius:10px;padding:8px 10px;text-align:center}
+.t b{display:block;font-size:15px;color:#5b7784;font-weight:700}
+.t span{font-size:20px;font-weight:700;color:#0b3b45}
+.note{font-size:16px;color:#5b7784;background:#fff;border:1px solid #dde7ea;border-radius:12px;padding:12px 14px;margin-top:16px}
+footer{text-align:center;font-size:13px;color:#5b7784;padding:18px 12px 26px}
+</style>
+</head>
+<body>
+<header><a href="/">جنة القرءان</a></header>
+<main>
+<h1>بوابة بلدك</h1>
+<p class="intro">اختر بلدك: تشوف جهة الفتوى الرسمية فيه، ومواقيت الصلاة اليوم في عاصمته.</p>
+<div class="panel"><label for="c">البلد</label><select id="c"><option value="0">مصر</option><option value="1">السعودية</option><option value="2">الأردن</option><option value="3">المغرب</option><option value="4">تركيا</option><option value="5">إندونيسيا</option></select></div>
+<div id="out"></div>
+<div class="note">جهات الفتوى المذكورة هي الجهات الرسمية في بلدها، والروابط مفحوصة. المواقيت من خدمة AlAdhan وتُحسب بطريقة البلد، وتظل تقديرية فالأفضل مطابقتها مع مسجدك.</div>
+</main>
+<footer>
+النص بالرسم العثماني كما في المصحف · جنة القرءان
+<div style="font-size:12px;opacity:.78;line-height:2;margin-top:10px;text-align:center">مواقع سامي: <a href="https://shuyukh.pages.dev">الشيوخ</a> · <a href="https://mawso3at-alshatranj.pages.dev">الشطرنج</a> · <a href="https://samisaleh875-ai.github.io">جنة القرءان</a> · <a href="https://miraj-7ng.pages.dev">مِعراج</a> · <a href="https://bawsala-tools.pages.dev">بوصلة</a> · <a href="https://rawafed-dio.pages.dev">روافد</a> · <a href="https://sanad-c19.pages.dev">سند</a> · <a href="https://mashro3ak.pages.dev">مشروعك</a> · <a href="https://withaq-ez4.pages.dev">وثاق</a> · <a href="https://eshtaghal-min-elbait.pages.dev">اشتغل من البيت</a> · <a href="https://rawabti.pages.dev">روابطي</a> · <a href="https://dalel-foras.blogspot.com">دليل فرص</a></div>
+</footer>
+<script>
+var D=[{"n":"مصر","a":"دار الإفتاء المصرية","u":"https://www.dar-alifta.org/ar","city":"Cairo","country":"Egypt","m":"5"},{"n":"السعودية","a":"الرئاسة العامة للبحوث العلمية والإفتاء","u":"https://www.alifta.gov.sa","city":"Riyadh","country":"Saudi Arabia","m":"4"},{"n":"الأردن","a":"دائرة الإفتاء العام","u":"https://www.aliftaa.jo","city":"Amman","country":"Jordan","m":"23"},{"n":"المغرب","a":"وزارة الأوقاف والشؤون الإسلامية","u":"https://www.habous.gov.ma","city":"Rabat","country":"Morocco","m":"21"},{"n":"تركيا","a":"رئاسة الشؤون الدينية (ديانت)","u":"https://www.diyanet.gov.tr","city":"Ankara","country":"Turkey","m":"13"},{"n":"إندونيسيا","a":"وزارة الشؤون الدينية","u":"https://kemenag.go.id","city":"Jakarta","country":"Indonesia","m":"20"}];
+function ar(x){return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+function render(i){
+  var c=D[i], out=document.getElementById("out");
+  out.innerHTML='<div class="card"><h2>'+c.n+'</h2><div>جهة الفتوى الرسمية: <a href="'+c.u+'" target="_blank" rel="noopener">'+c.a+'</a></div><div id="pt" class="times">جارٍ تحميل المواقيت…</div></div>';
+  fetch("https://api.aladhan.com/v1/timingsByCity?city="+encodeURIComponent(c.city)+"&country="+encodeURIComponent(c.country)+"&method="+c.m)
+   .then(function(r){return r.json()})
+   .then(function(d){
+     var t=d.data.timings, order=[["Fajr","الفجر"],["Sunrise","الشروق"],["Dhuhr","الظهر"],["Asr","العصر"],["Maghrib","المغرب"],["Isha","العشاء"]];
+     document.getElementById("pt").innerHTML=order.map(function(o){
+        var v=(t[o[0]]||"").split(" ")[0];
+        return '<div class="t"><b>'+o[1]+'</b><span>'+ar(v)+'</span></div>';
+     }).join("")+'<div class="t" style="grid-column:1/-1;background:#e6f4f6"><b>التاريخ الهجري</b><span style="font-size:17px">'+ar(d.data.date.hijri.day+" "+d.data.date.hijri.month.ar+" "+d.data.date.hijri.year)+'</span></div>';
+   })
+   .catch(function(){document.getElementById("pt").textContent="تعذر تحميل المواقيت الآن.";});
+}
+document.getElementById("c").onchange=function(){render(+this.value)};
+render(0);
+</script>
+</body>
+</html>
