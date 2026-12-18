@@ -30,7 +30,7 @@
     abs = (e.absolute === true) || (typeof e.webkitCompassHeading === 'number');
     /* قفزة كبيرة في القراءة (الموبايل اتلف) = نبدأ عيّنات جديدة بدل ما نحسبها اضطراب */
     if (heading != null) { var jump = Math.abs(norm(h - heading)); if (jump > 60 && jump < 300) samples = []; }
-    heading = h;
+    heading = h; stalled = false; if (stallT) { clearTimeout(stallT); stallT = null; }
     samples.push(h);
     if (samples.length > 14) samples.shift();
     paint();
@@ -53,12 +53,18 @@
     window.addEventListener('deviceorientation', onOrient, true);
     listening = true;
     paint();
+    /* لو الجهاز مش بيبعت أي قراءة خلال ٤ ثوانٍ، نقول للمستخدم بصراحة بدل زرار ميعلّمش */
+    if (stallT) clearTimeout(stallT);
+    stallT = setTimeout(function () {
+      if (listening && heading == null) { stalled = true; paint(); }
+    }, 4000);
   }
   function stop() {
     if (!listening) return;
     window.removeEventListener('deviceorientationabsolute', onOrient, true);
     window.removeEventListener('deviceorientation', onOrient, true);
-    listening = false; samples = []; heading = null;
+    listening = false; samples = []; heading = null; stalled = false;
+    if (stallT) { clearTimeout(stallT); stallT = null; }
   }
 
   function askIos() {
@@ -85,6 +91,9 @@
     if (heading == null) {
       if (denied) body = '<p class="qwarn">' + L('الجهاز رفض إذن المستشعر. من إعدادات المتصفح اسمح بالحركة والاتجاه، وبعدها اضغط «تشغيل البوصلة».',
         'Motion access was refused. Allow motion & orientation in browser settings, then tap start.') + '</p>';
+      else if (stalled) body = '<p class="qwarn">' + L('الجهاز مبعتش قراءة من المستشعر. لو البوصلة مش شغالة عندك، استخدم الزاوية المكتوبة فوق مع أي بوصلة، أو جرّب تاني.',
+        'The device sent no sensor reading. Use the angle above with any compass, or try again.') + '</p>' +
+        '<button type="button" class="qbtn primary" id="qStart">' + L('إعادة المحاولة', 'Try again') + '</button>';
       else if (supported === false) body = '<p class="qwarn">' + L('لا يوجد في هذا الجهاز مستشعر اتجاه، فلن تعمل البوصلة الحية. والزاوية أعلاه كافية: خذ الشمال من بوصلة أخرى وأدر الهاتف بالزاوية نفسها.',
         'No orientation sensor on this device. Use the angle above with any compass.') + '</p>';
       else if (needPerm) body = '<button type="button" class="qbtn primary" id="qStart">' + L('تشغيل البوصلة', 'Start compass') + '</button>';
