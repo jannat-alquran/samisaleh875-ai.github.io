@@ -511,7 +511,7 @@
       '<h2 class="rh2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 5.2l10 3-.3 1.3H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h9.7L6.2 6.6zM7.5 18.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm9.5-5h4v2h-4z"/></svg><span>' + L('البث الصوتي المباشر', 'Live audio') + '</span></h2>' +
       '<p class="rstat" id="rStat"></p>' +
       '<div class="rpin" id="rPin"></div>' +
-      '<input class="rsearch" id="rSearch" type="search" inputmode="search" autocomplete="off" placeholder="' + L('ابحث عن قارئ…', 'Search a reciter…') + '">' +
+      '<input class="rsearch" id="rSearch" type="search" inputmode="search" autocomplete="off" placeholder="' + L('اكتب أول حروف اسم الشيخ…', 'Type the first letters of the name…') + '">' +
       '<div class="rlist" id="rList"></div>' +
       '<button class="rmore" type="button" id="rMore" hidden>' + L('عرض المزيد', 'Show more') + '</button>' +
       '<p class="rnote">' + L('بث مباشر من mp3quran.net — جميع الإذاعات والقرّاء هنا متحقَّقون ويعملون.', 'Live streams from mp3quran.net, every one checked and working.') +
