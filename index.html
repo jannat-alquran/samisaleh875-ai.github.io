@@ -111,6 +111,8 @@ window.pgPrintHTML=function(){
 (function(){
   function fix(){
     var h=location.hash; if(!h||h.length<2) return;
+    /* لو القسم مخفي، نظهره الأول قبل التثبيت */
+    try{var id=h.slice(1); if(document.getElementById(id) && typeof show==='function') show(id);}catch(e){}
     var el=null; try{el=document.querySelector(h)}catch(e){return}
     if(!el) return;
     var r=el.getBoundingClientRect();
