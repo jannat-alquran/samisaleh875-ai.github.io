@@ -88,7 +88,7 @@ window.pgPrintHTML=function(){
     var a=j('jq_read_pos'),b=j('jq_last'),p=null;
     if(a&&a.s&&b&&b.s)p=(Number(a.ts||0)>=Number(b.ts||0))?a:b;
     else if(a&&a.s)p=a;else if(b&&b.s)p=b;
-    if(!p||!p.s)return null;
+    if(!p||!p.s)return '/surah/1.html';  /* زائر جديد: يفتح على نص الفاتحة مباشرة، وفيها لينك الفهرس في الهيدر */
     return '/surah/'+p.s+'.html'+((p.a&&p.a>1)?'#a'+p.a:'');
   }
   function wire(){
