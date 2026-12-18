@@ -106,6 +106,19 @@ window.pgPrintHTML=function(){
   setInterval(wire,3000);
 })();
 </script>
+<script>
+/* لو الصفحة اتفتحت بلينك فيه #قسم، نعيد التثبيت بعد ما المحتوى يترسم — عشان القسم ما يطلعش فوق الشاشة */
+(function(){
+  function fix(){
+    var h=location.hash; if(!h||h.length<2) return;
+    var el=null; try{el=document.querySelector(h)}catch(e){return}
+    if(!el) return;
+    var r=el.getBoundingClientRect();
+    if(r.top < 60 || r.top > 200){ el.scrollIntoView({block:"start"}); }
+  }
+  window.addEventListener('load',function(){setTimeout(fix,700);setTimeout(fix,2000);});
+})();
+</script>
 </body></html>";
 };
 window.pgPrint=function(){
