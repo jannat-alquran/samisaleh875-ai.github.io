@@ -1,7 +1,7 @@
 /* جنة القرءان — service worker
    القاعدة: صفحات HTML دائمًا من الشبكة (network-first) عشان أي تحديث يوصل فورًا،
    والكاش للملفات الثابتة بس (css/js/صور/خطوط)، والفشل بيرجع للكاش. */
-const V = 'jannat-v409-20261218retry';
+const V = 'jannat-v410-20261218offline';
 /* كل أسماء الكاشات المستخدمة في الموقع. أي كاش مش في القايمة دي بيتشال عند التحديث.
    قايمة صريحة بالمسموح، مش استثناءات — عشان محدش ينسى اسم ويتمسح تنزيل الزوار. */
 const KEEP = [V, V + '-api', 'jq-audio-v1', 'jq-audio'];
@@ -38,6 +38,9 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
+
+  /* ملفات الزحف ما تتخزنش في الكاش */
+  if (/^\/(sitemap[^\/]*\.xml|robots\.txt)$/.test(u.pathname)) return;
 
   /* الصوت: كاش أولًا */
   if (/\.mp3$/i.test(u.pathname)) {
@@ -87,9 +90,19 @@ self.addEventListener('fetch', e => {
   /* مواقيت الصلاة: شبكة أولًا. الرقم الغلط في ميعاد الصلاة أخطر من أي تأخير،
      فالكاش هنا للطوارئ بس (وبيكون لنفس اليوم لأن التاريخ جزء من العنوان). */
   if (/aladhan/.test(u.hostname)) {
+    /* شبكة أولًا، والكاش للطوارئ بنفس اليوم بس: مواقيت يوم فاتت = صلاة غلط */
+    const today = new Date().toISOString().slice(0, 10);
     e.respondWith(caches.open(V + '-api').then(c =>
-      fetch(r).then(x => { if (x && x.ok) c.put(r, x.clone()); return x; })
-        .catch(() => c.match(r).then(m => m || Response.error()))
+      fetch(r).then(x => {
+        if (x && x.ok) {
+          const h = new Headers(x.headers); h.set('x-cached-day', today);
+          c.put(r, new Response(x.clone().body, { status: x.status, statusText: x.statusText, headers: h }));
+        }
+        return x;
+      }).catch(() => c.match(r).then(m => {
+        if (!m) return Response.error();
+        return m.headers.get('x-cached-day') === today ? m : Response.error();
+      }))
     ));
     return;
   }
