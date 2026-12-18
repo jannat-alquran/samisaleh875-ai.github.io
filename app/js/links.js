@@ -502,13 +502,14 @@
     '<a class="lnk all-links" href="https://sami-links.pages.dev" target="_blank" rel="noopener"><span>' + T('allLinks') + '</span><span class="go">' + IC.arrow + '</span></a>' +
     '<div class="rsheet" id="rSheet" hidden><div class="rpanel">' +
       '<div class="rhead">' +
+        '<span class="rTitles"><b>' + L('الإذاعة', 'Radio') + '</b></span>' +
         '<span class="rIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.5a10 10 0 010 5"/><path d="M7.2 7a14 14 0 010 10"/><circle cx="13.5" cy="12" r="2.6"/><path d="M16.8 7a14 14 0 010 10"/><path d="M20 9.5a10 10 0 010 5"/></svg></span>' +
-        '<span class="rTitles"><b>' + L('الإذاعة', 'Radio') + '</b><i>' + L('بث مباشر على مدار الساعة', 'Live around the clock') + '</i></span>' +
         '<button class="rx" id="rClose" aria-label="إغلاق">' + IC.close + '</button>' +
       '</div>' +
       '<div class="rbody" id="rBody">' +
       '<audio id="rAudio" preload="none"></audio>' +
-      '<p class="rstat" id="rStat">' + L('اختر إذاعة أو قارئًا من القائمة أدناه.', 'Pick a station or reciter below.') + '</p>' +
+      '<h2 class="rh2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 5.2l10 3-.3 1.3H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h9.7L6.2 6.6zM7.5 18.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm9.5-5h4v2h-4z"/></svg><span>' + L('البث الصوتي المباشر', 'Live audio') + '</span></h2>' +
+      '<p class="rstat" id="rStat"></p>' +
       '<div class="rpin" id="rPin"></div>' +
       '<input class="rsearch" id="rSearch" type="search" inputmode="search" autocomplete="off" placeholder="' + L('ابحث عن قارئ…', 'Search a reciter…') + '">' +
       '<div class="rlist" id="rList"></div>' +
@@ -575,14 +576,14 @@
   }
 
   function say(msg) { stat.textContent = msg; }
-  function rowHTML(it) {
+  function rowHTML(it, isPin) {
     var on = (cur >= 0 && ITEMS[cur].u === it.u) ? ' on' : '';
-    return '<button class="rrow' + on + '" type="button" data-u="' + it.u + '">' +
-      '<span class="rnm">' + it.n + '</span><span class="rgo">' + (on ? IC.pause : IC.play) + '</span></button>';
+    return '<button class="rrow' + (isPin ? ' pin' : '') + on + '" type="button" data-u="' + it.u + '">' +
+      '<span class="rnm">' + it.n + '</span><span class="rb">' + L('بث مباشر', 'Live') + '</span><span class="rgo">' + (on ? IC.pause : IC.play) + '</span></button>';
   }
   function paint() {
     shown = Math.min(CHUNK, view.length);
-    list.innerHTML = view.slice(0, shown).map(rowHTML).join('');
+    list.innerHTML = view.slice(0, shown).map(function (it) { return rowHTML(it, 0); }).join('');
     more.hidden = shown >= view.length;
   }
   var REST = ITEMS.slice(1);
@@ -613,7 +614,7 @@
     if (pr && pr.catch) pr.catch(function () { say(L('اضغط زر التشغيل في المشغّل.', 'Press play in the player.')); });
   }
 
-  pin.innerHTML = rowHTML(ITEMS[0]);
+  pin.innerHTML = rowHTML(ITEMS[0], 1);
   view = REST.filter(function (it) { return it.k === 1; }).concat(REST.filter(function (it) { return it.k === 0; }));
   paint();
 
@@ -626,7 +627,7 @@
   more.addEventListener('click', function () {
     var prev = shown;
     shown = Math.min(shown + CHUNK, view.length);
-    list.insertAdjacentHTML('beforeend', view.slice(prev, shown).map(rowHTML).join(''));
+    list.insertAdjacentHTML('beforeend', view.slice(prev, shown).map(function (it) { return rowHTML(it, 0); }).join(''));
     more.hidden = shown >= view.length;
   });
   search.addEventListener('input', function () {
