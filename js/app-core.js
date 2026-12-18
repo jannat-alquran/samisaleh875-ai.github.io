@@ -19,7 +19,7 @@ function rKey(t){return String(t).replace(/[\u064B-\u0652\u0670\u0640]/g,"").rep
 function rEsc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function rRange(t){var o=[],p=String(t||"").split(","),i,j,s;for(i=0;i<p.length;i++){s=p[i].split("-");if(s.length==2){for(j=+s[0];j<=+s[1];j++)o.push(j)}else if(s[0])o.push(+s[0])}return o}
 function rRows(){
-  var q=$("rq"),v=q?rKey(q.value):"",h=[],n=0,i,x,b;
+  var q=$("rqf"),v=q?rKey(q.value):"",h=[],n=0,i,x,b;
   for(i=1;i<R.length;i++){x=R[i];if(v&&rKey(x[0]).indexOf(v)<0)continue;n++;if(h.length<RMAX)h.push(i)}
   b=h.map(function(i){var x=R[i],pl=(i===RSEL&&RPLAY),ac=(i===RSEL);return '<button class="rr'+(ac?" on":"")+'" onclick="playRadio('+i+')" aria-label="'+(pl?"إيقاف":"تشغيل")+' '+rEsc(x[0])+'"><span class="rn">'+rEsc(x[0])+(pl?'<span class="req"><i></i><i></i><i></i></span>':'')+'</span><span class="rb">'+(x[1]?"تلاوة متصلة":"بث مباشر")+'</span><span class="ric">'+(pl?"⏸":"▶")+'</span></button>'}).join("");
   if($("rlist"))$("rlist").innerHTML=b||'<p class="src" style="font-size:17px;text-align:right">مفيش قارئ بالاسم ده. اكتب حروفًا أقل.</p>';
