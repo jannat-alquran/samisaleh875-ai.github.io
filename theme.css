@@ -100,3 +100,8 @@ html body.dark #jqtBox p,html body.dark #jqtClose{color:#9bb8c4!important}
 /* ===== قاعدة عامة: السكرول شغال والبار مخفي — من غير أي قفل لسكرول الصفحة ===== */
 *{scrollbar-width:none;-ms-overflow-style:none}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+
+/* أيقونات SVG مضمّنة — صفر إيموجي وصفر خط أيقونات */
+.icn{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.18em;flex:0 0 auto}
+button .icn{pointer-events:none}
+#rbm .icn,#rbp .icn,#rbx .icn{width:1.25em;height:1.25em;vertical-align:middle}

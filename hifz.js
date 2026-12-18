@@ -110,8 +110,8 @@
         '</div>' +
         '<div class="row"><button type="button" id="hifz_hb" class="on">إخفاء تدريجي: مفعّل</button></div>' +
         '<div class="row">' +
-          '<button type="button" class="big" id="hifz_play">▶ تشغيل بالتكرار</button>' +
-          '<button type="button" class="alt" id="hifz_stop">⏹ إيقاف</button>' +
+          '<button type="button" class="big" id="hifz_play"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19 12z" fill="currentColor"/></svg> تشغيل بالتكرار</button>' +
+          '<button type="button" class="alt" id="hifz_stop"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.6" fill="currentColor"/></svg> إيقاف</button>' +
           '<button type="button" id="hifz_show">إظهار الآية</button>' +
         '</div>' +
         '<p class="st" id="hifz_st"></p>' +
@@ -183,7 +183,7 @@
     if (!norm(ans)) { box.textContent = 'اكتب حاجة الأول، وبعدها اضغط «صحّح لي».'; return; }
     if (r.ok) {
       box.className = 'res ok';
-      box.textContent = 'صحيح ✓ — طابقت ' + r.matched + ' من ' + r.total + ' كلمة. (التصحيح بيتسامح مع التشكيل وعلامات الوقف)';
+      box.innerHTML = 'صحيح <svg class='icn' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 12.5l4.6 4.6L19 7.4' fill='none' stroke='currentColor' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg> — طابقت ' + r.matched + ' من ' + r.total + ' كلمة. (التصحيح بيتسامح مع التشكيل وعلامات الوقف)';
       return;
     }
     if (r.pct >= 50) {

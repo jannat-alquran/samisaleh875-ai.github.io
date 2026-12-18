@@ -16,7 +16,7 @@
     var cur=get();
     document.querySelectorAll('.jqtOpt').forEach(function(b){
       var on=b.dataset.k===cur; b.setAttribute('aria-pressed',on?'true':'false');
-      var ck=b.querySelector('.ck'); if(ck)ck.textContent=on?'✓':'';
+      var ck=b.querySelector('.ck'); if(ck)ck.innerHTML=on?'<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>':'';
     });
   }
   function icon(){

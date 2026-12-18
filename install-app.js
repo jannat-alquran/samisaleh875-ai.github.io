@@ -66,7 +66,7 @@
   function desktopBody() {
     var h = '';
     if (installed) {
-      h += '<p class="si-ok">✓ ' + esc(NAME) + ' متثبّت عندك على الجهاز — افتحه من أيقونته على سطح المكتب.</p>';
+      h += '<p class="si-ok"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg> ' + esc(NAME) + ' متثبّت عندك على الجهاز — افتحه من أيقونته على سطح المكتب.</p>';
     } else if (deferred) {
       h += '<button class="si-btn" type="button" data-si-prompt>ثبّت ' + esc(NAME) + ' على ' + (isAndroid || isIOS ? 'جهازك' : 'الكمبيوتر') + '</button>';
       h += '<p class="si-hint">هيتعمل أيقونة على سطح المكتب وفي قائمة ابدأ، وتفتح في نافذة لوحدها زي أي برنامج.</p>';
@@ -146,7 +146,7 @@
     if (d.querySelector('.si-sheet')) return;
     var sheet = d.createElement('div');
     sheet.className = 'si-sheet';
-    sheet.innerHTML = '<div class="si-in"><button class="si-x" type="button" aria-label="إغلاق">✕</button><div class="si-card"></div></div>';
+    sheet.innerHTML = '<div class="si-in"><button class="si-x" type="button" aria-label="إغلاق"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button><div class="si-card"></div></div>';
     d.body.appendChild(sheet);
     var card = sheet.querySelector('.si-card');
     card.innerHTML = cardHTML();

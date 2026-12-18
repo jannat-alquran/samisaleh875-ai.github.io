@@ -91,7 +91,7 @@
       if (opts.indexOf(c) < 0) opts.push(c);
     }
     opts.sort(function () { return Math.random() - 0.5; });
-    var h = '<div class="jlg_q">اسمع الحرف واختار صح</div><button type="button" class="b" id="jlg_hear">🔊 اسمع تاني</button><div class="jlg_opts">';
+    var h = '<div class="jlg_q">اسمع الحرف واختار صح</div><button type="button" class="b" id="jlg_hear"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2h3.6L12 5.6v12.8L7.6 14.8H4z" fill="currentColor"/><path d="M15.4 8.6a5 5 0 010 6.8M18 6.2a8.6 8.6 0 010 11.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg> اسمع تاني</button><div class="jlg_opts">';
     opts.forEach(function (o) {
       h += '<button type="button" class="jlg_o" data-o="' + o + '">' + L[o][0] + '</button>';
     });

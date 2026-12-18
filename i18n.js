@@ -69,7 +69,7 @@ var D={
 "أتممت الصفحة والتالية":"I finished this page, next",
 "أتممت قراءة هذه السورة":"I finished this surah",
 "حفظ علامة هنا":"Save a bookmark here",
-"إيقاف":"Stop","تشغيل":"Play","▶ تشغيل":"▶ Play","▶ استماع":"▶ Listen","▶ استماع للآية":"▶ Listen to the verse",
+"إيقاف":"Stop","تشغيل":"Play","<svg class='icn' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.4v13.2L19 12z' fill='currentColor'/></svg> تشغيل":"<svg class='icn' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.4v13.2L19 12z' fill='currentColor'/></svg> Play","<svg class='icn' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.4v13.2L19 12z' fill='currentColor'/></svg> استماع":"<svg class='icn' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.4v13.2L19 12z' fill='currentColor'/></svg> Listen","<svg class='icn' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.4v13.2L19 12z' fill='currentColor'/></svg> استماع للآية":"<svg class='icn' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.4v13.2L19 12z' fill='currentColor'/></svg> Listen to the verse",
 "إيقاف الصوت":"Mute","إيقاف المؤقت":"Stop the timer",
 "بدون ترجمة":"No translation",
 "موقعي":"My location","عرض المواقيت":"Show prayer times","اتجاه القبلة":"Qibla direction",
@@ -87,7 +87,7 @@ var D={
 "محطات السيرة":"Milestones of the Prophet's life","ورد":"Portion","فهرس السور":"Surah index",
 "افتح معراج":"Open Mi'raj","افتح موسوعة الشطرنج":"Open the Chess Encyclopedia","افتح مدار":"Open Madar",
 "رتّل":"Rattil","إذاعة القرآن من القاهرة":"Quran radio from Cairo",
-"فتح القائمة كاملة على يوتيوب ↗":"Open the full playlist on YouTube ↗",
+"فتح القائمة كاملة على يوتيوب <svg class='icn' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 16L16 8M9.4 8H16v6.6' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>":"Open the full playlist on YouTube <svg class='icn' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 16L16 8M9.4 8H16v6.6' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
 /* ---- inner page leads & bullets ---- */
 "يجمع قسم الأذكار في «جنة القرءان» أذكار الصباح والمساء من مصادر موثوقة، معروضة كما وردت دون تعديل، بخط عربي واضح وكبير يناسب القراءة اليومية.":"The Adhkar section gathers the morning and evening remembrances from trusted sources, reproduced exactly as narrated, in a large clear Arabic typeface suited to daily reading.",
 "أذكار الصباح والمساء كاملة":"The complete morning and evening adhkar",
