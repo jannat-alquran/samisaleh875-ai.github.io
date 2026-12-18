@@ -490,7 +490,10 @@
     minus: '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12h11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
     plus: '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5v11M6.5 12h11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
     arrow: '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.4 8H16v6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    radio: '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5a10 10 0 010 5M7.2 7a14 14 0 010 10M20 9.5a10 10 0 000 5M16.8 7a14 14 0 000 10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>'
+    radio: '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5a10 10 0 010 5M7.2 7a14 14 0 010 10M20 9.5a10 10 0 000 5M16.8 7a14 14 0 000 10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>',
+    vol: '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2h3.6L12 5.6v12.8L7.6 14.8H4z" fill="currentColor"/><path d="M15.4 8.6a5 5 0 010 6.8M18 6.2a8.6 8.6 0 010 11.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+    volLow: '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2h3.6L12 5.6v12.8L7.6 14.8H4z" fill="currentColor"/><path d="M15.4 8.6a5 5 0 010 6.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+    volMute: '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2h3.6L12 5.6v12.8L7.6 14.8H4z" fill="currentColor"/><path d="M15.6 9.4l4.8 5.2M20.4 9.4l-4.8 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
   };
 
   box.className = 'pills';
