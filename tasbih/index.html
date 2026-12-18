@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المسبحة — عدّ التسبيح على جهازك — جنة القرءان</title>
+<meta name="description" content="مسبحة رقمية بسيطة: اختر الذكر، اضغط للعدّ، والعدد محفوظ على جهازك.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/tasbih/">
+<style>
+@font-face{font-family:JNaskh;src:url("/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#1a1a1a;--teal:#0c7f8a}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f9fa;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.95}
+header{background:var(--teal);color:#fff;padding:14px 16px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:10px 0 4px;text-align:center}
+.intro{font-size:17px;color:#33505e;margin:0 0 14px;text-align:center}
+.panel{background:#fff;border:1px solid #dde7ea;border-radius:14px;padding:14px 16px}
+select{font-family:inherit;font-size:19px;padding:10px 12px;border:1px solid #c8d8dd;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.dhikr{font-size:30px;font-weight:600;color:#0b3b45;text-align:center;margin:16px 0 4px;line-height:1.8}
+.count{font-size:64px;font-weight:800;color:var(--teal);text-align:center;line-height:1.2;margin:6px 0}
+.target{font-size:16px;color:#5b7784;text-align:center;margin-bottom:10px}
+.tap{display:block;width:100%;font-family:inherit;font-size:24px;font-weight:800;padding:26px 12px;border:0;border-radius:18px;background:var(--teal);color:#fff;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.tap:active{transform:scale(.99);background:#0a6d76}
+.row{display:flex;gap:10px;margin-top:12px}
+.row button{flex:1;font-family:inherit;font-size:17px;font-weight:700;padding:12px;border:0;border-radius:12px;background:#e6f4f6;color:var(--teal);cursor:pointer}
+.note{font-size:16px;color:#5b7784;background:#fff;border:1px solid #dde7ea;border-radius:12px;padding:12px 14px;margin-top:16px}
+footer{text-align:center;font-size:13px;color:#5b7784;padding:18px 12px 26px}
+</style>
+</head>
+<body>
+<header><a href="/">جنة القرءان</a></header>
+<main>
+<h1>المسبحة</h1>
+<p class="intro">اختر الذكر واضغط العدّ. العدد محفوظ على جهازك، ويبدأ من جديد لما تختار ذكر تاني.</p>
+<div class="panel">
+<select id="d"><option value="0">سبحان الله</option><option value="1">الحمد لله</option><option value="2">الله أكبر</option><option value="3">لا إله إلا الله</option><option value="4">أستغفر الله</option><option value="5">لا حول ولا قوة إلا بالله</option></select>
+<div class="dhikr" id="dt"></div>
+<div class="count" id="c">٠</div>
+<div class="target" id="tg"></div>
+<button class="tap" id="tap">اضغط للتسبيح</button>
+<div class="row"><button id="rst">تصفير العدّ</button><button id="nxt">الذكر اللي بعده</button></div>
+</div>
+<div class="note">الهدف ٣٣ لكل ذكر افتراضيًا، والعدّ بيحفظ تلقائيًا. المسبحة أداة عدّ فقط، والذكر نفسه هو العمل.</div>
+</main>
+<footer>
+النص بالرسم العثماني كما في المصحف · جنة القرءان
+<div style="font-size:12px;opacity:.78;line-height:2;margin-top:10px;text-align:center">مواقع سامي: <a href="https://shuyukh.pages.dev">الشيوخ</a> · <a href="https://mawso3at-alshatranj.pages.dev">الشطرنج</a> · <a href="https://samisaleh875-ai.github.io">جنة القرءان</a> · <a href="https://miraj-7ng.pages.dev">مِعراج</a> · <a href="https://bawsala-tools.pages.dev">بوصلة</a> · <a href="https://rawafed-dio.pages.dev">روافد</a> · <a href="https://sanad-c19.pages.dev">سند</a> · <a href="https://mashro3ak.pages.dev">مشروعك</a> · <a href="https://withaq-ez4.pages.dev">وثاق</a> · <a href="https://eshtaghal-min-elbait.pages.dev">اشتغل من البيت</a> · <a href="https://rawabti.pages.dev">روابطي</a> · <a href="https://dalel-foras.blogspot.com">دليل فرص</a></div>
+</footer>
+<script>
+var D=[{"t":"سُبْحَانَ اللَّهِ","l":"سبحان الله"},{"t":"الْحَمْدُ لِلَّهِ","l":"الحمد لله"},{"t":"اللَّهُ أَكْبَرُ","l":"الله أكبر"},{"t":"لَا إِلَٰهَ إِلَّا اللَّهُ","l":"لا إله إلا الله"},{"t":"أَسْتَغْفِرُ اللَّهَ","l":"أستغفر الله"},{"t":"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","l":"لا حول ولا قوة إلا بالله"}], TARGET=33;
+function ar(x){return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+function key(i){return "jq_tasbih_"+i}
+function get(i){return +localStorage.getItem(key(i))||0}
+function draw(){
+  var i=+document.getElementById("d").value, n=get(i);
+  document.getElementById("dt").textContent=D[i].t;
+  document.getElementById("c").textContent=ar(n);
+  document.getElementById("tg").textContent="الهدف: "+ar(TARGET)+" · الباقي: "+ar(Math.max(0,TARGET-n));
+}
+document.getElementById("tap").onclick=function(){
+  var i=+document.getElementById("d").value, n=get(i)+1;
+  try{localStorage.setItem(key(i),n)}catch(e){}
+  if(navigator.vibrate){try{navigator.vibrate(n%TARGET===0?[40,40,120]:18)}catch(e){}}
+  draw();
+};
+document.getElementById("rst").onclick=function(){try{localStorage.setItem(key(+document.getElementById("d").value),0)}catch(e){} draw()};
+document.getElementById("nxt").onclick=function(){var s=document.getElementById("d"); s.value=(+s.value+1)%D.length; draw()};
+document.getElementById("d").onchange=draw;
+draw();
+</script>
+</body>
+</html>
