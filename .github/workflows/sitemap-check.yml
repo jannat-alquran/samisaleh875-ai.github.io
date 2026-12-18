@@ -10,7 +10,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: فحص كل روابط الخرائط
         run: |
           set -euo pipefail
@@ -66,8 +66,18 @@ jobs:
           for u, c in flaky:
               print("تحذير (مش 404، ممكن يكون مؤقت):", c, u)
           if dead:
-              for u, c in dead[:20]:
-                  print("ميت:", c, u)
-              sys.exit("%d رابط ميت فعلًا (404/410)" % len(dead))
+              print("مرشحين للموت:", len(dead), "— هستنى ٦٠ ثانية وأعيد فحصهم بس (ممكن يكون نشر لسه بيستقر)")
+              time.sleep(60)
+              still = []
+              for u, c0 in dead:
+                  c1 = status(u)
+                  print("إعادة فحص:", c1, u)
+                  if c1 != 200:
+                      still.append((u, c1))
+              if still:
+                  for u, c1 in still[:20]:
+                      print("ميت فعلًا:", c1, u)
+                  sys.exit("%d رابط ميت بعد إعادة الفحص" % len(still))
+              print("كل الروابط اللي كانت ميتة بقت 200 بعد إعادة الفحص")
           print("كل الروابط 200" + (" — فيه تحذيرات مؤقتة" if flaky else ""))
           PYEOF
