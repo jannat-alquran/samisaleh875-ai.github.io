@@ -1,0 +1,15 @@
+name: html-guard
+
+# حارس قبل النشر: يفشل لو أي صفحة فيها كود ظاهر كنص أو وسوم مهرّبة أو قالب مكسور.
+# اتعمل بعد عطل ١٨ ديسمبر (تسريب كود الطباعة في الصفحة الرئيسية).
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: فحص كل صفحات HTML
+        run: python3 .github/scripts/html-guard.py
