@@ -144,7 +144,8 @@
   var AYAH_REC = [
     { id: 'Alafasy_64kbps', n: 'مشاري العفاسي', e: 'Mishary al-Afasy' },
     { id: 'Husary_64kbps', n: 'محمود خليل الحصري', e: 'Mahmoud al-Husary' },
-    { id: 'Abdul_Basit_Murattal_64kbps', n: 'عبدالباسط عبدالصمد', e: 'Abdul Basit' }
+    { id: 'Abdul_Basit_Murattal_64kbps', n: 'عبدالباسط عبدالصمد', e: 'Abdul Basit' },
+    { id: 'ahmed_ibn_ali_al_ajamy_128kbps', n: 'أحمد بن علي العجمي', e: 'Ahmad al-Ajmi' }
   ];
   var AYPL_KEY = 'qapp2.ayrec';
   var ayPl = { s: 0, a: 0, on: false, el: null, rec: 0, want: null };

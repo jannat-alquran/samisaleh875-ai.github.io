@@ -229,11 +229,24 @@
       <button data-more="khatma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>ختمة القرآن</span></button>
       <button data-more="libsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>بحث شامل</span></button>
       <button data-more="azidx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>فهرس الأذكار (١٣٣ باب)</span></button>
-      <button data-more="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><span>الإعدادات</span></button>
+      <button data-more="imp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.4 5.9.6-4.4 4 1.3 5.8L12 15.9 6.8 18.8 8.1 13 3.7 9l5.9-.6z"/></svg><span>آيات مؤثرة</span></button><button data-more="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><span>الإعدادات</span></button>
     </div>
   </div>
 </div>
 
+
+<!-- آيات مؤثرة -->
+<div class="sheet" id="impSheet" hidden>
+  <div class="panel">
+    <div class="phead"><h2>آيات مؤثرة</h2><button class="x" data-close>✕</button></div>
+    <p class="note">مقاطع قصيرة بصوت الشيخ أحمد بن علي العجمي، آية بآية. المقطع يُنزَّل مرة واحدة ويُحفظ على الجهاز، وبعدها يعمل دون اتصال.</p>
+    <div class="impChips" id="impChips"></div>
+    <div class="impList" id="impList"></div>
+    <div class="impBar" id="impBar" hidden><i id="impFill"></i></div>
+    <p class="hzprog" id="impProg"></p>
+    <div class="dlbtns"><button id="impDlAll">تنزيل الكل للاستماع دون اتصال</button></div>
+  </div>
+</div>
 
 <!-- فهرس السور -->
 <div class="sheet" id="indexSheet" hidden>
@@ -786,6 +799,7 @@
 <script src="js/finder.js?v=20261217f" defer></script>
 <script src="js/imgcard.js?v=20261217f" defer></script>
 <script src="js/alive.js?v=20261217a" defer></script>
+<script src="js/impactful.js?v=20261218a" defer></script>
 
 <div class="sheet" id="pagesSheet" hidden>
   <div class="panel">
