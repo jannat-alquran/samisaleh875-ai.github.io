@@ -83,7 +83,7 @@ body.rsheetOpen{overflow:hidden}
 .rhead .rIcon{flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.16);color:#fff;margin-inline-start:auto}
 .rhead .rIcon svg{width:20px;height:20px}
 .rx{background:rgba(255,255,255,.14);border:0;border-radius:50%;color:#fff;width:44px;height:44px;flex:0 0 44px;margin-inline-start:6px}
-.rbody{padding:10px 19px 16px;background:#fffdf8}
+.rbody{padding:10px 37px 16px;background:#fffdf8}
 .rh2{margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid #e2dccb;font-size:17px;font-weight:800;color:#6d4538;display:flex;align-items:center;gap:8px;line-height:1.35}
 .rh2 svg{width:20px;height:20px;flex:0 0 20px;fill:#6d4538}
 .rstat{margin:0 0 10px;font-size:14px;color:#8a7663}
