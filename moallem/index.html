@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورقة حفظ ومراجعة — أداة للمعلّم وولي الأمر — جنة القرءان</title>
+<meta name="description" content="اختر السورة ونطاق الآيات، واطبع ورقة حفظ فيها النص وفراغ للكتابة. أداة مجانية للمعلّم وولي الأمر.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/moallem/">
+<style>
+@font-face{font-family:JNaskh;src:url("/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#1a1a1a;--teal:#0c7f8a}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f9fa;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.95}
+header{background:var(--teal);color:#fff;padding:14px 16px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:10px 0 4px}
+.intro{font-size:18px;color:#33505e;margin:0 0 14px}
+.panel{background:#fff;border:1px solid #dde7ea;border-radius:14px;padding:14px 16px;margin:12px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label{font-size:16px;font-weight:700;display:block}
+select,input[type=text],input[type=number]{font-family:inherit;font-size:17px;padding:8px 10px;border:1px solid #c8d8dd;border-radius:10px;background:#fff;color:var(--ink)}
+select{max-width:230px}
+button{font-family:inherit;font-size:17px;font-weight:700;padding:9px 18px;border:0;border-radius:10px;background:var(--teal);color:#fff;cursor:pointer}
+button.ghost{background:#e6f4f6;color:var(--teal)}
+.sheet{background:#fff;border:1px solid #dde7ea;border-radius:14px;padding:18px;margin-top:14px}
+.sheet h2{font-size:22px;margin:0 0 2px}
+.meta{font-size:15px;color:#5b7784;margin-bottom:10px}
+.student{display:flex;gap:14px;flex-wrap:wrap;font-size:16px;margin-bottom:14px}
+.student span{border-bottom:1px dotted #9fb6bf;min-width:170px;display:inline-block}
+.ayah{margin:14px 0 8px}
+.anum{display:inline-block;min-width:28px;height:28px;line-height:28px;text-align:center;background:#e6f4f6;color:var(--teal);border-radius:50%;font-size:15px;margin-left:6px;vertical-align:middle}
+.atxt{font-size:22px;font-weight:600;color:#0b3b45;display:block;margin:4px 0 6px}
+.wline{border-bottom:1px dotted #9fb6bf;height:34px}
+.note{font-size:16px;color:#5b7784;background:#fff;border:1px solid #dde7ea;border-radius:12px;padding:12px 14px;margin-top:16px}
+footer{text-align:center;font-size:13px;color:#5b7784;padding:18px 12px 26px}
+@media print{
+header,.panel,.note,footer{display:none!important}
+body{background:#fff}
+main{max-width:none;padding:0}
+.sheet{border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<header><a href="/">جنة القرءان</a></header>
+<main>
+<h1>ورقة حفظ ومراجعة</h1>
+<p class="intro">للمعلّم وولي الأمر: اختر السورة ونطاق الآيات، اطبع الورقة، والطالب يكتب من الذاكرة تحت كل آية.</p>
+<div class="panel">
+<div><label for="s">السورة</label><select id="s"><option value="1" data-ay="7">ٱلْفَاتِحَةِ (1)</option><option value="2" data-ay="286">البَقَرَةِ (2)</option><option value="3" data-ay="200">آلِ عِمۡرَانَ (3)</option><option value="4" data-ay="176">النِّسَاءِ (4)</option><option value="5" data-ay="120">المَائـِدَةِ (5)</option><option value="6" data-ay="165">الأَنۡعَامِ (6)</option><option value="7" data-ay="206">الأَعۡرَافِ (7)</option><option value="8" data-ay="75">الأَنفَالِ (8)</option><option value="9" data-ay="129">التَّوۡبَةِ (9)</option><option value="10" data-ay="109">يُونُسَ (10)</option><option value="11" data-ay="123">هُودٍ (11)</option><option value="12" data-ay="111">يُوسُفَ (12)</option><option value="13" data-ay="43">الرَّعۡدِ (13)</option><option value="14" data-ay="52">إِبۡرَاهِيمَ (14)</option><option value="15" data-ay="99">الحِجۡرِ (15)</option><option value="16" data-ay="128">النَّحۡلِ (16)</option><option value="17" data-ay="111">الإِسۡرَاءِ (17)</option><option value="18" data-ay="110">الكَهۡفِ (18)</option><option value="19" data-ay="98">مَرۡيَمَ (19)</option><option value="20" data-ay="135">طه (20)</option><option value="21" data-ay="112">الأَنبِيَاءِ (21)</option><option value="22" data-ay="78">الحَجِّ (22)</option><option value="23" data-ay="118">المُؤۡمِنُونَ (23)</option><option value="24" data-ay="64">النُّورِ (24)</option><option value="25" data-ay="77">الفُرۡقَانِ (25)</option><option value="26" data-ay="227">الشُّعَرَاءِ (26)</option><option value="27" data-ay="93">النَّمۡلِ (27)</option><option value="28" data-ay="88">القَصَصِ (28)</option><option value="29" data-ay="69">العَنكَبُوتِ (29)</option><option value="30" data-ay="60">الرُّومِ (30)</option><option value="31" data-ay="34">لُقۡمَانَ (31)</option><option value="32" data-ay="30">السَّجۡدَةِ (32)</option><option value="33" data-ay="73">الأَحۡزَابِ (33)</option><option value="34" data-ay="54">سَبَإٍ (34)</option><option value="35" data-ay="45">فَاطِرٍ (35)</option><option value="36" data-ay="83">يسٓ (36)</option><option value="37" data-ay="182">الصَّافَّاتِ (37)</option><option value="38" data-ay="88">صٓ (38)</option><option value="39" data-ay="75">الزُّمَرِ (39)</option><option value="40" data-ay="85">غَافِرٍ (40)</option><option value="41" data-ay="54">فُصِّلَتۡ (41)</option><option value="42" data-ay="53">الشُّورَىٰ (42)</option><option value="43" data-ay="89">الزُّخۡرُفِ (43)</option><option value="44" data-ay="59">الدُّخَانِ (44)</option><option value="45" data-ay="37">الجَاثِيَةِ (45)</option><option value="46" data-ay="35">الأَحۡقَافِ (46)</option><option value="47" data-ay="38">مُحَمَّدٍ (47)</option><option value="48" data-ay="29">الفَتۡحِ (48)</option><option value="49" data-ay="18">الحُجُرَاتِ (49)</option><option value="50" data-ay="45">قٓ (50)</option><option value="51" data-ay="60">الذَّارِيَاتِ (51)</option><option value="52" data-ay="49">الطُّورِ (52)</option><option value="53" data-ay="62">النَّجۡمِ (53)</option><option value="54" data-ay="55">القَمَرِ (54)</option><option value="55" data-ay="78">الرَّحۡمَٰن (55)</option><option value="56" data-ay="96">الوَاقِعَةِ (56)</option><option value="57" data-ay="29">الحَدِيدِ (57)</option><option value="58" data-ay="22">المُجَادلَةِ (58)</option><option value="59" data-ay="24">الحَشۡرِ (59)</option><option value="60" data-ay="13">المُمۡتَحنَةِ (60)</option><option value="61" data-ay="14">الصَّفِّ (61)</option><option value="62" data-ay="11">الجُمُعَةِ (62)</option><option value="63" data-ay="11">المُنَافِقُونَ (63)</option><option value="64" data-ay="18">التَّغَابُنِ (64)</option><option value="65" data-ay="12">الطَّلَاقِ (65)</option><option value="66" data-ay="12">التَّحۡرِيمِ (66)</option><option value="67" data-ay="30">المُلۡكِ (67)</option><option value="68" data-ay="52">القَلَمِ (68)</option><option value="69" data-ay="52">الحَاقَّةِ (69)</option><option value="70" data-ay="44">المَعَارِجِ (70)</option><option value="71" data-ay="28">نُوحٍ (71)</option><option value="72" data-ay="28">الجِنِّ (72)</option><option value="73" data-ay="20">المُزَّمِّلِ (73)</option><option value="74" data-ay="56">المُدَّثِّرِ (74)</option><option value="75" data-ay="40">القِيَامَةِ (75)</option><option value="76" data-ay="31">الإِنسَانِ (76)</option><option value="77" data-ay="50">المُرۡسَلَاتِ (77)</option><option value="78" data-ay="40">النَّبَإِ (78)</option><option value="79" data-ay="46">النَّازِعَاتِ (79)</option><option value="80" data-ay="42">عَبَسَ (80)</option><option value="81" data-ay="29">التَّكۡوِيرِ (81)</option><option value="82" data-ay="19">الانفِطَارِ (82)</option><option value="83" data-ay="36">المُطَفِّفِينَ (83)</option><option value="84" data-ay="25">الانشِقَاقِ (84)</option><option value="85" data-ay="22">البُرُوجِ (85)</option><option value="86" data-ay="17">الطَّارِقِ (86)</option><option value="87" data-ay="19">الأَعۡلَىٰ (87)</option><option value="88" data-ay="26">الغَاشِيَةِ (88)</option><option value="89" data-ay="30">الفَجۡرِ (89)</option><option value="90" data-ay="20">البَلَدِ (90)</option><option value="91" data-ay="15">الشَّمۡسِ (91)</option><option value="92" data-ay="21">اللَّيۡلِ (92)</option><option value="93" data-ay="11">الضُّحَىٰ (93)</option><option value="94" data-ay="8">الشَّرۡحِ (94)</option><option value="95" data-ay="8">التِّينِ (95)</option><option value="96" data-ay="19">العَلَقِ (96)</option><option value="97" data-ay="5">القَدۡرِ (97)</option><option value="98" data-ay="8">البَيِّنَةِ (98)</option><option value="99" data-ay="8">الزَّلۡزَلَةِ (99)</option><option value="100" data-ay="11">العَادِيَاتِ (100)</option><option value="101" data-ay="11">القَارِعَةِ (101)</option><option value="102" data-ay="8">التَّكَاثُرِ (102)</option><option value="103" data-ay="3">العَصۡرِ (103)</option><option value="104" data-ay="9">الهُمَزَةِ (104)</option><option value="105" data-ay="5">الفِيلِ (105)</option><option value="106" data-ay="4">قُرَيۡشٍ (106)</option><option value="107" data-ay="7">المَاعُونِ (107)</option><option value="108" data-ay="3">الكَوۡثَرِ (108)</option><option value="109" data-ay="6">الكَافِرُونَ (109)</option><option value="110" data-ay="3">النَّصۡرِ (110)</option><option value="111" data-ay="5">المَسَدِ (111)</option><option value="112" data-ay="4">الإِخۡلَاصِ (112)</option><option value="113" data-ay="5">الفَلَقِ (113)</option><option value="114" data-ay="6">النَّاسِ (114)</option></select></div>
+<div><label for="f">من آية</label><input id="f" type="number" min="1" value="1" style="width:90px"></div>
+<div><label for="t">إلى آية</label><input id="t" type="number" min="1" value="5" style="width:90px"></div>
+<div><label for="nm">اسم الطالب</label><input id="nm" type="text" placeholder="اكتب الاسم" style="width:170px"></div>
+<div><button id="go">جهّز الورقة</button></div>
+<div><button id="pr" class="ghost">اطبع</button></div>
+</div>
+<div class="sheet" id="sheet" style="display:none">
+<h2 id="ttl"></h2>
+<div class="meta" id="mt"></div>
+<div class="student">الاسم: <span></span> التاريخ: <span></span></div>
+<div id="body"></div>
+</div>
+<div class="note">النص من المصحف بالرسم العثماني. الورقة تُطبع على ورقة واحدة، والخط كبير ليسهل التصحيح.</div>
+</main>
+<footer>
+النص بالرسم العثماني كما في المصحف · جنة القرءان
+<div style="font-size:12px;opacity:.78;line-height:2;margin-top:10px;text-align:center">مواقع سامي: <a href="https://shuyukh.pages.dev">الشيوخ</a> · <a href="https://mawso3at-alshatranj.pages.dev">الشطرنج</a> · <a href="https://samisaleh875-ai.github.io">جنة القرءان</a> · <a href="https://miraj-7ng.pages.dev">مِعراج</a> · <a href="https://bawsala-tools.pages.dev">بوصلة</a> · <a href="https://rawafed-dio.pages.dev">روافد</a> · <a href="https://sanad-c19.pages.dev">سند</a> · <a href="https://mashro3ak.pages.dev">مشروعك</a> · <a href="https://withaq-ez4.pages.dev">وثاق</a> · <a href="https://eshtaghal-min-elbait.pages.dev">اشتغل من البيت</a> · <a href="https://rawabti.pages.dev">روابطي</a> · <a href="https://dalel-foras.blogspot.com">دليل فرص</a></div>
+</footer>
+<script>
+(function(){
+var API="https://api.alquran.cloud/v1/surah/";
+function ar(x){return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+var cache={};
+document.getElementById("go").onclick=async function(){
+  var s=+document.getElementById("s").value, f=+document.getElementById("f").value||1, t=+document.getElementById("t").value||f;
+  var name=document.getElementById("s").selectedOptions[0].textContent.replace(/\s*\([^)]*\)\s*$/,"");
+  var maxAy=+document.getElementById("s").selectedOptions[0].dataset.ay;
+  if(f<1)f=1; if(t>maxAy)t=maxAy; if(t<f)t=f;
+  document.getElementById("f").value=f; document.getElementById("t").value=t;
+  var sheet=document.getElementById("sheet"), body=document.getElementById("body");
+  body.innerHTML="جارٍ تحميل النص…"; sheet.style.display="block";
+  document.getElementById("ttl").textContent="سورة "+name;
+  document.getElementById("mt").textContent="الآيات من "+ar(f)+" إلى "+ar(t)+" · عدد الآيات: "+ar(t-f+1);
+  try{
+    var data=cache[s]||(cache[s]=await (await fetch(API+s+"/quran-uthmani")).json());
+    var ay=data.data.ayahs.filter(function(a){return a.numberInSurah>=f&&a.numberInSurah<=t});
+    body.innerHTML=ay.map(function(a){
+      return '<div class="ayah"><span class="anum">'+ar(a.numberInSurah)+'</span><span class="atxt">'+a.text+'</span><div class="wline"></div><div class="wline"></div></div>';
+    }).join("");
+  }catch(e){ body.innerHTML="تعذر تحميل النص، جرّب تاني."; }
+};
+document.getElementById("pr").onclick=function(){window.print()};
+})();
+</script>
+</body>
+</html>
