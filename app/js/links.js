@@ -482,15 +482,26 @@
   var L = function (a, e) { return (window.QI && QI.lang && QI.lang !== 'ar') ? e : a; };
   var CHUNK = 24;
   var box = document.createElement('div');
+  /* ===== أيقونات SVG مضمّنة — صفر إيموجي وصفر خط أيقونات ===== */
+  var IC = {
+    play: '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19 12z" fill="currentColor"/></svg>',
+    pause: '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/></svg>',
+    close: '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
+    minus: '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12h11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    plus: '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5v11M6.5 12h11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    arrow: '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.4 8H16v6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    radio: '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5a10 10 0 010 5M7.2 7a14 14 0 010 10M20 9.5a10 10 0 000 5M16.8 7a14 14 0 000 10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>'
+  };
+
   box.className = 'pills';
   box.innerHTML =
-    '<button class="radio-pill" type="button" id="radioBtn"><span class="play" aria-hidden="true">\u25B6</span><span>' + T('radio') + '</span></button>' +
-    '<a class="lnk all-links" href="https://sami-links.pages.dev" target="_blank" rel="noopener"><span>' + T('allLinks') + '</span><span class="go">\u2197</span></a>' +
+    '<button class="radio-pill" type="button" id="radioBtn"><span class="play" aria-hidden="true">' + IC.play + '</span><span>' + T('radio') + '</span></button>' +
+    '<a class="lnk all-links" href="https://sami-links.pages.dev" target="_blank" rel="noopener"><span>' + T('allLinks') + '</span><span class="go">' + IC.arrow + '</span></a>' +
     '<div class="rsheet" id="rSheet" hidden><div class="rpanel">' +
       '<div class="rhead">' +
         '<span class="rIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.5a10 10 0 010 5"/><path d="M7.2 7a14 14 0 010 10"/><circle cx="13.5" cy="12" r="2.6"/><path d="M16.8 7a14 14 0 010 10"/><path d="M20 9.5a10 10 0 010 5"/></svg></span>' +
         '<span class="rTitles"><b>' + L('الإذاعة', 'Radio') + '</b><i>' + L('بث مباشر على مدار الساعة', 'Live around the clock') + '</i></span>' +
-        '<button class="rx" id="rClose" aria-label="إغلاق">✕</button>' +
+        '<button class="rx" id="rClose" aria-label="إغلاق">' + IC.close + '</button>' +
       '</div>' +
       '<div class="rbody" id="rBody">' +
       '<audio id="rAudio" preload="none"></audio>' +
@@ -503,11 +514,11 @@
         ' <a href="' + SRC + '" target="_blank" rel="noopener">mp3quran.net</a></p>' +
       '</div>' +
       '<div class="rbar" id="rBar">' +
-        '<button class="rbPlay" id="rbPlay" type="button" aria-label="' + L('تشغيل/إيقاف', 'Play/Stop') + '"><span id="rbI">\u25B6</span></button>' +
+        '<button class="rbPlay" id="rbPlay" type="button" aria-label="' + L('تشغيل/إيقاف', 'Play/Stop') + '"><span id="rbI">' + IC.play + '</span></button>' +
         '<div class="rbMeta"><b id="rbName">' + L('اختر محطة', 'Pick a station') + '</b><span id="rbStat">' + L('متوقف', 'Stopped') + '</span></div>' +
-        '<button class="rbV" id="rbDn" type="button" aria-label="' + L('توطية الصوت', 'Volume down') + '">\u2212</button>' +
-        '<button class="rbV" id="rbUp" type="button" aria-label="' + L('تعلي الصوت', 'Volume up') + '">+</button>' +
-        '<button class="rbClose" id="rbClose" type="button" aria-label="' + L('إغلاق', 'Close') + '">\u2715</button>' +
+        '<button class="rbV" id="rbDn" type="button" aria-label="' + L('توطية الصوت', 'Volume down') + '">' + IC.minus + '</button>' +
+        '<button class="rbV" id="rbUp" type="button" aria-label="' + L('تعلي الصوت', 'Volume up') + '">' + IC.plus + '</button>' +
+        '<button class="rbClose" id="rbClose" type="button" aria-label="' + L('إغلاق', 'Close') + '">' + IC.close + '</button>' +
       '</div>' +
     '</div></div>';
   var RIGHTS = { ar: '\u00A9 2026 \u0633\u0627\u0645\u064A \u0635\u0627\u0644\u062D \u2014 \u062C\u0645\u064A\u0639 \u0627\u0644\u062D\u0642\u0648\u0642 \u0645\u062D\u0641\u0648\u0638\u0629',
@@ -547,7 +558,7 @@
     say(L('الصوت: ' + v + '٪', 'Volume: ' + v + '%'));
   }
   function setPlay(playing) {
-    if (rbI) rbI.textContent = playing ? '\u23F8' : '\u25B6';
+    if (rbI) rbI.innerHTML = playing ? IC.pause : IC.play;
     if (rbPlay) rbPlay.classList.toggle('on', !!playing);
     if (rbStat) rbStat.textContent = playing ? L('يُبثّ الآن', 'Playing') : L('متوقف', 'Stopped');
     var hb2 = document.getElementById('btnRadio');
@@ -557,7 +568,7 @@
       var on = cur >= 0 && r.getAttribute('data-u') === ITEMS[cur].u;
       r.classList.toggle('on', on);
       var g = r.querySelector('.rgo');
-      if (g) g.textContent = (on && playing) ? '\u23F8' : '\u25B6';
+      if (g) g.innerHTML = (on && playing) ? IC.pause : IC.play;
     });
   }
 
@@ -565,7 +576,7 @@
   function rowHTML(it) {
     var on = (cur >= 0 && ITEMS[cur].u === it.u) ? ' on' : '';
     return '<button class="rrow' + on + '" type="button" data-u="' + it.u + '">' +
-      '<span class="rnm">' + it.n + '</span><span class="rgo">\u25B6</span></button>';
+      '<span class="rnm">' + it.n + '</span><span class="rgo">' + (on ? IC.pause : IC.play) + '</span></button>';
   }
   function paint() {
     shown = Math.min(CHUNK, view.length);
@@ -647,9 +658,9 @@
     if (!home || document.getElementById('rQuick')) return;
     var q = document.createElement('button');
     q.type = 'button'; q.className = 'rquick'; q.id = 'rQuick';
-    q.innerHTML = '<span class="rqI" aria-hidden="true">\uD83D\uDCFB</span>' +
+    q.innerHTML = '<span class="rqI" aria-hidden="true">' + IC.radio + '</span>' +
       '<span class="rqT"><b>' + L('الإذاعة', 'Radio') + '</b><i>' + L('بث مباشر للقرآن الكريم', 'Live Quran radio') + '</i></span>' +
-      '<span class="rqP" aria-hidden="true">\u25B6</span>';
+      '<span class="rqP" aria-hidden="true">' + IC.play + '</span>';
     q.addEventListener('click', openRadio);
     var hero = document.getElementById('aHero');
     if (hero && hero.parentNode === home) home.insertBefore(q, hero.nextSibling);

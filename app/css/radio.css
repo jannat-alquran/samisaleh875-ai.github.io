@@ -39,3 +39,12 @@
 body.rsheetOpen{overflow:hidden}
 .rbar .rbV{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:20px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rbar .rbV:active{transform:scale(.94)}
+/* أيقونات SVG — مقاسات داخل الزراير */
+.icn{width:18px;height:18px;display:block;flex:0 0 auto}
+.radio-pill .play .icn,.rqP .icn{width:13px;height:13px}
+.rsheet .rrow .rgo .icn{width:15px;height:15px}
+.rhead .rx .icn{width:20px;height:20px}
+.rbar .rbPlay .icn{width:22px;height:22px}
+.rbar .rbV .icn,.rbar .rbClose .icn{width:20px;height:20px}
+.rqI .icn{width:20px;height:20px}
+.go .icn{width:15px;height:15px}
