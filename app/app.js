@@ -922,7 +922,7 @@
     PSTART = PAGES.map(function (p) { return gidx(p.s, p.a); });
     buildJuz();
     window.QSURAS = SURAS; window.AYTEXT = AY.map(function (x) { return x[2]; }); window.QPAGES = PAGES;
-    window.qGoAyah = goAyah; window.qGoPage = goPage;
+    window.qGoAyah = goAyah; window.qGoPage = goPage; window.showView = showView;
     load(); cityLoad(); buildIndex(); buildSettings(); buildPray(); wire(); applyLook(); renderWard(); renderPage(); wireHome(); showView('home'); autoLocate();
     var guided = wireGuide();
     if (!guided && !cityChosen) {
