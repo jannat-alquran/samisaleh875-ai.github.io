@@ -270,10 +270,10 @@ html[data-night="1"] .aTafTabs button.on{color:#04191f}
 @media(max-width:430px){
   .hdr h1{font-size:15px;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .hdr .hbtn{padding:0 5px;font-size:12px}
-  .hdr .hbtn.hradio{padding:6px 12px;gap:6px;font-size:16px}
-  .hdr .hbtn.hradio svg{width:26px;height:26px}
+  .hdr .hbtn.hradio{padding:4px 9px;gap:4px;font-size:13px}
+  .hdr .hbtn.hradio svg{width:20px;height:20px}
   .hdr .hbtn.hicon{width:40px;min-width:40px}
-  .hright{gap:4px}
+  .hright{gap:3px}
 }
 
 /* صف الإذاعة في أول الرئيسية */
