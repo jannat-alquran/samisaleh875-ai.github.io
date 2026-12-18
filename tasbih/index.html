@@ -70,5 +70,5 @@ document.getElementById("nxt").onclick=function(){var s=document.getElementById(
 document.getElementById("d").onchange=draw;
 draw();
 </script>
-</body>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script></body>
 </html>
