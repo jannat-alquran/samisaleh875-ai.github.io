@@ -681,11 +681,13 @@
   function closeRadio() {
     sh.hidden = true;
     document.body.classList.remove('rsheetOpen');
+    document.documentElement.classList.remove('rsheetOpen');
     try { au.pause(); } catch (e) {}
   }
   function openRadio() {
     sh.hidden = false;
     document.body.classList.add('rsheetOpen');
+    document.documentElement.classList.add('rsheetOpen');
     var rb = document.getElementById('rBody');
     if (rb) rb.scrollTop = 0;
     if (cur < 0) pick(ITEMS[0].u);

@@ -115,3 +115,4 @@ body.rsheetOpen{overflow:hidden}
 .rbar .rbMute,.rbar .rbClose{flex:none;width:42px;height:42px;border-radius:50%;background:#1b5a52;border:0;color:#fff;display:grid;place-items:center}
 .rbar .rbMute .icn,.rbar .rbClose .icn{width:20px;height:20px}
 .rbar .rbVol{flex:none;width:72px;accent-color:#12b39f;direction:ltr}
+html.rsheetOpen,html.rsheetOpen body{overflow:hidden!important}
