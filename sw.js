@@ -1,14 +1,14 @@
 /* جنة القرءان — service worker
    القاعدة: صفحات HTML دائمًا من الشبكة (network-first) عشان أي تحديث يوصل فورًا،
    والكاش للملفات الثابتة بس (css/js/صور/خطوط)، والفشل بيرجع للكاش. */
-const V = 'jannat-v410-20261218offline';
+const V = 'jannat-v411-20261218offline2';
 /* كل أسماء الكاشات المستخدمة في الموقع. أي كاش مش في القايمة دي بيتشال عند التحديث.
    قايمة صريحة بالمسموح، مش استثناءات — عشان محدش ينسى اسم ويتمسح تنزيل الزوار. */
 const KEEP = [V, V + '-api', 'jq-audio-v1', 'jq-audio'];
 const CORE = [
   './manifest.webmanifest', 'icon.svg', 'share.js', 'nav.js?v=2', 'i18n.js',
   'sami-a11y.js?v=2.2', 'app_vayah.js', 'adhkar.js?v=ak1', 'tasmi3.json',
-  'js/app-core.js'
+  'js/app-core.js', 'index.html', 'quran.html', 'adhkar.html', 'tafsir.html'
 ];
 
 self.addEventListener('install', e => {
@@ -55,7 +55,7 @@ self.addEventListener('fetch', e => {
       /* شبكة أولًا — الكاش للطوارئ بس */
       e.respondWith(
         fetch(r, { cache: 'no-store' })
-          .then(x => x)
+          .then(x => { if (x && x.ok) caches.open(V).then(c => c.put(r, x.clone())); return x; })
           .catch(() => caches.match(r, { ignoreSearch: true })
             .then(m => m || caches.match('index.html')))
       );
