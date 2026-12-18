@@ -263,6 +263,7 @@ select#citySel,#methSel{min-height:44px;border-radius:10px;border:1px solid var(
 .foot{padding-bottom:14px}
 .st{margin:10px 14px 86px}
 .owner-line{margin:6px 14px 10px;text-align:center;font-size:15px;font-weight:700;color:#4b5a56}
+.ded-line{margin:0 14px 10px;text-align:center;font-size:13px;font-weight:600;color:#5d6b66;line-height:1.7}
 
 /* التاريخ الهجري في كارت الرئيسية */
 .hhij{margin:0 0 8px;font-size:19px;font-weight:800;color:var(--brand);line-height:1.5}
@@ -624,6 +625,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 .foot .st{margin:0 0 10px}
 .foot .flinks{margin:6px 0}
 .foot .owner-line{margin:6px 0 0}
+.foot .ded-line{margin:3px 0 0}
 .foot .stslot{margin:8px 0 0}
 
 /* ===== إضافات: محفوظاتي + ختمة + فهرس الأذكار ===== */
