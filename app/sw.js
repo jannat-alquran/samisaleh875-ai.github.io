@@ -1,6 +1,6 @@
 /* Service Worker — بيتولّد آليًا. متعدّلوش بإيدك.
    اسم الكاش = بصمة SHA-256 لمحتوى كل ملفات الموقع. */
-const CACHE = 'qapp2-c33105ecd056';
+const CACHE = 'qapp2-a5e19a9be34d';
 const ASSETS = [
   './',
   './app.js',
