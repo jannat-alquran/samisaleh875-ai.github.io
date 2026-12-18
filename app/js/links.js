@@ -489,6 +489,7 @@
     '<div class="rsheet" id="rSheet" hidden><div class="rpanel">' +
       '<div class="rhead"><h2>' + T('radio') + '</h2><button class="rx" id="rClose" aria-label="إغلاق">✕</button></div>' +
       '<audio id="rAudio" controls preload="none"></audio>' +
+      '<button class="rplay" type="button" id="rPlay" aria-pressed="false"><span id="rPlayI">\u25B6</span><span id="rPlayT">' + L('تشغيل', 'Play') + '</span></button>' +
       '<p class="rstat" id="rStat">' + L('اختر إذاعة أو قارئًا من القائمة أدناه.', 'Pick a station or reciter below.') + '</p>' +
       '<div class="rpin" id="rPin"></div>' +
       '<input class="rsearch" id="rSearch" type="search" inputmode="search" autocomplete="off" placeholder="' + L('ابحث عن قارئ…', 'Search a reciter…') + '">' +
@@ -524,6 +525,16 @@
   var more = box.querySelector('#rMore');
   var search = box.querySelector('#rSearch');
   var cur = -1, view = [], shown = 0, timer = 0;
+  var playBtn = box.querySelector('#rPlay');
+  var playI = box.querySelector('#rPlayI');
+  var playT = box.querySelector('#rPlayT');
+  function setPlay(playing) {
+    if (!playBtn) return;
+    playBtn.classList.toggle('on', !!playing);
+    playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    if (playI) playI.textContent = playing ? '\u23F8' : '\u25B6';
+    if (playT) playT.textContent = playing ? L('إيقاف', 'Stop') : L('تشغيل', 'Play');
+  }
 
   function say(msg) { stat.textContent = msg; }
   function rowHTML(it) {
@@ -548,6 +559,8 @@
     var i = -1;
     for (var k = 0; k < ITEMS.length; k++) { if (ITEMS[k].u === u) { i = k; break; } }
     if (i < 0) return;
+    /* الضغط على نفس المحطة الشغّالة = إيقاف */
+    if (i === cur && !au.paused) { try { au.pause(); } catch (e) {} say(L('تم الإيقاف.', 'Stopped.')); return; }
     cur = i;
     [].forEach.call(list.querySelectorAll('.rrow'), function (r) {
       r.classList.toggle('on', r.getAttribute('data-u') === u);
@@ -581,7 +594,19 @@
     clearTimeout(timer); timer = setTimeout(filter, 120);
   });
 
-  au.addEventListener('playing', function () { if (cur >= 0) say(L('يُبثّ الآن: ', 'Playing: ') + ITEMS[cur].n); });
+  if (playBtn) playBtn.addEventListener('click', function () {
+    if (au.paused) {
+      if (cur < 0) { pick(ITEMS[0].u); return; }
+      var pr = au.play();
+      if (pr && pr.catch) pr.catch(function () { say(L('تعذّر التشغيل — جرّب محطة تانية.', 'Could not play — try another station.')); });
+    } else {
+      try { au.pause(); } catch (e) {}
+      say(L('تم الإيقاف.', 'Stopped.'));
+    }
+  });
+  au.addEventListener('pause', function () { setPlay(false); });
+  au.addEventListener('ended', function () { setPlay(false); });
+  au.addEventListener('playing', function () { setPlay(true); if (cur >= 0) say(L('يُبثّ الآن: ', 'Playing: ') + ITEMS[cur].n); });
   au.addEventListener('waiting', function () { say(L('جارٍ التحميل…', 'Buffering…')); });
   au.addEventListener('error', function () {
     if (cur >= 0) say(L('تعذّر تشغيل هذا البث الآن — جرّب غيره.', 'This stream is not responding — try another.'));
@@ -590,7 +615,8 @@
   box.querySelector('#radioBtn').addEventListener('click', function () {
     sh.hidden = false;
     if (cur < 0) pick(ITEMS[0].u);
-    else { var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    else if (au.paused) { var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    setPlay(!au.paused);
   });
   box.querySelector('#rClose').addEventListener('click', function () {
     sh.hidden = true; try { au.pause(); } catch (e) {}

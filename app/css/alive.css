@@ -240,3 +240,10 @@ html[data-night="1"] .aTafTabs button.on{color:#04191f}
 
 /* زرار الاستماع الظاهر في شاشة التفسير */
 .tafListen{width:100%;margin:8px 0 10px;font-size:16px}
+
+/* زرار تشغيل/إيقاف الإذاعة — ظاهر وكبير */
+.rplay{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:10px 0 4px;
+  padding:14px 16px;border:2px solid var(--brand);border-radius:14px;background:var(--brand);color:#fff;
+  font-family:inherit;font-size:18px;font-weight:800;cursor:pointer;min-height:52px}
+.rplay span:first-child{font-size:20px;line-height:1}
+.rplay.on{background:#fff;color:var(--brand)}
