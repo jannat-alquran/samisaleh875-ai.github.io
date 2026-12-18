@@ -80,7 +80,33 @@ window.pgPrintHTML=function(){
    +"<div class='pgp-head'>"+(sura?sura+" · ":"")+"صفحة "+pg+" من ٦٠٤</div>"
    +"<div class='mus'>"+body+"</div>"
    +"<div class='pgp-foot'>جنة القرءان — samisaleh875-ai.github.io — صفحة "+pg+"</div>"
-   +"<script src="/js/retry-hint.js?v=1"></script></body></html>";
+   +"<script src="/js/retry-hint.js?v=1"></script><script>
+/* زرار «القرآن» يفتح القراءة على آخر موضع محفوظ. لو مفيش موضع محفوظ، بيفضل يفتح الفهرس زي ما هو. */
+(function(){
+  function j(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+  function target(){
+    var a=j('jq_read_pos'),b=j('jq_last'),p=null;
+    if(a&&a.s&&b&&b.s)p=(Number(a.ts||0)>=Number(b.ts||0))?a:b;
+    else if(a&&a.s)p=a;else if(b&&b.s)p=b;
+    if(!p||!p.s)return null;
+    return '/surah/'+p.s+'.html'+((p.a&&p.a>1)?'#a'+p.a:'');
+  }
+  function wire(){
+    var u=target(); if(!u)return;
+    var bs=document.querySelectorAll('[onclick*="show(\'quran\')"]');
+    for(var i=0;i<bs.length;i++){(function(el){
+      if(el.dataset.jqgo)return; el.dataset.jqgo="1";
+      el.addEventListener('click',function(e){
+        if(e.shiftKey||e.metaKey||e.ctrlKey)return;
+        e.preventDefault(); e.stopPropagation(); location.href=u;
+      },true);
+    })(bs[i]);}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
+  setInterval(wire,3000);
+})();
+</script>
+</body></html>";
 };
 window.pgPrint=function(){
   var html=window.pgPrintHTML();
