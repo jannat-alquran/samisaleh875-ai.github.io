@@ -38,14 +38,14 @@ function ar(x){var d='٠١٢٣٤٥٦٧٨٩';return String(x).replace(/[0-9]/g,fu
 var ay=[].slice.call(document.querySelectorAll('.a'));
 var prev=get();var startA=(prev&&Number(prev.s)===S&&Number(prev.a)>1)?Number(prev.a):1;
 save(startA);
-if(startA>1){var bar=document.createElement('div');bar.id='jqr';
-bar.style.position='fixed';bar.style.bottom='14px';bar.style.insetInlineStart='12px';bar.style.zIndex='9999';
-bar.style.display='flex';bar.style.alignItems='center';bar.style.gap='10px';bar.style.background='#0e7490';bar.style.color='#fff';
-bar.style.borderRadius='14px';bar.style.padding='10px 14px';bar.style.font='700 16px/1.4 system-ui,Tahoma,sans-serif';bar.style.boxShadow='0 6px 18px rgba(0,0,0,.25)';
-var go=document.createElement('span');go.id='jqg';go.style.cursor='pointer';go.textContent='↩ كمّل من آية '+ar(startA);
-var cl=document.createElement('span');cl.id='jqx';cl.style.cursor='pointer';cl.style.opacity='.8';cl.style.fontSize='20px';cl.textContent='×';
-bar.appendChild(go);bar.appendChild(cl);document.body.appendChild(bar);
-go.onclick=function(){var el=document.getElementById('a'+startA);if(el){el.scrollIntoView({behavior:'smooth',block:'center'})}bar.remove()};
+if(startA>1){var bar=document.createElement('div');bar.id='jqr';bar.setAttribute('role','region');bar.setAttribute('aria-label','متابعة القراءة');
+bar.style.display='flex';bar.style.alignItems='center';bar.style.gap='10px';bar.style.background='#0e7490';bar.style.color='#fff';bar.style.borderRadius='12px';bar.style.padding='8px 12px';bar.style.margin='0 0 14px';bar.style.boxSizing='border-box';bar.style.width='100%';bar.style.font='700 16px/1.4 system-ui,Tahoma,sans-serif';
+var jumping=false;
+var go=document.createElement('button');go.type='button';go.id='jqg';go.style.cursor='pointer';go.style.background='transparent';go.style.border='0';go.style.color='inherit';go.style.font='inherit';go.style.padding='4px 2px';go.style.minHeight='32px';go.style.textAlign='start';go.textContent='↩ كمّل من آية '+ar(startA);
+var cl=document.createElement('button');cl.type='button';cl.id='jqx';cl.setAttribute('aria-label','إخفاء شريط متابعة القراءة');cl.style.cursor='pointer';cl.style.background='transparent';cl.style.border='0';cl.style.color='inherit';cl.style.font='inherit';cl.style.opacity='.8';cl.style.fontSize='20px';cl.style.padding='0 4px';cl.style.minWidth='32px';cl.style.minHeight='32px';cl.textContent='×';
+bar.appendChild(go);bar.appendChild(cl);
+var m0=document.querySelector('main');if(m0&&m0.parentNode){m0.parentNode.insertBefore(bar,m0)}else{document.body.insertBefore(bar,document.body.firstChild)}
+go.onclick=function(){var el=document.getElementById('a'+startA);bar.remove();if(el){jumping=true;save(startA);el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){jumping=false;save(startA)},1200)}};
 cl.onclick=function(){bar.remove()};
 }
 if(ay.length){var t=null;window.addEventListener('scroll',function(){if(t)return;t=setTimeout(function(){t=null;var y=140,best=1;for(var i=0;i<ay.length;i++){var r=ay[i].getBoundingClientRect();if(r.bottom>y){best=i+1;break}}save(best)},500)},{passive:true})}
