@@ -37,3 +37,5 @@
 *{scrollbar-width:none;-ms-overflow-style:none}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
 body.rsheetOpen{overflow:hidden}
+.rbar .rbV{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:20px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rbar .rbV:active{transform:scale(.94)}

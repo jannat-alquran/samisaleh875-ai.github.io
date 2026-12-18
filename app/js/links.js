@@ -505,8 +505,8 @@
       '<div class="rbar" id="rBar">' +
         '<button class="rbPlay" id="rbPlay" type="button" aria-label="' + L('تشغيل/إيقاف', 'Play/Stop') + '"><span id="rbI">\u25B6</span></button>' +
         '<div class="rbMeta"><b id="rbName">' + L('اختر محطة', 'Pick a station') + '</b><span id="rbStat">' + L('متوقف', 'Stopped') + '</span></div>' +
-        '<button class="rbMute" id="rbMute" type="button" aria-label="' + L('كتم الصوت', 'Mute') + '">\uD83D\uDD0A</button>' +
-        '<input class="rbVol" id="rbVol" type="range" min="0" max="100" value="100" aria-label="' + L('مستوى الصوت', 'Volume') + '">' +
+        '<button class="rbV" id="rbDn" type="button" aria-label="' + L('توطية الصوت', 'Volume down') + '">\u2212</button>' +
+        '<button class="rbV" id="rbUp" type="button" aria-label="' + L('تعلي الصوت', 'Volume up') + '">+</button>' +
         '<button class="rbClose" id="rbClose" type="button" aria-label="' + L('إغلاق', 'Close') + '">\u2715</button>' +
       '</div>' +
     '</div></div>';
@@ -539,7 +539,13 @@
   var cur = -1, view = [], shown = 0, timer = 0;
   var rbPlay = box.querySelector('#rbPlay'), rbI = box.querySelector('#rbI');
   var rbName = box.querySelector('#rbName'), rbStat = box.querySelector('#rbStat');
-  var rbMute = box.querySelector('#rbMute'), rbVol = box.querySelector('#rbVol'), rbClose = box.querySelector('#rbClose');
+  var rbDn = box.querySelector('#rbDn'), rbUp = box.querySelector('#rbUp'), rbClose = box.querySelector('#rbClose');
+  function volLevel() { return Math.round((au.muted ? 0 : au.volume) * 100); }
+  function setVol(v) {
+    v = Math.max(0, Math.min(100, Math.round(v / 10) * 10));
+    try { au.muted = false; au.volume = v / 100; } catch (e) {}
+    say(L('الصوت: ' + v + '٪', 'Volume: ' + v + '%'));
+  }
   function setPlay(playing) {
     if (rbI) rbI.textContent = playing ? '\u23F8' : '\u25B6';
     if (rbPlay) rbPlay.classList.toggle('on', !!playing);
@@ -624,16 +630,8 @@
       say(L('تم الإيقاف.', 'Stopped.'));
     }
   });
-  if (rbVol) rbVol.addEventListener('input', function () {
-    var v = Math.max(0, Math.min(100, +rbVol.value)) / 100;
-    try { au.volume = v; au.muted = v === 0; } catch (e) {}
-    if (rbMute) rbMute.textContent = au.muted ? '\uD83D\uDD07' : '\uD83D\uDD0A';
-  });
-  if (rbMute) rbMute.addEventListener('click', function () {
-    try { au.muted = !au.muted; } catch (e) {}
-    rbMute.textContent = au.muted ? '\uD83D\uDD07' : '\uD83D\uDD0A';
-    if (!au.muted && au.volume === 0) { try { au.volume = 0.6; } catch (e) {} if (rbVol) rbVol.value = 60; }
-  });
+  if (rbUp) rbUp.addEventListener('click', function () { setVol(volLevel() + 10); });
+  if (rbDn) rbDn.addEventListener('click', function () { setVol(volLevel() - 10); });
   if (rbClose) rbClose.addEventListener('click', function () { closeRadio(); });
   au.addEventListener('pause', function () { setPlay(false); });
   au.addEventListener('ended', function () { setPlay(false); });
