@@ -43,7 +43,7 @@ function rBar(){
   if(x){b.classList.add("on");document.body.classList.add("rb-on")}else{b.classList.remove("on");document.body.classList.remove("rb-on")}
   if(p)p.textContent=RPLAY?"⏸":"▶";
   if(n&&x)n.textContent=x[0];
-  if(t&&x)t.textContent=RPLAY?(x[1]===1?"تلاوة متصلة":"بث مباشر"):"متوقف مؤقتًا";
+  if(t&&x)t.textContent=RPLAY?"يُبثّ الآن":"متوقف مؤقتًا";
   var v=$("rbv");if(v&&Math.round(RVOL*100)!==+v.value)v.value=String(Math.round(RVOL*100));
   rVolIcon();
 }
