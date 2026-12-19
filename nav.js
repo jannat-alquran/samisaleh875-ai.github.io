@@ -127,7 +127,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 
 /* إخفاء أسهم التنقل العائمة على الشاشات الصغيرة (الموبايل) */
-(function(){var st=document.createElement('style');st.textContent='@media(max-width:600px){.nav4{display:none!important}}';document.head.appendChild(st)})();
+(function(){var st=document.createElement('style');st.textContent='.nav4,.nav4h{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}';document.head.appendChild(st)})();
 
 /* استكمال إزالة الصوت: إخفاء أسطر الإسناد الصوتية فقط (أعمق عنصر يحتوي النص) */
 (function(){
