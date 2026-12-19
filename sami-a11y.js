@@ -46,7 +46,12 @@
     let caps = capabilities();
     const isDark = () => caps.attr ? root.getAttribute('data-theme') === 'dark' : document.body.classList.contains('dark');
     function appearanceApply() {
-      if (caps.palettes && palette && root.getAttribute('data-jqt') !== palette) root.setAttribute('data-jqt',palette);
+      if (caps.palettes) {
+        /* اللون الواحد بيتحفظ في jq_theme (theme.js) — ده المصدر الوحيد، وممنوع أي سكربت يرجّعه لغيره */
+        let shared = null; try { shared = localStorage.getItem('jq_theme'); } catch (_) {}
+        const target = cleanPalette(shared) || palette;
+        if (target && root.getAttribute('data-jqt') !== target) root.setAttribute('data-jqt', target);
+      }
       if (appearance === null) return;
       if (caps.attr && root.getAttribute('data-theme') !== appearance) root.setAttribute('data-theme',appearance);
       if (caps.body && document.body.classList.contains('dark') !== (appearance === 'dark')) document.body.classList.toggle('dark',appearance === 'dark');
@@ -171,7 +176,7 @@
       for (const [k,label] of PALETTES) {
         const b = document.createElement('button');
         b.type='button'; b.dataset.k=k; b.textContent=label;
-        b.onclick = () => { palette=k; save(); };
+        b.onclick = () => { palette=k; try { localStorage.setItem('jq_theme',k); } catch (_) {} save(); };
         box.append(b);
       }
       }

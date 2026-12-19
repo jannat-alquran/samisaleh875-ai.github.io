@@ -194,7 +194,9 @@
           return b;
         }
         var colorsBtn = mkBtn('sami_colors', 'الألوان', '');
-        colorsBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.8"><circle cx="12" cy="12" r="8.9" style="fill:none;stroke:currentColor"/><path d="M12 3.1a8.9 8.9 0 0 1 0 17.8" style="fill:none;stroke:currentColor"/></svg>';
+        /* أيقونة الألوان = /brand/jannat-v1/icon-192.png — ممنوع تغييرها أو استبدالها بأي ملف تاني (أصل من أصول سامي) */
+        colorsBtn.innerHTML = '<img src="/brand/jannat-v1/icon-192.png?v=2" alt="" style="width:100%;height:100%;border-radius:12px;display:block">';
+        colorsBtn.style.padding = '0'; colorsBtn.style.overflow = 'hidden'; colorsBtn.style.borderRadius = '12px';
         bar.appendChild(colorsBtn);
         var bg = document.getElementById('burger');
         if (bg) bar.appendChild(bg);

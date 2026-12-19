@@ -692,6 +692,6 @@ window.addEventListener('load',function(){setTimeout(run,900)});
 setInterval(run,1200);
 })();
 ;
-/* أيقونة زرار الألوان: نفس ملف الأيقونة الجديدة، بدون دائرة ولا رمز لوحة */
-(function(){function f(){var b=document.getElementById("sami_colors")||document.getElementById("jqtBtn");if(!b)return;if(b.querySelector("img"))return;b.innerHTML='<img src="/brand/jannat-v2/colors.webp" alt="" style="width:100%;height:100%;border-radius:12px;display:block">';b.style.padding="0";b.style.overflow="hidden";b.style.borderRadius="12px";}
+/* أيقونة الألوان = /brand/jannat-v1/icon-192.png — ممنوع تغييرها أو استبدالها بأي ملف تاني (أصل من أصول سامي) */
+(function(){function f(){var b=document.getElementById("sami_colors")||document.getElementById("jqtBtn");if(!b)return;if(b.querySelector("img"))return;b.innerHTML='<img src="/brand/jannat-v1/icon-192.png?v=2" alt="" style="width:100%;height:100%;border-radius:12px;display:block">';b.style.padding="0";b.style.overflow="hidden";b.style.borderRadius="12px";}
 [400,1200,2500,4000].forEach(function(ms){setTimeout(f,ms)});})();
