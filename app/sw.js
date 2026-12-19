@@ -19,6 +19,7 @@ const ASSETS = [
   './data/mawsu.json',
   './data/meta.json',
   './data/prophets.json',
+  './data/pickthall.json',
   './data/quran.json',
   './data/reciters.json',
   './data/seerah.json',

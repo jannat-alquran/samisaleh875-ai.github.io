@@ -120,10 +120,23 @@
     return t;
   }
 
+  /* ---------- الترجمة الإنجليزية (بيكثال — ملكية عامة) ---------- */
+  var ENTR = null, entBusy = false;
+  function isEn() { return !!(window.QI && QI.lang && QI.lang !== 'ar'); }
+  function loadEn(cb) {
+    if (ENTR) { cb(); return; }
+    if (entBusy) return;
+    entBusy = true;
+    fetch('data/pickthall.json').then(function (r) { return r.json(); }).then(function (d) {
+      ENTR = d; entBusy = false; cb();
+    }).catch(function () { entBusy = false; });
+  }
+
   function renderPage() {
     var start = PSTART[st.page - 1];
     window.qSuraNow = AY[start][0];
     var end = st.page < 604 ? PSTART[st.page] - 1 : AY.length - 1;
+    if (isEn() && !ENTR) loadEn(function () { renderPage(); });
     var html = '', lastSura = 0, open = false;
     for (var i = start; i <= end; i++) {
       var s = AY[i][0], a = AY[i][1], t = ayahDisplay(i);
@@ -132,12 +145,20 @@
         lastSura = s;
         html += '<div class="suraHead"><span class="nm">' + suraLabel(s) + '</span>';
         if (s !== 1 && s !== 9) html += '<span class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span>';
+        if (isEn()) html += '<span class="enSrc">English translation: Marmaduke Pickthall (1930) — public domain.</span>';
         html += '</div>';
         html += '<p class="mushaf">';
         open = true;
       }
-      html += '<span class="ayah' + (st.hl === i ? ' hl' : '') + '" data-i="' + i + '">' + t +
-        '\u00A0<span class="num">' + ar(a) + '</span></span> ';
+      if (isEn() && ENTR) {
+        if (open) { html += '</p>'; open = false; }
+        html += '<div class="enAyah' + (st.hl === i ? ' hl' : '') + '" data-i="' + i + '">' +
+          '<p class="enAr">' + t + ' <span class="num">' + ar(a) + '</span></p>' +
+          '<p class="enTr">' + (ENTR[i] || '') + '</p></div>';
+      } else {
+        html += '<span class="ayah' + (st.hl === i ? ' hl' : '') + '" data-i="' + i + '">' + t +
+          '\u00A0<span class="num">' + ar(a) + '</span></span> ';
+      }
     }
     if (open) html += '</p>';
     $('#reader').innerHTML = html;
