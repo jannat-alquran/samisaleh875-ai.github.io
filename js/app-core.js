@@ -105,9 +105,25 @@ function playRadio(i){
     })();
   }else{
     a.src=x[2];
-    say("جارٍ الاتصال بـ «"+x[0]+"»…");
-    a.onplaying=function(){if(tok===RTOK)say("يعمل الآن: "+x[0])};
-    a.onerror=function(){if(tok===RTOK){RPLAY=false;rBar();say("تعذّر تشغيل بث «"+x[0]+"» الآن. جرّب قارئًا آخر أو أعد المحاولة بعد قليل.")}};
+    say("جارٍ الاتصال بـ «"+x[0]+"»… (لو الشبكة بطيئة بنحوّل تلقائيًا)");
+    var started=false,wd=null,tried=0;
+    a.onplaying=function(){started=true;if(wd)clearTimeout(wd);if(tok===RTOK)say("يعمل الآن: "+x[0])};
+    function altOf(u){
+      if(!u)return null;
+      if(u.indexOf("backup.qurango.net")>=0)return u.replace("backup.qurango.net","qurango.net");
+      if(u.indexOf("qurango.net")>=0)return u.replace("qurango.net","backup.qurango.net");
+      return R[1]&&R[1][2]?R[1][2]:null;
+    }
+    function tryAlt(){
+      if(tok!==RTOK||started)return;
+      var alt=(tried===0)?altOf(x[2]):null;
+      if(!alt||alt===a.src){RPLAY=false;rBar();say("تعذّر تشغيل بث «"+x[0]+"» الآن. جرّب قارئًا آخر أو أعد المحاولة بعد قليل.");return}
+      tried++;say("الشبكة بطيئة على «"+x[0]+"» — بنحوّل لبث بديل…");
+      a.src=alt;var p2=a.play();p2&&p2.catch&&p2.catch(function(){});
+      wd=setTimeout(tryAlt,4000);
+    }
+    wd=setTimeout(tryAlt,4000);
+    a.onerror=function(){if(tok!==RTOK)return;if(!started){tryAlt();return}RPLAY=false;rBar();say("تعذّر تشغيل بث «"+x[0]+"» الآن. جرّب قارئًا آخر أو أعد المحاولة بعد قليل.")};
     p=a.play();p&&p.catch&&p.catch(function(e){if(e&&e.name==="NotAllowedError")say("اضغط زر التشغيل في المشغل.")});
   }
   drawR();
