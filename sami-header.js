@@ -193,7 +193,9 @@
           });
           return b;
         }
-        bar.appendChild(mkBtn('sami_colors', 'الألوان', '\u25D1', 'hf_md'));
+        var colorsBtn = mkBtn('sami_colors', 'الألوان', '', 'hf_md');
+        colorsBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.8"><circle cx="12" cy="12" r="8.9" style="fill:none;stroke:currentColor"/><path d="M12 3.1a8.9 8.9 0 0 1 0 17.8" style="fill:none;stroke:currentColor"/></svg>';
+        bar.appendChild(colorsBtn);
         var bg = document.getElementById('burger');
         if (bg) bar.appendChild(bg);
         var sh = document.getElementById('shbtn');
