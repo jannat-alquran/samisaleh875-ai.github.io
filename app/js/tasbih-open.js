@@ -6,7 +6,7 @@
     var m=document.getElementById('moreSheet');if(m)m.hidden=true;
     var s=document.getElementById('tasbihSheet');if(s)s.hidden=false;
   }
-  document.addEventListener('click',function(e){
+  window.addEventListener('click',function(e){
     var t=e.target;
     if(!t||!t.closest)return;
     var b=t.closest('[data-more="tasbih"]');
