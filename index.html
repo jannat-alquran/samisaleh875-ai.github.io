@@ -401,7 +401,14 @@ var I=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];function w(i){return S
 <script defer src="qaall.js?v=2"></script>
 <script defer src="kidsletters.js?v=20261218a"></script>
 <script defer src="kidsgames2.js?v=2"></script>
-<script defer src="https://sami-stats.samisaleh875.workers.dev/c.js?site=jannat"></script>
+<script defer src="https://sami-stats.samisaleh875.workers.dev/c.js?site=jannat">
+<script>/* عدّاد التحميلات: بيقرا المفتاح site-jannat-dl من sami-counters ويصلّح الرقم المعروض */
+(function(){var U='https://sami-counters.samisaleh875.workers.dev/api/count?site=site-jannat-dl';
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.charAt(+d)});}
+function apply(n){var ls=document.querySelectorAll('.sami-counts .lab');for(var i=0;i<ls.length;i++){var l=ls[i];if(!/\u062a\u062d\u0645\u064a\u0644\u0627\u062a/.test(l.textContent))continue;var b=l.nextElementSibling;if(!b||b.tagName!=='B')continue;var cur=b.textContent||'';var want=/[0-9]/.test(cur)?String(n):ar(n);if(cur!==want)b.textContent=want;}}
+function run(){fetch(U,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){var n=(typeof d.downloads==='number')?d.downloads:(typeof d.dlTotal==='number'?d.dlTotal:null);if(n!==null){apply(n);setInterval(function(){apply(n)},2000);}}}).catch(function(){});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,1800);})();
+</script></script>
 <script>(function(){function o(n,t){if(n){if(!("IntersectionObserver"in window)){try{t()}catch{}return}var e=new IntersectionObserver(function(i){i.forEach(function(a){if(a.isIntersecting){e.disconnect();try{t()}catch{}}})},{rootMargin:"700px 0px"});e.observe(n)}}function c(){try{window._akL=0,window.__jqAdkInj=0}catch{}if(typeof window.renderAK=="function")try{window.renderAK()}catch{}setTimeout(function(){var n=document.getElementById("ak");if(n&&/جارٍ التحميل/.test(n.textContent)){if(window.__akScript){return}window.__akScript=1;var t=document.createElement("script");t.src="/adhkar.js?v=ak1",t.onload=function(){try{window._akL=0,window.renderAK()}catch{}},t.onerror=function(){n.innerHTML='<a href="/adhkar.html" style="font-weight:800">افتح الأذكار كاملة ←</a>'},document.head.appendChild(t)}},2200)}function d(){if(typeof window.loadRuqya=="function")try{window.loadRuqya()}catch{}}function r(){o(document.getElementById("ak"),c),o(document.getElementById("rq"),d)}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",r):r()})();
 </script>
 
