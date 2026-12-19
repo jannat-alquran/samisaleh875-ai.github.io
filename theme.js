@@ -22,38 +22,56 @@
   function icon(){
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H13a2 2 0 0 1 0-4h4a4 4 0 0 0 0-8h-5z"/><circle cx="7.5" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="6.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>';
   }
-  function build(){
-    /* اللوحة بتفتح من زرار «الألوان» اللي في الهيدر (#sami_colors). لو مش موجود، بنعمل زرارنا. */
-    var btn=document.getElementById('sami_colors');
-    if(!btn){
-      if(document.getElementById('jqtBtn'))return;
-      var hdr=document.querySelector('header'); if(!hdr)return;
-      btn=document.createElement('button');
-      btn.id='jqtBtn'; btn.type='button'; btn.title='لون الموقع'; btn.setAttribute('aria-label','تغيير لون الموقع');
-      btn.innerHTML=icon();
-      var share=document.getElementById('shbtn');
-      if(share&&share.parentNode)share.parentNode.insertBefore(btn,share); else hdr.appendChild(btn);
-    }
-    if(btn.dataset.jqtWired==='1')return;
-    btn.dataset.jqtWired='1';
-
-    var sheet=document.createElement('div');
-    sheet.id='jqtSheet';
+  function sheetEl(){
+    var s=document.getElementById('jqtSheet');
+    if(s)return s;
+    s=document.createElement('div');
+    s.id='jqtSheet';
     var opts=Object.keys(NAMES).map(function(k){
       return '<button class="jqtOpt" type="button" data-k="'+k+'"><span class="dot" style="background:'+DOTS[k]+'"></span><span>'+NAMES[k]+'</span><span class="ck"></span></button>';
     }).join('');
-    sheet.innerHTML='<div id="jqtBox" role="dialog" aria-modal="true" aria-label="لون الموقع"><h3>لون الموقع</h3>'+
+    s.innerHTML='<div id="jqtBox" role="dialog" aria-modal="true" aria-label="لون الموقع"><h3>لون الموقع</h3>'+
       '<p>اختار اللي يريّح عينك. الاختيار بيتحفظ على جهازك.</p>'+opts+
       '<button id="jqtClose" type="button">إغلاق</button></div>';
-    document.body.appendChild(sheet);
-
-    btn.onclick=function(){paint();sheet.classList.add('on')};
-    sheet.addEventListener('click',function(e){if(e.target===sheet)sheet.classList.remove('on')});
-    document.getElementById('jqtClose').onclick=function(){sheet.classList.remove('on')};
-    sheet.querySelectorAll('.jqtOpt').forEach(function(b){
-      b.onclick=function(){set(b.dataset.k);setTimeout(function(){sheet.classList.remove('on')},180)};
+    document.body.appendChild(s);
+    s.addEventListener('click',function(e){if(e.target===s)s.classList.remove('on')});
+    document.getElementById('jqtClose').onclick=function(){s.classList.remove('on')};
+    s.querySelectorAll('.jqtOpt').forEach(function(b){
+      b.onclick=function(){set(b.dataset.k);setTimeout(function(){s.classList.remove('on')},180)};
     });
+    return s;
+  }
+  function wire(btn){
+    if(!btn||btn.dataset.jqtWired==='1')return false;
+    btn.dataset.jqtWired='1';
+    var sheet=sheetEl();
+    btn.onclick=function(){paint();sheet.classList.add('on')};
+    var alt=document.getElementById('jqtBtn');
+    if(alt&&alt!==btn){alt.style.display='none';alt.setAttribute('aria-hidden','true');}
     paint();
+    return true;
+  }
+  function build(){
+    /* اللوحة بتفتح من زرار «الألوان» اللي في الهيدر (#sami_colors). لو لسه ما اتعملش، بنعمل زرار مؤقت. */
+    var btn=document.getElementById('sami_colors');
+    if(!btn){
+      btn=document.getElementById('jqtBtn');
+      if(!btn){
+        var hdr=document.querySelector('header'); if(!hdr)return;
+        btn=document.createElement('button');
+        btn.id='jqtBtn'; btn.type='button'; btn.title='لون الموقع'; btn.setAttribute('aria-label','تغيير لون الموقع');
+        btn.innerHTML=icon();
+        var share=document.getElementById('shbtn');
+        if(share&&share.parentNode)share.parentNode.insertBefore(btn,share); else hdr.appendChild(btn);
+      }
+    }
+    wire(btn);
+  }
+  /* إعادة محاولة: sami-header.js بيعمل #sami_colors بعد theme.js، فبنوصّله لما يظهر */
+  function retry(){
+    [300,900,1800,3000,5000].forEach(function(ms){
+      setTimeout(function(){var b=document.getElementById('sami_colors');if(b&&b.dataset.jqtWired!=='1')wire(b);},ms);
+    });
   }
   /* تطبيق فوري قبل الرسم لتفادي الوميض */
   function syncDark(){
@@ -64,7 +82,7 @@
     if(document.body)syncDark();
     new MutationObserver(syncDark).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']});
   }catch(e){}
-  function bootColors(){ build(); if(!document.getElementById('jqtSheet')) setTimeout(build,1200); }
+  function bootColors(){ build(); retry(); if(!document.getElementById('jqtSheet')) setTimeout(build,1200); }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bootColors);else bootColors();
   window.jqSetTheme=set;
 })();
