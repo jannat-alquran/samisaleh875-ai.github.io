@@ -81,7 +81,7 @@ window.pgPrintHTML=function(){
    +"<div class='pgp-head'>"+(sura?sura+" · ":"")+"صفحة "+pg+" من ٦٠٤</div>"
    +"<div class='mus'>"+body+"</div>"
    +"<div class='pgp-foot'>جنة القرءان — samisaleh875-ai.github.io — صفحة "+pg+"</div>"
-   +"</body></html>";
+   +"<script id="jq-hash-top">/* لو الصفحة اتفتحت على قسم، نثبّت أعلى القسم تحت الهيدر بعد ما محتواه يترسم */(function(){if(!location.hash||location.hash.length<2)return;var id=location.hash.slice(1),touched=false;["wheel","touchstart","keydown","mousedown"].forEach(function(ev){window.addEventListener(ev,function(){touched=true},{passive:true,once:true})});function fix(){if(touched)return;var el=document.getElementById(id);if(!el)return;var y=el.getBoundingClientRect().top+window.scrollY-74;window.scrollTo(0,y>0?y:0)}setTimeout(fix,900);setTimeout(fix,2100);})();</script></body></html>";
 };
 window.pgPrint=function(){
   var html=window.pgPrintHTML();
