@@ -128,7 +128,7 @@
     var body=kind==='m'?'حان وقت أذكار الصباح — اضغط لتقرأها.':'حان وقت أذكار المساء — اضغط لتقرأها.';
     try{
       if(typeof Notification!=='undefined'&&Notification.permission==='granted'){
-        var n=new Notification(title,{body:body,icon:'icon.svg',tag:'jq-adh-'+kind});
+        var n=new Notification(title,{body:body,icon:'/brand/jannat-v1/icon-192.png?v=2',tag:'jq-adh-'+kind});
         n.onclick=function(){try{window.focus();show('adhkar')}catch(e){};n.close()};
       }else{ say(title+' — '+body) }
     }catch(e){ say(title) }
