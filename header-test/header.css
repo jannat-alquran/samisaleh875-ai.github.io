@@ -1,25 +1,30 @@
 /* ===== الهيدر المعياري — الأنماط =====
    الأيقونات: Lucide · 22px · لون واحد · بدون بيلّات ولا خلفيات.
    متغيّرات الموقع تُمرَّر من :root (--std-brand). */
-:root{--std-brand:#0e7490;--std-ink:#14212a;--std-line:#dde7ea;--std-paper:#fffdf7;--std-bar-track:#e8e3d8}
+:root{
+  --std-brand:#0e7490;      /* لون شريط الهيدر */
+  --std-ink:#fff;           /* لون الكتابة والأيقونات على الشريط — صريح مش currentColor */
+  --std-paper-ink:#14212a;  /* لون الكتابة على الخلفيات الفاتحة (البحث/القوايم) */
+  --std-line:#dde7ea;--std-paper:#fffdf7;--std-bar-track:#e8e3d8;
+}
 
 .stdhdr{
   position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
-  justify-content:space-between;padding:8px 12px;background:var(--std-brand);color:#fff;
-  direction:rtl;box-sizing:border-box;width:100%;
+  justify-content:space-between;padding:8px 12px;background:var(--std-brand);color:var(--std-ink);
+  direction:rtl;box-sizing:border-box;width:100%;max-width:100%;overflow-x:clip;
 }
-.stdhdr-right{display:flex;align-items:center;gap:10px;min-width:0}
+.stdhdr-right{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto;max-width:100%}
 .stdhdr-left{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
-.stdhdr-name{color:#fff;text-decoration:none;font-weight:800;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stdhdr-name{color:var(--std-ink);text-decoration:none;font-weight:800;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%;flex:0 1 auto}
 
 .stdhdr-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   width:36px;height:36px;min-width:36px;padding:0;border:0;background:none;
-  color:#fff;cursor:pointer;border-radius:8px;
+  color:var(--std-ink);cursor:pointer;border-radius:8px;
 }
-.stdhdr-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stdhdr-btn svg{width:22px;height:22px;fill:none;stroke:var(--std-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .stdhdr-btn:hover{background:rgba(255,255,255,.12)}
-.stdhdr-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.stdhdr-btn:focus-visible{outline:2px solid var(--std-ink);outline-offset:2px}
 
 .stdhdr-fav{width:auto;min-width:auto;padding:0 10px;font:inherit;font-size:15px;font-weight:700}
 .stdhdr-fav svg{width:19px;height:19px}
@@ -33,8 +38,18 @@
 }
 .stdhdr-search button{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border:0;background:none;color:var(--std-brand);cursor:pointer;padding:0}
 .stdhdr-search svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.stdhdr-search input{flex:1 1 auto;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--std-ink);padding:0}
+.stdhdr-search input{flex:1 1 auto;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--std-paper-ink);padding:0}
 .stdhdr-search input:focus{outline:none}
+
+
+/* ===== الهيدر الجديد يستبدل القديم — مفيش صفّين =====
+   header.js بيحط data-std-header على <body>. أي هيدر قديم بيتشال.
+   لو موقع عايز يحتفظ بهيدره القديم: <body data-std-header="off"> */
+body[data-std-header]:not([data-std-header="off"]) > header:not(.stdhdr),
+body[data-std-header]:not([data-std-header="off"]) > .site-header,
+body[data-std-header]:not([data-std-header="off"]) > .topbar,
+body[data-std-header]:not([data-std-header="off"]) > #siteHeader,
+body[data-std-header]:not([data-std-header="off"]) > #topbar{display:none!important}
 
 /* الشريط المرسوم: 16px على اليمين، سهم فوق + تراك + سهم تحت */
 #stdBar{
@@ -58,21 +73,27 @@
 #stdSheet{position:fixed;inset:0;background:rgba(10,20,26,.45);display:none;z-index:2147483001;align-items:center;justify-content:center;padding:16px}
 #stdSheet.on{display:flex}
 .stdsheet-box{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:360px;direction:rtl;font-family:inherit}
-.stdsheet-box h3{margin:0 0 12px;font-size:19px;color:#14212a}
+.stdsheet-box h3{margin:0 0 12px;font-size:19px;color:var(--std-paper-ink)}
 .stdsheet-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stdopt{padding:12px 10px;border:1.5px solid #dde7ea;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#14212a;cursor:pointer}
+.stdopt{padding:12px 10px;border:1.5px solid #dde7ea;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:var(--std-paper-ink);cursor:pointer}
 .stdopt:hover{border-color:var(--std-brand)}
 .stdclose{margin-top:12px;width:100%;padding:10px;border:0;border-radius:12px;background:var(--std-brand);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 
 /* قايمة اللغات */
 .stdlangmenu{position:fixed;top:56px;left:12px;background:#fff;border:1px solid #dde7ea;border-radius:12px;padding:6px;display:none;z-index:2147483000;direction:rtl;box-shadow:0 6px 24px rgba(0,0,0,.15)}
 .stdlangmenu.on{display:block}
-.stdlangmenu a{display:block;padding:8px 14px;color:#14212a;text-decoration:none;border-radius:8px;font-size:16px}
+.stdlangmenu a{display:block;padding:8px 14px;color:var(--std-paper-ink);text-decoration:none;border-radius:8px;font-size:16px}
 .stdlangmenu a:hover{background:#eef7f8}
 
 @media (max-width:600px){
-  .stdhdr{flex-wrap:wrap;gap:8px}
-  .stdhdr-search{order:3;flex:1 1 100%;max-width:none}
-  .stdhdr-name{font-size:17px}
+  .stdhdr{gap:8px;padding:8px 10px}
+  .stdhdr-name{font-size:16px}
+  .stdhdr-search{order:3;flex:1 1 100%;max-width:100%}
   .stdhdr-fav span{display:none}
+}
+/* على الموبايل الضيّق: الاسم في سطر لوحده والأيقونات في سطر — ومفيش أي قص من برّه */
+@media (max-width:430px){
+  .stdhdr-right{flex:1 1 100%;max-width:100%;min-width:0}
+  .stdhdr-name{flex:1 1 auto;min-width:0;font-size:16px}
+  .stdhdr-left{margin-inline-start:auto}
 }

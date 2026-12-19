@@ -12,6 +12,11 @@
   var PAL = C.palettes || { bronze: 'برونزي', gold: 'ذهبي', emerald: 'زمردي', sky: 'سماوي' };
   var $ = function (id) { return document.getElementById(id); };
 
+  /* 0) الهيدر الجديد يستبدل القديم — مفيش صفّين (data-std-header="off" يلغي ده) */
+  if (document.body && !document.body.hasAttribute('data-std-header')) {
+    document.body.setAttribute('data-std-header', '');
+  }
+
   /* 1) المفضلة */
   var fav = $('stdFav');
   if (fav) fav.addEventListener('click', function () {
