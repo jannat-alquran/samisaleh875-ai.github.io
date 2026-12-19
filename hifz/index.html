@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شجرة الحفظ — حفظ القرآن خطوة بخطوة — جنة القرءان</title>
+<meta name="description" content="شجرة الحفظ: تعلّم كل سورة بحالتها (لم تبدأ · قيد الحفظ · محفوظة)، وتابع نسبة حفظك من المصحف كله. محفوظ على جهازك.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/hifz/">
+<link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+<meta property="og:title" content="شجرة الحفظ — جنة القرءان">
+<meta property="og:description" content="حالة كل سورة ونسبة حفظك، محفوظة على جهازك.">
+<meta property="og:url" content="https://samisaleh875-ai.github.io/hifz/">
+<style>
+@font-face{font-family:JNaskh;src:url("/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#14212a;--teal:#0c7f8a;--line:#dde7ea;--gold:#7a5a0c}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f9fa;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.9;font-size:18px}
+header{background:var(--teal);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+main{max-width:900px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:26px;margin:10px 0 6px;line-height:1.5}
+.intro{font-size:18px;color:#33505e;margin:0 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.bar{height:16px;background:#e8f1f3;border-radius:9px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#0c7f8a,#12a4a8);width:0}
+.pct{font-size:20px;font-weight:800;color:#0a5b64}
+.legend{font-size:15px;color:#4d6a76}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.s{text-align:right;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;cursor:pointer;font:inherit;min-height:64px}
+.s b{display:block;font-size:17px;color:#0b2b33;line-height:1.6}
+.s small{font-size:13px;color:#4d6a76}
+.s[data-st="1"]{border-color:#d9b25c;background:#fffdf4}
+.s[data-st="2"]{border-color:#0c7f8a;background:#f0fafb}
+.s[data-st="2"] b{color:#0a5b64}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:1px 7px;margin-top:4px}
+.s[data-st="0"] .tag{background:#eef3f5;color:#4d6a76}
+.s[data-st="1"] .tag{background:#fbeecb;color:#7a5a0c}
+.s[data-st="2"] .tag{background:#d8f0f2;color:#0a5b64}
+.next{font-size:17px;color:#0a5b64;font-weight:700}
+.state{color:var(--gold);font-weight:700}
+</style>
+</head>
+<body>
+<header><a href="/">→ الرئيسية</a><b>شجرة الحفظ</b><a href="/quran.html">المصحف</a></header>
+<main>
+<h1>شجرة الحفظ</h1>
+<p class="intro">اضغط على أي سورة تبدّل حالتها: <b>لم تبدأ</b> ← <b>قيد الحفظ</b> ← <b>محفوظة</b>. النسبة بتتحسب بعدد الآيات المحفوظة من إجمالي المصحف، والحالة محفوظة على جهازك وحده.</p>
+
+<div class="card">
+  <div class="pct" id="pct">…</div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="legend" id="leg"></div>
+  <p class="next" id="next"></p>
+</div>
+
+<div class="card">
+  <div class="grid" id="grid"><span class="state">بنجهّز…</span></div>
+</div>
+</main>
+<script>
+(function(){
+  var KEY="jq.hifz.v1";
+  var st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){st={}}
+  var META=null;
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
+  function el(i){return document.getElementById(i)}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  function paint(){
+    var g=el("grid");if(!META)return;
+    var tot=0,done=0,doing=0,notStarted=0,html="";
+    META.forEach(function(s){
+      var n=s.numberOfAyahs;tot+=n;
+      var v=st[s.number]||0;
+      if(v===2){done+=n}else if(v===1){doing++;notStarted++}else{notStarted++}
+      html+='<button class="s" data-st="'+v+'" data-n="'+s.number+'" type="button"><b>'+ar(s.number)+'. '+s.name.replace("سُورَةُ ","")+'</b><small>'+ar(n)+' آية</small><span class="tag">'+(v===2?"محفوظة":v===1?"قيد الحفظ":"لم تبدأ")+'</span></button>';
+    });
+    g.innerHTML=html;
+    var pct=tot?Math.round(done*100/tot*10)/10:0;
+    el("pct").textContent="حفظت "+ar(pct)+"% من المصحف ("+ar(done)+" آية من "+ar(tot)+")";
+    el("fill").style.width=pct+"%";
+    el("leg").textContent="قيد الحفظ: "+ar(doing)+" سورة · لم تبدأ: "+ar(notStarted)+" سورة";
+    var nxt=null;
+    for(var i=0;i<META.length;i++){var s2=META[i];if((st[s2.number]||0)<2){nxt=s2;break}}
+    el("next").textContent=nxt?("الخطوة القادمة: سورة "+nxt.name.replace("سُورَةُ ","")+" ("+ar(nxt.numberOfAyahs)+" آية)"):"ما شاء الله، كل السور محفوظة.";
+    [].forEach.call(g.children,function(b){
+      b.onclick=function(){
+        var n=+b.getAttribute("data-n");var v=st[n]||0;v=(v+1)%3;st[n]=v;save();paint();
+      };
+    });
+  }
+  fetch("https://api.alquran.cloud/v1/meta").then(function(r){return r.json()}).then(function(d){
+    var arr=(d.data&&d.data.surahs&&d.data.surahs.references)||[];
+    if(!arr.length)throw 0;
+    META=arr;localStorage.setItem("jq.hifz.meta",JSON.stringify(arr));paint();
+  }).catch(function(){
+    try{META=JSON.parse(localStorage.getItem("jq.hifz.meta")||"null")}catch(e){META=null}
+    if(META&&META.length)paint();
+    else el("grid").innerHTML='<span class="state">محتاج نت مرة واحدة عشان نجيب أسماء السور وعدد آياتها.</span>';
+  });
+})();
+</script>
+</body>
+</html>
