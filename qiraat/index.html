@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>القراءات — نص القرآن بالروايات (حفص · ورش · قالون · الدوري) — جنة القرءان</title>
+<meta name="description" content="نص القرآن بالروايات: حفص عن عاصم، ورش عن نافع، قالون، الدوري — كل رواية بنصها وترقيمها، مع مصدر الملف وبصمته (SHA-256).">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/qiraat/">
+<link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/jannat-v1/apple-touch-icon-180.png?v=2">
+<meta property="og:title" content="القراءات — نص القرآن بالروايات">
+<meta property="og:description" content="حفص وورش وقالون والدوري: النص والترقيم لكل رواية، بمصدره وبصمته.">
+<meta property="og:url" content="https://samisaleh875-ai.github.io/qiraat/">
+<style>
+@font-face{font-family:JNaskh;src:url("/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#14212a;--teal:#0c7f8a;--line:#dde7ea;--soft:#f4fafb;--gold:#7a5a0c}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f9fa;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.95;font-size:19px}
+header{background:var(--teal);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+main{max-width:860px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:26px;margin:10px 0 6px;line-height:1.5}
+.intro{font-size:18px;color:#33505e;margin:0 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.rb{flex:1 1 44%;min-height:48px;padding:8px 10px;border:1.5px solid var(--teal);border-radius:12px;background:#fff;color:var(--teal);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.rb.on{background:var(--teal);color:#fff}
+select{width:100%;min-height:50px;font:inherit;font-size:18px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.meta{font-size:15px;color:#4d6a76;margin:8px 0 2px}
+.ayat{font-family:JNaskh,serif;font-size:26px;line-height:2.25;color:#0b2b33;text-align:center;margin:10px 0}
+.ayah{display:block;margin:10px 0}
+.num{color:var(--teal);font-size:18px;font-weight:700;padding:0 4px}
+.basm{color:#5b7784;font-size:23px}
+.src{font-size:14.5px;color:#4d6a76;line-height:1.9}
+.src b{color:#0a5b64}
+.hash{direction:ltr;display:inline-block;font-family:ui-monospace,monospace;font-size:13px;word-break:break-all}
+.state{color:var(--gold);font-weight:700}
+</style>
+</head>
+<body>
+<header><a href="/">→ الرئيسية</a><b>القراءات</b><a href="/qurra/">القرّاء</a></header>
+<main>
+<h1>القراءات — نص القرآن بالروايات</h1>
+<p class="intro">كل رواية ليها نصها وترقيمها. الفرق مش في الصوت بس: الحروف بتتكتب بشكل مختلف، وعدد الآيات بيتغيّر، فمرجع زي «٢:٢٥٥» في حفص يقابله في ورش «٢:٢٥٣–٢٥٤». الأرقام هنا بتتقرأ من ملف الرواية نفسه، مش مكتوبة في الصفحة.</p>
+
+<div class="card">
+  <div class="row" id="rts"></div>
+  <label class="meta" for="sur">السورة</label>
+  <select id="sur"></select>
+  <div class="meta" id="meta">…</div>
+</div>
+
+<div class="card">
+  <div class="ayat" id="ayat"><span class="state">بنجهّز…</span></div>
+</div>
+
+<div class="card src" id="source"></div>
+</main>
+<script src="/js/surah-names.js?v=1"></script>
+<script>
+(function(){
+  var ED=[["hafs","حفص عن عاصم"],["warsh","ورش عن نافع"],["qalun","قالون عن نافع"],["duri","الدوري عن أبي عمرو"]];
+  var cur=localStorage.getItem("jq_qiraat")||"hafs";
+  var sur=+(localStorage.getItem("jq_qiraat_s")||1);
+  var NAMES=(window.WNM||[]);
+  function el(i){return document.getElementById(i)}
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
+  var sel=el("sur");
+  for(var i=1;i<=114;i++){
+    var o=document.createElement("option");o.value=i;
+    o.textContent=ar(i)+". سورة "+(NAMES[i-1]||"");
+    sel.appendChild(o);
+  }
+  sel.value=sur;
+  var rts=el("rts");
+  ED.forEach(function(e){
+    var b=document.createElement("button");
+    b.className="rb"+(e[0]===cur?" on":"");b.type="button";b.textContent=e[1];b.setAttribute("data-k",e[0]);
+    b.onclick=function(){cur=e[0];localStorage.setItem("jq_qiraat",cur);
+      [].forEach.call(rts.children,function(x){x.classList.toggle("on",x.getAttribute("data-k")===cur)});load()};
+    rts.appendChild(b);
+  });
+  sel.onchange=function(){sur=+sel.value;localStorage.setItem("jq_qiraat_s",sur);load()};
+
+  function load(){
+    var box=el("ayat");box.innerHTML='<span class="state">بنجهّز…</span>';
+    el("meta").textContent="";
+    var url="https://text.quran.ws/download?edition="+cur+"&format=json&surah="+sur;
+    fetch(url,{cache:"force-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+      var m=d.meta||{},ed=m.edition||{},sc=m.source||{};
+      el("meta").textContent=(ed.name_ar||"")+" — "+(ed.qiraah_en||"")+" · عدد آيات المصحف في هذه الرواية: "+ar(ed.ayah_count||0);
+      var out="";
+      (d.ayahs||[]).forEach(function(a){
+        var t=(a.text||"").trim();
+        if(a.ayah===0){out+='<div class="basm">'+t+'</div>';return}
+        out+='<span class="ayah">'+t+' <span class="num">﴿'+ar(a.ayah)+'﴾</span></span> ';
+      });
+      box.innerHTML=out||'<span class="state">مفيش نص في الملف ده.</span>';
+      el("source").innerHTML='<b>المصدر:</b> نص مجمع الملك فهد لطباعة المصحف الشريف، عن طريق مشروع <a href="https://github.com/quran-ws/quran-text" target="_blank" rel="noopener">quran-text</a> · الملف: <span class="hash">'+(sc.package||"")+'</span> · <b>SHA-256:</b> <span class="hash">'+(sc.sha256||"")+'</span><br><b>تنبيه:</b> '+(m.license||"النص لمجمع الملك فهد، وإعادة توزيعه تخضع لشروطهم.")+' · <a href="'+url+'" target="_blank" rel="noopener">الملف كما هو</a>';
+    }).catch(function(){
+      box.innerHTML='<span class="state">تعذّر تحميل نص هذه الرواية دلوقتي. تأكد من النت وجرّب تاني.</span>';
+    });
+  }
+  load();
+})();
+</script>
+</body>
+</html>
