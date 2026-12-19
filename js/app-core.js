@@ -87,7 +87,7 @@ function stopRadio(){closeRadio()}
 function playRadio(i){
   var a=$("ra"),m=$("rmsg"),x=R[i||0],p,tok;
   if(!a||!x)return;
-  if((i||0)===RSEL&&typeof RSEL=="number"&&RSEL>=0){toggleRadio();return}
+  if((i||0)===RSEL&&typeof RSEL=="number"&&RSEL>=0&&a.currentSrc){toggleRadio();return}
   RSEL=i||0;tok=++RTOK;RPLAY=true;rBar();
   a.onended=null;a.onerror=null;a.onplaying=null;
   function say(t){if(m)m.textContent=t}
