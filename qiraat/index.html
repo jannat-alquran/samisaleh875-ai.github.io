@@ -18,6 +18,9 @@
 @font-face{font-family:QWarsh;src:url("/fonts/qiraat/warsh.ttf") format("truetype");font-display:swap}
 @font-face{font-family:QQalun;src:url("/fonts/qiraat/qalun.ttf") format("truetype");font-display:swap}
 @font-face{font-family:QDuri;src:url("/fonts/qiraat/duri.ttf") format("truetype");font-display:swap}
+@font-face{font-family:QShubah;src:url("/fonts/qiraat/shubah.ttf") format("truetype");font-display:swap}
+@font-face{font-family:QSusi;src:url("/fonts/qiraat/susi.ttf") format("truetype");font-display:swap}
+@font-face{font-family:QBazzi;src:url("/fonts/qiraat/bazzi.ttf") format("truetype");font-display:swap}
 :root{--ink:#14212a;--teal:#0c7f8a;--line:#dde7ea;--soft:#f4fafb;--gold:#7a5a0c}
 *{box-sizing:border-box}
 body{margin:0;background:#f7f9fa;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.95;font-size:19px}
@@ -64,7 +67,7 @@ select{width:100%;min-height:50px;font:inherit;font-size:18px;padding:8px 10px;b
 <script src="/js/surah-names.js?v=1"></script>
 <script>
 (function(){
-  var ED=[["hafs","حفص عن عاصم"],["warsh","ورش عن نافع"],["qalun","قالون عن نافع"],["duri","الدوري عن أبي عمرو"]];
+  var ED=[["hafs","حفص عن عاصم"],["shubah","شعبة عن عاصم"],["warsh","ورش عن نافع"],["qalun","قالون عن نافع"],["duri","الدوري عن أبي عمرو"],["susi","السوسي عن أبي عمرو"],["bazzi","البزي عن ابن كثير"]];
   var cur=localStorage.getItem("jq_qiraat")||"hafs";
   var sur=+(localStorage.getItem("jq_qiraat_s")||1);
   var NAMES=(window.WNM||[]);
@@ -100,7 +103,7 @@ select{width:100%;min-height:50px;font:inherit;font-size:18px;padding:8px 10px;b
         if(a.ayah===0){out+='<div class="basm">'+t+'</div>';return}
         out+='<span class="ayah">'+t+' <span class="num">﴿'+ar(a.ayah)+'﴾</span></span> ';
       });
-      var FF={hafs:'QHafs',warsh:'QWarsh',qalun:'QQalun',duri:'QDuri'};
+      var FF={hafs:'QHafs',shubah:'QShubah',warsh:'QWarsh',qalun:'QQalun',duri:'QDuri',susi:'QSusi',bazzi:'QBazzi'};
       box.style.fontFamily=(FF[cur]||'QHafs')+',JNaskh,serif';
       box.innerHTML=out||'<span class="state">مفيش نص في الملف ده.</span>';
       el("source").innerHTML='<b>المصدر:</b> نص مجمع الملك فهد لطباعة المصحف الشريف، عن طريق مشروع <a href="https://github.com/quran-ws/quran-text" target="_blank" rel="noopener">quran-text</a> · الملف: <span class="hash">'+(sc.package||"")+'</span> · <b>SHA-256:</b> <span class="hash">'+(sc.sha256||"")+'</span><br><b>تنبيه:</b> '+(m.license||"النص لمجمع الملك فهد، وإعادة توزيعه تخضع لشروطهم.")+' · <a href="'+url+'" target="_blank" rel="noopener">الملف كما هو</a>';
