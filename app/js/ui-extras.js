@@ -11,7 +11,7 @@
     + '.nav4 button svg{width:24px;height:24px;display:block;fill:currentColor}'
     + '.nav4 button:active{transform:scale(.96)}'
     + '.nav4 button[disabled]{opacity:.38;cursor:default;box-shadow:none}'
-    + '@media(max-width:1239px){.nav4{display:none!important}}'
+    + '@media(max-width:1239px){.nav4{left:6px;bottom:calc(10px + env(safe-area-inset-bottom));gap:0}'+ '.nav4 button[data-k="back"],.nav4 button[data-k="fwd"],.nav4 button[data-k="down"]{display:none}'+ '.nav4 button{width:38px;height:38px;min-width:38px;min-height:38px;border-radius:12px;opacity:.92}'+ '.nav4 button svg{width:18px;height:18px}}'+ '@media(max-width:430px){.hdr{gap:4px!important;padding:8px 6px!important}.hbtn{font-size:13px!important;padding:6px 8px!important;min-height:36px!important}.hbtn svg{width:18px;height:18px}}'
     + '@media(max-width:400px){.nav4{left:8px;bottom:calc(8px + env(safe-area-inset-bottom));gap:6px}.nav4 button{width:44px;height:44px;border-radius:12px}.nav4 button svg{width:22px;height:22px}}'
     + '@media print{.nav4{display:none}}'
     /* مبدّل الألوان */
