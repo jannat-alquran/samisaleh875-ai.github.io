@@ -250,25 +250,7 @@ var n=0;(function t(){n++;if(!document.getElementById('si_fs')&&!document.getEle
 }catch(e){}
 })();
 
-/* كل روابطي — أيقونة صغيرة في الفوتر */
-(function(){
-try{
-function addLinks(){
- var ft=document.querySelector('footer');
- if(!ft||document.getElementById('si_links'))return;
- var a=document.createElement('a');
- a.id='si_links';a.href='https://rawabti.pages.dev/';a.target='_blank';a.rel='noopener';
- a.setAttribute('aria-label','روابطي');a.title='روابطي';
- a.style.cssText='display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:6px auto 4px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:inherit;text-decoration:none;opacity:.85';
- a.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 4.9"/><path d="M14 11a5 5 0 0 0-7.1 0L4.5 13.4a5 5 0 0 0 7.1 7.1L13 19.1"/></svg>';
- var wrap=document.createElement('div');wrap.style.cssText='text-align:center';
- wrap.appendChild(a);ft.appendChild(wrap);
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addLinks);else addLinks();
-var n=0;(function t(){n++;if(!document.getElementById('si_links')&&n<25){addLinks();setTimeout(t,300)}})();
-}catch(e){}
-})();
-
+/* روابطي: الرابط الوحيد في الفوتر هو «كل روابطي» — شيلنا أيقونة «روابطي» المكررة */
 /* Jannat: load shared UI scripts on every page (i18n + fixed nav buttons) */
 (function(){try{if(window.__jqLoader)return;window.__jqLoader=1;var a=['/i18n.js','/nav.js'];for(var i=0;i<a.length;i++){if(document.querySelector(a[i]==='/nav.js'?'script[src*="nav.js"]':'script[src="'+a[i]+'"]'))continue;var s=document.createElement('script');s.src=a[i];s.defer=1;document.head.appendChild(s)}}catch(e){}})();
 
