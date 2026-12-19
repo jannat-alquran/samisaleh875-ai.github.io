@@ -35,7 +35,7 @@
     + '.sami-headbar a,.sami-headbar button{width:38px;height:38px;min-width:38px;border-radius:12px}'
     + '.sami-headbar svg{width:21px;height:21px}'
     + '.sami-headbar button,.sami-headbar a{background:rgba(12,20,30,.82)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 3px 12px rgba(0,0,0,.22)!important}'
-    + '.sami-headbar .sami-headbar-apk{background:#16a34a!important}'
+    + '.sami-headbar .sami-headbar-apk{background:#0e7490!important}'
     + '.sami-headbar svg,.sami-headbar svg *{fill:none!important;stroke:currentColor!important;stroke-width:1.8}'
     + 'header h1{flex:0 0 auto!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}'
     + 'header{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;justify-content:flex-start!important;flex-wrap:nowrap!important}'
@@ -183,6 +183,17 @@
           hd.style.setProperty('gap', '6px', 'important');
           hd.style.setProperty('flex-wrap', 'nowrap', 'important');
         }
+        function mkBtn(id, label, glyph, target) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.id = id; b.setAttribute('aria-label', label); b.title = label;
+          b.textContent = glyph;
+          b.addEventListener('click', function () {
+            var t = document.getElementById(target);
+            if (t) t.click();
+          });
+          return b;
+        }
+        bar.appendChild(mkBtn('sami_colors', 'الألوان', '\u25D1', 'hf_md'));
         var bg = document.getElementById('burger');
         if (bg) bar.appendChild(bg);
         var sh = document.getElementById('shbtn');
