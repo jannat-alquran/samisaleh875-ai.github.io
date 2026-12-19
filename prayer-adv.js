@@ -67,4 +67,12 @@
     window.prayFrom(L.lat,L.lng,L.city||"",m,{c:L.c||"",k:L.k||""});
   }
   ["pm","psch","plat"].forEach(function(id){var x=el(id);if(x)x.addEventListener("change",reRun)});
+
+  /* اسم المدينة يفضل فوق المواقيت حتى لو الصفحة بتنقل شبكة المواقيت لأعلى الكارت */
+  function pinCity(){var t=el("ptimes"),c=el("pcity");if(t&&c&&t.parentNode&&c.parentNode&&c.nextElementSibling!==t){t.parentNode.insertBefore(c,t)}}
+  window._pinCity=pinCity;
+  var _rp=window.renderP;
+  if(typeof _rp==="function"){window.renderP=function(a){_rp(a);pinCity()}}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",pinCity);else pinCity();
+  setTimeout(pinCity,600);setTimeout(pinCity,1800);
 })();
