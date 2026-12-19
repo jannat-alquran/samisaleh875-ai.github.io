@@ -108,7 +108,7 @@ button .icn{pointer-events:none}
 
 /* jq-scroll-arrows — شريط تمرير ظاهر بأسهم فوق وتحت (ديسكتوب فقط) */
 @media (min-width:900px){
- html{scrollbar-width:auto!important;scrollbar-color:var(--t-accent,#8a5a30) var(--t-soft,#f6f0e4)!important}
+ html{scrollbar-width:auto!important}
  html::-webkit-scrollbar{display:block!important;width:16px!important;height:16px!important;background:var(--t-soft,#f6f0e4)!important}
  html::-webkit-scrollbar-track{background:var(--t-soft,#f6f0e4)!important}
  html::-webkit-scrollbar-thumb{background:var(--t-accent,#8a5a30)!important;border-radius:8px!important;border:3px solid var(--t-soft,#f6f0e4)!important;min-height:44px}
