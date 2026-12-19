@@ -499,7 +499,6 @@
   box.className = 'pills';
   box.innerHTML =
     '<button class="radio-pill" type="button" id="radioBtn"><span class="play" aria-hidden="true">' + IC.play + '</span><span>' + T('radio') + '</span></button>' +
-    '<a class="lnk all-links" href="https://sami-links.pages.dev" target="_blank" rel="noopener"><span>' + T('allLinks') + '</span><span class="go">' + IC.arrow + '</span></a>' +
     '<div class="rsheet" id="rSheet" hidden><div class="rpanel">' +
       '<div class="rhead">' +
         '<span class="rTitles"><b>' + L('الإذاعة', 'Radio') + '</b></span>' +
