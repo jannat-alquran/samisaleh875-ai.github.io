@@ -41,7 +41,7 @@
       bkFail: 'الملف ليس نسخة احتياطية صالحة للتطبيق.',
       guideStep: 'الخطوة {n} من ثلاث خطوات', guideNext: 'التالي', guideBack: 'السابق', guideSkip: 'تخطَّ التعريف',
       guideLabel: 'دليل البدء', guideReplay: 'اعرض الدليل', guideOpen: 'افتح المصحف',
-      guideTitle1: 'القرآن والقبلة', guideBody1: 'اقرأ القرآن واستمع إليه، واطّلع على مواقيت الصلاة واتجاه القبلة.',
+      guideTitle1: 'جَنَّةُ القُرءَانِ', guideBody1: 'اقرأ القرآن واستمع إليه، واطّلع على مواقيت الصلاة واتجاه القبلة.',
       guideTitle2: 'من أين تبدأ؟', guideBody2: 'اختر «المصحف» للقراءة، أو «القبلة» لمعرفة الاتجاه. تجد الأذكار وركن الأطفال في «المزيد».',
       guideTitle3: 'ابدأ القراءة', guideBody3: 'اضغط «افتح المصحف» للبدء. وللقراءة بخط أكبر، غيّر حجم الخط من الإعدادات.',
       tsmIntro: 'التسميع اختياري. يقارن التطبيق ما يتعرّف عليه من تلاوتك بنص الآيات، على جهازك دون إرسال الصوت.',
@@ -463,7 +463,7 @@
      النص العربي كما هو => الترجمة الإنجليزية. المتصفح بيستبدل النص عند اختيار
      الإنجليزية ويرجّع العربي عند الرجوع. أي نص جديد في الصفحة لازم يتضاف هنا. */
   var PHRASES = {
-    'القرآن والقبلة': 'The Qur’an and the Qibla',
+    'جَنَّةُ القُرءَانِ': 'Jannat al-Quran',
     'مواقيت الصلاة كاملة': 'Full prayer times',
     'أكمل قراءتك': 'Continue your reading',
     'افتح المصحف': 'Open the mushaf',
@@ -695,7 +695,7 @@
   function apply() {
     document.documentElement.lang = cur;
     document.documentElement.dir = dir(cur);
-    document.title = cur === 'ar' ? 'القرآن والقبلة' : t('appTitle');
+    document.title = cur === 'ar' ? 'جَنَّةُ القُرءَانِ' : t('appTitle');
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var k = el.getAttribute('data-i18n');
       if (el.hasAttribute('data-i18n-ph')) el.placeholder = t(k);
