@@ -97,12 +97,11 @@
       if(hm>=it.time){it.fired=t;save(S);notify(w);render()}});
   }
   function mount(){
-    if(document.getElementById("wirds"))return;
-    var main=document.querySelector("main");if(!main)return;
-    var sec=document.createElement("section");sec.id="wirds";sec.innerHTML=html();
-    main.appendChild(sec);
-    try{if(typeof tabs!=="undefined"){var has=false;for(var i=0;i<tabs.length;i++)if(tabs[i][0]==="wirds")has=true;
-      if(!has){tabs.push(["wirds","","الأوراد الخمسة"]);if(typeof buildNav==="function")buildNav()}}}catch(e){}
+    if(document.getElementById("wirdsBox"))return;
+    var host=document.getElementById("wirdp");
+    var box=document.createElement("div");box.id="wirdsBox";box.innerHTML=html();
+    if(host){host.appendChild(box)}
+    else{var main=document.querySelector("main");if(!main)return;var sec=document.createElement("section");sec.id="wirds";sec.appendChild(box);main.appendChild(sec)}
     bind();render();tick();
     setInterval(tick,20000);
     document.addEventListener("visibilitychange",function(){if(!document.hidden){rollDay();render();tick()}});
