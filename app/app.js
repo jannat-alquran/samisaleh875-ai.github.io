@@ -23,6 +23,8 @@
   function ar(n) {
     var s = String(n);
     if (st.digits === 'lat') return s;
+    /* لغة الواجهة مش عربي = أرقام لاتينية دايمًا، مهما كان الإعداد المحفوظ */
+    if (window.QI && QI.lang && QI.lang !== 'ar') return s;
     return s.replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
   }
   function $(s) { return document.querySelector(s); }
@@ -428,7 +430,8 @@
       var d = parseInt(p.day, 10);
       var s2 = (d || p.day) + ' ' + p.month + ' ' + y;
       if (lang === 'ar') {
-        var useAr = !(JSON.parse(localStorage.getItem('qapp2.set') || '{}').digits === 'lat');
+        var useAr = !(JSON.parse(localStorage.getItem('qapp2.set') || '{}').digits === 'lat')
+          && !(window.QI && QI.lang && QI.lang !== 'ar');
         var dd = useAr ? ar(d || p.day) : String(d || p.day);
         var yy = useAr ? ar(y) : String(y);
         return dd + ' ' + p.month + ' ' + yy + ' هـ';
