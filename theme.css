@@ -10,7 +10,7 @@
   --t-h1:#073f32; --t-h2:#0b5a46; --t-soft:#eef5f0;
 }
 :root[data-jqt="bronze"]{
-  --t-bg1:#dff0f8; --t-bg2:#c9e6f2; --t-accent:#8a5a30; --t-accent2:#a8763f;
+  --t-bg1:#f6f0e4; --t-bg2:#efe6d4; --t-accent:#8a5a30; --t-accent2:#a8763f;
   --t-ink:#1f2a33; --t-muted:#4d5f6b; --t-card:#fffdf8; --t-line:#dfd3c0;
   --t-h1:#6d4526; --t-h2:#8a5a30; --t-soft:#f6f0e4;
 }
