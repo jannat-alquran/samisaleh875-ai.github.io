@@ -4,7 +4,7 @@
 :root{--std-brand:#0e7490;--std-ink:#14212a;--std-line:#dde7ea;--std-paper:#fffdf7;--std-bar-track:#e8e3d8}
 
 .stdhdr{
-  position:sticky;top:0;z-index:60;display:flex;flex-wrap:nowrap;align-items:center;gap:10px;
+  position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
   justify-content:space-between;padding:8px 12px;background:var(--std-brand);color:#fff;
   direction:rtl;box-sizing:border-box;width:100%;
 }
@@ -28,8 +28,8 @@
 .stdhdr-colors{padding:0}
 
 .stdhdr-search{
-  flex:0 0 auto;display:flex;align-items:center;gap:8px;background:var(--std-paper);
-  border-radius:12px;padding:0 10px;height:40px;min-width:220px;max-width:46vw;
+  order:3;flex:1 1 100%;display:flex;align-items:center;gap:8px;background:var(--std-paper);
+  border-radius:12px;padding:0 10px;height:42px;min-width:0;max-width:none;box-sizing:border-box;
 }
 .stdhdr-search button{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border:0;background:none;color:var(--std-brand);cursor:pointer;padding:0}
 .stdhdr-search svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
