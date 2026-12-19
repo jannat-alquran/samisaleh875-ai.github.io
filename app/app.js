@@ -371,19 +371,30 @@
     var saved = null, auto = null;
     try { saved = localStorage.getItem('qapp2.city'); auto = localStorage.getItem('qapp2.cityauto'); } catch (e) {}
     if (saved !== null && auto !== '1') return;
+    function failNoCity() {
+      /* مفيش إذن أو فشل التحديد: منسيبش «القاهرة» صامتة — نقول للزائر يختار مدينته */
+      try {
+        if (localStorage.getItem('qapp2.city') === null) {
+          cityChosen = false; cityAuto = true;
+          if (typeof renderPray === 'function') renderPray();
+          if (typeof renderQibla === 'function') renderQibla();
+        }
+      } catch (e) {}
+    }
     function go() {
       try {
         navigator.geolocation.getCurrentPosition(function (pos) {
           try { localStorage.setItem('qapp2.cityauto', '1'); } catch (e) {}
           if (window.QAPP && QAPP.setCityByCoord) QAPP.setCityByCoord(pos.coords.latitude, pos.coords.longitude);
-        }, function () {}, { enableHighAccuracy: false, timeout: 9000, maximumAge: 900000 });
-      } catch (e) {}
+        }, function () { failNoCity(); }, { enableHighAccuracy: false, timeout: 9000, maximumAge: 900000 });
+      } catch (e) { failNoCity(); }
     }
     if (navigator.permissions && navigator.permissions.query) {
       try {
         navigator.permissions.query({ name: 'geolocation' }).then(function (p) {
-          if (p.state === 'granted') go();
-        }).catch(function () {});
+          if (p.state === 'granted' || p.state === 'prompt') go();
+          else failNoCity();
+        }).catch(function () { go(); });
       } catch (e) {}
     }
   }
