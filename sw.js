@@ -91,7 +91,7 @@ self.addEventListener('fetch', e => {
      فالكاش هنا للطوارئ بس (وبيكون لنفس اليوم لأن التاريخ جزء من العنوان). */
   if (/aladhan/.test(u.hostname)) {
     /* شبكة أولًا، والكاش للطوارئ بنفس اليوم بس: مواقيت يوم فاتت = صلاة غلط */
-    const today = new Date().toISOString().slice(0, 10);
+    const today = new Date().toLocaleDateString('en-CA');
     e.respondWith(caches.open(V + '-api').then(c =>
       fetch(r).then(x => {
         if (x && x.ok) {
