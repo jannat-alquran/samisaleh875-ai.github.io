@@ -837,6 +837,8 @@
   }
   function openTafsir(g) {
     var s = AY[g][0], a = AY[g][1];
+    var mb = document.getElementById('tafMutBtn');
+    if (mb) mb.setAttribute('data-g', String(g));
     $('#tafTitle').textContent = T('tafTitle') + ' — ' + SURAS[s - 1].name + ' ' + ar(a);
     $('#tafAyah').textContent = ayahDisplay(g);
     $('#tafText').textContent = '…';
@@ -912,6 +914,12 @@
     $('#reader').addEventListener('click', function (e) {
       var p = e.target.closest('.ayah'); if (!p) return;
       openTafsir(+p.getAttribute('data-i'));
+    });
+    /* من التفسير إلى المتشابهات لنفس الآية */
+    var tafB = document.getElementById('tafMutBtn');
+    if (tafB) tafB.addEventListener('click', function () {
+      var g = +tafB.getAttribute('data-g');
+      if (window.QMUT && window.QMUT.openAt) { closeAll(); window.QMUT.openAt(g, g); }
     });
     $('#btnPray').addEventListener('click', function () { renderPray(); openOnly('#praySheet'); });
     $('#btnQibla').addEventListener('click', function () { renderQibla(); openOnly('#qiblaSheet'); });

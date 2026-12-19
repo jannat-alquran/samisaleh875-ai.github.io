@@ -65,6 +65,18 @@
     return out.slice(0, limit || 10);
   }
 
+  /* الفرق الآلي: الكلمات اللي في الآية المتشابهة ومش في الآية المختارة */
+  function diffHTML(txt, baseWords) {
+    var w = String(txt).split(/\s+/);
+    var set = {};
+    for (var i = 0; i < baseWords.length; i++) set[baseWords[i]] = 1;
+    return w.map(function (x) {
+      var n = norm(x);
+      return (n && !set[n]) ? '<mark class="mtdiff">' + x + '</mark>' : x;
+    }).join(' ');
+  }
+  var backG = null;
+
   function render() {
     if (!SURAS().length || !suraSel || !suraSel.value) return;
     var s = +suraSel.value || 1, a = +ayaSel.value || 1;
@@ -73,17 +85,25 @@
     listEl.innerHTML = '<p class="hznone">' + L('جارٍ البحث عن المتشابهات…', 'Looking for similar ayahs…') + '</p>';
     setTimeout(function () {
       var res = similar(g, 12);
-      var html = '<div class="mtq"><b>' + L('الآية المختارة', 'Selected ayah') + '</b><p>' + AY()[g] + ' <span class="num">' + L('الآية ', 'Ayah ') + arn(a) + '</span></p></div>';
+      var baseW = norm(AY()[g]).split(' ').filter(Boolean);
+      var html = (backG !== null && backG !== g ? '<button class="mtback" id="mtBack">↩ ' + L('ارجع لمكاني', 'Back to my place') + '</button>' : '');
+      html += '<div class="mtq"><b>' + L('الآية المختارة', 'Selected ayah') + '</b><p>' + AY()[g] + ' <span class="num">' + L('الآية ', 'Ayah ') + arn(a) + '</span></p></div>';
       if (!res.length) {
         html += '<p class="hznone">' + L('لا توجد آيات متشابهة معها في اللفظ.', 'No similar ayahs found.') + '</p>';
       } else {
         html += '<p class="mtnote">' + L('آيات يُشتبه في تشابهها أثناء الحفظ:', 'Ayahs easily confused with it:') + '</p>';
         html += res.map(function (x) {
           var s2 = suraOf(x.g), a2 = ayaOf(x.g);
-          return '<button class="mtitem" data-g="' + x.g + '"><span class="mts">' + SURAS()[s2 - 1].name + ' · ' + arn(a2) + '</span><span class="mtt">' + AY()[x.g] + '</span></button>';
+          return '<button class="mtitem" data-g="' + x.g + '"><span class="mts">' + SURAS()[s2 - 1].name + ' · ' + arn(a2) + '</span><span class="mtt">' + diffHTML(AY()[x.g], baseW) + '</span></button>';
         }).join('');
       }
       listEl.innerHTML = html;
+      var bk = document.getElementById('mtBack');
+      if (bk) bk.addEventListener('click', function () {
+        var gg = backG; backG = null;
+        document.querySelectorAll('.sheet').forEach(function (x) { x.hidden = true; });
+        if (window.qGoAyah) window.qGoAyah(suraOf(gg), ayaOf(gg));
+      });
       listEl.querySelectorAll('.mtitem').forEach(function (b) {
         b.addEventListener('click', function () {
           var gg = +b.getAttribute('data-g');
@@ -119,6 +139,19 @@
     ayaSel.addEventListener('change', render);
     document.addEventListener('qi18n', render);
   }
-  window.QMUT = { open: function () { fillSuras(); } };
+  window.QMUT = {
+    open: function () { fillSuras(); },
+    openAt: function (g, fromG) {
+      if (!SURAS().length) { setTimeout(function () { window.QMUT.openAt(g, fromG); }, 400); return; }
+      backG = (fromG === undefined) ? g : fromG;
+      var s2 = suraOf(g), a2 = ayaOf(g);
+      fillSuras();
+      suraSel.value = String(s2);
+      fillAyas();
+      ayaSel.value = String(a2);
+      render();
+      if (window.openOnly) openOnly('#mutSheet'); else { var m = document.getElementById('mutSheet'); if (m) { m.hidden = false; m.classList.add('open'); } }
+    }
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
