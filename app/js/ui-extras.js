@@ -97,7 +97,8 @@
   applyT(getT());
 
   var hdr = document.querySelector('.hright') || document.querySelector('.hdr');
-  if (hdr && !document.getElementById('thmBtn')) {
+  /* زرار الألوان القديم (البالِتة) اتشال نهائيًا — الألوان بقت من أيقونة الموقع #sami_colors */
+  if (hdr && !document.getElementById('thmBtn') && !document.getElementById('sami_colors')) {
     var btn = document.createElement('button');
     btn.className = 'hbtn hicon';
     btn.id = 'thmBtn';
