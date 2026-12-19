@@ -58,7 +58,7 @@
         var p = document.createElement('p');
         p.className = 'en-ayah';
         p.setAttribute('dir', 'ltr');
-        p.style.cssText = 'font-size:16px;line-height:1.6;color:#334;margin:0 0 14px;padding:0 4px;text-align:left;font-family:system-ui,"Segoe UI",Tahoma,sans-serif';
+        p.style.cssText = 'font-size:16px;font-weight:400;line-height:1.65;color:#334;margin:0 0 14px;padding:0 4px;text-align:left;font-family:system-ui,"Segoe UI",Tahoma,sans-serif';
         p.textContent = a.text + ' (' + a.numberInSurah + ')';
         if (el.parentNode) el.parentNode.insertBefore(p, el.nextSibling);
       });
