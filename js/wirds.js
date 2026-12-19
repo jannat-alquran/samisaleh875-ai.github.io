@@ -42,22 +42,26 @@
     +'<div id="wBanner" class="src" style="display:none;font-size:15px;font-weight:700;color:#7a5a0c;background:#fdf5dc;border:1px solid #ddc27a;border-radius:12px;padding:10px;margin-top:6px"></div>'
     +'</div>'
   }
+  function setT(el,v){if(el)el.textContent=v}
   function render(){
     rollDay();
     var doneN=0;
     DEF.forEach(function(w){
-      var it=S.items[w.id],card=document.querySelector('.wcard[data-w="'+w.id+'"]');if(!card)return;
-      if(it.done)doneN++;
-      card.querySelector(".wn").textContent=(it.streak?"سلسلة "+ar(it.streak)+" يوم":"");
-      card.querySelector(".wprog").textContent=ar(it.n)+" من "+ar(it.target);
-      var d=card.querySelector(".wdone");d.textContent=it.done?"خلص ✓":"تم";
-      d.style.background=it.done?"#0e7490":"#8a99a3";
-      card.querySelector(".wtime").value=it.time||"";
-      card.querySelector(".won").textContent=it.on?"المنبه شغال":"تشغيل المنبه";
-      card.querySelector(".won").style.background=it.on?"#0e7490":"#8a99a3";
-      card.querySelector(".wst").textContent=(it.done?"خلصت ورد النهاردة · ":"")+(it.streak?"سلسلة "+ar(it.streak)+" يوم":"لسه ما بدأتش السلسلة");
+      try{
+        var it=S.items[w.id],card=document.querySelector('.wcard[data-w="'+w.id+'"]');
+        if(!it||!card)return;
+        if(it.done)doneN++;
+        setT(card.querySelector(".wn"),it.streak?"سلسلة "+ar(it.streak)+" يوم":"");
+        setT(card.querySelector(".wprog"),ar(it.n)+" من "+ar(it.target));
+        var d=card.querySelector(".wdone");
+        if(d){setT(d,it.done?"خلص ✓":"تم");d.style.background=it.done?"#0e7490":"#8a99a3"}
+        var tm=card.querySelector(".wtime");if(tm)tm.value=it.time||"";
+        var on=card.querySelector(".won");
+        if(on){setT(on,it.on?"المنبه شغال":"تشغيل المنبه");on.style.background=it.on?"#0e7490":"#8a99a3"}
+        setT(card.querySelector(".wst"),(it.done?"خلصت ورد النهاردة · ":"")+(it.streak?"سلسلة "+ar(it.streak)+" يوم":"لسه ما بدأتش السلسلة"));
+      }catch(e){}
     });
-    var sm=document.getElementById("wSum");if(sm)sm.textContent="النهاردة: "+ar(doneN)+" من "+ar(DEF.length)+" أوراد خلصت";
+    setT(document.getElementById("wSum"),"النهاردة: "+ar(doneN)+" من "+ar(DEF.length)+" أوراد خلصت");
   }
   function bind(){
     DEF.forEach(function(w){
