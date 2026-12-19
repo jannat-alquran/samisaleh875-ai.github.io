@@ -11,6 +11,7 @@
     + '.nav4 button svg{width:24px;height:24px;display:block;fill:currentColor}'
     + '.nav4 button:active{transform:scale(.96)}'
     + '.nav4 button[disabled]{opacity:.38;cursor:default;box-shadow:none}'
+    + '@media(max-width:1239px){.nav4{display:none!important}}'
     + '@media(max-width:400px){.nav4{left:8px;bottom:calc(8px + env(safe-area-inset-bottom));gap:6px}.nav4 button{width:44px;height:44px;border-radius:12px}.nav4 button svg{width:22px;height:22px}}'
     + '@media print{.nav4{display:none}}'
     /* مبدّل الألوان */
