@@ -614,6 +614,7 @@
     "مقاطع قصيرة بصوت الشيخ أحمد بن علي العجمي، آية بآية. المقطع يُنزَّل مرة واحدة ويُحفظ على الجهاز، وبعدها يعمل دون اتصال.": "Short clips in the voice of Sheikh Ahmad ibn Ali al-Ajmi, verse by verse. Each clip downloads once and is kept on your device.",
     "تنزيل الكل للاستماع دون اتصال": "Download all for offline listening",
     "شهرزاد": "Scheherazade",
+    "نسخ": "Naskh",
     "أميري": "Amiri",
     "خط الواجهة": "Interface font",
     "تجوال": "Roaming",
