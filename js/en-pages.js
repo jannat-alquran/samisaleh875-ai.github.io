@@ -7,8 +7,18 @@
   if (!PAGE) return;
   function parkA11y() {
     try {
+      var bm = document.getElementById('bm-bar');
+      if (bm) {
+        bm.style.setProperty('position', 'static', 'important');
+        bm.style.setProperty('inset', 'auto', 'important');
+        bm.style.setProperty('margin', '10px auto', 'important');
+        bm.style.setProperty('transform', 'none', 'important');
+        bm.style.setProperty('z-index', 'auto', 'important');
+        var hd0 = document.querySelector('header');
+        if (hd0 && hd0.parentNode) hd0.parentNode.insertBefore(bm, hd0.nextSibling);
+      }
       var a = document.querySelector('sami-a11y');
-      if (!a) return false;
+      if (!a) return !!bm;
       a.style.cssText = 'position:static!important;inset:auto!important;display:inline-flex!important;margin:10px auto!important;transform:scale(.95)!important;opacity:.95!important;z-index:auto!important';
       var hd = document.querySelector('header');
       if (hd && hd.parentNode) { hd.parentNode.insertBefore(a, hd.nextSibling); }
