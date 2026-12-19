@@ -754,7 +754,7 @@ setInterval(run,1200);
     var all=document.querySelectorAll('[id]');
     for(var i=0;i<all.length;i++){var e=all[i];
       if(/جارٍ التحميل/.test(txt(e))&&e.children.length<3) out.push(e);
-      else if(/^التحميل واقف/.test(txt(e).trim())&&e.children.length<=2) out.push(e);
+      else if(/^(التحميل واقف|تعذر التحميل)/.test(txt(e).trim())&&e.children.length<=3) out.push(e);
     }
     return out;
   }
