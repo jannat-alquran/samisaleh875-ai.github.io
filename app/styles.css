@@ -274,6 +274,8 @@ select#citySel,#methSel{min-height:44px;border-radius:10px;border:1px solid var(
 
 /* الفوتر: الوصف ثم العدّاد آخر عنصر، والاتنين فوق شريط التبويبات */
 .foot{padding-bottom:14px}
+/* أزرار التنقل الثابتة على الشمال — نرفع الفوتر فوقها على الموبايل */
+@media(max-width:430px){.foot{padding-bottom:calc(212px + env(safe-area-inset-bottom,0px))}}
 .st{margin:10px 14px 86px}
 .owner-line{margin:6px 14px 10px;text-align:center;font-size:15px;font-weight:700;color:#4b5a56}
 .ded-line{margin:0 14px 10px;text-align:center;font-size:13px;font-weight:600;color:#5d6b66;line-height:1.7}
