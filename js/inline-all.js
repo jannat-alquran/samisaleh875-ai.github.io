@@ -382,7 +382,7 @@ var QRL=[["MenTorathena_MostafaAlmaraghey","الحديث الديني الثال
 (function(){try{var a=(location.search||"")+(location.hash||""),t=!1,r=!1;if(/[?&#]me=0(?:&|$)/.test(a))try{localStorage.removeItem("jq_me")}catch{}if(/[?&#]me=1(?:&|$)/.test(a)){t=!0,r=!0;try{localStorage.setItem("jq_me","1")}catch{}}else try{localStorage.getItem("jq_me")==="1"&&(t=!0)}catch{}var o="https://jannat-counter.samisaleh875.workers.dev";if(t){if(r)try{fetch(o+"/own?me=1",{method:"POST",keepalive:!0})}catch{}return}if(sessionStorage.getItem("vc1"))return;sessionStorage.setItem("vc1","1");var c=new AbortController,i=setTimeout(function(){c.abort()},8e3);fetch(o+"/hit",{method:"POST",signal:c.signal}).then(function(){clearTimeout(i)}).catch(function(){clearTimeout(i)})}catch{}})();
 
 ;
-window.SAMI_INSTALL={name:"جَنَّةُ القُرءَانِ",apk:"https://samisaleh875-ai.github.io/app/jannat-alquran.apk?v=1.3.31",web:"./",manifest:"manifest.webmanifest",sw:"sw.js"};
+window.SAMI_INSTALL={name:"جَنَّةُ القُرءَانِ",apk:"https://samisaleh875-ai.github.io/app/quran-qibla-1.3.33-notif.apk?v=1.3.33",web:"./",manifest:"manifest.webmanifest",sw:"sw.js"};
 
 ;
 (function(){function o(){try{var l=[["isbox","i_btn"],["bkbox",null]];l.forEach(function(t){var e=document.getElementById(t[0]);if(!(!e||e.querySelector(".si-card"))){var n=document.createElement("div");n.className="si-host";var a=t[1]?document.getElementById(t[1]):null;a&&a.parentNode===e?e.insertBefore(n,a):e.appendChild(n),window.SamiInstall&&SamiInstall.mount&&SamiInstall.mount(n)}})}catch{}}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",o):o()})();

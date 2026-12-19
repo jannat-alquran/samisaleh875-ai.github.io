@@ -49,7 +49,7 @@
       if (caps.palettes) {
         /* اللون الواحد بيتحفظ في jq_theme (theme.js) — ده المصدر الوحيد، وممنوع أي سكربت يرجّعه لغيره */
         let shared = null; try { shared = localStorage.getItem('jq_theme'); } catch (_) {}
-        const target = cleanPalette(shared) || palette;
+        const target = (shared && /^[a-z]{3,12}$/.test(shared)) ? shared : (cleanPalette(shared) || palette);
         if (target && root.getAttribute('data-jqt') !== target) root.setAttribute('data-jqt', target);
       }
       if (appearance === null) return;
