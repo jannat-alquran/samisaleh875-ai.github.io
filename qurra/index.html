@@ -3,54 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>القراء — استمع للفاتحة بصوت ثمانية قراء — جنة القرءان</title>
-<meta name="description" content="استمع لسورة الفاتحة بصوت ثمانية من القراء المشهورين، مع روابط صوت مباشرة.">
+<title>القراء — استمع لأي سورة بصوت ثمانية قراء — جنة القرءان</title>
+<meta name="description" content="اختر السورة واسم القارئ واستمع للسورة كاملة من ثمانية قراء مشهورين: العفاسي، الحصري، عبدالباسط، المنشاوي، السديس، المعيقلي، الحذيفي، الشاطري.">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/qurra/">
+<link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32">
 <style>
 @font-face{font-family:JNaskh;src:url("/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}
 :root{--ink:#1a1a1a;--teal:#0c7f8a}
 *{box-sizing:border-box}
-body{margin:0;background:#f7f9fa;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.95}
-header{background:var(--teal);color:#fff;padding:14px 16px}
+body{margin:0;background:#f7f9fa;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.95;font-size:18px}
+header{background:var(--teal);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
 header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
 main{max-width:720px;margin:0 auto;padding:16px}
 h1{font-size:26px;margin:10px 0 4px}
 .intro{font-size:18px;color:#33505e;margin:0 0 14px}
+.pick{background:#fff;border:1px solid #dde7ea;border-radius:14px;padding:12px 14px;margin:10px 0}
+label{display:block;font-size:16px;font-weight:700;margin-bottom:6px}
+select{font-family:inherit;font-size:19px;padding:10px 12px;border:1px solid #c8d8dd;border-radius:10px;background:#fff;width:100%}
 .q{background:#fff;border:1px solid #dde7ea;border-radius:14px;padding:12px 14px;margin:10px 0}
-.qhead{font-size:20px;font-weight:700;margin-bottom:6px}
+.qhead{font-size:20px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .qn{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;background:#e6f4f6;color:var(--teal);border-radius:50%;font-size:15px;margin-left:6px}
-audio{width:100%;height:38px}
+.sur{font-size:15px;color:#5b7784;font-weight:400}
+audio{width:100%;height:40px}
 .note{font-size:16px;color:#5b7784;background:#fff;border:1px solid #dde7ea;border-radius:12px;padding:12px 14px;margin-top:16px}
 footer{text-align:center;font-size:13px;color:#5b7784;padding:18px 12px 26px}
 </style>
 </head>
 <body>
-<header><a href="/">جنة القرءان</a></header>
+<header><a href="/">جنة القرءان</a><a href="/radio/" style="font-size:15px">الإذاعة</a></header>
 <main>
 <h1>القراء</h1>
-<p class="intro">سورة الفاتحة بصوت ثمانية قراء. اضغط تشغيل عند أي اسم، والصوت يشتغل من غير تحميل مسبق.</p>
-<div class="q"><div class="qhead"><span class="qn">١</span> <b>مشاري العفاسي</b></div>
-<audio controls preload="none" src="https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3"></audio></div>
-<div class="q"><div class="qhead"><span class="qn">٢</span> <b>محمود خليل الحصري</b></div>
-<audio controls preload="none" src="https://cdn.islamic.network/quran/audio/128/ar.husary/1.mp3"></audio></div>
-<div class="q"><div class="qhead"><span class="qn">٣</span> <b>عبدالباسط عبدالصمد</b></div>
-<audio controls preload="none" src="https://cdn.islamic.network/quran/audio/64/ar.abdulsamad/1.mp3"></audio></div>
-<div class="q"><div class="qhead"><span class="qn">٤</span> <b>محمد صديق المنشاوي</b></div>
-<audio controls preload="none" src="https://cdn.islamic.network/quran/audio/128/ar.minshawi/1.mp3"></audio></div>
-<div class="q"><div class="qhead"><span class="qn">٥</span> <b>عبدالرحمن السديس</b></div>
-<audio controls preload="none" src="https://cdn.islamic.network/quran/audio/192/ar.abdurrahmaansudais/1.mp3"></audio></div>
-<div class="q"><div class="qhead"><span class="qn">٦</span> <b>ماهر المعيقلي</b></div>
-<audio controls preload="none" src="https://cdn.islamic.network/quran/audio/128/ar.mahermuaiqly/1.mp3"></audio></div>
-<div class="q"><div class="qhead"><span class="qn">٧</span> <b>علي بن عبدالرحمن الحذيفي</b></div>
-<audio controls preload="none" src="https://cdn.islamic.network/quran/audio/128/ar.hudhaify/1.mp3"></audio></div>
-<div class="q"><div class="qhead"><span class="qn">٨</span> <b>أبو بكر الشاطري</b></div>
-<audio controls preload="none" src="https://cdn.islamic.network/quran/audio/128/ar.shaatree/1.mp3"></audio></div>
-
-<div class="note">الملفات الصوتية من شبكة islamic.network. الموقع لا يُغني عن سماع التلاوة من معلّم.</div>
+<p class="intro">اختر السورة، واضغط تشغيل عند القارئ اللي تحبه. الصوت بيشتغل من غير تحميل مسبق.</p>
+<div class="pick"><label for="s">السورة</label><select id="s"></select></div>
+<div id="list"></div>
+<div class="note">التلاوات من mp3quran.net (استماع من عندهم، والموقع مش بيستضيف أي ملف). الاستماع مش بديل عن التلقي من شيخ مجاز.</div>
 </main>
 <footer>
 النص بالرسم العثماني كما في المصحف · جنة القرءان
 <div class="samisites" style="font-size:12px;opacity:.78;line-height:2;margin-top:10px;text-align:center"><a href="https://rawabti.pages.dev">كل روابطي</a></div>
 </footer>
-<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script></body>
+<script>
+var N=["ٱلْفَاتِحَةِ", "البَقَرَةِ", "آلِ عِمۡرَانَ", "النِّسَاءِ", "المَائـِدَةِ", "الأَنۡعَامِ", "الأَعۡرَافِ", "الأَنفَالِ", "التَّوۡبَةِ", "يُونُسَ", "هُودٍ", "يُوسُفَ", "الرَّعۡدِ", "إِبۡرَاهِيمَ", "الحِجۡرِ", "النَّحۡلِ", "الإِسۡرَاءِ", "الكَهۡفِ", "مَرۡيَمَ", "طه", "الأَنبِيَاءِ", "الحَجِّ", "المُؤۡمِنُونَ", "النُّورِ", "الفُرۡقَانِ", "الشُّعَرَاءِ", "النَّمۡلِ", "القَصَصِ", "العَنكَبُوتِ", "الرُّومِ", "لُقۡمَانَ", "السَّجۡدَةِ", "الأَحۡزَابِ", "سَبَإٍ", "فَاطِرٍ", "يسٓ", "الصَّافَّاتِ", "صٓ", "الزُّمَرِ", "غَافِرٍ", "فُصِّلَتۡ", "الشُّورَىٰ", "الزُّخۡرُفِ", "الدُّخَانِ", "الجَاثِيَةِ", "الأَحۡقَافِ", "مُحَمَّدٍ", "الفَتۡحِ", "الحُجُرَاتِ", "قٓ", "الذَّارِيَاتِ", "الطُّورِ", "النَّجۡمِ", "القَمَرِ", "الرَّحۡمَٰن", "الوَاقِعَةِ", "الحَدِيدِ", "المُجَادلَةِ", "الحَشۡرِ", "المُمۡتَحنَةِ", "الصَّفِّ", "الجُمُعَةِ", "المُنَافِقُونَ", "التَّغَابُنِ", "الطَّلَاقِ", "التَّحۡرِيمِ", "المُلۡكِ", "القَلَمِ", "الحَاقَّةِ", "المَعَارِجِ", "نُوحٍ", "الجِنِّ", "المُزَّمِّلِ", "المُدَّثِّرِ", "القِيَامَةِ", "الإِنسَانِ", "المُرۡسَلَاتِ", "النَّبَإِ", "النَّازِعَاتِ", "عَبَسَ", "التَّكۡوِيرِ", "الانفِطَارِ", "المُطَفِّفِينَ", "الانشِقَاقِ", "البُرُوجِ", "الطَّارِقِ", "الأَعۡلَىٰ", "الغَاشِيَةِ", "الفَجۡرِ", "البَلَدِ", "الشَّمۡسِ", "اللَّيۡلِ", "الضُّحَىٰ", "الشَّرۡحِ", "التِّينِ", "العَلَقِ", "القَدۡرِ", "البَيِّنَةِ", "الزَّلۡزَلَةِ", "العَادِيَاتِ", "القَارِعَةِ", "التَّكَاثُرِ", "العَصۡرِ", "الهُمَزَةِ", "الفِيلِ", "قُرَيۡشٍ", "المَاعُونِ", "الكَوۡثَرِ", "الكَافِرُونَ", "النَّصۡرِ", "المَسَدِ", "الإِخۡلَاصِ", "الفَلَقِ", "النَّاسِ"];
+var R=[["محمد صديق المنشاوي", "https://cdn.mp3quran.net/audio/muhammad-minshawi/r4/"], ["محمود خليل الحصري", "https://cdn.mp3quran.net/audio/mahmoud-husary/r6/"], ["عبدالباسط عبدالصمد", "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/"], ["أبو بكر الشاطري", "https://cdn.mp3quran.net/audio/abubakr-shatri/r1/"], ["عبدالرحمن السديس", "https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/"], ["ماهر المعيقلي", "https://cdn.mp3quran.net/audio/maher-muaiqly/r3/"], ["علي بن عبدالرحمن الحذيفي", "https://cdn.mp3quran.net/audio/ali-hudhaifi/r3/"], ["مشاري العفاسي", "https://cdn.mp3quran.net/audio/mishary-alafasy/r1/"]];
+function ar(x){return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+function pad3(n){return ("00"+n).slice(-3)}
+var sel=document.getElementById('s'), list=document.getElementById('list');
+N.forEach(function(n,i){var o=document.createElement('option');o.value=i+1;o.textContent=ar(i+1)+" · "+n;sel.appendChild(o)});
+R.forEach(function(r,i){
+  var d=document.createElement('div');d.className='q';
+  d.innerHTML='<div class="qhead"><span><span class="qn">'+ar(i+1)+'</span> <b>'+r[0]+'</b></span><span class="sur" id="sur'+i+'"></span></div><audio controls preload="none"></audio>';
+  list.appendChild(d);
+});
+function paint(){
+  var s=+sel.value||1;
+  for(var i=0;i<R.length;i++){
+    var a=list.children[i].querySelector('audio');
+    var src=R[i][1]+pad3(s)+'.mp3';
+    if(a.getAttribute('src')!==src) a.setAttribute('src',src);
+    document.getElementById('sur'+i).textContent=N[s-1];
+  }
+  try{localStorage.setItem('jq_qurra_surah',s)}catch(e){}
+}
+sel.onchange=paint;
+/* آخر قارئ سمعته */
+function markLast(i){
+  try{localStorage.setItem('jq_qurra_rec',i)}catch(e){}
+  for(var k=0;k<list.children.length;k++){list.children[k].style.borderColor=(k===i)?'#0c7f8a':'#dde7ea';list.children[k].style.borderWidth=(k===i)?'2px':'1px'}
+}
+var LAST=-1;try{LAST=+localStorage.getItem('jq_qurra_rec')}catch(e){}
+if(LAST>=0&&LAST<R.length){setTimeout(function(){markLast(LAST);var el=list.children[LAST];if(el&&el.scrollIntoView)el.scrollIntoView({block:'center'})},120)}
+document.addEventListener('play',function(e){var a=e.target;if(a&&a.tagName==='AUDIO'){var i=[].indexOf.call(document.querySelectorAll('#list audio'),a);if(i>=0)markLast(i)}},true);
+sel.onchange=paint;
+try{var last=+localStorage.getItem('jq_qurra_surah');if(last>=1&&last<=114)sel.value=last}catch(e){}
+paint();
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+</body>
 </html>
