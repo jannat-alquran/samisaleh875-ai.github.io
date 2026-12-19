@@ -30,7 +30,7 @@
         +'<button class="b wminus" type="button" style="min-width:56px;min-height:48px;font-size:22px;background:#fff!important;color:#0e7490!important;border:1.5px solid #cfd9d2!important;box-shadow:none!important" aria-label="أنقص">−</button>'
         +'<div class="wprog" style="flex:1;min-width:110px;text-align:center;font-size:17px;font-weight:800;color:#0e7490"></div>'
         +'<button class="b wplus" type="button" style="min-width:56px;min-height:48px;font-size:22px" aria-label="زود">+</button>'
-        +'</div><button class="b wdone" type="button" style="width:100%;min-height:48px;margin-top:8px;padding:10px 14px;font-size:17px">تم</button><div style="display:none">'
+        +'</div><button class="b wdone" type="button" style="width:100%;min-height:48px;margin-top:8px;padding:10px 14px;font-size:17px">تم</button><div>'
       +'</div>'
       +'<div style="display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap">'
         +'<label class="src" style="font-size:14px">منبه <input class="wtime" type="time" style="font-size:16px;padding:6px 8px;border:1px solid #e2dccb;border-radius:10px"></label>'
