@@ -35,7 +35,7 @@ footer{text-align:center;font-size:13px;color:#5b7784;padding:18px 12px 26px}
 <main>
 <h1>بوابة بلدك</h1>
 <p class="intro">اختر بلدك: تشوف جهة الفتوى الرسمية فيه، ومواقيت الصلاة اليوم في عاصمته.</p>
-<div class="panel"><label for="c">البلد</label><select id="c"><option value="0">مصر</option><option value="1">السعودية</option><option value="2">الأردن</option><option value="3">المغرب</option><option value="4">تركيا</option><option value="5">إندونيسيا</option></select></div>
+<div class="panel"><label for="c">البلد</label><select id="c"><option value="0">مصر</option><option value="1">السعودية</option><option value="2">الأردن</option><option value="3">المغرب</option><option value="4">تركيا</option><option value="5">إندونيسيا</option><option value="6">الإمارات</option><option value="7">قطر</option></select></div>
 <div id="out"></div>
 <div class="note">جهات الفتوى المذكورة هي الجهات الرسمية في بلدها، والروابط مفحوصة. المواقيت من خدمة AlAdhan وتُحسب بطريقة البلد، وتظل تقديرية فالأفضل مطابقتها مع مسجدك.</div>
 </main>
@@ -44,7 +44,7 @@ footer{text-align:center;font-size:13px;color:#5b7784;padding:18px 12px 26px}
 <div class="samisites" style="font-size:12px;opacity:.78;line-height:2;margin-top:10px;text-align:center"><a href="https://rawabti.pages.dev">كل روابطي</a></div>
 </footer>
 <script>
-var D=[{"n":"مصر","a":"دار الإفتاء المصرية","u":"https://www.dar-alifta.org/ar","city":"Cairo","country":"Egypt","m":"5"},{"n":"السعودية","a":"الرئاسة العامة للبحوث العلمية والإفتاء","u":"https://www.alifta.gov.sa","city":"Riyadh","country":"Saudi Arabia","m":"4"},{"n":"الأردن","a":"دائرة الإفتاء العام","u":"https://www.aliftaa.jo","city":"Amman","country":"Jordan","m":"23"},{"n":"المغرب","a":"وزارة الأوقاف والشؤون الإسلامية","u":"https://www.habous.gov.ma","city":"Rabat","country":"Morocco","m":"21"},{"n":"تركيا","a":"رئاسة الشؤون الدينية (ديانت)","u":"https://www.diyanet.gov.tr","city":"Ankara","country":"Turkey","m":"13"},{"n":"إندونيسيا","a":"وزارة الشؤون الدينية","u":"https://kemenag.go.id","city":"Jakarta","country":"Indonesia","m":"20"}];
+var D=[{"n":"مصر","a":"دار الإفتاء المصرية","u":"https://www.dar-alifta.org/ar","city":"Cairo","country":"Egypt","m":"5"},{"n":"السعودية","a":"الرئاسة العامة للبحوث العلمية والإفتاء","u":"https://www.alifta.gov.sa","city":"Riyadh","country":"Saudi Arabia","m":"4"},{"n":"الأردن","a":"دائرة الإفتاء العام","u":"https://www.aliftaa.jo","city":"Amman","country":"Jordan","m":"23"},{"n":"المغرب","a":"وزارة الأوقاف والشؤون الإسلامية","u":"https://www.habous.gov.ma","city":"Rabat","country":"Morocco","m":"21"},{"n":"تركيا","a":"رئاسة الشؤون الدينية (ديانت)","u":"https://www.diyanet.gov.tr","city":"Ankara","country":"Turkey","m":"13"},{"n":"إندونيسيا","a":"وزارة الشؤون الدينية","u":"https://kemenag.go.id","city":"Jakarta","country":"Indonesia","m":"20"},{"n":"الإمارات","a":"الهيئة العامة للشؤون الإسلامية والأوقاف","u":"https://www.awqaf.gov.ae","city":"Abu Dhabi","country":"United Arab Emirates","m":"16"},{"n":"قطر","a":"وزارة الأوقاف والشؤون الإسلامية","u":"https://www.awqaf.gov.qa","city":"Doha","country":"Qatar","m":"10"}];
 function ar(x){return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
 function render(i){
   var c=D[i], out=document.getElementById("out");

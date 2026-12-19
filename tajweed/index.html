@@ -3,58 +3,204 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أحكام التجويد مع أمثلة من القرءان — جنة القرءان</title>
-<meta name="description" content="أحكام التجويد الأساسية: الإظهار والإدغام والإقلاب والإخفاء والقلقلة، مع مثال من القرءان لكل حكم.">
+<title>علم التجويد: المخارج والصفات وأحكام النون والميم والمدود — جنة القرءان</title>
+<meta name="description" content="دروس التجويد كاملة: مخارج الحروف الخمسة، صفات الحروف، أحكام النون الساكنة والتنوين، أحكام الميم الساكنة، المدود، الوقف والابتداء، والقراءات العشر — بأمثلة من نص المصحف واختبار.">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/tajweed/">
+<link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/jannat-v1/apple-touch-icon-180.png?v=2">
+<meta property="og:title" content="علم التجويد — جنة القرءان">
+<meta property="og:description" content="المخارج والصفات وأحكام النون والميم والمدود والوقف والابتداء والقراءات العشر، بأمثلة من المصحف.">
+<meta property="og:url" content="https://samisaleh875-ai.github.io/tajweed/">
+<meta property="og:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:JNaskh;src:url("/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}
-:root{--ink:#1a1a1a;--teal:#0c7f8a}
+:root{--ink:#1a1a1a;--teal:#0c7f8a;--line:#dde7ea;--soft:#f4fafb}
 *{box-sizing:border-box}
-body{margin:0;background:#f7f9fa;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.95}
-header{background:var(--teal);color:#fff;padding:14px 16px}
+body{margin:0;background:#f7f9fa;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.95;font-size:18px}
+header{background:var(--teal);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
 header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
-main{max-width:760px;margin:0 auto;padding:16px}
-h1{font-size:26px;margin:10px 0 4px}
+main{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:10px 0 4px;line-height:1.5}
+h2{font-size:23px;margin:26px 0 8px;color:#0a5b64;border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:20px;margin:16px 0 6px;color:#0a5b64}
 .intro{font-size:18px;color:#33505e;margin:0 0 14px}
-.rule{background:#fff;border:1px solid #dde7ea;border-radius:14px;padding:14px 16px;margin:12px 0}
+.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0}
+.toc b{display:block;margin-bottom:6px}
+.toc a{display:inline-block;margin:4px 6px 4px 0;padding:7px 12px;border:1px solid var(--teal);border-radius:11px;color:var(--teal);text-decoration:none;font-size:16px;font-weight:700;background:#fff}
+.rule{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
 .rhead{font-size:20px;font-weight:700}
 .rnum{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;background:#e6f4f6;color:var(--teal);border-radius:50%;font-size:15px;margin-left:6px}
 .ref{font-size:15px;color:#5b7784;font-weight:400}
-.example{font-size:24px;font-weight:600;color:#0b3b45;margin:8px 0 4px;text-align:center}
+.example{font-family:JNaskh,serif;font-size:25px;font-weight:600;color:#0b3b45;margin:8px 0 4px;text-align:center;line-height:2}
 .desc{font-size:18px;color:#22333a}
-.note{font-size:16px;color:#5b7784;background:#fff;border:1px solid #dde7ea;border-radius:12px;padding:12px 14px;margin-top:16px}
+.letters{font-family:JNaskh,serif;font-size:23px;color:#0b3b45;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:inline-block;margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;background:#fff;font-size:17px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right}
+th{background:var(--soft);color:#0a5b64}
+.note{font-size:16px;color:#5b7784;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px}
+.qz{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.qz .q{font-size:19px;font-weight:700;margin-bottom:8px}
+.qz button{display:block;width:100%;text-align:right;font:inherit;font-size:18px;min-height:48px;margin:6px 0;padding:8px 12px;border-radius:11px;border:1px solid #b9d4da;background:#fbfefe;cursor:pointer}
+.qz button.ok{background:#e3f7ea;border-color:#2e9e5b}
+.qz button.no{background:#fdeaea;border-color:#c94a4a}
+.qz .fb{font-size:17px;min-height:1.5em;color:#0a5b64;margin-top:6px}
+.qz .sc{font-size:18px;font-weight:700;color:#0a5b64;margin-top:8px}
 footer{text-align:center;font-size:13px;color:#5b7784;padding:18px 12px 26px}
+@media(min-width:520px){.rule{padding:16px 20px}}
 </style>
 </head>
 <body>
-<header><a href="/">جنة القرءان</a></header>
+<header><a href="/">جنة القرءان</a><a href="/#tajweed" style="font-size:16px">القسم في التطبيق</a></header>
 <main>
-<h1>أحكام التجويد مع أمثلة من القرءان</h1>
-<p class="intro">ستة أحكام أساسية، لكل حكم مثال من نص المصحف نفسه.</p>
+<h1>علم التجويد</h1>
+<p class="intro">سبعة أبواب: المخارج، الصفات، أحكام النون الساكنة والتنوين، أحكام الميم الساكنة، المدود، الوقف والابتداء، والقراءات العشر. كل حكم بمثاله من نص المصحف، وفي الآخر اختبار.</p>
+<div class="toc"><b>الأبواب</b>
+<a href="#makharij">١ · المخارج</a><a href="#sifat">٢ · الصفات</a><a href="#noon">٣ · النون والتنوين</a><a href="#meem">٤ · الميم الساكنة</a><a href="#mudood">٥ · المدود</a><a href="#waqf">٦ · الوقف والابتداء</a><a href="#qiraat">٧ · القراءات</a><a href="#quiz">الاختبار</a>
+</div>
+
+<h2 id="makharij">الباب الأول: مخارج الحروف</h2>
+<p class="desc">المخرج هو موضع خروج الحرف من الفم أو الحلق. والمخارج الخمسة العامة: الجوف، والحلق، واللسان، والشفتان، والخيشوم.</p>
+<table>
+<tr><th>المخرج</th><th>الحروف</th><th>البيان</th></tr>
+<tr><td>الجوف</td><td>ا و ي (حروف المد)</td><td>خلاء الفم والحلق، تخرج منه حروف المد الثلاثة.</td></tr>
+<tr><td>الحلق</td><td>ء هـ · ع ح · غ خ</td><td>ثلاثة مخارج: أقصى الحلق للهمزة والهاء، ووسطه للعين والحاء، وأدناه للغين والخاء.</td></tr>
+<tr><td>اللسان</td><td>عشر مجموعات</td><td>أكثر الحروف مخرجًا: من أقصى اللسان (ق، ك) إلى طرفه (النون، الراء، التاء، الدال، الطاء، الصاد، الزاي، السين، الظاء، الذال، الثاء، اللام، الضاد، الشين، الجيم، الياء غير المدية).</td></tr>
+<tr><td>الشفتان</td><td>ف · ب م و</td><td>الفاء من باطن الشفة السفلى مع أطراف الثنايا العليا، والباء والميم والواو من الشفتين.</td></tr>
+<tr><td>الخيشوم</td><td>الغنة</td><td>مخرج الغنة: النون والميم المشددتان والمخفاتان.</td></tr>
+</table>
+<p class="note">تقسيم المخارج تفصيلًا إلى سبعة عشر مخرجًا هو المشهور عند الجمهور، وما هنا تقسيم عامّ لتسهيل الحفظ.</p>
+
+<h2 id="sifat">الباب الثاني: صفات الحروف</h2>
+<p class="desc">الصفة هي الهيئة التي يصير بها الحرف عند النطق. والصفات قسمان: ما له ضدّ، وما لا ضدّ له.</p>
+<table>
+<tr><th>الصفة</th><th>حروفها</th><th>البيان</th></tr>
+<tr><td>الهمس</td><td>ف ح ث ه ش خ س ك ت</td><td>جريان النفس عند النطق بالحرف، ومجموعها في «فحثه شخص سكت».</td></tr>
+<tr><td>الجهر</td><td>باقي الحروف</td><td>انحباس النفس عند النطق.</td></tr>
+<tr><td>الشدة</td><td>أ ج د ق ط ب ك ت</td><td>انحباس الصوت، ومجموعها في «أجد قط بكت».</td></tr>
+<tr><td>التوسط</td><td>ل ن ع م ر</td><td>لا شدة كاملة ولا رخاوة كاملة، ومجموعها في «لن عمر».</td></tr>
+<tr><td>الرخاوة</td><td>الباقي</td><td>جريان الصوت عند النطق.</td></tr>
+<tr><td>الاستعلاء</td><td>خ ص ض غ ط ق ظ</td><td>ارتفاع اللسان إلى الحنك، ومجموعها في «خص ضغط قظ».</td></tr>
+<tr><td>الإطباق</td><td>ص ض ط ظ</td><td>انطباق اللسان على الحنك، وهي أخصّ من الاستعلاء.</td></tr>
+<tr><td>القلقلة</td><td>ق ط ب ج د</td><td>اضطراب الصوت في الحرف الساكن، ومجموعها في «قطب جد».</td></tr>
+<tr><td>الغنة</td><td>ن م</td><td>صوت يخرج من الخيشوم.</td></tr>
+<tr><td>الصفير</td><td>ص س ز</td><td>صوت يشبه صفير الطائر.</td></tr>
+<tr><td>التفشي</td><td>ش</td><td>انتشار الصوت في الفم.</td></tr>
+<tr><td>اللين</td><td>و ي الساكنتان المفتوح ما قبلهما</td><td>مثل «خَوْف» و«بَيْت».</td></tr>
+<tr><td>الانحراف والاستطالة</td><td>ل ر · ض</td><td>انحراف الصوت عن مخرجه، وامتداد الصوت في الضاد.</td></tr>
+</table>
+<p class="note">الصفات تُعرف بالسبر والتقسيم، وأشهر ما أُلّف فيها متن الجزرية وشرحه، ومتن الشاطبية في الرسم والقراءات.</p>
+
+<h2 id="noon">الباب الثالث: أحكام النون الساكنة والتنوين</h2>
+<p class="desc">للنون الساكنة والتنوين أربعة أحكام: الإظهار، والإدغام، والإقلاب، والإخفاء.</p>
+
 <div class="rule"><div class="rhead"><span class="rnum">١</span> <b>الإظهار الحلقي</b> <span class="ref">البقرة ١١٤</span></div>
 <div class="example">وَمَنْ أَظْلَمُ</div>
-<div class="desc">نون ساكنة أو تنوين بعدها حرف من حروف الحلق (ء هـ ع ح غ خ)، فتُنطق النون واضحة من غير غنّة زائدة ولا إدغام.</div></div>
+<div class="desc">نون ساكنة أو تنوين بعدها حرف من حروف الحلق، وهي: <span class="letters">ء هـ ع ح غ خ</span> فتُنطق النون واضحة من غير غنّة زائدة ولا إدغام.</div></div>
+
 <div class="rule"><div class="rhead"><span class="rnum">٢</span> <b>الإدغام بغُنّة</b> <span class="ref">البقرة ٥</span></div>
 <div class="example">مِّن رَّبِّهِمْ</div>
-<div class="desc">نون ساكنة أو تنوين بعدها أحد حروف (ي ر م ل و ن)، فتُدغم النون في الحرف الذي بعدها مع غنّة.</div></div>
-<div class="rule"><div class="rhead"><span class="rnum">٣</span> <b>الإقلاب</b> <span class="ref">البقرة ٢٧</span></div>
+<div class="desc">نون ساكنة أو تنوين بعدها حرف من: <span class="letters">ي ر م ل و ن</span> فتُدغم النون في الحرف الذي بعدها مع غنّة مقدار حركتين.</div></div>
+
+<div class="rule"><div class="rhead"><span class="rnum">٣</span> <b>الإدغام بغير غُنّة</b> <span class="ref">الكهف ٢</span></div>
+<div class="example">مِّن لَّدُنْهُ</div>
+<div class="desc">نون ساكنة أو تنوين بعدها لام أو راء، فتُدغم النون فيهما إدغامًا كاملًا بغير غنّة.</div></div>
+
+<div class="rule"><div class="rhead"><span class="rnum">٤</span> <b>الإقلاب</b> <span class="ref">البقرة ٢٧</span></div>
 <div class="example">مِنۢ بَعْدِ</div>
 <div class="desc">نون ساكنة أو تنوين بعدها باء، فتُقلب النون ميمًا مخفاة بغنة.</div></div>
-<div class="rule"><div class="rhead"><span class="rnum">٤</span> <b>الإخفاء</b> <span class="ref">البقرة ٩</span></div>
+
+<div class="rule"><div class="rhead"><span class="rnum">٥</span> <b>الإخفاء الحقيقي</b> <span class="ref">البقرة ٩</span></div>
 <div class="example">أَنفُسَهُمْ</div>
-<div class="desc">نون ساكنة أو تنوين بعدها حرف من بقية الحروف، فتُخفى النون بغنة مقدار حركتين.</div></div>
-<div class="rule"><div class="rhead"><span class="rnum">٥</span> <b>الإخفاء الشفوي</b> <span class="ref">الفيل ٤</span></div>
+<div class="desc">نون ساكنة أو تنوين بعدها حرف من بقية الحروف الخمسة عشر، فتُخفى النون بغنة مقدار حركتين.</div></div>
+
+<h2 id="meem">الباب الرابع: أحكام الميم الساكنة</h2>
+<p class="desc">للميم الساكنة ثلاثة أحكام، وأصلها الإظهار إلا إذا وقع بعدها باء أو ميم.</p>
+
+<div class="rule"><div class="rhead"><span class="rnum">١</span> <b>الإخفاء الشفوي</b> <span class="ref">الفيل ٤</span></div>
 <div class="example">تَرْمِيهِم بِحِجَارَةٍ</div>
 <div class="desc">ميم ساكنة بعدها باء، فتُخفى الميم بغنة من غير إدغام كامل.</div></div>
-<div class="rule"><div class="rhead"><span class="rnum">٦</span> <b>القلقلة</b> <span class="ref">الإخلاص ١</span></div>
-<div class="example">أَحَدٌ</div>
-<div class="desc">حرف من (ق ط ب ج د) ساكن، فيُضطرب الصوت عند النطق به، وتظهر أكثر عند الوقف.</div></div>
 
-<div class="note">الموقع لا يُغني عن معلّم مجاز أو حلقة تصحيح تلاوة. الأمثلة منقولة من نص المصحف كما هو، والأحكام مذكورة باختصار.</div>
+<div class="rule"><div class="rhead"><span class="rnum">٢</span> <b>الإدغام المتماثل</b> <span class="ref">الزمر ٣٤</span></div>
+<div class="example">لَهُمْ مَا يَشَاءُونَ</div>
+<div class="desc">ميم ساكنة بعدها ميم، فتُدغم الميم الأولى في الثانية وتصيران ميمًا مشددة بغنة.</div></div>
+
+<div class="rule"><div class="rhead"><span class="rnum">٣</span> <b>الإظهار الشفوي</b> <span class="ref">الفاتحة ٧</span></div>
+<div class="example">أَنْعَمْتَ</div>
+<div class="desc">ميم ساكنة بعدها أي حرف غير الباء والميم، فتُنطق الميم واضحة. ويُبالغ في إظهارها إذا جاء بعدها واو أو فاء لئلا تُخفى.</div></div>
+
+<h2 id="mudood">الباب الخامس: المدود</h2>
+<p class="desc">المدّ إطالة الصوت بحرف من حروف المد (ا و ي). وأقسامه: أصلي (طبيعي)، وفرعي.</p>
+<table>
+<tr><th>النوع</th><th>المثال</th><th>المقدار</th></tr>
+<tr><td>المد الطبيعي</td><td>قَالَ · يَقُولُ · قِيلَ</td><td>حركتان، ولا تقوم ذات الحرف إلا به.</td></tr>
+<tr><td>المتصل</td><td>جَآءَ · ٱلسَّمَآءِ</td><td>حرف المد والهمزة في كلمة واحدة: أربع أو خمس حركات.</td></tr>
+<tr><td>المنفصل</td><td>بِمَآ أُنزِلَ</td><td>حرف المد في آخر الكلمة والهمزة في أول ما بعدها: أربع أو خمس حركات، ويجوز قصره.</td></tr>
+<tr><td>اللازم</td><td>الٓمٓ · وَلَا ٱلضَّآلِّينَ</td><td>ست حركات، لوقوع السكون اللازم بعد حرف المد.</td></tr>
+<tr><td>العارض للسكون</td><td>نَسْتَعِينُ (عند الوقف)</td><td>حركتان أو أربع أو ست عند الوقف على آخر الكلمة.</td></tr>
+<tr><td>مد البدل</td><td>ءَامَنُوا۟</td><td>حركتان، وهو أن يتقدم الهمز على حرف المد في كلمة واحدة.</td></tr>
+<tr><td>مد اللين</td><td>خَوْفٍ · بَيْتٍ (عند الوقف)</td><td>حركتان أو أربع أو ست عند الوقف، في الواو والياء الساكنتين المفتوح ما قبلهما.</td></tr>
+</table>
+
+<h2 id="waqf">الباب السادس: الوقف والابتداء</h2>
+<p class="desc">الوقف: قطع الصوت زمنًا يتنفس فيه القارئ بنيّة استئناف القراءة. ومعرفة مواضعه من تمام المعنى.</p>
+<div class="rule"><div class="rhead"><span class="rnum">١</span> <b>الوقف التام</b></div><div class="desc">ما تمّ به الكلام ولم يتعلق بما بعده لفظًا ولا معنى، فيُوقف عليه ويُبتدأ بما بعده.</div></div>
+<div class="rule"><div class="rhead"><span class="rnum">٢</span> <b>الوقف الكافي</b></div><div class="desc">ما تمّ به الكلام في نفسه وتعلق بما بعده في المعنى لا في اللفظ.</div></div>
+<div class="rule"><div class="rhead"><span class="rnum">٣</span> <b>الوقف الحسن</b></div><div class="desc">ما تمّ به الكلام وتعلق بما بعده لفظًا ومعنى، فيُوقف عليه ويُبتدأ بما قبله، إلا في نحو «ٱلْحَمْدُ لِلَّهِ» فيُبتدأ بما بعده.</div></div>
+<div class="rule"><div class="rhead"><span class="rnum">٤</span> <b>الوقف القبيح</b></div><div class="desc">ما لم يتمّ به الكلام، كالوقف على المبتدأ دون خبره، أو على المعطوف دون المعطوف عليه.</div></div>
+<p class="note">علامات الوقف في المصحف اصطلاحٌ للدلالة: «مـ» للوقف اللازم، و«لا» للوقف الممنوع، و«ج» للجواز، و«∴ ∴» للوقف والتعانق. وهي إرشادية لا تُغيّر النص.</p>
+
+<h2 id="qiraat">الباب السابع: القراءات العشر</h2>
+<p class="desc">القراءات العشر هي الروايات المنقولة بالتواتر عن أئمة القراءة، ولكل إمام راويان. والقراءة المشهورة اليوم في المصاحف المطبوعة هي رواية حفص عن عاصم.</p>
+<table>
+<tr><th>الإمام</th><th>الراويان</th></tr>
+<tr><td>نافع المدني</td><td>قالون · ورش</td></tr>
+<tr><td>ابن كثير المكي</td><td>البزّي · قنبل</td></tr>
+<tr><td>أبو عمرو البصري</td><td>الدوري · السوسي</td></tr>
+<tr><td>ابن عامر الشامي</td><td>هشام · ابن ذكوان</td></tr>
+<tr><td>عاصم الكوفي</td><td>شعبة · حفص</td></tr>
+<tr><td>حمزة الكوفي</td><td>خلف · خلّاد</td></tr>
+<tr><td>الكسائي الكوفي</td><td>أبو الحارث · الدوري</td></tr>
+<tr><td>أبو جعفر المدني</td><td>ابن وردان · ابن جمّاز</td></tr>
+<tr><td>يعقوب الحضرمي</td><td>رويس · روح</td></tr>
+<tr><td>خلف العاشر</td><td>إسحاق · إدريس</td></tr>
+</table>
+<p class="note">القراءات تُتلقّى بالمشافهة عن شيخ مجاز، ولا تُؤخذ من الكتب وحدها. هذا الباب تعريفٌ لا تعليمُ أداء.</p>
+
+<h2 id="quiz">اختبار التجويد</h2>
+<div id="qz" class="qz"><div class="q" id="qzQ"></div><div id="qzA"></div><div class="fb" id="qzFb"></div><div class="sc" id="qzSc"></div></div>
+<div class="note">الموقع لا يُغني عن معلّم مجاز أو حلقة تصحيح تلاوة. الأمثلة منقولة من نص المصحف كما هو، والأحكام مذكورة باختصار، والمراجع الأصلية: متن الجزرية، ومتن الشاطبية، والتيسير، والنشر، وهداية القاري.</div>
 </main>
 <footer>
 النص بالرسم العثماني كما في المصحف · جنة القرءان
 <div class="samisites" style="font-size:12px;opacity:.78;line-height:2;margin-top:10px;text-align:center"><a href="https://rawabti.pages.dev">كل روابطي</a></div>
 </footer>
+<script>
+(function(){
+var Q=[
+ ["ما حكم النون الساكنة في «مِن رَّبِّهِمْ»؟",["إظهار","إدغام بغنة","إقلاب","إخفاء"],1,"بعدها راء، وهي من حروف الإدغام بغنة: ي ر م ل و ن."],
+ ["حروف الإظهار الحلقي هي:",["ء هـ ع ح غ خ","ي ر م ل و ن","ص س ز","ق ط ب ج د"],0,"ستة أحرف من الحلق، وتُظهر النون عندها واضحة."],
+ ["في «مِنۢ بَعْدِ» الحكم:",["إخفاء شفوي","إقلاب","إدغام بغير غنة","إظهار"],1,"النون الساكنة بعدها باء فتُقلب ميمًا مخفاة بغنة."],
+ ["«تَرْمِيهِم بِحِجَارَةٍ» حكم الميم الساكنة:",["إظهار شفوي","إدغام متماثل","إخفاء شفوي","قلقلة"],2,"الميم الساكنة بعدها باء فتُخفى بغنة."],
+ ["مقدار المد اللازم:",["حركتان","أربع حركات","ست حركات","حركة واحدة"],2,"المد اللازم ست حركات لوقوع السكون اللازم بعده."],
+ ["«ءَامَنُوا۟» فيه:",["مد بدل","مد متصل","مد لازم","مد لين"],0,"تقدمت الهمزة على حرف المد في كلمة واحدة، فمده حركتان."],
+ ["حروف القلقلة مجموعة في:",["أجد قط بكت","قطب جد","فحثه شخص سكت","خص ضغط قظ"],1,"خمسة أحرف: ق ط ب ج د."],
+ ["الوقف على «ٱلْحَمْدُ» في «ٱلْحَمْدُ لِلَّهِ»:",["تام","كاف","حسن","قبيح"],2,"وقف حسن، ويُبتدأ بما بعده لا بما قبله."],
+ ["الرواية المشهورة في المصاحف المطبوعة اليوم:",["ورش عن نافع","حفص عن عاصم","قالون عن نافع","الدوري عن أبي عمرو"],1,"المصاحف المطبوعة اليوم على رواية حفص عن عاصم."],
+ ["حروف الاستعلاء مجموعة في:",["خص ضغط قظ","قطب جد","لن عمر","ص س ز"],0,"سبعة أحرف: خ ص ض غ ط ق ظ."]
+];
+var i=0,score=0,lock=false;
+var elQ=document.getElementById('qzQ'),elA=document.getElementById('qzA'),elF=document.getElementById('qzFb'),elS=document.getElementById('qzSc');
+function draw(){
+  if(i>=Q.length){elQ.textContent='انتهى الاختبار';elA.innerHTML='';elF.textContent='';elS.textContent='نتيجتك: '+score+' من '+Q.length;var b=document.createElement('button');b.textContent='أعِد الاختبار';b.onclick=function(){i=0;score=0;draw();};elA.appendChild(b);return;}
+  lock=false;var q=Q[i];elQ.textContent=(i+1)+' · '+q[0];elA.innerHTML='';elF.textContent='';elS.textContent='';
+  q[1].forEach(function(txt,k){var b=document.createElement('button');b.type='button';b.textContent=txt;b.onclick=function(){if(lock)return;lock=true;var ok=(k===q[2]);if(ok)score++;b.className=ok?'ok':'no';Array.prototype.forEach.call(elA.children,function(c,n){if(n===q[2])c.className='ok';});elF.textContent=(ok?'صح. ':'الصح هو «'+q[1][q[2]]+'». ')+q[3];var nx=document.createElement('button');nx.type='button';nx.textContent=(i+1<Q.length?'السؤال التالي':'النتيجة');nx.onclick=function(){i++;draw();};elA.appendChild(nx);};elA.appendChild(b);});
+}
+draw();
+})();
+</script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script></body>
 </html>
