@@ -30,9 +30,13 @@ html{--sami-a11y-top:62px;--sami-a11y-edge:10px}
   a{text-decoration:none!important;color:#000!important}
 }
 
-
-/* ===== عرض ضيّق: أيقونات الهيدر ما تخرجش بره الشاشة (قياس: ٣٩٠px كانت -٣) ===== */
+/* ===== عرض ضيّق: أيقونات الهيدر ما تخرجش بره الشاشة =====
+   لازمة بقاعدة أخصّ (html body) عشان CSS اللي sami-header.js بيحقنه فيه !important على 600px. */
 @media (max-width:420px){
-  .sami-headbar a,.sami-headbar button{width:32px!important;height:32px!important;min-width:32px!important}
-  .sami-headbar{gap:3px!important}
+  html body .sami-headbar a,html body .sami-headbar button{width:32px!important;height:32px!important;min-width:32px!important}
+  html body .sami-headbar{gap:3px!important}
+}
+@media (max-width:380px){
+  html body .sami-headbar a,html body .sami-headbar button{width:30px!important;height:30px!important;min-width:30px!important}
+  html body .sami-headbar{gap:2px!important}
 }
