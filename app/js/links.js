@@ -4,6 +4,9 @@
    إذاعة القرآن الكريم من القاهرة أول واحدة دايمًا، فوق البحث. */
 (function () {
   'use strict';
+  /* أسماء المحطات والقرّاء بالحروف اللاتينية — تظهر في وضع الإنجليزي فقط */
+  var EN = {"إذاعة القرآن الكريم من القاهرة": "Quran Radio from Cairo","تفسير القرآن الكريم": "Quran Tafsir Radio","المختصر في تفسير القرآن الكريم": "Al-Mukhtasar Tafsir Radio","أذكار الصباح": "Morning Adhkar","أذكار المساء": "Evening Adhkar","الرقية الشرعية": "Ruqyah","آيات السكينة": "Verses of Tranquility","إبراهيم الأخضر": "Ibrahim Al-Akhdar","ابراهيم الدوسري": "Ibrahim Al-Dosari","أبو بكر الشاطري": "Abu Bakr Al-Shatri","أحمد الحواشي": "Ahmad Al-Hawashi","أحمد العجمي": "Ahmad Al-Ajmi","أحمد خضر الطرابلسي": "Ahmad Khader Al-Tarabulsi","أحمد خليل شاهين": "Ahmad Khalil Shaheen","أحمد ديبان": "Ahmad Deban","أحمد صابر": "Ahmad Saber","أحمد طالب بن حميد": "Ahmad Talib bin Hameed","أحمد عامر": "Ahmad Amer","أحمد نعينع": "Ahmad Nuaina","إدريس أبكر": "Idrees Abkar","أكرم العلاقمي": "Akram Al-Alaqmi","الدوكالي محمد العالم": "Al-Dokali Muhammad Al-Alim","الزين محمد أحمد": "Al-Zain Muhammad Ahmad","العيون الكوشي": "Al-Ayoun Al-Koshi","الفاتح محمد الزبير": "Al-Fateh Muhammad Al-Zubair","القارئ ياسين": "Al-Qari Yassin","بدر التركي": "Bader Al-Turki","بندر بليلة": "Bandar Balilah","توفيق الصايغ": "Tawfiq Al-Sayegh","جمال شاكر عبد الله": "Jamal Shaker Abdullah","جمعان العصيمي": "Jumaan Al-Osaimi","حاتم فريد الواعر": "Hatem Fareed Al-Waer","خالد الجليل": "Khalid Al-Jaleel","خالد القحطاني": "Khalid Al-Qahtani","خالد المهنا": "Khalid Al-Muhanna","خالد عبدالكافي": "Khalid Abdul-Kafi","خليفة الطنيجي": "Khalifa Al-Tunaiji","زكي داغستاني": "Zaki Daghistani","سعد الغامدي": "Saad Al-Ghamdi","سعود الشريم": "Saud Al-Shuraim","سهل ياسين": "Sahl Yassin","سيد رمضان": "Sayed Ramadan","شيرزاد عبد الرحمن طاهر": "Sherzad Abdulrahman Taher","صابر عبدالحكم": "Saber Abdulhakam","صالح الهبدان": "Saleh Al-Habdan","صلاح البدير": "Salah Al-Budair","صلاح الهاشم": "Salah Al-Hashim","صلاح بو خاطر": "Salah Bu Khatir","طارق عبد الغني دعوب": "Tareq Abdulghani Daawoub","عادل الكلباني": "Adel Al-Khalbany","عادل ريان": "Adel Rayyan","عبد البارئ الثبيتي": "Abdulbari Al-Thubaiti","عبد البارئ محمد": "Abdulbari Muhammad","عبد الباسط عبدالصمد": "Abdulbasit Abdulsamad","عبد الرحمن السديس": "Abdulrahman Al-Sudais","عبد الرحمن الشحات": "Abdulrahman Al-Shahhat","عبد الرحمن الماجد": "Abdulrahman Al-Majed","عبد الرشيد صوفي": "Abdulrashid Sufi","عبد العزيز الأحمد": "Abdulaziz Al-Ahmad","عبد العزيز سحيم": "Abdulaziz Suhaim","عبد الله البعيجان": "Abdullah Al-Buijan","عبد الله الخلف": "Abdullah Al-Khalaf","عبد الله الكندري": "Abdullah Al-Kandari","عبد الله المطرود": "Abdullah Al-Matroud","عبد الله الموسى": "Abdullah Al-Mousa","عبد الله بصفر": "Abdullah Basfar","عبد الله خياط": "Abdullah Khayyat","عبد الله عواد الجهني": "Abdullah Awad Al-Juhani","عبد المحسن الحارثي": "Abdulmohsin Al-Harthi","عبد المحسن العبيكان": "Abdulmohsin Al-Obaikan","عبد المحسن القاسم": "Abdulmohsin Al-Qasim","عبد الهادي أحمد كناكري": "Abdulhadi Ahmad Kanakri","عبد الودود حنيف": "Abdulwadood Haneef","علي بن عبد الرحمن الحذيفي": "Ali bin Abdulrahman Al-Huthaifi","علي جابر": "Ali Jaber","علي حجاج السويسي": "Ali Hajjaj Al-Suwaisi","عماد زهير حافظ": "Emad Zuhair Hafez","عمر القزابري": "Omar Al-Qazabri","فارس عباد": "Fares Abbad","ماجد الزامل": "Majed Al-Zamil","ماهر المعيقلي": "Maher Al-Muaiqly","ماهر شخاشيرو": "Maher Shakhashiro","محمد الأمين قنيوة": "Muhammad Al-Amin Qaniwa","محمد الطبلاوي": "Muhammad Al-Tablawi","محمد اللحيدان": "Muhammad Al-Luhaidan","محمد أيوب": "Muhammad Ayyub","محمد جبريل": "Muhammad Jibreel","محمد رشاد الشريف": "Muhammad Rashad Al-Sharif","محمد صالح عالم شاه": "Muhammad Saleh Alam Shah","محمد صديق المنشاوي": "Muhammad Siddiq Al-Minshawi","محمد عبدالحكيم سعيد العبد الله": "Muhammad Abdulhakim Saeed Al-Abdullah","محمد عبدالكريم": "Muhammad Abdulkarim","محمد عثمان خان": "Muhammad Uthman Khan","محمود الرفاعي": "Mahmoud Al-Rifai","محمود الشيمي": "Mahmoud Al-Shaimy","محمود خليل الحصري": "Mahmoud Khalil Al-Husary","محمود علي البنا": "Mahmoud Ali Al-Banna","مشاري العفاسي": "Mishary Al-Afasy","مصطفى إسماعيل": "Mustafa Ismail","مصطفى اللاهوني": "Mustafa Al-Lahoni","مصطفى رعد العزاوي": "Mustafa Raad Al-Azzawi","معيض الحارثي": "Moeedh Al-Harthi","موسى بلال": "Musa Bilal","ناصر العصفور": "Nasser Al-Asfour","ناصر القطامي": "Nasser Al-Qatami","ناصر الماجد": "Nasser Al-Majed","نبيل الرفاعي": "Nabil Al-Rifai","نعمة الحسان": "Nimah Al-Hassan","هاني الرفاعي": "Hani Al-Rifai","هزاع البلوشي": "Hazza Al-Balushi","هيثم الجدعاني": "Haitham Al-Jadani","وليد النائحي": "Waleed Al-Naehi","ياسر الدوسري": "Yasser Al-Dosari","ياسر القرشي": "Yasser Al-Qurashi","ياسر المزروعي": "Yasser Al-Mazrouei","يحيى حوا": "Yahya Hawwa","يوسف الشويعي": "Yousef Al-Shuwaie","يوسف بن نوح أحمد": "Yousef bin Noah Ahmad"};
+  var enName = function (n) { return EN[n] || n; };
   var CAIRO = { n: 'إذاعة القرآن الكريم من القاهرة', u: 'https://stream.zeno.fm/tv0x28xvyc9uv' };
   var RADIOS = [
     {
@@ -541,7 +544,7 @@
   var ITEMS = [{ n: CAIRO.n, u: CAIRO.u, k: 1 }]
     .concat(RADIOS.map(function (r) { return { n: r.n, u: r.u, k: 1 }; }))
     .concat(QURRA.map(function (r) { return { n: r.n, u: r.u, k: 0 }; }));
-  ITEMS.forEach(function (it) { it.s = norm(it.n); });
+  ITEMS.forEach(function (it) { it.s = norm(it.n); it.e = enName(it.n); it.se = norm(it.e).toLowerCase(); });
 
   var sh = box.querySelector('#rSheet');
   var au = box.querySelector('#rAudio');
@@ -588,7 +591,8 @@
   var REST = ITEMS.slice(1);
   function filter() {
     var q = norm(search.value);
-    view = q ? REST.filter(function (it) { return it.s.indexOf(q) >= 0; })
+    var ql = (search.value || '').toLowerCase().trim();
+    view = q ? REST.filter(function (it) { return it.s.indexOf(q) >= 0 || (ql && it.se.indexOf(ql) >= 0); })
              : REST.filter(function (it) { return it.k === 1; }).concat(REST.filter(function (it) { return it.k === 0; }));
     paint();
     if (!q) list.scrollTop = 0;
@@ -606,8 +610,8 @@
     [].forEach.call(pin.querySelectorAll('.rrow'), function (r) {
       r.classList.toggle('on', r.getAttribute('data-u') === u);
     });
-    if (rbName) rbName.textContent = ITEMS[i].n;
-    say(L('جارٍ التحميل: ', 'Loading: ') + ITEMS[i].n);
+    if (rbName) rbName.textContent = L(ITEMS[i].n, ITEMS[i].e);
+    say(L('جارٍ التحميل: ', 'Loading: ') + L(ITEMS[i].n, ITEMS[i].e));
     au.src = u; au.load();
     var pr = au.play();
     if (pr && pr.catch) pr.catch(function () { say(L('اضغط زر التشغيل في المشغّل.', 'Press play in the player.')); });
@@ -688,11 +692,17 @@
     document.body.classList.add('rsheetOpen');
     document.documentElement.classList.add('rsheetOpen');
     var rb = document.getElementById('rBody');
-    if (rb) rb.scrollTop = 0;
+    var bar = document.getElementById('rBar');
+    if (rb) { rb.scrollTop = 0; if (bar) rb.style.paddingBottom = (bar.offsetHeight + 16) + 'px'; }
     if (cur < 0) pick(ITEMS[0].u);
     else if (au.paused) { var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); }
     setPlay(!au.paused);
   }
+  window.addEventListener('resize', function () {
+    if (sh.hidden) return;
+    var rb = document.getElementById('rBody'), bar = document.getElementById('rBar');
+    if (rb && bar) rb.style.paddingBottom = (bar.offsetHeight + 16) + 'px';
+  });
   box.querySelector('#radioBtn').addEventListener('click', openRadio);
   /* زرار «الإذاعة» في الشريط العلوي */
   var hbtn = document.getElementById('btnRadio');
