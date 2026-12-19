@@ -75,7 +75,7 @@
       return (n && !set[n]) ? '<mark class="mtdiff">' + x + '</mark>' : x;
     }).join(' ');
   }
-  var backG = null;
+  var backG = null, cameFrom = false;
 
   function render() {
     if (!SURAS().length || !suraSel || !suraSel.value) return;
@@ -86,7 +86,7 @@
     setTimeout(function () {
       var res = similar(g, 12);
       var baseW = norm(AY()[g]).split(' ').filter(Boolean);
-      var html = (backG !== null && backG !== g ? '<button class="mtback" id="mtBack">↩ ' + L('ارجع لمكاني', 'Back to my place') + '</button>' : '');
+      var html = (cameFrom && backG !== null ? '<button class="mtback" id="mtBack">↩ ' + L('ارجع لمكاني', 'Back to my place') + '</button>' : '');
       html += '<div class="mtq"><b>' + L('الآية المختارة', 'Selected ayah') + '</b><p>' + AY()[g] + ' <span class="num">' + L('الآية ', 'Ayah ') + arn(a) + '</span></p></div>';
       if (!res.length) {
         html += '<p class="hznone">' + L('لا توجد آيات متشابهة معها في اللفظ.', 'No similar ayahs found.') + '</p>';
@@ -100,7 +100,7 @@
       listEl.innerHTML = html;
       var bk = document.getElementById('mtBack');
       if (bk) bk.addEventListener('click', function () {
-        var gg = backG; backG = null;
+        var gg = backG; backG = null; cameFrom = false;
         document.querySelectorAll('.sheet').forEach(function (x) { x.hidden = true; });
         if (window.qGoAyah) window.qGoAyah(suraOf(gg), ayaOf(gg));
       });
@@ -143,7 +143,8 @@
     open: function () { fillSuras(); },
     openAt: function (g, fromG) {
       if (!SURAS().length) { setTimeout(function () { window.QMUT.openAt(g, fromG); }, 400); return; }
-      backG = (fromG === undefined) ? g : fromG;
+      cameFrom = (fromG !== undefined);
+      backG = cameFrom ? fromG : g;
       var s2 = suraOf(g), a2 = ayaOf(g);
       fillSuras();
       suraSel.value = String(s2);
