@@ -972,7 +972,7 @@
       back.hidden = step === 1;
       title.focus();
     }
-    function show() { if (!modal.open) { step = 1; modal.showModal(); paint(); } }
+    function show() { if (!modal.open) { step = 1; modal.show(); paint(); } }
     function finish(read) {
       try { localStorage.setItem(GUIDE_KEY, '1'); } catch (e) {}
       modal.close();
@@ -984,7 +984,10 @@
     $('#guideReplay').addEventListener('click', show);
     modal.addEventListener('cancel', function (e) { e.preventDefault(); finish(false); });
     document.addEventListener('qi18n', function () { if (modal.open) paint(); });
-    if (offerGuide) show();
+    window.qGuideShow = function () { if (offerGuide) show(); };
+    var frDone = false;
+    try { frDone = localStorage.getItem('fr_v1') === '1'; } catch (e) {}
+    if (offerGuide && (frDone || window.__frDone)) show();
     return offerGuide;
   }
 

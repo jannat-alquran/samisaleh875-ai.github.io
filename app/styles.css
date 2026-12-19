@@ -695,7 +695,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 #hKhTxt .wl + .wl{margin-top:2px;color:var(--muted);font-size:15px}
 
 /* دليل البدء */
-.guide{width:min(calc(100% - 28px), 460px);max-height:calc(100% - 28px);padding:0;box-sizing:border-box;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 16px 55px rgba(0,0,0,.25)}
+.guide{position:fixed;inset:0;margin:auto;z-index:19;height:fit-content;width:min(calc(100% - 28px), 460px);max-height:calc(100% - 28px);padding:0;box-sizing:border-box;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 0 0 100vmax rgba(11,25,23,.55),0 16px 55px rgba(0,0,0,.25)}
 .guide::backdrop{background:rgba(11,25,23,.64)}
 .guideinner{padding:clamp(16px,5vw,26px)}
 .guidestep{font-size:18px;font-weight:800;margin:0 0 10px;color:var(--brand)}
@@ -760,7 +760,7 @@ html[data-night="1"] .shnote{background:#0d2733;border-color:var(--brand)}
 .enSrc{display:block;margin-top:8px;font-size:12px;color:var(--muted);direction:ltr;text-align:center}
 
 /* ===== كارت أول تشغيل + تنبيه لغة التفسير ===== */
-.frwrap{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,20,18,.42);opacity:0;transition:opacity .2s}
+.frwrap{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,20,18,.42);opacity:0;transition:opacity .2s}
 .frwrap.on{opacity:1}
 .frcard{width:100%;max-width:360px;background:var(--bg,#f7f3e9);color:var(--ink,#16302a);border-radius:18px;padding:16px 16px 14px;box-shadow:0 12px 34px rgba(0,0,0,.28)}
 .frt{margin:0 0 12px;font-size:18px;font-weight:800;color:var(--brand,#0f766e);text-align:center}

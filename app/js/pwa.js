@@ -62,6 +62,7 @@
       try { localStorage.setItem('fr_v1', '1'); } catch (e) {}
       w.classList.remove('on');
       setTimeout(function () { w.remove(); }, 220);
+      try { window.__frDone = true; if (window.qGuideShow) window.qGuideShow(); } catch (e) {}
       ask();
     });
     setTimeout(function () { w.classList.add('on'); }, 60);
