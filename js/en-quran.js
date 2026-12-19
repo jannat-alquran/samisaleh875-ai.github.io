@@ -33,16 +33,13 @@
     }
     if (n.nodeValue && /[\u0660-\u0669\u06F0-\u06F9]/.test(n.nodeValue)) n.nodeValue = latin(n.nodeValue);
   });
-  }
-  function setDir(){document.documentElement.lang='en';document.documentElement.dir='ltr';}
-  applyDict(); setDir(); setTimeout(applyDict, 800); setTimeout(applyDict, 2000); setTimeout(applyDict, 4000);
-  [900,2100,4100].forEach(function(t){setTimeout(setDir,t)});
   document.querySelectorAll('[title],[aria-label],[placeholder],[alt]').forEach(function (el) {
     ['title', 'aria-label', 'placeholder', 'alt'].forEach(function (a) {
       var v = el.getAttribute(a); if (!v) return;
       var k = norm(v); if (D[k] || DK[k]) el.setAttribute(a, D[k] || DK[k]); else if (/[\u0600-\u06FF]/.test(k) && /[\u0660-\u0669]/.test(k)) el.setAttribute(a, latin(v));
     });
   });
+  }
   function addNote() {
     var hs = document.querySelectorAll('h3');
     for (var i = 0; i < hs.length; i++) {
@@ -58,6 +55,9 @@
     }
   }
   addNote(); setTimeout(addNote, 900); setTimeout(addNote, 2400); setTimeout(addNote, 4200);
+  function setDir(){document.documentElement.lang='en';document.documentElement.dir='ltr';}
+  applyDict(); setDir(); setTimeout(applyDict, 800); setTimeout(applyDict, 2000); setTimeout(applyDict, 4000);
+  [900,2100,4100].forEach(function(t){setTimeout(setDir,t)});
   var md = document.querySelector('meta[name="description"]');
   if (md) md.setAttribute('content', 'The Holy Quran, complete in the Uthmani script — index of 114 surahs in Jannat Al-Quran.');
   document.title = 'The Holy Quran (Uthmani Script) — index of 114 surahs | Jannat Al-Quran';
