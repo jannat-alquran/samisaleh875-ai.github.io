@@ -10,7 +10,7 @@
   var D = {
     ar: {
       highLatNote: 'لا يوجد ليل حقيقي في هذه الفترة — اتبع مسجدك المحلي.', pickCity: 'اختر مدينتك', pickCityHint: 'اختر مدينتك أولًا لتحسب المواقيت بدقة.',
-      appTitle: 'القرآن الكريم', index: 'فهرس', search: 'بحث', settings: 'الإعدادات',
+      appTitle: 'جَنَّةُ القُرءَانِ', index: 'فهرس', search: 'بحث', settings: 'الإعدادات',
       prev: '‹ السابقة', next: 'التالية ›', pageOf: 'صفحة {p} من {t}', sura: 'سورة', ayas: '{n} آية',
       indexTitle: 'فهرس السور', pray: 'مواقيت الصلاة', qibla: 'اتجاه القبلة',
       wardEmpty: 'لم يُفتح ورد اليوم بعد', wardOpen: 'افتح الورد', wardDone: 'تم الورد', wardDoneOk: 'تم ✓',
@@ -114,7 +114,7 @@
     },
     en: {
       highLatNote: 'There is no real night at this time of year — follow your local mosque.', pickCity: 'Choose your city', pickCityHint: 'Choose your city first so the times are calculated correctly.',
-      appTitle: 'Quran', index: 'Index', search: 'Search', settings: 'Settings',
+      appTitle: 'Jannat Al-Quran', index: 'Index', search: 'Search', settings: 'Settings',
       prev: '‹ Previous', next: 'Next ›', pageOf: 'Page {p} of {t}', sura: 'Surah', ayas: '{n} verses',
       indexTitle: 'Surah index', pray: 'Prayer times', qibla: 'Qibla direction',
       wardEmpty: 'You haven\u2019t opened today\u2019s portion yet', wardOpen: 'Open today\u2019s portion', wardDone: 'Mark done', wardDoneOk: 'Done ✓',
