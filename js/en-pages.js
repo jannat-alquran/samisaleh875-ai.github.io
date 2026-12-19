@@ -1,0 +1,39 @@
+/* الوضع الإنجليزي لصفحات فرعية: /apps/ و /about/ + أرقام لاتينية */
+(function () {
+  var lang = 'ar';
+  try { lang = (localStorage.getItem('lg') || localStorage.getItem('jq_lang') || document.documentElement.lang || 'ar').slice(0, 2); } catch (e) {}
+  if (lang !== 'en') return;
+  var p = location.pathname.replace(/index\.html$/, '');
+  var D = null;
+  if (p === '/apps/' || p === '/apps') D = {"مركز التطبيقات": "App centre", "حمّل التطبيقات مباشرة على هاتفك": "Download the apps straight to your phone", "القرآن والقبلة": "The Quran & Qibla", "جديد": "New", "تحميل القرآن والقبلة": "Download The Quran & Qibla", "طريقة التثبيت": "How to install", "اضغط على زر": "Tap the", "تحميل": "Download", "الخاص بالتطبيق، وانتظر حتى ينتهي التنزيل.": " button of the app and wait for the download to finish.", "افتح الملف من": "Open the file from", "الإشعارات": "Notifications", "أو من مجلد": "or from the", "التنزيلات": "Downloads", "في هاتفك.": "folder on your phone.", "إذا ظهرت رسالة تمنع التثبيت، اضغط": "If a message blocks the install, tap", "الإعدادات": "Settings", "ثم فعّل": "then turn on", "السماح بالتثبيت من هذا المصدر": "Allow installing from this source", "(تثبيت تطبيقات غير معروفة).": "(install unknown apps).", "ارجع للشاشة السابقة واضغط": "Go back to the previous screen and tap", "تثبيت": "Install", "، ثم": " , then", "فتح": "Open", "© سامي صالح — جميع الحقوق محفوظة": "© Sami Saleh — All rights reserved"};
+  else if (p === '/about/' || p === '/about') D = {"حول المشروع | جنة القرءان": "About the project | Jannat Al-Quran", "› حول المشروع": "› About the project", "حول المشروع": "About the project", "جنة القرءان — موسوعة إسلامية متكاملة تخدم المسلمين في كل أنحاء العالم.": "Jannat Al-Quran — a complete Islamic encyclopaedia serving Muslims everywhere.", "روابط تخص المشروع": "Project links", "الرئيسية": "Home", "المصحف": "The mushaf", "التفسير": "Tafsir", "اتصل بنا": "Contact us", "حقوق الملكية": "Copyright", "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم": "An ongoing charity on behalf of Sami Saleh, his parents and his siblings — may Allah accept it from them.", "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة": "© 2026 Sami Saleh — All rights reserved", "⬇ تحميل تطبيق جنة القرءان (APK)": "⬇ Download the Jannat Al-Quran app (APK)", "تطبيق جنة القرءان هو نفس الموسوعة في جيبك، على أندرويد.": "The Jannat Al-Quran app is the same encyclopaedia in your pocket, on Android.", "بخط كبير يناسب العين، ويفتح دائمًا على أحدث نسخة من الموقع.": "In large, comfortable type, always opening on the newest version of the site.", "حمّله مرة واحدة، واقرأ واستمع في أي وقت.": "Download it once, then read and listen any time.", "مجانًا، بلا إعلانات، وبلا حساب تسجّل فيه.": "Free, with no ads and no account to sign up for.", "روابط الموقع": "Site links", "روابطي": "All my links", "كل روابطي": "All my links"};
+  if (!D) return;
+  var DK = {};
+  Object.keys(D).forEach(function (k) { DK[k.replace(/[\u200B-\u200F\uFEFF]/g, '').replace(/\s+/g, ' ').trim()] = D[k]; });
+  function norm(s) { return s.replace(/[\u200B-\u200F\uFEFF]/g, '').replace(/\s+/g, ' ').trim(); }
+  function latin(s) { return s.replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); }).replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); }); }
+  function setDir() { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }
+  function apply() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(function (n) {
+      if (!n.nodeValue || !n.nodeValue.trim()) return;
+      var t = norm(n.nodeValue), v = D[t] || DK[t];
+      if (v) {
+        var lead = /^\s/.test(n.nodeValue) ? ' ' : '', tail = /\s$/.test(n.nodeValue) ? ' ' : '';
+        n.nodeValue = lead + v + tail;
+      }
+      if (n.nodeValue && /[\u0660-\u0669\u06F0-\u06F9]/.test(n.nodeValue)) n.nodeValue = latin(n.nodeValue);
+    });
+    document.querySelectorAll('[title],[aria-label],[placeholder],[alt]').forEach(function (el) {
+      ['title', 'aria-label', 'placeholder', 'alt'].forEach(function (a) {
+        var v = el.getAttribute(a); if (!v) return;
+        var k = norm(v);
+        if (D[k] || DK[k]) el.setAttribute(a, D[k] || DK[k]);
+        else if (/[\u0660-\u0669]/.test(k)) el.setAttribute(a, latin(v));
+      });
+    });
+  }
+  setDir(); apply();
+  [500, 1200, 2500].forEach(function (t) { setTimeout(function () { apply(); setDir(); }, t); });
+})();
