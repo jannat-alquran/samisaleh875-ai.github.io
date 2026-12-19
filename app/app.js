@@ -360,6 +360,32 @@
       }
     } catch (e) {}
   }
+
+  /* مدينة من المنطقة الزمنية للجهاز — تستخدم لما الموقع مرفوض أو مش متاح */
+  function tzCityIx() {
+    var tz = '';
+    try { tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) {}
+    var MAP = {
+      'Africa/Cairo': 'القاهرة', 'Africa/Alexandria': 'الإسكندرية',
+      'Asia/Riyadh': 'الرياض', 'Asia/Dubai': 'دبي', 'Asia/Kuwait': 'الكويت', 'Asia/Qatar': 'الدوحة',
+      'Asia/Amman': 'عمّان', 'Asia/Jerusalem': 'القدس', 'Asia/Gaza': 'القدس', 'Asia/Hebron': 'القدس',
+      'Asia/Baghdad': 'بغداد', 'Asia/Beirut': 'بيروت', 'Europe/Istanbul': 'إسطنبول',
+      'Africa/Khartoum': 'الخرطوم', 'Africa/Tunis': 'تونس', 'Africa/Algiers': 'الجزائر',
+      'Africa/Casablanca': 'الرباط', 'Africa/Tripoli': 'طرابلس', 'Africa/Lagos': 'لاغوس',
+      'Africa/Nairobi': 'نيروبي', 'Europe/London': 'لندن', 'Europe/Paris': 'باريس',
+      'Europe/Berlin': 'برلين', 'America/New_York': 'نيويورك', 'America/Chicago': 'شيكاغو',
+      'America/Los_Angeles': 'لوس أنجلوس', 'America/Toronto': 'تورونتو', 'Australia/Sydney': 'سيدني',
+      'Asia/Kuala_Lumpur': 'كوالالمبور', 'Asia/Jakarta': 'جاكرتا', 'Asia/Karachi': 'كراتشي',
+      'Asia/Dhaka': 'دكا'
+    };
+    var want = MAP[tz];
+    if (want) {
+      for (var i = 0; i < CITIES.length; i++) if (CITIES[i][0] === want) return i;
+    }
+    /* منطقة مش معروفة: أقرب دولة عربية معروفة، وإلا القاهرة */
+    if (tz && tz.indexOf('Africa/') === 0) { for (var j = 0; j < CITIES.length; j++) if (CITIES[j][0] === 'القاهرة') return j; }
+    return defaultCityIx();
+  }
   /* المسافة بالكيلومتر — لاختيار أقرب مدينة لما ييجي تحديد الموقع */
   function havKm(la1, lo1, la2, lo2) {
     var R = 6371, dLa = (la2 - la1) * Math.PI / 180, dLo = (lo2 - lo1) * Math.PI / 180;
@@ -374,10 +400,10 @@
     try { saved = localStorage.getItem('qapp2.city'); auto = localStorage.getItem('qapp2.cityauto'); } catch (e) {}
     if (saved !== null && auto !== '1') return;
     function failNoCity() {
-      /* مفيش إذن أو فشل التحديد: منسيبش «القاهرة» صامتة — نقول للزائر يختار مدينته */
+      /* مفيش إذن أو فشل التحديد: نختار مدينة من المنطقة الزمنية، والمواقيت تفضل ظاهرة دايمًا */
       try {
         if (cityAuto) {
-          cityChosen = false; cityAuto = true;
+          cityIx = tzCityIx(); cityChosen = true; cityAuto = true;
           if (typeof renderPray === 'function') renderPray();
           if (typeof renderQibla === 'function') renderQibla();
           if (typeof renderHome === 'function') renderHome();
