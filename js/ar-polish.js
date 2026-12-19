@@ -28,8 +28,22 @@
       }
     });
   }
-  function run() { unfloat(); hijri(); }
+
+  function pins() {
+    var shelf = document.getElementById('pinshelf');
+    if (!shelf) return;
+    var n;
+    if (typeof window.pinGet === 'function') { n = window.pinGet().length; }
+    else {
+      var row = document.getElementById('pinsrow');
+      n = row ? [].slice.call(row.children).filter(function (c) { var b = c.getBoundingClientRect(); return b.width > 4 && b.height > 4; }).length : 0;
+    }
+    if (n === 0) { if (shelf.style.display !== 'none') shelf.style.display = 'none'; }
+    else if (shelf.style.display === 'none') { shelf.style.display = ''; }
+  }
+  function run() { unfloat(); hijri(); pins(); }
   run();
   [400, 1200, 2500, 4000].forEach(function (t) { setTimeout(run, t); });
-  try { new MutationObserver(function () { unfloat(); hijri(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  try { new MutationObserver(function () { unfloat(); hijri(); pins(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  setInterval(pins, 1500);
 })();
