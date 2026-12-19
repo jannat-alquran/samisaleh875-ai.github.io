@@ -17,7 +17,7 @@
   function apply() {
     document.querySelectorAll('[data-i]').forEach(function (el) {
       var k = el.getAttribute('data-i');
-      if (k && H[k]) { el.textContent = H[k]; return; }
+      if (k && H[k]) { el.textContent = H[k]; try { el.setAttribute('data-ar', H[k]); } catch (e) {} return; }
     });
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
     var nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
