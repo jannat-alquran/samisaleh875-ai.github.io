@@ -105,3 +105,14 @@ html body.dark #jqtBox p,html body.dark #jqtClose{color:#9bb8c4!important}
 .icn{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.18em;flex:0 0 auto}
 button .icn{pointer-events:none}
 #rbm .icn,#rbp .icn,#rbx .icn{width:1.25em;height:1.25em;vertical-align:middle}
+
+/* jq-scroll-arrows — شريط تمرير ظاهر بأسهم فوق وتحت (ديسكتوب فقط) */
+@media (min-width:900px){
+ html{scrollbar-width:auto!important;scrollbar-color:var(--t-accent,#8a5a30) var(--t-soft,#f6f0e4)!important}
+ html::-webkit-scrollbar{display:block!important;width:16px!important;height:16px!important;background:var(--t-soft,#f6f0e4)!important}
+ html::-webkit-scrollbar-track{background:var(--t-soft,#f6f0e4)!important}
+ html::-webkit-scrollbar-thumb{background:var(--t-accent,#8a5a30)!important;border-radius:8px!important;border:3px solid var(--t-soft,#f6f0e4)!important;min-height:44px}
+ html::-webkit-scrollbar-thumb:hover{background:var(--t-h1,#6d4526)!important}
+ html::-webkit-scrollbar-button:vertical:decrement,html::-webkit-scrollbar-button:single-button:vertical:decrement{display:block!important;height:16px!important;background-color:var(--t-accent,#8a5a30)!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M5 2.5 9 7.5H1z' fill='%23ffffff'/></svg")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:10px 10px!important}
+ html::-webkit-scrollbar-button:vertical:increment,html::-webkit-scrollbar-button:single-button:vertical:increment{display:block!important;height:16px!important;background-color:var(--t-accent,#8a5a30)!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M1 2.5h8L5 7.5z' fill='%23ffffff'/></svg")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:10px 10px!important}
+}
