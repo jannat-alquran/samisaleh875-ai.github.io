@@ -13,7 +13,16 @@
   function latin(s) { return s.replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); }).replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); }); }
   var QURAN = '.ayah,.ayah *,#quran,#quran *,[id*="quran"],[class*="quran"],[class*="msq"]';
   function inQuran(el) { try { return !!(el && el.closest && el.closest(QURAN)); } catch (e) { return false; } }
-  function setDir() { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }
+  function setDir() {
+    document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr';
+    try {
+      if (!document.getElementById('en-idx-css')) {
+        var st = document.createElement('style'); st.id = 'en-idx-css';
+        st.textContent = 'header h1{font-size:15px!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important}header .sami-headbar a,header .sami-headbar button{width:36px!important;height:36px!important;min-width:36px!important}';
+        (document.head || document.documentElement).appendChild(st);
+      }
+    } catch (e) {}
+  }
   function apply() {
     document.querySelectorAll('[data-i]').forEach(function (el) {
       var k = el.getAttribute('data-i');
@@ -27,6 +36,8 @@
       var t = norm(n.nodeValue), v = D[t] || DK[t];
       if (!v) { var m1 = t.match(/^كل الحلقات \(([0-9]+)\)$/); if (m1) v = 'All episodes (' + m1[1] + ')'; }
       if (!v) { var m2 = t.match(/^لم يتبقَّ ([0-9]+) آية على ورد اليوم$/); if (m2) v = m2[1] + ' verses left of today\'s portion'; }
+      if (!v && /^وقت قصير يكفي/.test(t)) v = 'A short while is enough. If you are not free now, postpone it to tomorrow.';
+      if (!v && /^تعذّر تحميل آية اليوم/.test(t)) v = "Today's verse could not be loaded, so here is today's hadith.";
       if (v) {
         var lead = /^\s/.test(n.nodeValue) ? ' ' : '', tail = /\s$/.test(n.nodeValue) ? ' ' : '';
         n.nodeValue = lead + v + tail;
