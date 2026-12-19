@@ -38,6 +38,9 @@
     + '.sami-headbar .sami-headbar-apk{background:#16a34a!important}'
     + '.sami-headbar svg,.sami-headbar svg *{fill:none!important;stroke:currentColor!important;stroke-width:1.8}'
     + 'header h1{flex:0 0 auto!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}'
+    + 'header{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;justify-content:flex-start!important;flex-wrap:nowrap!important}'
+    + 'header .sami-headbar{margin-inline-start:auto!important;flex:0 0 auto!important}'
+    + 'header .brand-logo,header h1{flex:0 0 auto!important}'
     + '.jq-radio-moved{display:none!important}'
     + '#bm-bar{position:fixed!important;bottom:16px!important;left:12px!important;right:auto!important;top:auto!important;margin:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;transform:scale(.92)!important;transform-origin:bottom left!important;opacity:.9!important;z-index:2147482400!important;width:auto!important;height:auto!important;display:block!important}'
     + '#bm-bar .bm-btn{box-shadow:0 4px 14px rgba(0,0,0,.18)!important;border-radius:999px!important}'
@@ -179,6 +182,8 @@
           hd.style.setProperty('gap', '6px', 'important');
           hd.style.setProperty('flex-wrap', 'nowrap', 'important');
         }
+        var bg = document.getElementById('burger');
+        if (bg) bar.appendChild(bg);
         var sh = document.getElementById('shbtn');
         var gl = bar.querySelector('.sami-headbar-lang');
         if (sh) { if (gl) bar.insertBefore(sh, gl); else bar.appendChild(sh); }
@@ -317,6 +322,19 @@
     new MutationObserver(function () { rehide(); }).observe(document.body, { childList: true, subtree: true });
   } catch (e) {}
 
+  function killFloatingArrows(){
+    try {
+      var glyphs = { '↑':1, '↓':1, '›':1, '‹':1, '→':1, '←':1, '«':1, '»':1 };
+      document.querySelectorAll('body *').forEach(function (e) {
+        var cs = getComputedStyle(e);
+        if (cs.position !== 'fixed') return;
+        var t = (e.textContent || '').trim();
+        if (glyphs[t] && t.length <= 2) e.style.setProperty('display', 'none', 'important');
+      });
+    } catch (e) {}
+  }
+  killFloatingArrows();
+  setInterval(killFloatingArrows, 2500);
   function samiFadeOnScroll(){
     return; /* الشريط مش عايم — مفيش داعي يختفي مع السكرول */
     try{
