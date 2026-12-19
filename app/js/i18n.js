@@ -617,7 +617,7 @@
     "نسخ": "Naskh",
     "أميري": "Amiri",
     "خط الواجهة": "Interface font",
-    "تجوال": "Roaming",
+    "تجوال": "Tajawal",
     "النظام": "System",
     "٠١٢٣": "0123",
     "آخر الصفحة ↓": "End of page ↓",
