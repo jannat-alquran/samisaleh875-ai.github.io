@@ -581,7 +581,7 @@
   function rowHTML(it, isPin) {
     var on = (cur >= 0 && ITEMS[cur].u === it.u) ? ' on' : '';
     return '<button class="rrow' + (isPin ? ' pin' : '') + on + '" type="button" data-u="' + it.u + '">' +
-      '<span class="rnm">' + it.n + '</span><span class="rb">' + L('بث مباشر', 'Live') + '</span><span class="rgo">' + (on ? IC.pause : IC.play) + '</span></button>';
+      '<span class="rnm">' + L(it.n, it.e) + '</span><span class="rb">' + L('بث مباشر', 'Live') + '</span><span class="rgo">' + (on ? IC.pause : IC.play) + '</span></button>';
   }
   var paintedLang = (window.QI && QI.lang) || 'ar';
   function paint() {
