@@ -123,7 +123,7 @@
       setTitle: 'Settings', fontSize: 'Mushaf font size', fontName: 'Font', digits: 'Numerals', night: 'Night mode',
       on: 'On', off: 'Off', lang: 'Language', langNote: 'Quran text, tafsir and surah names stay in Arabic.',
       noteTanzil: 'Mushaf text in Uthmani script from the Tanzil project (tanzil.net), unchanged.',
-      tafTitle: 'Tafsir al-Jalalayn', tafNote: 'Tafsir al-Jalalayn (al-Mahalli & al-Suyuti, 15th c.) — text from Tanzil, non-commercial use.',
+      tafTitle: 'Tafsir al-Jalalayn', tafNote: 'Tafsir al-Jalalayn (al-Mahalli & al-Suyuti, 15th c.) — text from Tanzil, non-commercial use. The commentary text itself is Arabic only.',
       asbabTitle: 'Occasion of revelation', asbabNote: 'Asbab al-Nuzul by al-Wahidi (d. 468 AH) — text from Quranpedia (quranpedia.net).',
       asbabMore: 'Read the rest', asbabLess: 'Show less',
       allLinks: 'All my links',

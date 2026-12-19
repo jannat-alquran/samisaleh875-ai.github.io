@@ -1018,7 +1018,7 @@
     if (aotd && AY.length) {
       var day = Math.floor(Date.now() / 86400000);
       var gi = (day * 37) % AY.length;
-      aotd.innerHTML = '<p class="hayahline">' + AY[gi][2] + ' <span class="num">' + T('ayahNumber', {n:ar(AY[gi][1])}) + '</span></p><i>' + T('sura') + ' ' + SURAS[AY[gi][0] - 1].name + '</i>';
+      aotd.innerHTML = '<p class="hayahline">' + AY[gi][2] + ' <span class="num">' + T('ayahNumber', {n:ar(AY[gi][1])}) + '</span></p><i>' + T('sura') + ' ' + ((window.QI && QI.lang && QI.lang !== 'ar' && SURAS[AY[gi][0] - 1].en) ? SURAS[AY[gi][0] - 1].en : SURAS[AY[gi][0] - 1].name) + '</i>';
       var ab = $('#hAyahBtn');
       if (ab) { ab.onclick = function () { goAyah(AY[gi][0], AY[gi][1]); }; }
     }
