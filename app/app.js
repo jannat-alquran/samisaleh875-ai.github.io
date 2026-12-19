@@ -378,6 +378,8 @@
           cityChosen = false; cityAuto = true;
           if (typeof renderPray === 'function') renderPray();
           if (typeof renderQibla === 'function') renderQibla();
+          if (typeof renderHome === 'function') renderHome();
+          if (typeof refreshCityLabels === 'function') refreshCityLabels();
         }
       } catch (e) {}
     }
