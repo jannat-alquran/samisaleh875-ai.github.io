@@ -374,7 +374,7 @@
     function failNoCity() {
       /* مفيش إذن أو فشل التحديد: منسيبش «القاهرة» صامتة — نقول للزائر يختار مدينته */
       try {
-        if (localStorage.getItem('qapp2.city') === null) {
+        if (cityAuto) {
           cityChosen = false; cityAuto = true;
           if (typeof renderPray === 'function') renderPray();
           if (typeof renderQibla === 'function') renderQibla();
