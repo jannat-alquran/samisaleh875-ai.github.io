@@ -1,14 +1,13 @@
-/* v1: فتح شيت المسبحة من «المزيد» — كان الشيت موجود ومش موصول بأي زر */
+/* v1: توصيل أزرار «المسبحة» بشيت المسبحة — الأزرار كانت موجودة والشيت مش موصول بأي حاجة */
 (function(){
+  function open(){
+    var m=document.getElementById('moreSheet');if(m)m.hidden=true;
+    var s=document.getElementById('tasbihSheet');if(s){s.hidden=false}
+  }
   function go(){
-    var b=document.querySelector('[data-more="tasbih"]');
-    if(!b||b.__w)return;
-    b.__w=1;
-    b.addEventListener('click',function(){
-      var m=document.getElementById('moreSheet');if(m)m.hidden=true;
-      var s=document.getElementById('tasbihSheet');if(s)s.hidden=false;
-      try{var n=document.getElementById('tasbihNum');if(n)n.focus()}catch(e){}
-    });
+    var bs=document.querySelectorAll('[data-more="tasbih"]');
+    for(var i=0;i<bs.length;i++){(function(b){if(b.__tw)return;b.__tw=1;b.addEventListener('click',open)})(bs[i])}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  setTimeout(go,1200);
 })();
