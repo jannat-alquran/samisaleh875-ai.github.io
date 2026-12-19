@@ -1,7 +1,7 @@
 /* الوضع الإنجليزي لصفحات السور: واجهة إنجليزية + ترجمة بيكثال (ملكية عامة) تحت كل آية */
 (function () {
   var lang = 'ar';
-  try { lang = (localStorage.getItem('jq_lang') || document.documentElement.lang || 'ar').slice(0, 2); } catch (e) {}
+  try { lang = (localStorage.getItem('lg') || localStorage.getItem('jq_lang') || document.documentElement.lang || 'ar').slice(0, 2); } catch (e) {}
   if (lang !== 'en') return;
   var m = location.pathname.match(/\/surah\/(\d+)\.html/);
   if (!m) return;
