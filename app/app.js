@@ -105,7 +105,8 @@
     var s = SURAS[n - 1], isAr = !window.QI || QI.lang === 'ar';
     var arPart = (withWord === false ? '' : 'سورة ') + s.name;
     if (isAr) return arPart;
-    return arPart + ' <span class="sa">' + (s.en || '') + '</span>';
+    /* في الإنجليزية: الاسم اللاتيني وحده، بدون كلمة عربية */
+    return (s.en || s.name) + (withWord === false ? '' : '');
   }
   /* نص الآية للعرض: البسملة مخزّنة داخل أول آية من كل سورة، ونعرضها في رأس السورة،
      فنحذف النسخة المكرّرة من العرض فقط — النص المخزّن لا يتغيّر. */
