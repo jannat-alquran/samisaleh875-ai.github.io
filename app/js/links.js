@@ -510,7 +510,7 @@
       '</div>' +
       '<div class="rbody" id="rBody">' +
       '<audio id="rAudio" preload="none"></audio>' +
-      '<h2 class="rh2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 5.2l10 3-.3 1.3H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h9.7L6.2 6.6zM7.5 18.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm9.5-5h4v2h-4z"/></svg><span>' + L('البث الصوتي المباشر', 'Live audio') + '</span></h2>' +
+      '<h2 class="rh2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="8.2" width="18.8" height="12.2" rx="2.2"/><circle cx="8.2" cy="14.3" r="2.9"/><path d="M14.4 12.4h4.2M14.4 16.2h4.2"/><path d="M15.9 8.2 19.4 3.6"/></svg><span>' + L('البث الصوتي المباشر', 'Live audio') + '</span></h2>' +
       '<p class="rstat" id="rStat"></p>' +
       '<div class="rpin" id="rPin"></div>' +
       '<input class="rsearch" id="rSearch" type="search" inputmode="search" autocomplete="off" placeholder="' + L('اكتب أول حروف اسم الشيخ…', 'Type the first letters of the name…') + '">' +

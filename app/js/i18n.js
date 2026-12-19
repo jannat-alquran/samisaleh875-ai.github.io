@@ -726,7 +726,7 @@
     var btn = document.getElementById('btnLang');
     var sheet = document.getElementById('langSheet');
     var list = document.getElementById('langList');
-    if (btn) btn.textContent = SHORT[cur] || cur.toUpperCase();
+    if (btn) { var lt = btn.querySelector('.lt'); if (lt) lt.textContent = SHORT[cur] || cur.toUpperCase(); else btn.textContent = SHORT[cur] || cur.toUpperCase(); }
     if (list) {
       list.innerHTML = LANGS.map(function (l) {
         return '<button data-lang="' + l[0] + '"' + (l[0] === cur ? ' class="on"' : '') + '>' +
