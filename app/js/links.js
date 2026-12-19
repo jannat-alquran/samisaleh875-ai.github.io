@@ -583,7 +583,9 @@
     return '<button class="rrow' + (isPin ? ' pin' : '') + on + '" type="button" data-u="' + it.u + '">' +
       '<span class="rnm">' + it.n + '</span><span class="rb">' + L('بث مباشر', 'Live') + '</span><span class="rgo">' + (on ? IC.pause : IC.play) + '</span></button>';
   }
+  var paintedLang = (window.QI && QI.lang) || 'ar';
   function paint() {
+    paintedLang = (window.QI && QI.lang) || 'ar';
     shown = Math.min(CHUNK, view.length);
     list.innerHTML = view.slice(0, shown).map(function (it) { return rowHTML(it, 0); }).join('');
     more.hidden = shown >= view.length;
@@ -691,6 +693,9 @@
     sh.hidden = false;
     document.body.classList.add('rsheetOpen');
     document.documentElement.classList.add('rsheetOpen');
+    /* اللغة اتغيّرت بعد الرسم؟ أعِد رسم الأسماء قبل الفتح */
+    var nowLang = (window.QI && QI.lang) || 'ar';
+    if (nowLang !== paintedLang) { pin.innerHTML = rowHTML(ITEMS[0], 1); paint(); }
     var rb = document.getElementById('rBody');
     var bar = document.getElementById('rBar');
     if (rb) { rb.scrollTop = 0; if (bar) rb.style.paddingBottom = (bar.offsetHeight + 16) + 'px'; }
@@ -698,6 +703,10 @@
     else if (au.paused) { var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); }
     setPlay(!au.paused);
   }
+  document.addEventListener('qi18n', function () {
+    var nowLang = (window.QI && QI.lang) || 'ar';
+    if (nowLang !== paintedLang) { pin.innerHTML = rowHTML(ITEMS[0], 1); paint(); }
+  });
   window.addEventListener('resize', function () {
     if (sh.hidden) return;
     var rb = document.getElementById('rBody'), bar = document.getElementById('rBar');
