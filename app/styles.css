@@ -769,6 +769,8 @@ html[data-night="1"] .shnote{background:#0d2733;border-color:var(--brand)}
 .fric svg{width:19px;height:19px}
 .frrow p{margin:0;font-size:15px;line-height:1.65;font-weight:600}
 .frb{width:100%;min-height:48px;margin-top:4px;border:0;border-radius:13px;background:var(--brand,#0f766e);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.frmore{display:block;width:100%;margin:8px 0 0;padding:8px;border:0;background:transparent;color:#0a4f5c;font:inherit;font-size:15px;font-weight:700;text-decoration:underline;cursor:pointer;min-height:40px}
+
 .tafLang{margin:0 0 10px;padding:9px 12px;border-radius:11px;background:rgba(15,118,110,.10);border:1px solid rgba(15,118,110,.22);color:var(--brand,#0f766e);font-size:14px;font-weight:700;line-height:1.6}
 
 /* دبوس المدينة في كارت الصلاة — يمنع الخلط بين اسم المدينة والتاريخ الهجري */

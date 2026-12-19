@@ -55,15 +55,26 @@
         (inApp ? '<div class="frrow frbat"><span class="fric">' + SVG.bat + '</span><p>' +
           L('البطارية: من إعدادات أندرويد اعمل استثناء للتطبيق من تحسين البطارية، وإلا التنبيه بيتأخر.', 'Battery: in Android settings, exempt the app from battery optimisation, or alerts arrive late.') + '</p></div>' : '') +
         '<button class="frb" id="frOk" type="button">' + L('تمام', 'Got it') + '</button>' +
+        '<button class="frmore" id="frMore" type="button">' + L('إيه اللي بيحصل؟', 'What is this for?') + '</button>' +
       '</div>';
     document.body.appendChild(w);
-    var ok = w.querySelector('#frOk');
-    ok.addEventListener('click', function () {
-      try { localStorage.setItem('fr_v1', '1'); } catch (e) {}
+    function close() {
       w.classList.remove('on');
       setTimeout(function () { w.remove(); }, 220);
-      try { window.__frDone = true; if (window.qGuideShow) window.qGuideShow(); } catch (e) {}
+      try { window.__frDone = true; } catch (e) {}
+    }
+    var ok = w.querySelector('#frOk');
+    ok.addEventListener('click', function () {
+      try { localStorage.setItem('fr_v1', '1'); localStorage.setItem('qapp2.guide.v1', '1'); } catch (e) {}
+      close();
       ask();
+    });
+    var more = w.querySelector('#frMore');
+    if (more) more.addEventListener('click', function () {
+      try { localStorage.setItem('fr_v1', '1'); localStorage.setItem('qapp2.guide.v1', 'pending'); } catch (e) {}
+      close();
+      ask();
+      setTimeout(function () { try { if (window.qGuideShow) window.qGuideShow(); } catch (e) {} }, 260);
     });
     setTimeout(function () { w.classList.add('on'); }, 60);
   }
