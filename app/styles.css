@@ -770,3 +770,10 @@ html[data-night="1"] .shnote{background:#0d2733;border-color:var(--brand)}
 .frrow p{margin:0;font-size:15px;line-height:1.65;font-weight:600}
 .frb{width:100%;min-height:48px;margin-top:4px;border:0;border-radius:13px;background:var(--brand,#0f766e);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
 .tafLang{margin:0 0 10px;padding:9px 12px;border-radius:11px;background:rgba(15,118,110,.10);border:1px solid rgba(15,118,110,.22);color:var(--brand,#0f766e);font-size:14px;font-weight:700;line-height:1.6}
+
+/* دبوس المدينة في كارت الصلاة — يمنع الخلط بين اسم المدينة والتاريخ الهجري */
+.aHeroTop b#hCity{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:64%}
+.aHeroTop .cityPin{width:13px;height:13px;flex:0 0 13px;opacity:.85}
+.aHeroTop .cityLbl{font-size:11.5px;font-weight:700;opacity:.72;flex:0 0 auto}
+.aHeroTop #hCityName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:360px){.aHeroTop{font-size:14px}.aHeroTop b#hCity{max-width:70%}.aHeroTop .cityLbl{font-size:11px}.aHeroTop .cityPin{width:12px;height:12px;flex-basis:12px}}

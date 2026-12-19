@@ -1033,7 +1033,7 @@
   function renderHome() {
     if (!$('#home')) return;
     var t = homeTimes(), nx = homeNext(t);
-    $('#hCity').textContent = cityName();
+    var hcn = $('#hCityName'); if (hcn) hcn.textContent = cityName(); else $('#hCity').textContent = cityName();
     $('#hDate').textContent = dateLine(CITIES[cityIx][3]);
     var hjS = hijriStr(CITIES[cityIx][3]), hEl = $('#hHijri');
     if (hEl) { hEl.textContent = hjS; hEl.hidden = !hjS; }
