@@ -8,6 +8,8 @@
   try{
     var p=location.pathname, q=location.search||'', h=location.hash||'';
     var target=null;
+    if(/^\/shuyukh(\/|$)/i.test(p)){ location.replace('https://shuyukh.pages.dev/'+q+h); return; }
+    if(/^\/(en|fr|de|es|tr|id|ru|ur)(\/|$)/i.test(p)){ location.replace('/'+q+h); return; }
     if(/\/$/.test(p) && p.length>1){ target=p.replace(/\/+$/,''); }
     if(target && target!==p){ location.replace(target+q+h); }
     else{ document.title='الصفحة مش موجودة | جنة القرءان'; }
