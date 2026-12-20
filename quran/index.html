@@ -281,6 +281,7 @@ svg{display:block}
 </style>
 </head>
 <body>
+<div id="a11yMount"></div>
 
 <!-- ===== top bar ===== -->
 <div class="bar">
@@ -513,7 +514,7 @@ svg{display:block}
   if(b){b.addEventListener('click',function(){open(!d.classList.contains('open'))});o.addEventListener('click',function(){open(false)});c.addEventListener('click',function(){open(false)})}
 })();
 </script>
-<script defer src="/sami-a11y.js?v=2.4"></script>
+<script defer src="/sami-a11y.js?v=2.4" data-mount="a11yMount"></script>
 <script defer src="/qfont.js"></script>
 <script src="/bigmode.js" defer></script>
 <script src="/api-retry.js" defer></script>
