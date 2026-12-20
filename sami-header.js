@@ -153,15 +153,20 @@
       });
     }
     [200, 800, 2000, 4000].forEach(function (t) { setTimeout(ensureIcons, t); });
-    function adoptA11y() {
+    function placeA11y() {
       try {
-        var host = document.querySelector('sami-a11y');
+        var host = a11y || document.querySelector('sami-a11y');
         if (!host) return false;
-        if (host.parentNode) host.parentNode.removeChild(host);
+        host.style.setProperty('position', 'static', 'important');
+        host.style.setProperty('inset', 'auto', 'important');
+        host.style.setProperty('display', 'block', 'important');
+        host.style.setProperty('flex', '0 0 auto', 'important');
+        host.style.setProperty('margin', '0', 'important');
+        host.style.setProperty('z-index', 'auto', 'important');
+        if (host.parentNode !== bar) bar.appendChild(host);
         return true;
       } catch (e) { return false; }
     }
-    if (!adoptA11y()) { [150, 500, 1200, 2500, 5000].forEach(function (t) { setTimeout(adoptA11y, t); }); }
 
     var menu = document.createElement('div');
     menu.className = 'sami-langmenu';
@@ -193,12 +198,8 @@
           });
           return b;
         }
-        var colorsBtn = mkBtn('sami_colors', 'الألوان', '');
-        /* أيقونة الألوان = أيقونة لوحة ألوان SVG مضمّنة (طلب سامي ٢٠ ديسمبر: الأيقونة الملوّنة القديمة تتشال) */
-        colorsBtn.innerHTML = '<span class="sami-site-logo sami-site-logo-small" aria-hidden="true"></span>';
-        colorsBtn.style.padding = '0'; colorsBtn.style.overflow = 'visible'; colorsBtn.style.borderRadius = '12px';
-        colorsBtn.style.display = 'flex'; colorsBtn.style.alignItems = 'center'; colorsBtn.style.justifyContent = 'center';
-        bar.appendChild(colorsBtn);
+        /* زر الألوان الأصلي يحمل شعار الموقع الصحيح من ملف Sami A11y؛ ننقله للشريط بدل إنشاء زر مكرر غير موصول. */
+        placeA11y();
         var bg = document.getElementById('burger');
         if (bg) bar.appendChild(bg);
         var sh = document.getElementById('shbtn');
