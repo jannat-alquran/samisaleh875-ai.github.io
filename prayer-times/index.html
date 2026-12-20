@@ -3,135 +3,286 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>العدّاد الحي لمواقيت الصلاة — جنة القرءان</title>
-<meta name="description" content="عدّاد تنازلي حي للصلاة القادمة حسب موقعك، مع مواقيت الصلوات الخمس اليوم. اضغط زرًا واحدًا لتحديد موقعك.">
-<link rel="canonical" href="https://samisaleh875-ai.github.io/prayer-times/index.html">
-<link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32">
+<title>مواقيت الصلاة والقبلة — جَنَّة القرءان</title>
+<meta name="description" content="مواقيت الصلاة الخمس لمدينتك مع العدّاد التنازلي للصلاة القادمة، واتجاه القبلة بالدرجات، والتاريخ الهجري، بطريقة الهيئة المصرية العامة للمساحة.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/prayer-times/">
 <style>
 @font-face{font-family:JNaskh;src:url("/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}
-:root{--teal:#0c7f8a;--ink:#12323d;--line:#d6e6ea;--muted:#5b7784}
+:root{--bg1:#F6EFDF;--card:#FFFCF4;--ink:#1F2E27;--muted:#6E6152;--line:#E5D8BC;--green:#0C3A2E;--gold:#C8A24A;--soft:#FAF4E4}
 *{box-sizing:border-box}
-body{margin:0;background:#f2f8f9;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.9;font-size:18px}
-header{background:var(--teal);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
-main{max-width:560px;margin:0 auto;padding:16px}
-h1{font-size:24px;margin:8px 0 2px;text-align:center}
-.sub{text-align:center;color:var(--muted);font-size:16px;margin:0 0 12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
-.btn{display:block;width:100%;min-height:54px;font-family:inherit;font-size:20px;font-weight:800;border:0;border-radius:14px;background:var(--teal);color:#fff;cursor:pointer}
-.btn.ghost{background:#e6f4f6;color:var(--teal);border:1px solid var(--teal);font-size:17px;min-height:48px;margin-top:8px}
-.next{font-size:17px;color:var(--muted);text-align:center;margin:0}
-.name{font-size:26px;font-weight:800;color:var(--teal);text-align:center;margin:2px 0 4px}
-.cd{font-size:52px;font-weight:800;color:#0b3b45;text-align:center;line-height:1.2;letter-spacing:1px;font-variant-numeric:tabular-nums}
-.cd small{font-size:18px;font-weight:700;color:var(--muted);display:block;letter-spacing:0}
-.list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-.p{background:#f4fafb;border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;justify-content:space-between;font-size:17px}
-.p b{font-weight:700}
-.p.on{background:#d9f1f4;border-color:var(--teal)}
-.p.on b{color:var(--teal)}
-.msg{font-size:16px;color:#8a5a1a;background:#fff8e9;border:1px solid #f0dcb0;border-radius:12px;padding:10px 12px;margin:8px 0}
-.note{font-size:15px;color:var(--muted);margin-top:10px;text-align:center}
-footer{text-align:center;font-size:13px;color:var(--muted);padding:16px 12px 26px}
+body{margin:0;background:var(--bg1);color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.9;font-size:18px}
+header{background:linear-gradient(180deg,#0C3A2E,#092A21);color:#FFF8E7;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--gold)}
+header a{color:#FFF8E7;text-decoration:none;font-weight:700;font-size:18px}
+header .hd-t{font-weight:800;font-size:20px}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:10px 0 4px;text-align:center;color:var(--green)}
+.sub{text-align:center;color:var(--muted);font-size:16px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(12,58,46,.06)}
+.card h2{font-size:19px;margin:0 0 10px;color:var(--green)}
+.btn{display:block;width:100%;min-height:52px;font-family:inherit;font-size:19px;font-weight:800;border:0;border-radius:14px;background:var(--green);color:#F0DDA8;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--green);border:2px solid var(--gold);font-size:17px;min-height:46px;margin-top:8px}
+select{width:100%;min-height:50px;font-family:inherit;font-size:18px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:8px}
+#cd{font-size:40px;font-weight:800;text-align:center;color:var(--green);letter-spacing:1px}
+#cd small{display:block;font-size:17px;font-weight:400;color:var(--muted);letter-spacing:0}
+.p{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line);font-size:19px}
+.p:last-child{border-bottom:0}
+.p b{font-size:20px;color:var(--green)}
+.p.on{background:var(--soft);border-radius:12px}
+.p.on b{color:#8A6420}
+.qib{display:flex;align-items:center;gap:14px}
+.qib .deg{font-size:30px;font-weight:800;color:var(--green)}
+.qib .lbl{font-size:16px;color:var(--muted)}
+.note{font-size:15px;color:var(--muted);margin:8px 0 0}
+.msg{font-size:16px;color:#8A2B2B}
+footer{max-width:640px;margin:8px auto 24px;padding:0 16px;color:var(--muted);font-size:15px;text-align:center}
+footer a{color:var(--green)}
+@media(max-width:420px){#cd{font-size:34px}h1{font-size:23px}}
+html[data-jn-dark="1"]{--bg1:#0F1620;--card:#16202C;--ink:#E8EEF4;--muted:#9FB0BF;--line:#26333F;--green:#7FBFA6;--gold:#D9B455;--soft:#1B2732}
+html[data-jn-dark="1"] header{background:linear-gradient(180deg,#12241E,#0B1713)}
+html[data-jn-dark="1"] .btn{background:#1D4B3B;color:#E4C778}
+html[data-jn-dark="1"] .card{background:#16202C!important;border-color:#26333F!important;color:#E8EEF4!important;box-shadow:none!important}
+html[data-jn-dark="1"] .card h2,html[data-jn-dark="1"] h1{color:#9FD8C0!important}
+html[data-jn-dark="1"] .p{border-color:#26333F!important;color:#E8EEF4!important}
+html[data-jn-dark="1"] .p b{color:#E4C778!important}
+html[data-jn-dark="1"] .p.on{background:#1B2732!important}
+html[data-jn-dark="1"] select{background:#16202C!important;color:#E8EEF4!important;border-color:#26333F!important}
+html[data-jn-dark="1"] #cd{color:#9FD8C0!important}
+html[data-jn-dark="1"] .note,html[data-jn-dark="1"] .sub,html[data-jn-dark="1"] footer{color:#9FB0BF!important}
+html[data-jn-dark="1"] footer a{color:#E4C778!important}
+html[data-jn-dark="1"] .qib .deg{color:#E4C778!important}
 </style>
 </head>
 <body>
-<header><a href="/">جنة القرءان</a><a href="/home-old.html#prayer" style="font-size:15px">القسم كامل</a></header>
+<header>
+  <a href="/" aria-label="الرئيسية">‹ الرئيسية</a>
+  <span class="hd-t">جَنَّة القرءان</span>
+</header>
 <main>
-<h1>الصلاة القادمة</h1>
-<p class="sub">عدّاد حي بيتحدّث كل ثانية حسب موقعك.</p>
+  <h1>مواقيت الصلاة والقبلة</h1>
+  <p class="sub">مواقيت اليوم لمدينتك، والعدّاد للصلاة القادمة، واتجاه القبلة.</p>
 
-<div class="card" id="askCard">
-<p class="next">محتاجين موقعك مرة واحدة عشان نحسب المواقيت صح.</p>
-<button class="btn" id="askBtn">📍 حدّد موقعي</button>
-<button class="btn ghost" id="cityBtn">أو اختار مدينتك يدويًا</button>
-<div id="cityBox" style="display:none;margin-top:8px">
-<select id="citySel" style="font-family:inherit;font-size:18px;padding:10px;border-radius:10px;border:1px solid #c8d8dd;width:100%"></select>
-<button class="btn ghost" id="cityGo">استخدم المدينة دي</button>
-</div>
-</div>
+  <div class="card" id="cityCard">
+    <h2>المدينة</h2>
+    <select id="citySel" aria-label="اختر المدينة"></select>
+    <button class="btn ghost" type="button" id="geoBtn">استخدم موقعي الحالي</button>
+    <p class="note" id="where">المواقيت محسوبة لمدينة القاهرة افتراضيًا. تقدر تختار مدينتك أو تسمح بالموقع لدقة أعلى.</p>
+  </div>
 
-<div class="card" id="cdCard" style="display:none">
-<p class="next" id="where"></p>
-<div class="name" id="pname">—</div>
-<div class="cd" id="cd">--:--:--<small>باقي على الصلاة</small></div>
-<div class="list" id="plist"></div>
-<button class="btn ghost" id="again">تغيير الموقع</button>
-</div>
-<p class="note">المواقيت من واجهة AlAdhan وتُحسب بطريقة الهيئة المصرية للمساحة. العدّاد تقديري، والأفضل مطابقته بأذان مسجدك.</p>
+  <div class="card" id="cdCard">
+    <h2>الصلاة القادمة</h2>
+    <div id="cd">—<small>جارٍ حساب المواقيت…</small></div>
+  </div>
+
+  <div class="card">
+    <h2>مواقيت اليوم</h2>
+    <div id="plist"></div>
+    <p class="note" id="hijri"></p>
+  </div>
+
+  <div class="card">
+    <h2>اتجاه القبلة</h2>
+    <div class="qib"><span class="deg" id="qdeg">—</span><span class="lbl">درجة من الشمال الحقيقي، في اتجاه عقارب الساعة. القبلة نحو الكعبة المشرفة في مكة المكرمة.</span></div>
+  </div>
+
+  <div class="card">
+    <h2>عن المواقيت</h2>
+    <p>المواقيت الخمسة محدَّدة بعلامات فلكية لا بأرقام ثابتة: الفجر يبدأ بطلوع الفجر الصادق وينتهي بطلوع الشمس، والظهر يبدأ بزوال الشمس عن وسط السماء، والعصر يبدأ حين يصير ظل الشيء مثله، والمغرب يبدأ بغروب قرص الشمس، والعشاء يبدأ بمغيب الشفق الأحمر.</p>
+    <p class="note" id="src">المصدر: تُجلب المواقيت من واجهة Aladhan بطريقة <b>الهيئة المصرية العامة للمساحة</b> (Egyptian General Authority of Survey)، وهي الطريقة المعتمدة في مصر.</p>
+  </div>
 </main>
-<footer>جنة القرءان</footer>
+<footer>
+  <p class="sami-legal" style="max-width:900px;margin:18px auto 26px;padding:0 16px;text-align:center;font-size:13px;opacity:.8">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</p>
+  <p><a href="/">الرجوع إلى الرئيسية</a> · <a href="/quran/">المصحف</a> · <a href="/adhkar/">الأذكار</a></p>
+</footer>
 <script>
-var AR="٠١٢٣٤٥٦٧٨٩";
-function ar(x){return String(x).replace(/[0-9]/g,function(d){return AR[+d]})}
-function pad2(n){return (n<10?"0":"")+n}
-var NAMES=[["Fajr","الفجر"],["Dhuhr","الظهر"],["Asr","العصر"],["Maghrib","المغرب"],["Isha","العشاء"]];
-var CITY=[["القاهرة",30.0444,31.2357],["الإسكندرية",31.2001,29.9187],["الجيزة",30.0131,31.2089],["المنصورة",31.0409,31.3785],["أسيوط",27.1809,31.1837],["أسوان",24.0889,32.8998],["طنطا",30.7885,31.0019],["بورسعيد",31.2653,32.3019]];
-var ST={lat:null,lon:null,label:"",timings:null,tom:null,next:null};
-function save(){try{localStorage.setItem("jq_pn",JSON.stringify({lat:ST.lat,lon:ST.lon,label:ST.label}))}catch(e){}}
-function load(){try{var o=JSON.parse(localStorage.getItem("jq_pn")||"null");if(o&&o.lat!=null){ST.lat=o.lat;ST.lon=o.lon;ST.label=o.label||"";return true}}catch(e){}return false}
-function mins(t){var p=(t||"00:00").split(":");return +p[0]*60+ +p[1]}
-function fetchDay(d,offset,cb){
-  var x=new Date(d.getTime()+offset*86400000);
-  var ds=pad2(x.getDate())+"-"+pad2(x.getMonth()+1)+"-"+x.getFullYear();
-  var u="https://api.aladhan.com/v1/timings/"+ds+"?latitude="+ST.lat+"&longitude="+ST.lon+"&method=5";
-  fetch(u).then(function(r){return r.json()}).then(function(j){cb(j&&j.data?j.data.timings:null)}).catch(function(){cb(null)});
-}
-function render(){
-  document.getElementById("askCard").style.display="none";
-  document.getElementById("cdCard").style.display="block";
-  document.getElementById("where").textContent=ST.label?("الموقع: "+ST.label):"حسب موقعك";
-  var box=document.getElementById("plist");box.innerHTML="";
-  NAMES.forEach(function(n){var d=document.createElement("div");d.className="p";d.id="p_"+n[0];d.innerHTML="<span>"+n[1]+"</span><b>"+ar(ST.timings[n[0]].slice(0,5))+"</b>";box.appendChild(d)});
-  tick();setInterval(tick,1000);
-}
-function tick(){
-  if(!ST.timings)return;
-  var now=new Date(),cur=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
-  var pick=null;
-  for(var i=0;i<NAMES.length;i++){ if(mins(ST.timings[NAMES[i][0]])>cur){pick={n:NAMES[i][1],t:ST.timings[NAMES[i][0]],day:0};break} }
-  if(!pick&&ST.tom){pick={n:"الفجر",t:ST.tom.Fajr,day:1}}
-  if(!pick){pick={n:NAMES[0][1],t:ST.timings.Fajr,day:1}}
-  var tgt=mins(pick.t)*60+pick.day*86400, nowS=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
-  var left=Math.max(0,Math.round(tgt-nowS));
-  var h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
-  document.getElementById("pname").textContent=pick.n;
-  document.getElementById("cd").innerHTML=ar(pad2(h)+":"+pad2(m)+":"+pad2(s))+"<small>باقي على "+pick.n+"</small>";
-  NAMES.forEach(function(n){var e=document.getElementById("p_"+n[0]);if(e)e.className="p"+(n[1]===pick.n?" on":"")});
-}
-function start(){
-  fetchDay(new Date(),0,function(t){
-    if(!t){document.getElementById("askCard").innerHTML='<div class="msg">تعذّر جلب المواقيت. اتأكد من الإنترنت وحاول تاني.</div>';document.getElementById("askCard").style.display="block";return}
-    ST.timings=t;
-    fetchDay(new Date(),1,function(t2){ST.tom=t2;render()});
-  });
-}
-document.getElementById("askBtn").onclick=function(){
-  if(!navigator.geolocation){document.getElementById("cityBtn").click();return}
-  this.textContent="⏳ بنحدّد موقعك…";
-  var self=this;
-  navigator.geolocation.getCurrentPosition(function(p){
-    ST.lat=p.coords.latitude;ST.lon=p.coords.longitude;ST.label="موقعك الحالي";save();start();
-  },function(){self.textContent="📍 حدّد موقعي";document.getElementById("cityBox").style.display="block";
-    document.getElementById("askCard").querySelector(".next").textContent="الموقع مش متاح. اختار مدينتك من القايمة.";},
-  {timeout:8000,maximumAge:600000});
-};
-document.getElementById("cityBtn").onclick=function(){
-  var b=document.getElementById("cityBox");b.style.display=b.style.display==="none"?"block":"none";
-  var s=document.getElementById("citySel");if(!s.options.length){CITY.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c[0];s.appendChild(o)})}
-};
-document.getElementById("cityGo").onclick=function(){
-  var c=CITY[+document.getElementById("citySel").value]||CITY[0];
-  ST.lat=c[1];ST.lon=c[2];ST.label=c[0];save();start();
-};
-document.getElementById("again").onclick=function(){
-  document.getElementById("cdCard").style.display="none";document.getElementById("askCard").style.display="block";
-  document.getElementById("askBtn").textContent="📍 حدّد موقعي";
-};
-if(load()){start()}else{
-  // لو الزائر مختارش، نجرب القاهرة كبداية مع إظهار الطلب
-  document.getElementById("askCard").style.display="block";
-}
+(function(){
+  'use strict';
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function ar(x){return String(x).replace(/[0-9]/g,function(d){return AR.charAt(+d);});}
+  function pad2(n){return (n<10?'0':'')+n;}
+  var NAMES=[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+  var CITY=[['القاهرة',30.0444,31.2357],['الإسكندرية',31.2001,29.9187],['الجيزة',30.0131,31.2089],['المنصورة',31.0409,31.3785],['طنطا',30.7885,31.0019],['بورسعيد',31.2653,32.3019],['أسيوط',27.1809,31.1837],['أسوان',24.0889,32.8998]];
+  var ST={lat:30.0444,lon:31.2357,label:'القاهرة',timings:null,tom:null,timer:null};
+
+  function dark(){
+    var k='';
+    try{k=localStorage.getItem('jq_theme')||'';}catch(e){}
+    var d=(k==='night'||k==='charcoal'||k==='navy');
+    if(!d){return;}
+    var r=document.documentElement,st=r.style;
+    r.setAttribute('data-jn-dark','1');
+    st.setProperty('--t-bg1','#0F1620','important');
+    st.setProperty('--t-bg2','#16202C','important');
+    st.setProperty('--t-card','#16202C','important');
+    st.setProperty('--t-ink','#E8EEF4','important');
+    st.setProperty('--t-muted','#9FB0BF','important');
+    st.setProperty('--t-line','#26333F','important');
+    st.setProperty('--t-accent','#2F6F8F','important');
+    st.setProperty('--t-accent2','#D9B455','important');
+    st.setProperty('--t-soft','#1B2732','important');
+    st.setProperty('--bg','#0F1620','important');
+    st.setProperty('--card','#16202C','important');
+    st.setProperty('--ink','#E8EEF4','important');
+    st.setProperty('--line','#26333F','important');
+    st.setProperty('--brand','#2F6F8F','important');
+    st.setProperty('--jq-paper','#0F1620','important');
+    st.setProperty('--jq-card','#16202C','important');
+    st.setProperty('--jq-ink','#E8EEF4','important');
+    st.setProperty('--jq-line','#26333F','important');
+    st.setProperty('--jq-green','#2F6F8F','important');
+    try{
+      if(document.body){
+        document.body.style.setProperty('background-color','#0F1620','important');
+        document.body.style.setProperty('color','#E8EEF4','important');
+      }
+    }catch(e){}
+  }
+
+  function save(){try{localStorage.setItem('jq_pn',JSON.stringify({lat:ST.lat,lon:ST.lon,label:ST.label}));}catch(e){}}
+  function load(){try{var o=JSON.parse(localStorage.getItem('jq_pn')||'null');if(o&&o.lat!=null){ST.lat=o.lat;ST.lon=o.lon;ST.label=o.label||'';return true;}}catch(e){}return false;}
+
+  function mins(t){var p=String(t||'00:00').split(':');return (+p[0])*60+(+p[1]);}
+
+  function qibla(lat,lon){
+    var R=Math.PI/180;
+    var kla=21.4225*R,klo=39.8262*R,la=lat*R,lo=lon*R,d=klo-lo;
+    var b=Math.atan2(Math.sin(d),Math.cos(la)*Math.tan(kla)-Math.sin(la)*Math.cos(d))/R;
+    return (b+360)%360;
+  }
+
+  function dayStr(off){
+    var x=new Date(Date.now()+off*86400000);
+    return pad2(x.getDate())+'-'+pad2(x.getMonth()+1)+'-'+x.getFullYear();
+  }
+
+  function getJSON(u,cb){
+    if(window.fetch){
+      var done=false;
+      var t=setTimeout(function(){if(!done){done=true;cb(null);}},12000);
+      fetch(u).then(function(r){return r.json();}).then(function(j){if(!done){done=true;clearTimeout(t);cb(j);}}).catch(function(){if(!done){done=true;clearTimeout(t);cb(null);}});
+    }else{
+      var x=new XMLHttpRequest();
+      x.open('GET',u,true);
+      x.onreadystatechange=function(){if(x.readyState===4){cb(x.status===200?JSON.parse(x.responseText):null);}};
+      x.send();
+    }
+  }
+
+  function url(ds){return 'https://api.aladhan.com/v1/timings/'+ds+'?latitude='+ST.lat+'&longitude='+ST.lon+'&method=5';}
+
+  function renderCity(){
+    var sel=document.getElementById('citySel'),i,o;
+    sel.innerHTML='';
+    for(i=0;i<CITY.length;i++){
+      o=document.createElement('option');
+      o.value=String(i);
+      o.textContent=CITY[i][0];
+      if(CITY[i][0]===ST.label){o.selected=true;}
+      sel.appendChild(o);
+    }
+  }
+
+  function renderQibla(){
+    var d=qibla(ST.lat,ST.lon);
+    document.getElementById('qdeg').textContent=Math.round(d)+'°';
+  }
+
+  function render(){
+    var box=document.getElementById('plist'),i,d,el;
+    box.innerHTML='';
+    for(i=0;i<NAMES.length;i++){
+      d=document.createElement('div');
+      d.className='p';
+      d.id='p_'+NAMES[i][0];
+      el=document.createElement('span');el.textContent=NAMES[i][1];
+      d.appendChild(el);
+      el=document.createElement('b');el.textContent=String(ST.timings[NAMES[i][0]]).slice(0,5);
+      d.appendChild(el);
+      box.appendChild(d);
+    }
+    document.getElementById('where').textContent='المواقيت محسوبة لـ'+ST.label+'.';
+    renderQibla();
+  }
+
+  function tick(){
+    if(!ST.timings){return;}
+    var now=new Date(),cur=now.getHours()*60+now.getMinutes()+now.getSeconds()/60,i,pick=null;
+    for(i=0;i<NAMES.length;i++){
+      if(mins(ST.timings[NAMES[i][0]])>cur){pick={n:NAMES[i][1],t:ST.timings[NAMES[i][0]],day:0};break;}
+    }
+    if(!pick&&ST.tom){pick={n:'الفجر',t:ST.tom.Fajr,day:1};}
+    if(!pick){pick={n:'الفجر',t:ST.timings.Fajr,day:1};}
+    var tgt=mins(pick.t)*60+pick.day*86400;
+    var nowS=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
+    var left=Math.max(0,Math.round(tgt-nowS));
+    var h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
+    var cd=document.getElementById('cd');
+    cd.innerHTML=pad2(h)+':'+pad2(m)+':'+pad2(s);
+    var sm=document.createElement('small');
+    sm.textContent='باقي على صلاة '+pick.n;
+    cd.appendChild(sm);
+    for(i=0;i<NAMES.length;i++){
+      var e=document.getElementById('p_'+NAMES[i][0]);
+      if(e){e.className='p'+(NAMES[i][1]===pick.n?' on':'');}
+    }
+  }
+
+  function fail(){
+    document.getElementById('cd').innerHTML='—';
+    var sm=document.createElement('small');
+    sm.className='msg';
+    sm.textContent='تعذّر جلب المواقيت من المصدر. اتأكد من الاتصال وجرّب تحديث الصفحة.';
+    document.getElementById('cd').appendChild(sm);
+  }
+
+  function start(){
+    getJSON(url(dayStr(0)),function(j){
+      if(!j||!j.data||!j.data.timings){fail();return;}
+      ST.timings=j.data.timings;
+      try{
+        var hh=j.data.date.hijri;
+        document.getElementById('hijri').textContent='التاريخ الهجري: '+hh.day+' '+hh.month.ar+' '+hh.year+'هـ';
+      }catch(e){}
+      render();
+      if(ST.timer){clearInterval(ST.timer);}
+      tick();
+      ST.timer=setInterval(tick,1000);
+      getJSON(url(dayStr(1)),function(t2){
+        if(t2&&t2.data&&t2.data.timings){ST.tom=t2.data.timings;}
+      });
+    });
+  }
+
+  function setCity(i){
+    ST.lat=CITY[i][1];ST.lon=CITY[i][2];ST.label=CITY[i][0];
+    save();
+    document.getElementById('where').textContent='جارٍ جلب مواقيت '+ST.label+'…';
+    start();
+  }
+
+  function bind(){
+    dark();
+    if(!load()){ST.lat=CITY[0][1];ST.lon=CITY[0][2];ST.label=CITY[0][0];}
+    renderCity();
+    document.getElementById('citySel').onchange=function(){setCity(+this.value);};
+    document.getElementById('geoBtn').onclick=function(){
+      if(!navigator.geolocation){document.getElementById('where').textContent='المتصفح لا يدعم تحديد الموقع. اختر مدينتك من القائمة.';return;}
+      document.getElementById('where').textContent='جارٍ تحديد موقعك…';
+      navigator.geolocation.getCurrentPosition(function(p){
+        ST.lat=p.coords.latitude;ST.lon=p.coords.longitude;ST.label='موقعك الحالي';
+        save();renderCity();start();
+      },function(){
+        document.getElementById('where').textContent='لم يُسمح بالوصول للموقع. المواقيت معروضة لمدينة '+ST.label+'.';
+      },{timeout:9000,maximumAge:600000});
+    };
+    start();
+  }
+
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',bind);}else{bind();}
+})();
 </script>
-<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script src="/js/site-nav.js" defer></script>
+<script src="/sami-a11y.js?v=2.4" defer></script>
+<script src="/js/jn-theme-restore.js" defer></script>
 </body>
 </html>

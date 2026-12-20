@@ -106,7 +106,7 @@
   function adhHTML(){
     return '<div class="card" id="jqAdh" style="margin-top:12px">'+
       '<h3 style="margin:0 0 6px;font-size:20px">تذكير أذكار الصباح والمساء</h3>'+
-      '<p class="src" style="font-size:16px;line-height:1.8;text-align:right;margin:0">تنبيه بسيط في وقته، من غير حساب ولا تسجيل. بيشتغل والتطبيق مفتوح أو في الخلفية على الشاشة، والوقت محفوظ على جهازك؛ ولو أقفلت المتصفح تمامًا مش هيظهر.</p>'+
+      '<p class="src" style="font-size:16px;line-height:1.8;text-align:right;margin:0">تنبيه بسيط في وقته، من غير حساب ولا تسجيل. بيشتغل والتطبيق مفتوح أو مثبت على الشاشة، والوقت محفوظ على جهازك.</p>'+
       '<div class="jqad"><label>وقت الصباح<input type="time" id="jqAdhM" value="06:30"></label>'+
       '<label>وقت المساء<input type="time" id="jqAdhE" value="18:30"></label></div>'+
       '<div style="text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+

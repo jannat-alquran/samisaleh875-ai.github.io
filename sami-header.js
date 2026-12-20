@@ -153,15 +153,39 @@
       });
     }
     [200, 800, 2000, 4000].forEach(function (t) { setTimeout(ensureIcons, t); });
-    function adoptA11y() {
+    function a11yTopPx() {
+      var t = 12;
       try {
-        var host = document.querySelector('sami-a11y');
+        var bar0 = document.querySelector('.jn-topbar') || document.querySelector('.sami-headbar') || document.querySelector('header');
+        if (!bar0) return t;
+        var r0 = bar0.getBoundingClientRect();
+        if (r0.height < 20) return t;
+        var hit = false, bs = bar0.querySelectorAll('button,a,[role=button]');
+        for (var i = 0; i < bs.length; i++) {
+          var q = bs[i].getBoundingClientRect();
+          if (q.width < 8 || q.height < 8) continue;
+          var ox = Math.min(68, q.right) - Math.max(10, q.left);
+          var oy = Math.min(60, q.bottom) - Math.max(10, q.top);
+          if (ox > 4 && oy > 4) { hit = true; break; }
+        }
+        if (hit) t = Math.round(r0.bottom + 8);
+      } catch (e) {}
+      return t;
+    }
+    function placeA11y() {
+      try {
+        var host = a11y || document.querySelector('sami-a11y');
         if (!host) return false;
-        if (host.parentNode) host.parentNode.removeChild(host);
+        if (host.parentNode !== document.body) document.body.appendChild(host);
+        host.style.setProperty('position', 'fixed', 'important');
+        host.style.setProperty('inset', 'auto', 'important');
+        host.style.setProperty('inset-block-start', a11yTopPx() + 'px', 'important');
+        host.style.setProperty('inset-inline-end', '12px', 'important');
+        host.style.setProperty('display', 'block', 'important');
+        host.style.setProperty('z-index', '2147483000', 'important');
         return true;
       } catch (e) { return false; }
     }
-    if (!adoptA11y()) { [150, 500, 1200, 2500, 5000].forEach(function (t) { setTimeout(adoptA11y, t); }); }
 
     var menu = document.createElement('div');
     menu.className = 'sami-langmenu';
@@ -193,11 +217,8 @@
           });
           return b;
         }
-        var colorsBtn = mkBtn('sami_colors', 'الألوان', '');
-        /* أيقونة الألوان = /brand/jannat-v1/icon-192.png — ممنوع تغييرها أو استبدالها بأي ملف تاني (أصل من أصول سامي) */
-        colorsBtn.innerHTML = '<img src="/brand/jannat-v1/icon-192.png?v=2" alt="" style="width:100%;height:100%;border-radius:12px;display:block">';
-        colorsBtn.style.padding = '0'; colorsBtn.style.overflow = 'hidden'; colorsBtn.style.borderRadius = '12px';
-        bar.appendChild(colorsBtn);
+        /* زر الألوان الأصلي يحمل شعار الموقع الصحيح من ملف Sami A11y؛ ننقله للشريط بدل إنشاء زر مكرر غير موصول. */
+        placeA11y();
         var bg = document.getElementById('burger');
         if (bg) bar.appendChild(bg);
         var sh = document.getElementById('shbtn');
@@ -230,8 +251,7 @@
         })();
         function park2(){
           try {
-            var hr = hd.getBoundingClientRect();
-            var top = Math.round(hr.bottom + 12) + 'px';
+            var top = a11yTopPx() + 'px';
             document.documentElement.style.setProperty('--sami-a11y-top', top);
             var a = document.querySelector('sami-a11y');
             if (a) {
