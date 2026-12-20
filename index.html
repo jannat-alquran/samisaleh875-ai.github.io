@@ -54,9 +54,9 @@
   <section class="jv-control-deck" aria-label="لوحة التحكم الرقمية">
     <div class="jv-deck-heading"><div><small>YOUR DIGITAL SANCTUARY</small><h2>مساحتك اليومية</h2></div><span class="jv-deck-status"><i></i> النظام جاهز</span></div>
     <div class="jv-deck-grid">
-      <article class="jv-widget jv-clock-widget"><div class="jv-widget-label">الوقت الآن <span>◷</span></div><strong id="jvLiveClock">--:--</strong><div id="jvLiveDate">جارٍ تحميل التاريخ…</div><div class="jv-day-track"><span id="jvDayProgress"></span></div><small id="jvDayRemain">يوم جديد، فرصة جديدة</small></article>
+      <article class="jv-widget jv-clock-widget"><div class="jv-widget-label">الوقت الآن <span>◷</span></div><strong id="jvLiveClock">--:--</strong><div id="jvLiveDate">جارٍ تحميل التاريخ…</div><div id="jvHijriDate" class="jv-hijri-date">جارٍ تحميل التاريخ الهجري…</div><div class="jv-day-track"><span id="jvDayProgress"></span></div><small id="jvDayRemain">يوم جديد، فرصة جديدة</small></article>
       <article class="jv-widget jv-counter-widget"><div class="jv-widget-label">مسبحة إلكترونية <span>✧</span></div><strong id="jvDhikrCount">٠٠</strong><div class="jv-counter-controls"><button type="button" id="jvCountPlus">+ تسبيحة</button><button type="button" id="jvCountReset" aria-label="تصفير العداد">↺</button></div><small>عداد تفاعلي لهذه الجلسة</small></article>
-      <article class="jv-widget jv-journey-widget"><div class="jv-widget-label">ابدأ رحلتك <span>⌁</span></div><div class="jv-journey-links"><button type="button" onclick="show('adhkar')">أذكار اليوم <b>←</b></button><button type="button" onclick="show('prayer')">مواقيت الصلاة <b>←</b></button><button type="button" onclick="show('radio')">إذاعة القرآن <b>←</b></button></div></article>
+      <article class="jv-widget jv-journey-widget"><div class="jv-widget-label">ابدأ رحلتك <span>⌁</span></div><div class="jv-journey-links"><button type="button" onclick="show('adhkar')">أذكار اليوم <b>←</b></button><button type="button" onclick="show('prayer')">مواقيت الصلاة <b>←</b></button><button type="button" onclick="show('radio')">إذاعة القرآن <b>←</b></button></div></article><article class="jv-widget jv-prayer-widget"><div class="jv-widget-label">مواقيت الصلاة <span>☾</span></div><div class="jv-prayer-place" id="jvPrayerPlace">حدد موقعك لعرض المواقيت</div><div class="jv-prayer-times" id="jvPrayerTimes"><span>الفجر <b>—</b></span><span>الظهر <b>—</b></span><span>العصر <b>—</b></span><span>المغرب <b>—</b></span><span>العشاء <b>—</b></span></div><button type="button" id="jvPrayerLocate">تحديد موقعي وعرض المواقيت</button><small id="jvPrayerNote">لن نطلب موقعك إلا عند الضغط على الزر.</small></article>
     </div>
   </section>
   <section class="jv-discover">
@@ -68,6 +68,12 @@
       <button type="button" class="jv-world-card world-adhkar" onclick="show('adhkar')"><span class="jv-world-symbol">❋</span><small>04 / الذكر والدعاء</small><b>الأذكار والأدعية</b><span class="jv-world-arrow">استكشف القسم ←</span></button>
       <button type="button" class="jv-world-card world-prayer" onclick="show('prayer')"><span class="jv-world-symbol">☾</span><small>05 / العبادة</small><b>الصلاة والقبلة</b><span class="jv-world-arrow">استكشف القسم ←</span></button>
       <button type="button" class="jv-world-card world-library" onclick="show('maktaba')"><span class="jv-world-symbol">▤</span><small>06 / المعرفة</small><b>المكتبة الإسلامية</b><span class="jv-world-arrow">استكشف القسم ←</span></button>
+      <button type="button" class="jv-world-card world-radio" onclick="show('radio')"><span class="jv-world-symbol">♫</span><small>07 / الاستماع</small><b>إذاعة القرآن والتلاوات</b><span class="jv-world-arrow">استكشف القسم ←</span></button>
+      <button type="button" class="jv-world-card world-kids" onclick="show('kids')"><span class="jv-world-symbol">✿</span><small>08 / الناشئة</small><b>براعم الإيمان</b><span class="jv-world-arrow">استكشف القسم ←</span></button>
+      <button type="button" class="jv-world-card world-seerah" onclick="show('seera')"><span class="jv-world-symbol">۩</span><small>09 / السيرة</small><b>السيرة النبوية</b><span class="jv-world-arrow">استكشف القسم ←</span></button>
+      <button type="button" class="jv-world-card world-duaa" onclick="show('duaa')"><span class="jv-world-symbol">♡</span><small>10 / الدعاء</small><b>موسوعة الأدعية</b><span class="jv-world-arrow">استكشف القسم ←</span></button>
+      <button type="button" class="jv-world-card world-asma" onclick="show('asma')"><span class="jv-world-symbol">✧</span><small>11 / المعرفة الإيمانية</small><b>أسماء الله الحسنى</b><span class="jv-world-arrow">استكشف القسم ←</span></button>
+      <button type="button" class="jv-world-card world-tadabbur" onclick="show('tadabbur')"><span class="jv-world-symbol">❖</span><small>12 / التدبر</small><b>تدبر آيات القرآن</b><span class="jv-world-arrow">استكشف القسم ←</span></button>
     </div>
   </section>
   <div class="jv-verse-mount" id="jvVerseMount"></div>
@@ -161,7 +167,7 @@
 <script src="hifz.js" defer></script><script src="mood.js" defer></script><script src="offline.js" defer></script><script src="ayat.js"></script>
 <script src="tadabburlog.js"></script>
 <script src="hifzplan.js"></script><script src="asklearn.js"></script><script src="sira.js"></script><script src="/js/mawsu3a.js?v=3"></script>
-<link rel="stylesheet" href="theme.css?v=20261220a"><link rel="stylesheet" href="features.css?v=20261219a"><link rel="stylesheet" href="/brand/jannat-v3/home.css?v=20261220g"><script src="theme.js?v=20261220a"></script><script src="features.js"></script><script defer src="sami-a11y.js?v=3.4"></script>
+<link rel="stylesheet" href="theme.css?v=20261220a"><link rel="stylesheet" href="features.css?v=20261219a"><link rel="stylesheet" href="/brand/jannat-v3/home.css?v=20261220h"><script src="theme.js?v=20261220a"></script><script src="features.js"></script><script defer src="sami-a11y.js?v=3.4"></script>
 <script defer src="/qfont.js"></script>
 <script defer src="qaall.js?v=2"></script>
 <script defer src="kidsletters.js?v=20261218a"></script>
@@ -192,27 +198,57 @@ html body .v{font-size:21px!important}
 <script src="js/wirds.js?v=20261219wirds5"></script>
 <script src="js/data-late.js?v=20261219d1" defer></script>
 
-<link rel="stylesheet" href="/brand/jannat-v3/home.css?v=20261220g">
+<link rel="stylesheet" href="/brand/jannat-v3/home.css?v=20261220h">
 <script id="jv-digital-home">
 (function(){
+ 'use strict';
+ var $=function(id){return document.getElementById(id)};
  function tick(){
-  var d=new Date(),clock=document.getElementById('jvLiveClock'),date=document.getElementById('jvLiveDate'),progress=document.getElementById('jvDayProgress'),remain=document.getElementById('jvDayRemain');
+  var d=new Date(),clock=$('jvLiveClock'),date=$('jvLiveDate'),hijri=$('jvHijriDate'),progress=$('jvDayProgress'),remain=$('jvDayRemain');
   if(!clock)return;
   clock.textContent=new Intl.DateTimeFormat('ar-EG',{hour:'2-digit',minute:'2-digit',hour12:true}).format(d);
   date.textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
+  if(hijri){try{hijri.textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d)+' هـ'}catch(e){hijri.textContent='التاريخ الهجري غير متاح في هذا المتصفح'}}
   var p=((d.getHours()*3600+d.getMinutes()*60+d.getSeconds())/86400)*100;
   if(progress)progress.style.width=p+'%';
   if(remain)remain.textContent='مضى من اليوم '+Math.floor(p)+'٪';
  }
- function init(){
-  var verse=document.querySelector('#home>.card.hero'),mount=document.getElementById('jvVerseMount');
-  if(verse&&mount&&!mount.contains(verse))mount.appendChild(verse);
-  tick();setInterval(tick,1000);
-  var n=0,count=document.getElementById('jvDhikrCount'),plus=document.getElementById('jvCountPlus'),reset=document.getElementById('jvCountReset');
-  function render(){if(count)count.textContent=new Intl.NumberFormat('ar-EG',{minimumIntegerDigits:2}).format(n)}
+ function initPrayer(){
+  var btn=$('jvPrayerLocate'),place=$('jvPrayerPlace'),times=$('jvPrayerTimes'),note=$('jvPrayerNote');
+  if(!btn)return;
+  function fail(msg){if(note)note.textContent=msg;btn.disabled=false;btn.textContent='حاول تحديد الموقع مرة أخرى'}
+  btn.addEventListener('click',function(){
+   if(!navigator.geolocation){fail('المتصفح لا يدعم تحديد الموقع. يمكنك إدخال مدينتك من قسم مواقيت الصلاة.');return}
+   btn.disabled=true;btn.textContent='جارٍ تحديد الموقع…';
+   navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude,lon=pos.coords.longitude;
+    if(place)place.textContent='جارٍ جلب المواقيت لموقعك…';
+    fetch('https://api.aladhan.com/v1/timings?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&method=5')
+     .then(function(r){if(!r.ok)throw new Error('network');return r.json()})
+     .then(function(data){
+      if(!data||data.code!==200||!data.data||!data.data.timings)throw new Error('data');
+      var t=data.data.timings,keys=[['الفجر','Fajr'],['الظهر','Dhuhr'],['العصر','Asr'],['المغرب','Maghrib'],['العشاء','Isha']];
+      if(times)times.innerHTML=keys.map(function(k){return '<span>'+k[0]+' <b>'+String(t[k[1]]||'—').slice(0,5)+'</b></span>'}).join('');
+      var zone=data.data.meta&&data.data.meta.timezone?data.data.meta.timezone:'موقعك الحالي';
+      if(place)place.textContent='المواقيت حسب موقعك · '+zone;
+      if(note)note.textContent='المصدر: واجهة Aladhan، طريقة الحساب المصرية. قد تختلف دقيقة أو أكثر عن تقويم مسجدك.';
+      btn.textContent='تحديث المواقيت';btn.disabled=false;
+     }).catch(function(){if(place)place.textContent='تعذر تحميل المواقيت الآن';fail('تحقق من اتصال الإنترنت أو افتح قسم مواقيت الصلاة للإدخال اليدوي.')});
+   },function(){fail('لم يُسمح بالوصول للموقع. يمكنك استخدام قسم مواقيت الصلاة وإدخال المدينة يدويًا.')},{enableHighAccuracy:false,timeout:12000,maximumAge:3600000});
+  });
+ }
+ function initCounter(){
+  var count=$('jvDhikrCount'),plus=$('jvCountPlus'),reset=$('jvCountReset'),n=0;
+  try{n=Math.max(0,parseInt(localStorage.getItem('jv-dhikr-count')||'0',10)||0)}catch(e){}
+  function render(){if(count)count.textContent=new Intl.NumberFormat('ar-EG',{minimumIntegerDigits:2}).format(n);try{localStorage.setItem('jv-dhikr-count',String(n))}catch(e){}}
   if(plus)plus.addEventListener('click',function(){n++;render()});
   if(reset)reset.addEventListener('click',function(){n=0;render()});
   render();
+ }
+ function init(){
+  var verse=document.querySelector('#home>.card.hero'),mount=$('jvVerseMount');
+  if(verse&&mount&&!mount.contains(verse))mount.appendChild(verse);
+  tick();setInterval(tick,1000);initCounter();initPrayer();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

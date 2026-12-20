@@ -766,3 +766,25 @@ header button{background:#0b3a7a!important;color:#fff!important;border:1px solid
 .jv-search-mount .sami-sbar input{flex:1!important;min-height:54px!important;background:#fff!important;color:#102c61!important;border:0!important;font-size:18px!important}
 .jv-search-mount .sami-sbar button{width:94px!important;height:52px!important;background:linear-gradient(135deg,#155db6,#082c70)!important;color:#fff!important;border:0!important;border-radius:13px!important}
 body>#sami-sbar{display:none!important}
+
+/* Living dashboard and expanded digital library */
+.jv-deck-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch}
+.jv-hijri-date{margin-top:5px;color:#b28a43;font-size:13px;font-weight:800}
+.jv-prayer-widget{display:flex;flex-direction:column;gap:8px;background:linear-gradient(145deg,#fff,#f1f6ff)!important}
+.jv-prayer-place{font-size:12px;color:#526987;min-height:20px}
+.jv-prayer-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.jv-prayer-times span{display:flex;justify-content:space-between;gap:5px;padding:5px 7px;border:1px solid #d9e4f4;border-radius:8px;background:#fff;font-size:11px;color:#1c3c70}
+.jv-prayer-times b{color:#0b58a5;font-size:12px;direction:ltr}
+#jvPrayerLocate{margin-top:auto;border:0;border-radius:10px;padding:9px 10px;background:linear-gradient(135deg,#145fbd,#082f78);color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+#jvPrayerLocate:disabled{opacity:.65}
+.jv-prayer-widget>small{font-size:10px;color:#6d7e97;line-height:1.5}
+.jv-discover-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.world-radio{background:linear-gradient(145deg,#275f9f,#092b66)!important}
+.world-kids{background:linear-gradient(145deg,#2e8a83,#075d5a)!important}
+.world-seerah{background:linear-gradient(145deg,#315d85,#0b2c55)!important}
+.world-duaa{background:linear-gradient(145deg,#6b4c99,#30215f)!important}
+.world-asma{background:linear-gradient(145deg,#9a7937,#5b4014)!important}
+.world-tadabbur{background:linear-gradient(145deg,#237b70,#0b443d)!important}
+.jv-world-card{min-height:190px!important}
+@media(max-width:1050px){.jv-deck-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.jv-discover-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:600px){.jv-deck-grid{grid-template-columns:1fr!important}.jv-discover-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.jv-prayer-times{grid-template-columns:repeat(2,minmax(0,1fr))}.jv-world-card{min-height:145px!important}}
