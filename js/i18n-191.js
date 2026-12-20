@@ -6,6 +6,86 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
   if (window.__jq191) return;
   window.__jq191 = 1;
   var d = {
+      brandName: {
+        ar: "جَنَّة القرآن",
+        en: "Jannat Al-Quran",
+        fr: "Jannat Al-Quran",
+        ur: "جنة القرآن",
+        id: "Jannat Al-Quran",
+        tr: "Jannat Al-Kuran",
+        es: "Jannat Al-Quran",
+        de: "Jannat Al-Quran"
+      },
+      heroName: {
+        ar: "جَنَّة القرءان",
+        en: "Jannat Al-Quran",
+        fr: "Jannat Al-Quran",
+        ur: "جنة القرآن",
+        id: "Jannat Al-Quran",
+        tr: "Jannat Al-Kuran",
+        es: "Jannat Al-Quran",
+        de: "Jannat Al-Quran"
+      },
+      brandTag: {
+        ar: "موسوعة إسلامية عالمية",
+        en: "A global Islamic encyclopedia",
+        fr: "Une encyclopédie islamique mondiale",
+        ur: "عالمی اسلامی انسائیکلوپیڈیا",
+        id: "Ensiklopedia Islam global",
+        tr: "Küresel İslam ansiklopedisi",
+        es: "Una enciclopedia islámica global",
+        de: "Eine globale islamische Enzyklopädie"
+      },
+      heroLine: {
+        ar: "كل ما يخص المسلمين في كل مكان بالعالم",
+        en: "Everything Muslims need, anywhere in the world",
+        fr: "Tout ce dont les musulmans ont besoin, partout dans le monde",
+        ur: "دنیا میں ہر جگہ مسلمانوں کی ہر ضرورت",
+        id: "Semua kebutuhan Muslim di seluruh dunia",
+        tr: "Dünyanın her yerindeki Müslümanlar için her şey",
+        es: "Todo lo que necesitan los musulmanes en todo el mundo",
+        de: "Alles, was Muslimen überall auf der Welt brauchen"
+      },
+      heroSearch: {
+        ar: "ابحث في موسوعة جَنَّة القرءان ...",
+        en: "Search the Jannat Al-Quran encyclopedia…",
+        fr: "Rechercher dans l'encyclopédie Jannat Al-Quran…",
+        ur: "جنة القرآن انسائیکلوپیڈیا میں تلاش کریں…",
+        id: "Cari di ensiklopedia Jannat Al-Quran…",
+        tr: "Jannat Al-Kuran ansiklopedisinde ara…",
+        es: "Buscar en la enciclopedia Jannat Al-Quran…",
+        de: "In der Jannat Al-Quran-Enzyklopädie suchen…"
+      },
+      navContact: {
+        ar: "اتصل بنا",
+        en: "Contact us",
+        fr: "Contactez-nous",
+        ur: "ہم سے رابطہ",
+        id: "Hubungi kami",
+        tr: "Bize ulaşın",
+        es: "Contáctanos",
+        de: "Kontakt"
+      },
+      navHelp: {
+        ar: "المساعدة",
+        en: "Help",
+        fr: "Aide",
+        ur: "مدد",
+        id: "Bantuan",
+        tr: "Yardım",
+        es: "Ayuda",
+        de: "Hilfe"
+      },
+      navFav: {
+        ar: "المفضلة",
+        en: "Favorites",
+        fr: "Favoris",
+        ur: "پسندیدہ",
+        id: "Favorit",
+        tr: "Favoriler",
+        es: "Favoritos",
+        de: "Favoriten"
+      },
       nav_home: {
         ar: "الرئيسية",
         en: "Home",
