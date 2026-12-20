@@ -251,13 +251,19 @@
         })();
         function park2(){
           try {
-            var top = a11yTopPx() + 'px';
-            document.documentElement.style.setProperty('--sami-a11y-top', top);
+            /* ٢١ ديسمبر: زر الألوان/الوصول ثابت تحت الشمال، بعيد عن أزرار الهيدر */
+            document.documentElement.style.setProperty('--sami-a11y-top', 'auto');
             var a = document.querySelector('sami-a11y');
             if (a) {
-              a.style.setProperty('--sami-a11y-top', top, 'important');
-              a.style.setProperty('inset-block-start', top, 'important');
-              a.style.setProperty('top', top, 'important');
+              a.style.setProperty('--sami-a11y-top', 'auto', 'important');
+              a.style.setProperty('inset-block-start', 'auto', 'important');
+              a.style.setProperty('top', 'auto', 'important');
+              a.style.setProperty('bottom', '12px', 'important');
+              a.style.setProperty('inset-block-end', '12px', 'important');
+              a.style.setProperty('left', '12px', 'important');
+              a.style.setProperty('inset-inline-start', '12px', 'important');
+              a.style.setProperty('right', 'auto', 'important');
+              a.style.setProperty('inset-inline-end', 'auto', 'important');
             }
           } catch (e) {}
         }
