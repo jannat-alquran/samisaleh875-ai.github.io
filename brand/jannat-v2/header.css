@@ -15,8 +15,3 @@
 @media (prefers-color-scheme:dark){
   .brand-logo{background:#0a121f}
 }
-
-/* الهوية الموحدة: شعار جنة القرآن في الاسم وفي زر الألوان */
-.brand-logo.sami-site-logo{display:inline-block!important;width:44px;height:44px;flex:0 0 44px;border-radius:12px;object-fit:initial;background-image:url('/brand/sami-site-logos/sprite.svg');background-size:400% 400%;background-position:0% 100%;background-repeat:no-repeat;border:1px solid rgba(255,255,255,.22);box-shadow:0 2px 9px rgba(0,0,0,.18)}
-.sami-site-logo-small{display:block;width:30px;height:30px;flex:0 0 30px;border-radius:8px;background-image:url('/brand/sami-site-logos/sprite.svg');background-size:400% 400%;background-position:0% 100%;background-repeat:no-repeat;border:1px solid rgba(255,255,255,.26)}
-@media(max-width:700px){.brand-logo.sami-site-logo{width:36px;height:36px;flex-basis:36px}}
