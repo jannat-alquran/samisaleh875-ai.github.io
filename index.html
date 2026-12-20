@@ -865,6 +865,8 @@ if(cnt){
 }
 })();
 </script>
-<script src="/js/site-nav.js" defer></script></body></html>
+<script src="/js/site-nav.js" defer></script><style id="jn-nogap">html #bm-btn,html .bm-bar,html #bm-bar{display:none!important}</style>
+<script id="jn-myday">(function(){function fix(){var d=document.getElementById("daybox"),c=document.getElementById("mydayc");if(!d||!c)return;var vis=getComputedStyle(d).display!=="none";if(vis){c.style.removeProperty("display");}else{c.style.setProperty("display","none","important");var sib=c.nextElementSibling;if(sib&&sib.classList.contains("card")){sib.style.setProperty("grid-column","1 / -1","important");}}}fix();[600,1500,3000,6000].forEach(function(t){setTimeout(fix,t)});var d=document.getElementById("daybox");if(d&&window.MutationObserver){new MutationObserver(fix).observe(d,{attributes:true,attributeFilter:["style"]});}})();</script>
+</body></html>
 
 
