@@ -1,0 +1,59 @@
+/* ===== jn-contrast: تباين آمن مع كل اللوحات (WCAG AA) ===== */
+
+/* ١) كروت المحتوى اليومي — خلفيتها فاتحة ثابتة ونصها كان يتبع اللوحة */
+#dm_c,#dm_c *,#sn_c,#sn_c *{background-color:var(--t-card)!important;color:var(--t-ink)!important;opacity:1!important}
+#dm_c b,#sn_c b{color:var(--t-accent)!important}
+#dm_t{color:var(--t-ink)!important;opacity:1!important}
+
+/* ٢) أزرار الهيرو */
+#jqHeroTaf,#jqHeroOpen,#jqHeroTaf *,#jqHeroOpen *{background-color:#0c3a2e!important;color:#fff!important;opacity:1!important}
+
+/* ٣) التواريخ */
+#gnow,#hjnow{opacity:1!important;color:var(--t-muted)!important}
+
+/* ٤) القائمة الجانبية */
+#drawer{background:var(--t-card)!important;color:var(--t-ink)!important}
+#drawer h3,#drawer button,#drawer a{color:var(--t-ink)!important}
+#drawer .navg{opacity:1!important;color:var(--t-muted)!important}
+#drawer button.on,#drawer button:hover{background:var(--t-bg2)!important;color:var(--t-ink)!important}
+
+/* ٥) أسطح ذهبية ثابتة — نص غامق */
+.jn-ayah-more{background:#f6e7bd!important;color:#3a2a06!important;border-color:#8a6a1e!important}
+.hero-copy form.search button,.hero-copy form.search button span,.search button,.search button span{background:#c9a227!important;color:#241b08!important;opacity:1!important}
+#shcat button.on{background:#a9853f!important;color:#1a1206!important}
+#shcat button.on *{color:#1a1206!important}
+
+/* ٦) أسطح غامقة ثابتة — نص فاتح */
+.jn-tile.t-teal{background:linear-gradient(160deg,#8a6a12,#5f4708)!important;color:#fff!important}
+.jn-tile.t-teal b,.jn-tile.t-teal small,.jn-tile.t-teal .jn-ic{color:#fff!important;opacity:1!important;background:rgba(255,255,255,.18)!important}
+#shykh_box a.b,#shykh_box a.b *,#share span{color:#e8c97a!important}
+.jn-cat-on,.jn-cat-on *{color:#fff!important}
+.jn-cat-on{background:#8b6b34!important}
+
+/* ٧) نصوص رمادية على أسطح اللوحة */
+#sami-counter,#sami-counter span,#snf_credit,#snf_credit span,.shx,.shx div{color:var(--t-ink)!important;opacity:1!important}
+.jn-side-links a span,.jn-side-links a{color:var(--t-ink)!important}
+.jn-tile small{opacity:1!important}
+
+/* ٨) أي نص فوق صورة — طبقة تغميق */
+.jn-ayah,.hero-copy,#jqHero{position:relative}
+.jn-ayah:before,.hero-copy:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.55));border-radius:inherit}
+.jn-ayah>*,.hero-copy>*{position:relative;z-index:1}
+
+/* ٩) دفعة تانية */
+.shx{background-color:var(--t-card)!important}
+section.jn-ayah .jn-ayah-more,.jn-ayah .jn-ayah-more{background:#f6e7bd!important;color:#3a2a06!important;-webkit-text-fill-color:#3a2a06!important;opacity:1!important}
+#jqHero div.acts button#jqHeroOpen,#jqHero div.acts button#jqHeroTaf{background-color:#0c3a2e!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+#jqHero .k,#jqHero #jqHeroS,#jqHero #jqHeroS *{color:#1a1206!important;-webkit-text-fill-color:#1a1206!important;text-shadow:none!important;opacity:1!important}
+.shelf-h a,.shelf-h a *{color:#6d5226!important;-webkit-text-fill-color:#6d5226!important}
+
+/* ١٠) روابط اللوحات والفوتر */
+.jn-panel a,.jn-panel li a,.jn-news a,.jn-rows a{color:var(--t-ink)!important}
+#foot .flinks a{color:var(--t-ink)!important;text-decoration:underline!important}
+#sami-counter{background-color:var(--t-card)!important}
+#sami-counter,#sami-counter span{color:var(--t-ink)!important}
+
+/* ١١) النص الثانوي (muted) — 4.5:1 زي الأساسي، وأغمق لو أصغر من 15px */
+.jn-tile small,.jn-panel small,.jn-rows small,.jn-news small,.card small,.sub,.muted,.src,.source,.jn-src,figcaption,small{color:var(--t-muted)!important;opacity:1!important}
+.jn-tile small,.jn-panel small,.jn-rows small,.jn-news small,.card small,small{font-weight:600!important}
+#dm_t,#dm_c .src,#sn_c .src{color:var(--t-ink)!important;opacity:1!important}
