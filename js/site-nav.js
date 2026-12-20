@@ -1,4 +1,4 @@
-/* شريط تنقّل ثابت: رجوع · تقدم · الرئيسية — يُحمّل في كل صفحة داخلية */
+/* شريط تنقّل ثhtml header,html body>header{background:linear-gradient(180deg,#0C3A2E,#092A21)!important;border-bottom:3px solid #C8A24A!important;color:#FFF8E7!important}html header h1,html header .brand,html header a{color:#FFF8E7!important}html header button{background:transparent!important;border-color:#C8A24A!important;color:#FFF8E7!important}ابت: رجوع · تقدم · الرئيسية — يُحمّل في كل صفحة داخلية */
 (function () {
   if (window.__jnavLoaded) return;
   window.__jnavLoaded = true;
