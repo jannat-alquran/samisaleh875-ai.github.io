@@ -103,6 +103,7 @@ html[data-jn-dark="1"] .qib .deg{color:#E4C778!important}
   var NAMES=[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
   var CITY=[['القاهرة',30.0444,31.2357],['الإسكندرية',31.2001,29.9187],['الجيزة',30.0131,31.2089],['المنصورة',31.0409,31.3785],['طنطا',30.7885,31.0019],['بورسعيد',31.2653,32.3019],['أسيوط',27.1809,31.1837],['أسوان',24.0889,32.8998]];
   var ST={lat:30.0444,lon:31.2357,label:'القاهرة',timings:null,tom:null,timer:null};
+  var REQUEST_ID=0;
 
   function dark(){
     var k='';
@@ -156,15 +157,41 @@ html[data-jn-dark="1"] .qib .deg{color:#E4C778!important}
   }
 
   function getJSON(u,cb){
+    var done=false,t=null,x=null,controller=null;
+    function finish(value){
+      if(done){return;}
+      done=true;
+      if(t){clearTimeout(t);}
+      cb(value);
+    }
+    t=setTimeout(function(){
+      try{if(controller){controller.abort();}else if(x){x.abort();}}catch(e){}
+      finish(null);
+    },12000);
     if(window.fetch){
-      var done=false;
-      var t=setTimeout(function(){if(!done){done=true;cb(null);}},12000);
-      fetch(u).then(function(r){return r.json();}).then(function(j){if(!done){done=true;clearTimeout(t);cb(j);}}).catch(function(){if(!done){done=true;clearTimeout(t);cb(null);}});
+      try{
+        if(window.AbortController){controller=new AbortController();}
+        fetch(u,controller?{signal:controller.signal}:{}).then(function(r){
+          if(!r||!r.ok){throw new Error('HTTP '+(r?r.status:'0'));}
+          return r.json();
+        }).then(function(j){finish(j);}).catch(function(){finish(null);});
+      }catch(e){finish(null);}
     }else{
-      var x=new XMLHttpRequest();
-      x.open('GET',u,true);
-      x.onreadystatechange=function(){if(x.readyState===4){cb(x.status===200?JSON.parse(x.responseText):null);}};
-      x.send();
+      try{
+        x=new XMLHttpRequest();
+        x.open('GET',u,true);
+        x.timeout=12000;
+        x.onreadystatechange=function(){
+          if(x.readyState===4){
+            if(x.status!==200){finish(null);return;}
+            try{finish(JSON.parse(x.responseText));}catch(e){finish(null);}
+          }
+        };
+        x.onerror=function(){finish(null);};
+        x.ontimeout=function(){finish(null);};
+        x.onabort=function(){finish(null);};
+        x.send();
+      }catch(e){finish(null);}
     }
   }
 
@@ -210,13 +237,19 @@ html[data-jn-dark="1"] .qib .deg{color:#E4C778!important}
     for(i=0;i<NAMES.length;i++){
       if(mins(ST.timings[NAMES[i][0]])>cur){pick={n:NAMES[i][1],t:ST.timings[NAMES[i][0]],day:0};break;}
     }
-    if(!pick&&ST.tom){pick={n:'الفجر',t:ST.tom.Fajr,day:1};}
-    if(!pick){pick={n:'الفجر',t:ST.timings.Fajr,day:1};}
+    if(!pick&&ST.tom&&ST.tom.Fajr){pick={n:'الفجر',t:ST.tom.Fajr,day:1};}
+    var cd=document.getElementById('cd');
+    if(!pick){
+      cd.innerHTML='—';
+      var waiting=document.createElement('small');
+      waiting.textContent='بانتظار مواقيت فجر الغد من المصدر…';
+      cd.appendChild(waiting);
+      return;
+    }
     var tgt=mins(pick.t)*60+pick.day*86400;
     var nowS=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
     var left=Math.max(0,Math.round(tgt-nowS));
     var h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
-    var cd=document.getElementById('cd');
     cd.innerHTML=pad2(h)+':'+pad2(m)+':'+pad2(s);
     var sm=document.createElement('small');
     sm.textContent='باقي على صلاة '+pick.n;
@@ -229,6 +262,8 @@ html[data-jn-dark="1"] .qib .deg{color:#E4C778!important}
 
   function fail(){
     document.getElementById('cd').innerHTML='—';
+    document.getElementById('plist').innerHTML='';
+    document.getElementById('hijri').textContent='';
     var sm=document.createElement('small');
     sm.className='msg';
     sm.textContent='تعذّر جلب المواقيت من المصدر. اتأكد من الاتصال وجرّب تحديث الصفحة.';
@@ -236,7 +271,18 @@ html[data-jn-dark="1"] .qib .deg{color:#E4C778!important}
   }
 
   function start(){
+    var requestId=++REQUEST_ID;
+    ST.timings=null;
+    ST.tom=null;
+    if(ST.timer){clearInterval(ST.timer);ST.timer=null;}
+    document.getElementById('plist').innerHTML='';
+    document.getElementById('hijri').textContent='';
+    document.getElementById('cd').innerHTML='—';
+    var loading=document.createElement('small');
+    loading.textContent='جارٍ جلب مواقيت '+ST.label+'…';
+    document.getElementById('cd').appendChild(loading);
     getJSON(url(dayStr(0)),function(j){
+      if(requestId!==REQUEST_ID){return;}
       if(!j||!j.data||!j.data.timings){fail();return;}
       ST.timings=j.data.timings;
       try{
@@ -244,11 +290,14 @@ html[data-jn-dark="1"] .qib .deg{color:#E4C778!important}
         document.getElementById('hijri').textContent='التاريخ الهجري: '+hh.day+' '+hh.month.ar+' '+hh.year+'هـ';
       }catch(e){}
       render();
-      if(ST.timer){clearInterval(ST.timer);}
       tick();
       ST.timer=setInterval(tick,1000);
       getJSON(url(dayStr(1)),function(t2){
-        if(t2&&t2.data&&t2.data.timings){ST.tom=t2.data.timings;}
+        if(requestId!==REQUEST_ID){return;}
+        if(t2&&t2.data&&t2.data.timings){
+          ST.tom=t2.data.timings;
+          tick();
+        }
       });
     });
   }
