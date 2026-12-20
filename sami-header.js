@@ -156,15 +156,19 @@
     function a11yTopPx() {
       var t = 12;
       try {
-        if (window.innerWidth <= 560) {
-          var b0 = document.querySelector('.jn-topbar') || document.querySelector('.sami-headbar');
-          var r0 = b0 ? b0.getBoundingClientRect() : null;
-          if (!r0 || r0.height < 20) {
-            var h0 = document.querySelector('header');
-            r0 = h0 ? h0.getBoundingClientRect() : null;
-          }
-          if (r0 && r0.height >= 20) t = Math.round(r0.bottom + 8);
+        var bar0 = document.querySelector('.jn-topbar') || document.querySelector('.sami-headbar') || document.querySelector('header');
+        if (!bar0) return t;
+        var r0 = bar0.getBoundingClientRect();
+        if (r0.height < 20) return t;
+        var hit = false, bs = bar0.querySelectorAll('button,a,[role=button]');
+        for (var i = 0; i < bs.length; i++) {
+          var q = bs[i].getBoundingClientRect();
+          if (q.width < 8 || q.height < 8) continue;
+          var ox = Math.min(68, q.right) - Math.max(10, q.left);
+          var oy = Math.min(60, q.bottom) - Math.max(10, q.top);
+          if (ox > 4 && oy > 4) { hit = true; break; }
         }
+        if (hit) t = Math.round(r0.bottom + 8);
       } catch (e) {}
       return t;
     }
