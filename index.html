@@ -1957,7 +1957,9 @@ window.jnClose=function(){var p=document.getElementById("jnPanel");if(p){p.class
 function init(){var k=null;try{k=localStorage.getItem("jq_theme");}catch(e){}if(!k){k=document.documentElement.getAttribute("data-jqt")||"bronze";}if(!P[k]){k="bronze";}window.jnTheme(k);}
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init);}else{init();}
 })();</script>
-<style id="jn-dark-fix">:is(html[data-jqt="navy"],html[data-jqt="charcoal"],html[data-jqt="night"]) :is(.card,.jv-widget,.jv-control-deck,.jv-discover,.si-card,.sheet,.modal,#jvVerseMount .card,#wirdbar){background:var(--jq-card)!important;border-color:var(--jq-line)!important}
+<style id="jn-dark-fix">:is(html[data-jqt="navy"]) .jn-cat-on{color:#ffffff!important}
+:is(html[data-jqt="charcoal"]) .jn-cat-on{color:#000000!important}
+:is(html[data-jqt="navy"],html[data-jqt="charcoal"],html[data-jqt="night"]) :is(.card,.jv-widget,.jv-control-deck,.jv-discover,.si-card,.sheet,.modal,#jvVerseMount .card,#wirdbar){background:var(--jq-card)!important;border-color:var(--jq-line)!important}
 
 :is(html[data-jqt="navy"],html[data-jqt="charcoal"],html[data-jqt="night"]){color-scheme:dark}
 :is(html[data-jqt="navy"],html[data-jqt="charcoal"],html[data-jqt="night"]) :is(h1,h2,h3,.shelf-h h2,.jv-deck-heading h2,.jv-discover-heading h2,#vod,#wirdn,.scard b,.allbtn,#dm_c b,.shelf-h a){color:var(--jq-ink)!important}
