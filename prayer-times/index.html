@@ -142,7 +142,17 @@ html[data-jn-dark="1"] .qib .deg{color:#E4C778!important}
   function save(){try{localStorage.setItem('jq_pn',JSON.stringify({lat:ST.lat,lon:ST.lon,label:ST.label}));}catch(e){}}
   function load(){try{var o=JSON.parse(localStorage.getItem('jq_pn')||'null');if(o&&o.lat!=null){ST.lat=o.lat;ST.lon=o.lon;ST.label=o.label||'';return true;}}catch(e){}return false;}
 
-  function mins(t){var p=String(t||'00:00').split(':');return (+p[0])*60+(+p[1]);}
+  function mins(t){
+    var p=String(t==null?'':t).replace(/[^0-9:]/g,'').split(':');
+    return (parseInt(p[0],10)||0)*60+(parseInt(p[1],10)||0);
+  }
+  function hasTime(v){return /^\s*[0-9]{1,2}:[0-9]{2}/.test(String(v==null?'':v));}
+  var NEED=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+  function okTimings(t){
+    if(!t){return false;}
+    for(var i=0;i<NEED.length;i++){if(!hasTime(t[NEED[i]])){return false;}}
+    return true;
+  }
 
   function qibla(lat,lon){
     var R=Math.PI/180;
@@ -198,8 +208,16 @@ html[data-jn-dark="1"] .qib .deg{color:#E4C778!important}
   function url(ds){return 'https://api.aladhan.com/v1/timings/'+ds+'?latitude='+ST.lat+'&longitude='+ST.lon+'&method=5';}
 
   function renderCity(){
-    var sel=document.getElementById('citySel'),i,o;
+    var sel=document.getElementById('citySel'),i,o,found=false;
     sel.innerHTML='';
+    for(i=0;i<CITY.length;i++){if(CITY[i][0]===ST.label){found=true;}}
+    if(!found&&ST.label){
+      o=document.createElement('option');
+      o.value='-1';
+      o.textContent=ST.label;
+      o.selected=true;
+      sel.appendChild(o);
+    }
     for(i=0;i<CITY.length;i++){
       o=document.createElement('option');
       o.value=String(i);
@@ -283,7 +301,7 @@ html[data-jn-dark="1"] .qib .deg{color:#E4C778!important}
     document.getElementById('cd').appendChild(loading);
     getJSON(url(dayStr(0)),function(j){
       if(requestId!==REQUEST_ID){return;}
-      if(!j||!j.data||!j.data.timings){fail();return;}
+      if(!j||!j.data||!okTimings(j.data.timings)){fail();return;}
       ST.timings=j.data.timings;
       try{
         var hh=j.data.date.hijri;
@@ -294,7 +312,7 @@ html[data-jn-dark="1"] .qib .deg{color:#E4C778!important}
       ST.timer=setInterval(tick,1000);
       getJSON(url(dayStr(1)),function(t2){
         if(requestId!==REQUEST_ID){return;}
-        if(t2&&t2.data&&t2.data.timings){
+        if(t2&&t2.data&&okTimings(t2.data.timings)){
           ST.tom=t2.data.timings;
           tick();
         }
@@ -303,9 +321,9 @@ html[data-jn-dark="1"] .qib .deg{color:#E4C778!important}
   }
 
   function setCity(i){
+    if(!CITY[i]){return;}
     ST.lat=CITY[i][1];ST.lon=CITY[i][2];ST.label=CITY[i][0];
     save();
-    document.getElementById('where').textContent='جارٍ جلب مواقيت '+ST.label+'…';
     start();
   }
 
@@ -319,7 +337,7 @@ html[data-jn-dark="1"] .qib .deg{color:#E4C778!important}
       document.getElementById('where').textContent='جارٍ تحديد موقعك…';
       navigator.geolocation.getCurrentPosition(function(p){
         ST.lat=p.coords.latitude;ST.lon=p.coords.longitude;ST.label='موقعك الحالي';
-        save();renderCity();start();
+        save();start();renderCity();
       },function(){
         document.getElementById('where').textContent='لم يُسمح بالوصول للموقع. المواقيت معروضة لمدينة '+ST.label+'.';
       },{timeout:9000,maximumAge:600000});
