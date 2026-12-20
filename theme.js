@@ -30,12 +30,21 @@
     var opts=Object.keys(NAMES).map(function(k){
       return '<button class="jqtOpt" type="button" data-k="'+k+'"><span class="dot" style="background:'+DOTS[k]+'"></span><span>'+NAMES[k]+'</span><span class="ck"></span></button>';
     }).join('');
-    s.innerHTML='<div id="jqtBox" role="dialog" aria-modal="true" aria-label="لون الموقع"><h3>لون الموقع</h3>'+
+    s.innerHTML='<div id="jqtBox" role="dialog" aria-modal="true" aria-label="لون الموقع"><button id="jqtX" type="button" aria-label="إغلاق">✕</button><h3>لون الموقع</h3>'+
       '<p>اختار اللي يريّح عينك. الاختيار بيتحفظ على جهازك.</p>'+opts+
       '<button id="jqtClose" type="button">إغلاق</button></div>';
     document.body.appendChild(s);
     s.addEventListener('click',function(e){if(e.target===s)s.classList.remove('on')});
     document.getElementById('jqtClose').onclick=function(){s.classList.remove('on')};
+    var xb=document.getElementById('jqtX');
+    if(xb) xb.onclick=function(){s.classList.remove('on')};
+    /* قفل تمرير الصفحة اللي ورا اللوحة + إغلاق بزر Esc */
+    try{
+      var syncLock=function(){document.body.classList.toggle('jqt-lock',s.classList.contains('on'))};
+      new MutationObserver(syncLock).observe(s,{attributes:true,attributeFilter:['class']});
+      syncLock();
+    }catch(e){}
+    document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&s.classList.contains('on'))s.classList.remove('on')});
     s.querySelectorAll('.jqtOpt').forEach(function(b){
       b.onclick=function(){set(b.dataset.k);setTimeout(function(){s.classList.remove('on')},180)};
     });

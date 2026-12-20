@@ -61,9 +61,11 @@ html .mx-chips button{background:var(--t-card)!important;border-color:var(--t-li
   background:rgba(255,255,255,.14);color:#fff;cursor:pointer;padding:0
 }
 #jqtBtn svg{width:22px;height:22px}
-#jqtSheet{position:fixed;inset:0;z-index:99998;display:none;background:rgba(10,20,26,.45);align-items:flex-end;justify-content:center}
+#jqtSheet{position:fixed;inset:0;z-index:99998;display:none;background:rgba(8,16,22,.62);align-items:flex-end;justify-content:center}
 #jqtSheet.on{display:flex}
-#jqtBox{width:100%;max-width:520px;background:var(--t-card);border-radius:18px 18px 0 0;padding:16px 16px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+#jqtBox{width:100%;max-width:520px;max-height:86vh;max-height:min(86vh,720px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--t-card,#fffdf8);border-radius:18px 18px 0 0;padding:16px 16px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.35);position:relative}
+body.jqt-lock{overflow:hidden!important;touch-action:none}
+#jqtX{position:sticky;top:0;z-index:3;margin:0 auto 8px 0;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid var(--t-line,#e6dcc8);border-radius:50%;background:var(--t-card,#fffdf8);color:var(--t-ink,#2b2113);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.10)}
 #jqtBox h3{margin:0 0 4px;font-size:20px;color:var(--t-h1)}
 #jqtBox p{margin:0 0 12px;font-size:15px;color:var(--t-muted);line-height:1.7}
 .jqtOpt{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 14px;margin:8px 0;border-radius:14px;border:1px solid var(--t-line);background:var(--t-soft);font:inherit;font-size:18px;font-weight:700;color:var(--t-ink);cursor:pointer}
