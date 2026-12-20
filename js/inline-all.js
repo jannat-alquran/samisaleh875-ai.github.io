@@ -710,7 +710,7 @@ setInterval(run,1200);
   function applySiteMark(){
     var b=document.getElementById("sami_colors")||document.getElementById("jqtBtn");
     if(!b)return;
-    if(b.dataset.siteMarkApplied==="1")return;
+    if(b.dataset.siteMarkApplied!=="1"){
     b.innerHTML='<span class="sami-site-logo-small" aria-hidden="true"></span>';
     b.dataset.siteMarkApplied="1";
     b.setAttribute("aria-label","ألوان الموقع");
@@ -725,9 +725,10 @@ setInterval(run,1200);
     b.style.height="46px";
     b.style.minWidth="46px";
     b.style.flex="0 0 46px";
-    var share=document.getElementById("shbtn");
-    if(share&&b.parentNode===share.parentNode&&b.nextElementSibling!==share){
-      share.parentNode.insertBefore(b,share);
+    }
+    var lang=document.querySelector(".sami-headbar-lang");
+    if(lang&&b.parentNode===lang.parentNode&&lang.nextElementSibling!==b){
+      lang.parentNode.insertBefore(b,lang.nextSibling);
     }
   }
   [400,1200,2500,4000].forEach(function(ms){setTimeout(applySiteMark,ms)});
