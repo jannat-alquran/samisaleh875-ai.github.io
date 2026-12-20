@@ -104,16 +104,16 @@
       <a href="/hadith.html"><svg viewBox="0 0 24 24"><path d="M12 3.5c-2 1.6-4 2.4-6 2.6v6.2c0 4 2.4 6.6 6 8.2 3.6-1.6 6-4.2 6-8.2V6.1c-2-.2-4-1-6-2.6z"/></svg>الحديث الشريف</a>
       <a href="/seera/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l1.6 3.2 3.4.5-2.5 2.4.6 3.4-3.1-1.7-3.1 1.7.6-3.4L7 11.2l3.4-.5z"/></svg>السيرة النبوية</a>
       <a href="/fatawa/"><svg viewBox="0 0 24 24"><path d="M12 4v16M6 20h12"/><path d="M12 6L5.5 9.5M12 6l6.5 3.5"/></svg>الفقه وأحكامه</a>
-      <a href="#"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.8"/><circle cx="12" cy="6" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></svg>المزيد</a>
+      <a href="#" onclick="event.preventDefault();menu(1)"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.8"/><circle cx="12" cy="6" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></svg>المزيد</a>
     </div>
   </aside>
   <div class="jn-col-main">
     <section class="jn-panel">
-      <header class="jn-panel-h"><h3>أخبار إسلامية</h3><a href="#">المزيد ›</a></header>
+      <header class="jn-panel-h"><h3>أخبار إسلامية</h3><a href="/maktaba/">المزيد ›</a></header>
       <ul class="jn-news">
-        <li><span class="jn-thumb jnt1"></span><a href="#">أهمية القرآن في حياتنا</a></li>
-        <li><span class="jn-thumb jnt2"></span><a href="#">فضل الصلاة على النبي ﷺ</a></li>
-        <li><span class="jn-thumb jnt3"></span><a href="#">رمضان.. شهر الخير</a></li>
+        <li><span class="jn-thumb jnt1"></span><a href="/tafsir.html">أهمية القرآن في حياتنا</a></li>
+        <li><span class="jn-thumb jnt2"></span><a href="/hadith.html">فضل الصلاة على النبي ﷺ</a></li>
+        <li><span class="jn-thumb jnt3"></span><a href="/seera/">رمضان.. شهر الخير</a></li>
       </ul>
     </section>
     <section class="jn-ayah">
@@ -656,6 +656,203 @@ html.jn-hc .jn-ayah-txt,html.jn-hc .jn-ayah-ref{color:#000!important;text-shadow
   document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&panel)panel.classList.remove('on')});
   syncVal();
   window.addEventListener('load',function(){if(idx!==1)scale()});
+})();
+</script>
+<style id="jn-rowtune">html .jn-col-main>.jn-panel{justify-content:flex-start!important}html .jn-col-main>.jn-panel>.jn-rows,html .jn-col-main>.jn-panel>.jn-news{margin-top:auto!important;margin-bottom:auto!important;flex:0 0 auto!important;justify-content:flex-start!important}html .jn-col-side{align-self:stretch!important;display:flex!important;flex-direction:column!important}html .jn-col-side .jn-side-links{flex:1 1 auto!important;align-content:space-between!important}</style>
+<style id="jn-identity">:root{--jn-green:#0C3A2E;--jn-green2:#15503E;--jn-gold:#B4882B;--jn-gold2:#E4C778;--jn-paper:#F6EFDF;--jn-card:#FFFCF4;--jn-line:#E5D8BC;--jn-ink:#1F2E27;--jn-muted:#6E6152}
+html body{background:var(--jn-paper)!important;background-image:none!important;color:var(--jn-ink)!important}
+html header{background:linear-gradient(180deg,#0C3A2E,#092A21)!important;border-bottom:3px solid var(--jn-gold)!important}
+html .hero{border-bottom:3px solid var(--jn-gold)!important}
+html .hero form.search button{background:linear-gradient(160deg,#C9A227,#A5821C)!important;color:#1B1408!important;border:2px solid #0C3A2E!important;font-weight:800!important;-webkit-text-fill-color:#1B1408!important}
+html .hero form.search input{background:#FFFCF4!important;border:2px solid #C9A227!important;color:#1F2E27!important;font-size:17px!important}
+html .hero form.search{position:relative!important}
+html .hero h1{color:#FFF8E7!important;text-shadow:0 3px 14px rgba(6,26,20,.75)!important}
+html .hero .sub{color:#F3E3BB!important;text-shadow:0 2px 10px rgba(6,26,20,.7)!important}
+html .hero .line{color:#F1E6CB!important;text-shadow:0 2px 10px rgba(6,26,20,.7)!important}
+html .jn-cat{background:var(--jn-card)!important;color:var(--jn-green)!important;border:1px solid var(--jn-line)!important;box-shadow:0 2px 8px rgba(12,58,46,.08)!important}
+html .jn-cat.jn-cat-on{background:var(--jn-green)!important;color:#F0DDA8!important;border-color:var(--jn-gold)!important}
+html .t-blue{background:linear-gradient(160deg,#0F4A38,#0A3126)!important}
+html .t-green{background:linear-gradient(160deg,#17604A,#0F4634)!important}
+html .t-purple{background:linear-gradient(160deg,#2B5442,#1B3A2D)!important}
+html .t-kaaba{background:linear-gradient(160deg,#4A3A24,#2A2113)!important}
+html .t-teal{background:linear-gradient(160deg,#A9821C,#7E5F10)!important}
+html .t-gold{background:linear-gradient(160deg,#C9A227,#A5821C)!important}
+html .jn-tile{border:1px solid rgba(228,199,120,.35)!important}
+html .jn-tile .jn-ic{background:rgba(255,255,255,.14)!important;color:#F3E3BB!important}
+html .jn-panel, html .jn-side-links{background:var(--jn-card)!important;border:1px solid var(--jn-line)!important;box-shadow:0 6px 18px rgba(12,58,46,.07)!important}
+html .jn-panel-h h3{color:var(--jn-green)!important}
+html .jn-panel-h a{color:#8A6420!important}
+html .jn-rows li{background:#FAF4E4!important;border:1px solid #EADFC4!important}
+html .jn-rows a, html .jn-news a, html .jn-side-links a{color:#1E3A2E!important}
+html .jn-side-links a{background:#FAF4E4!important;border:1px solid #EADFC4!important}
+html .jn-side-links svg{stroke:#0C3A2E!important}
+html .jn-ayah{background:linear-gradient(180deg,rgba(9,40,31,.86),rgba(22,58,44,.74)),url('/ayah-bg.jpg') 12% 35%/cover no-repeat!important;border:1px solid #2E4A3A!important}
+html .jn-ayah .jn-panel-h h3{color:var(--jn-gold2)!important}
+html .jn-ayah-txt{color:#FFF8E7!important}
+html .jn-ayah-ref{color:#E9CC7F!important}
+html .jfoot .fdl{background:linear-gradient(160deg,#15503E,#0C3A2E)!important;color:#F3E3BB!important;border:1px solid #C9A227!important}
+html .jfoot .flinks a{color:#0C3A2E!important}
+html #sami-counter.sami-counts{background:#FAF4E4!important;border:1px solid #EADFC4!important;color:#1E3A2E!important}
+html #sami-counter.sami-counts b{color:#0C3A2E!important}
+html .jn-main-grid{align-items:stretch!important}
+html .jn-col-main{align-items:stretch!important}
+html .jn-col-main>.jn-panel{min-height:0!important;display:flex!important;flex-direction:column}
+html .jn-col-main>.jn-panel>.jn-rows, html .jn-col-main>.jn-panel>.jn-news{flex:1 1 auto;justify-content:space-between}
+html .jn-cat, html .jn-tile, html .jn-panel, html .jn-side-links, html .jn-ayah{transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease}
+html .jn-tile:hover, html .jn-tile:focus-visible{transform:translateY(-5px);box-shadow:0 16px 30px rgba(9,40,31,.32)!important}
+html .jn-cat:hover, html .jn-cat:focus-visible{transform:translateY(-2px);border-color:var(--jn-gold)!important;box-shadow:0 8px 18px rgba(12,58,46,.14)!important}
+html .jn-panel:hover{box-shadow:0 12px 26px rgba(12,58,46,.13)!important}
+html .jn-rows li{transition:background-color .2s ease,transform .2s ease}
+html .jn-rows li:hover{background:#F3E9CF!important;transform:translateX(-3px)}
+html .jn-news a{transition:color .2s ease}
+html .jn-news li:hover a{color:#8A6420!important}
+html .jn-side-links a{transition:background-color .2s ease,transform .2s ease}
+html .jn-side-links a:hover{background:#F3E9CF!important;transform:translateY(-2px)}
+html .jn-reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+html .jn-reveal.in{opacity:1;transform:none}
+html a:focus-visible, html button:focus-visible{outline:3px solid #C9A227!important;outline-offset:2px}
+html .jn-search-wrap{position:relative}
+html .jn-sres{position:absolute;top:calc(100% + 8px);right:0;left:0;background:#FFFCF4;border:1px solid #C9A227;border-radius:14px;box-shadow:0 18px 40px rgba(9,40,31,.28);padding:6px;z-index:80;max-height:340px;overflow:auto;display:none;text-align:right}
+html .jn-sres.on{display:block}
+html .jn-sres a{display:block;padding:10px 12px;border-radius:10px;color:#1E3A2E!important;text-decoration:none!important;font-size:15.5px;font-weight:600;line-height:1.5}
+html .jn-sres a:hover, html .jn-sres a.sel{background:#F3E9CF}
+html .jn-sres .none{padding:10px 12px;color:#6E6152;font-size:15px}
+html .jn-ayah-more{display:inline-block;margin-top:10px;background:rgba(228,199,120,.16);color:#F3E3BB!important;border:1px solid #C9A227;border-radius:999px;padding:6px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+html .jn-ayah-more:hover{background:rgba(228,199,120,.32)}
+html .jn-ayah-txt, html .jn-ayah-ref{transition:opacity .45s ease}
+html .jn-fade{opacity:0!important}
+@media (prefers-reduced-motion:reduce){.jn-reveal{opacity:1!important;transform:none!important;transition:none!important}.jn-tile,.jn-cat,.jn-panel,.jn-ayah,.jn-rows li,.jn-side-links a{transition:none!important}}
+:root[data-jqt="night"]{--jn-paper:#0F1620;--jn-card:#16202C;--jn-line:#26333F;--jn-ink:#E8EEF4;--jn-green:#1D4B3B;--jn-gold:#D9B455}
+:root[data-jqt="night"] body{background:#0F1620!important;color:#E8EEF4!important}
+:root[data-jqt="night"] .jn-panel, :root[data-jqt="night"] .jn-side-links{background:#16202C!important;border-color:#26333F!important}
+:root[data-jqt="night"] .jn-panel-h h3, :root[data-jqt="night"] .jn-rows a, :root[data-jqt="night"] .jn-news a, :root[data-jqt="night"] .jn-side-links a{color:#E8EEF4!important}
+:root[data-jqt="night"] .jn-rows li, :root[data-jqt="night"] .jn-side-links a{background:#1B2732!important;border-color:#2A3846!important}
+:root[data-jqt="night"] .jn-cat{background:#16202C!important;color:#E8EEF4!important;border-color:#26333F!important}
+:root[data-jqt="night"] .jn-sres{background:#16202C;border-color:#D9B455}
+:root[data-jqt="night"] .jn-sres a{color:#E8EEF4!important}
+:root[data-jqt="night"] #sami-counter.sami-counts{background:#1B2732!important;border-color:#2A3846!important;color:#E8EEF4!important}
+:root[data-jqt="night"] #sami-counter.sami-counts b{color:#E4C778!important}
+:root[data-jqt="night"] .jfoot .flinks a{color:#E4C778!important}
+
+html .hero-veil{background:linear-gradient(270deg,rgba(9,40,31,.62) 0%,rgba(9,40,31,.28) 42%,rgba(9,40,31,0) 72%)!important}
+html .bk button{background:#FFFCF4!important;border:1px solid #E5D8BC!important;color:#1E3A2E!important;box-shadow:0 2px 8px rgba(12,58,46,.08)!important}
+html .bk button:hover{background:#F3E9CF!important;border-color:#B4882B!important}
+
+html .jn-topbar{background:linear-gradient(90deg,#0C3A2E,#15503E)!important;border-bottom:2px solid #B4882B!important}
+html .hero-in{background:linear-gradient(270deg,rgba(8,34,26,.58) 0%,rgba(8,34,26,.22) 46%,rgba(8,34,26,0) 74%)!important}
+html .hero h1{text-shadow:0 3px 10px rgba(4,20,15,.95),0 0 26px rgba(4,20,15,.75)!important}
+html .hero .sub,html .hero .line{text-shadow:0 2px 8px rgba(4,20,15,.95),0 0 16px rgba(4,20,15,.7)!important}
+:root[data-jqt="bronze"]{--t-bg1:#F6EFDF;--t-bg2:#F1E7D2;--t-card:#FFFCF4;--t-ink:#1F2E27;--t-muted:#6E6152;--t-line:#E5D8BC;--t-accent:#0C3A2E;--t-accent2:#B4882B;--t-h1:#0C3A2E;--t-h2:#0C3A2E;--t-soft:#F1E7D2;--bg:#F6EFDF;--card:#FFFCF4;--ink:#1F2E27;--muted:#6E6152;--line:#E5D8BC;--brand:#0C3A2E;--brand2:#B4882B;--link:#0C3A2E;--jq-paper:#F6EFDF;--jq-card:#FFFCF4;--jq-ink:#1F2E27;--jq-muted:#6E6152;--jq-line:#E5D8BC;--jq-green:#0C3A2E;--jq-green-d:#0C3A2E;--jq-gold:#B4882B}
+
+html .jn-tile.t-gold,html .jn-tile.t-teal{color:#241B08!important}
+html .jn-tile.t-gold b,html .jn-tile.t-gold small,html .jn-tile.t-teal b,html .jn-tile.t-teal small{color:#241B08!important}
+html .jn-tile.t-gold .jn-ic,html .jn-tile.t-teal .jn-ic{background:rgba(255,255,255,.35)!important;color:#241B08!important}
+html .bk button{background:#FFFCF4!important;border:1px solid #E5D8BC!important;color:#1E3A2E!important}
+</style>
+<script id="jn-live">(function(){
+'use strict';
+var IDX=[{"t":"أذكار الصباح والمساء كاملة مكتوبة مع عدّاد","u":"/adhkar.html"},{"t":"تطبيقات، معراج وموسوعة الشطرنج","u":"/apps.html"},{"t":"الحديث الشريف، أحاديث نبوية من مصادر معتمدة","u":"/hadith.html"},{"t":"جنة القرءان | القرآن الكريم كامل، التفسير، أذكار الصباح والمساء، مواقيت الصلاة، الرقية الشرعية","u":"/"},{"t":"تعليم القرآن للأطفال بالمصحف المعلم، ركن الأطفال","u":"/kids.html"},{"t":"مكتبات إسلامية مجانية وقانونية، كتب الفقه والحديث","u":"/lib.html"},{"t":"المصحف — اقرأ سور القرءان كاملة بالرسم العثماني","u":"/quran.html"},{"t":"إذاعة القرآن الكريم بث مباشر على مدار الساعة","u":"/radio.html"},{"t":"الرقية الشرعية من القرآن والسنة، مكتوبة ومسموعة","u":"/ruqya.html"},{"t":"تفسير القرآن الكريم مكتوب آية بآية، وتفسير السور كاملة","u":"/tafsir.html"},{"t":"أذكار الصباح والمساء وأذكار اليوم والليلة","u":"/adhkar/"},{"t":"أعلام وأماكن القرآن — كل اسم ومكان وآياته","u":"/alam/"},{"t":"الآية كاملة: نص وتفسير وصوت — جنة القرءان","u":"/ayah/"},{"t":"خالد محمد خالد: كتبه وأماكن إتاحتها","u":"/khaled-mohamed-khaled/"},{"t":"ختمة العيلة — وزّع الأجزاء وتابعوا الختمة","u":"/khatma/"},{"t":"معجم غريب القرآن — ابحث بالكلمة أو بجذرها","u":"/m3jam/"},{"t":"مراجعة التسميع — تكرار متباعد على اللي حفظته","u":"/muraja3a/"},{"t":"العدّاد الحي لمواقيت الصلاة — جنة القرءان","u":"/prayer-times/"},{"t":"ابحث بمشكلتك — كلام بسيط وآية تخص اللي إنت فيه","u":"/problems/"},{"t":"القرآن الكريم كامل بالرسم العثماني — فهرس ١١٤ سورة | جَنَّة القرءان","u":"/quran/"},{"t":"مخطط رمضان — ٣٠ يوم تتابع فيها عبادتك","u":"/ramadan/"},{"t":"دفتر التدبر — اكتب تدبرك واحفظه في جهازك","u":"/tadabbur/"},{"t":"تفسير القرآن الكريم آية بآية من مصادر معتمدة","u":"/tafsir/"},{"t":"علم التجويد: المخارج والصفات وأحكام النون والميم والمدود — جنة القرءان","u":"/tajweed/"},{"t":"موسوعة العلماء","u":"/ulama/"},{"t":"حاسبة الزكاة: النصاب والحول والمقدار الواجب","u":"/zakat/"},{"t":"عبد الباسط عبد الصمد","u":"/ulama/abdulbasit.html"},{"t":"عبد الحليم محمود","u":"/ulama/abdulhalim-mahmoud.html"},{"t":"أبو داود","u":"/ulama/abu-dawud.html"},{"t":"أبو حنيفة النعمان","u":"/ulama/abu-hanifa.html"},{"t":"أحمد بن حنبل","u":"/ulama/ahmad-hanbal.html"},{"t":"عائشة أم المؤمنين","u":"/ulama/aisha.html"},{"t":"محمد ناصر الدين الألباني","u":"/ulama/albani.html"},{"t":"البغوي","u":"/ulama/baghawi.html"},{"t":"محمود علي البنا","u":"/ulama/banna.html"},{"t":"البخاري","u":"/ulama/bukhari.html"},{"t":"طه الفشني","u":"/ulama/fashni.html"},{"t":"فاطمة الجوزدانية","u":"/ulama/fatima-juzdaniyya.html"},{"t":"صالح الفوزان","u":"/ulama/fawzan.html"},{"t":"محمد الغزالي السقا","u":"/ulama/ghazali.html"},{"t":"محمود خليل الحصري","u":"/ulama/husari.html"},{"t":"ابن عاشور","u":"/ulama/ibn-ashur.html"},{"t":"عبد العزيز بن باز","u":"/ulama/ibn-baz.html"},{"t":"ابن حجر العسقلاني","u":"/ulama/ibn-hajar.html"},{"t":"ابن كثير","u":"/ulama/ibn-kathir.html"},{"t":"ابن ماجه","u":"/ulama/ibn-majah.html"},{"t":"محمد بن صالح العثيمين","u":"/ulama/ibn-uthaymin.html"},{"t":"موسوعة العلماء","u":"/ulama/index.html"},{"t":"كريمة المروزية","u":"/ulama/karima.html"},{"t":"جلال الدين المحلي","u":"/ulama/mahalli.html"},{"t":"مالك بن أنس","u":"/ulama/malik.html"},{"t":"محمد صديق المنشاوي","u":"/ulama/minshawi.html"},{"t":"مسلم","u":"/ulama/muslim.html"},{"t":"مصطفى إسماعيل","u":"/ulama/mustafa-ismail.html"},{"t":"النسائي","u":"/ulama/nasai.html"},{"t":"النووي","u":"/ulama/nawawi.html"},{"t":"يوسف القرضاوي","u":"/ulama/qaradawi.html"},{"t":"القرطبي","u":"/ulama/qurtubi.html"},{"t":"محمد رفعت","u":"/ulama/rifat.html"},{"t":"محمد متولي الشعراوي","u":"/ulama/shaarawi.html"},{"t":"عبد الفتاح الشعشاعي","u":"/ulama/shaashai.html"},{"t":"الشافعي","u":"/ulama/shafii.html"},{"t":"أبو العينين شعيشع","u":"/ulama/shuayshi.html"},{"t":"جلال الدين السيوطي","u":"/ulama/suyuti.html"},{"t":"ابن جرير الطبري","u":"/ulama/tabari.html"},{"t":"محمد سيد طنطاوي","u":"/ulama/tantawi.html"},{"t":"أحمد الطيب","u":"/ulama/tayeb.html"},{"t":"الترمذي","u":"/ulama/tirmidhi.html"},{"t":"أم الدرداء الصغرى","u":"/ulama/umm-darda.html"},{"t":"مولد بطاقات الآيات — اعمل بطاقة آية ونزّلها","u":"/cards/"},{"t":"أسماء الله الحسنى التسعة والتسعين مع معانيها","u":"/asma/"},{"t":"أدعية من القرآن ومن حصن المسلم — أدعية الأنبياء والأدعية المبوّبة","u":"/duaa/"},{"t":"قصص الأنبياء","u":"/qasas/"},{"t":"الأربعون النووية — اثنان وأربعون حديثًا بنصها","u":"/nawawi/"},{"t":"دليل الحج والعمرة","u":"/manasik/"},{"t":"علوم القرآن: المكي والمدني وأسباب النزول والناسخ والمنسوخ والإعجاز","u":"/ulum/"},{"t":"النووي","u":"/ulama/ibn-aljazari.html"},{"t":"النووي","u":"/ulama/dhahabi.html"},{"t":"النووي","u":"/ulama/ibn-abd-albarr.html"},{"t":"النووي","u":"/ulama/shawkani.html"},{"t":"حول المشروع","u":"/about/"},{"t":"المكتبة — ٢٤ كتابًا إسلاميًا للتحميل المباشر","u":"/maktaba/"},{"t":"حاسبة الميراث: الفروض والتعصيب والحجب بأمثلة","u":"/irth/"},{"t":"أسئلة وأجوبة إسلامية موثّقة — ١٧٩ سؤالًا بمصادرها","u":"/qaall/"},{"t":"تقويم السيرة","u":"/sira/"},{"t":"محطات السيرة","u":"/seera/"},{"t":"أدعية الأنبياء","u":"/ad3iya/"},{"t":"فضل الأسماء الحسنى","u":"/asmaa/"},{"t":"رجال حول الرسول","u":"/rijal/"},{"t":"آيات الصلاة والحفظ","u":"/salahayat/"},{"t":"وصايا نبوية مختصرة","u":"/wasaya/"},{"t":"لطائف لغوية","u":"/lugha/"},{"t":"بوابة المهتدين الجدد","u":"/muhtadi/"},{"t":"جهات الفتوى الرسمية — أين تسأل عن فتواك","u":"/fatwa/"},{"t":"فتاوى موثقة من دار الإفتاء المصرية","u":"/fatawa/"},{"t":"القرآن والقبلة","u":"/app/"},{"t":"الجمعيات الخيرية","u":"/charity/"},{"t":"متاحف ومصادر تراثية","u":"/heritage/"},{"t":"المصادر والحقوق","u":"/rights/"},{"t":"مواقع إسلامية مفيدة","u":"/sites/"},{"t":"ابن تيمية","u":"/ulama/ibn-taymiyyah.html"},{"t":"ابن القيم","u":"/ulama/ibn-al-qayyim.html"},{"t":"ابن مالك","u":"/ulama/ibn-malik.html"},{"t":"الزمخشري","u":"/ulama/zamakhshari.html"},{"t":"القراءات — نص القرآن بالروايات (حفص · ورش · قالون · الدوري) — جنة القرءان","u":"/qiraat/"},{"t":"شجرة الحفظ — حفظ القرآن خطوة بخطوة — جنة القرءان","u":"/hifz/"}];
+function norm(s){return (s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\s+/g,' ').trim();}
+function paintBG(){var n=document.documentElement.getAttribute('data-jqt')==='night';var c=n?'#0F1620':'#F6EFDF';document.documentElement.style.setProperty('background',c,'important');document.body.style.setProperty('background',c,'important');document.body.style.setProperty('background-image','none','important');}
+paintBG();
+if(window.MutationObserver){new MutationObserver(paintBG).observe(document.documentElement,{attributes:true,attributeFilter:['data-jqt','class']});}
+var rev=[].slice.call(document.querySelectorAll('.jn-cat,.jn-tile,.jn-panel,.jn-ayah,.jn-side-links'));
+rev.forEach(function(el,i){el.classList.add('jn-reveal');el.style.transitionDelay=((i%6)*55)+'ms';});
+function showAll(){rev.forEach(function(el){el.classList.add('in');});}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.06});
+  rev.forEach(function(el){io.observe(el);});
+  setTimeout(function(){rev.forEach(function(el){if(!el.classList.contains('in')&&el.getBoundingClientRect().top<window.innerHeight*1.3)el.classList.add('in');});},1000);
+  setTimeout(showAll,4000);
+}else{showAll();}
+var form=document.querySelector('.hero form.search');
+if(form){
+  var inp=form.querySelector('input[name="q"]');
+  form.style.position='relative';
+  var box=document.createElement('div');box.className='jn-sres';box.setAttribute('role','listbox');form.appendChild(box);
+  var wrap=form;
+  var sel=-1,items=[];
+  function render(q){
+    var nq=norm(q);
+    if(!nq){box.classList.remove('on');box.innerHTML='';items=[];sel=-1;return;}
+    var words=nq.split(' '),res=[];
+    for(var i=0;i<IDX.length;i++){
+      var nt=norm(IDX[i].t),ok=true;
+      for(var w=0;w<words.length;w++){if(nt.indexOf(words[w])<0){ok=false;break;}}
+      if(ok)res.push({t:IDX[i].t,u:IDX[i].u,r:(nt.indexOf(nq)===0?0:1)});
+    }
+    res.sort(function(a,b){return a.r-b.r||a.t.length-b.t.length;});
+    items=res.slice(0,8);sel=-1;
+    if(!items.length){box.innerHTML='<div class="none">لا نتائج مطابقة — جرّب كلمة تانية</div>';box.classList.add('on');return;}
+    box.innerHTML=items.map(function(r){return '<a href="'+r.u+'">'+r.t+'</a>';}).join('');
+    box.classList.add('on');
+  }
+  var tm=null;
+  inp.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){render(inp.value);},110);});
+  inp.addEventListener('focus',function(){if(inp.value.trim())render(inp.value);});
+  inp.addEventListener('keydown',function(e){
+    var as=function(){return [].slice.call(box.querySelectorAll('a'));};
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      if(!items.length)return;e.preventDefault();
+      sel=(e.key==='ArrowDown')?Math.min(sel+1,items.length-1):Math.max(sel-1,0);
+      as().forEach(function(a,i){a.classList.toggle('sel',i===sel);});
+    }else if(e.key==='Enter'){
+      if(items.length){e.preventDefault();var tg=(sel>=0?items[sel]:items[0]);window.location.href=tg.u;}
+    }else if(e.key==='Escape'){box.classList.remove('on');}
+  });
+  document.addEventListener('click',function(e){if(!wrap.contains(e.target))box.classList.remove('on');});
+  form.addEventListener('submit',function(e){if(items.length){e.preventDefault();window.location.href=(sel>=0?items[sel]:items[0]).u;}});
+}
+var AY=[
+ ['إِنَّ اللَّهَ مَعَ الصَّابِرِينَ','البقرة: ١٥٣'],
+ ['وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ','الطلاق: ٣'],
+ ['فَإِنَّ مَعَ الْعُسْرِ يُسْرًا','الشرح: ٥'],
+ ['وَقُل رَّبِّ زِدْنِي عِلْمًا','طه: ١١٤'],
+ ['إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ','الرعد: ١١'],
+ ['وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ','هود: ٨٨'],
+ ['وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ','البقرة: ٢١٦'],
+ ['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','البقرة: ٢٠١'],
+ ['إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ','الحجرات: ١٠'],
+ ['وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا','آل عمران: ١٠٣']
+];
+var ayBox=document.querySelector('.jn-ayah');
+if(ayBox){
+  var tEl=ayBox.querySelector('.jn-ayah-txt'),rEl=ayBox.querySelector('.jn-ayah-ref');
+  if(tEl&&rEl){
+    var btn=document.createElement('button');btn.type='button';btn.className='jn-ayah-more';btn.textContent='آية أخرى';
+    ayBox.appendChild(btn);
+    var cur=0,timer=null;
+    function setAyah(i){tEl.classList.add('jn-fade');rEl.classList.add('jn-fade');setTimeout(function(){tEl.textContent='﴿ '+AY[i][0]+' ﴾';rEl.textContent='('+AY[i][1]+')';tEl.classList.remove('jn-fade');rEl.classList.remove('jn-fade');},420);}
+    function next(){cur=(cur+1)%AY.length;setAyah(cur);}
+    function stop(){if(timer){clearInterval(timer);timer=null;}}
+    function start(){stop();timer=setInterval(next,18000);}
+    btn.addEventListener('click',function(){next();start();});
+    ayBox.addEventListener('mouseenter',stop);ayBox.addEventListener('mouseleave',start);
+    start();
+  }
+}
+var cnt=document.getElementById('sami-counter');
+var AR='\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+function toAr(n){return String(n).split('').map(function(d){var i='0123456789'.indexOf(d);return i<0?d:AR.charAt(i);}).join('');}
+function toEn(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(AR.indexOf(d));});}
+if(cnt){
+  var bs=[].slice.call(cnt.querySelectorAll('b')),done=false;
+  function run(){
+    if(done)return;done=true;
+    bs.forEach(function(b){
+      var target=parseInt(toEn(b.textContent).replace(/[^0-9]/g,''),10);
+      if(isNaN(target))return;
+      var t0=0;
+      b.textContent=toAr(0);
+      function step(now){if(!t0)t0=now;var p=Math.min(1,(now-t0)/1300);var v=Math.round(target*(1-Math.pow(1-p,3)));b.textContent=toAr(v);if(p<1)requestAnimationFrame(step);else b.textContent=toAr(target);}
+      requestAnimationFrame(step);
+    });
+  }
+  if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run();io2.disconnect();}});},{threshold:.3});
+    io2.observe(cnt);
+  }else{run();}
+}
 })();
 </script>
 </body></html>
