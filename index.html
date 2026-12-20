@@ -9,7 +9,7 @@
 </style><style id="kfq_css">@font-face{font-family:KFGQPC Hafs;src:url(fonts/KFGQPC-Hafs-V30.woff2) format("woff2"),url(fonts/KFGQPC%20Hafs%20V30.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}#text,#text .v,#text .num,.v,.ayah{font-family:KFGQPC Hafs,Amiri,Noto Naskh Arabic,Traditional Arabic,Tahoma,sans-serif!important}#text{font-size:var(--qfs,30px);line-height:2.3}
 </style><style id="jqv243">@media (max-width:480px){#btt,#toTop{display:none!important}.jqdnav{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px;scrollbar-width:none;padding:0 0 2px}.jqdnav::-webkit-scrollbar{display:none}.jqdnav button{flex:0 0 auto!important;white-space:nowrap;font-size:15px!important;padding:6px 10px!important;margin:0!important}}
 </style><style id="v186-wide">@media (min-width:1500px){main{max-width:1440px!important}}.shelf-row{align-items:stretch}
-</style><script id="jqpre">(function(){try{var c=(location.search.match(/[?&]lang=([a-z][a-z])/)||[])[1],t=c;if(!t)try{t=localStorage.getItem("lg")}catch{}if(t&&t!=="ar"&&/^(en|id|ur|tr|fr|es|de)$/.test(t)){var n=function(){try{document.documentElement.lang=t,document.documentElement.dir=t==="ur"?"rtl":"ltr"}catch{}};n();try{document.documentElement.className+=" jqp"}catch{}var a=document.createElement("style");a.id="jqpreC",a.textContent="html.jqp body{visibility:hidden !important}",document.head.appendChild(a),requestAnimationFrame(n),setTimeout(n,0),setTimeout(n,50),setTimeout(n,200),setTimeout(function(){var e=document.getElementById("jqpreC");e&&e.parentNode&&e.parentNode.removeChild(e);try{document.documentElement.className=document.documentElement.className.replace(/\s*jqp/g,"")}catch{}},2e3)}}catch{}})();
+</style><script id="jqpre">(function(){try{var c=(location.search.match(/[?&]lang=([a-z][a-z])/)||[])[1],t=c;if(!t)try{t=localStorage.getItem("lg")}catch(e){}if(t&&t!=="ar"&&/^(en|id|ur|tr|fr|es|de)$/.test(t)){var n=function(){try{document.documentElement.lang=t,document.documentElement.dir=t==="ur"?"rtl":"ltr"}catch(e){}};n();try{document.documentElement.className+=" jqp"}catch(e){}var a=document.createElement("style");a.id="jqpreC",a.textContent="html.jqp body{visibility:hidden !important}",document.head.appendChild(a),requestAnimationFrame(n),setTimeout(n,0),setTimeout(n,50),setTimeout(n,200),setTimeout(function(){var e=document.getElementById("jqpreC");e&&e.parentNode&&e.parentNode.removeChild(e);try{document.documentElement.className=document.documentElement.className.replace(/\s*jqp/g,"")}catch(e){}},2e3)}}catch(e){}})();
 </script><style id="jqsenior">html.senior{--tx:#06151b;--jq-paper:#fffdf7}html.senior body{font-size:22px}html.senior .card{font-size:21px!important}html.senior .card{padding:18px 16px;border-width:2px}html.senior h2{font-size:26px!important;line-height:1.6}html.senior p,html.senior li{font-size:22px!important;line-height:2.15!important}html.senior .src{font-size:19px!important;line-height:2!important;color:#123039!important}html.senior .b{font-size:21px!important;min-height:60px!important;padding:14px 18px!important;border-width:2.5px!important}html.senior .bk>button{font-size:20px!important;min-height:54px!important}html.senior input,html.senior select,html.senior textarea{font-size:20px!important;min-height:54px!important}html.senior .mus{font-size:29px!important;line-height:2.3!important}html.senior .ayah{font-size:31px!important;line-height:2.2!important}html.senior header h1{font-size:24px!important}html.senior .mx-search input{font-size:19px!important;min-height:52px!important}html.senior .mx-chips button{font-size:18px!important;min-height:50px!important;padding:10px 16px!important}html.senior #dnav a,html.senior #dnav button{font-size:20px!important;min-height:54px!important;padding:12px 14px!important}html.senior .v{font-size:27px!important;line-height:2.4!important}#senb{display:block;width:calc(100% - 8px);margin:10px 4px 14px;padding:14px 16px;font-size:20px;font-weight:800;border-radius:14px;border:2.5px solid #0e7490;background:#fff;color:#0d4f5c;cursor:pointer;text-align:center;min-height:58px}#senb.on{background:#0e7490;color:#fff;border-color:#04141b}
 </style>
 
@@ -47,23 +47,24 @@
       <button class="jn-ico" type="button" id="jnLang" aria-label="اللغة" title="اللغة"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.6 12h16.8M12 3.5c2.2 2.4 3.4 5.4 3.4 8.5s-1.2 6.1-3.4 8.5c-2.2-2.4-3.4-5.4-3.4-8.5S9.8 5.9 12 3.5z"/></svg></button>
       <button class="jn-ico" type="button" id="jnApp" onclick="if(window.SamiInstall){SamiInstall.open()}else{location.href='/apps.html'}" aria-label="تثبيت التطبيق" title="تثبيت التطبيق"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6"/><path d="M10.6 5.4h2.8"/><path d="M12 10v5.2M9.6 12.8L12 15.2l2.4-2.4"/></svg></button>
 <div id="jnPanel" role="dialog" aria-label="حجم الخط والألوان">
+  <button type="button" class="jn-p-x" onclick="jnClose()" aria-label="إغلاق">×</button>
   <div class="jn-p-row"><span>حجم الخط</span><div class="jn-p-size"><button type="button" id="jnSzDn" aria-label="تصغير الخط">−</button><b id="jnSzVal">١٠٠٪</b><button type="button" id="jnSzUp" aria-label="تكبير الخط">+</button></div></div>
   <button type="button" class="jn-p-btn" id="jnHc">تباين عالي</button>
   <p class="jn-p-lab">لون الموقع</p>
-  <div class="jn-sw-wrap"><button type="button" class="jn-sw-nav" id="jnSwPrev" aria-label="ألوان سابقة">‹</button><div class="jn-sw"><div class="jn-sw-track">
-    <button type="button" data-k="bronze" aria-label="برونزي" style="background:linear-gradient(140deg,#a8763f,#8a5a30)"></button>
-    <button type="button" data-k="gold" aria-label="ذهبي" style="background:linear-gradient(140deg,#b3893f,#7d5430)"></button>
-    <button type="button" data-k="emerald" aria-label="زمردي" style="background:linear-gradient(140deg,#0d6b52,#073f32)"></button>
-    <button type="button" data-k="sky" aria-label="سماوي" style="background:linear-gradient(140deg,#1b6d8c,#17607e)"></button>
-    <button type="button" data-k="sand" aria-label="رملي" style="background:linear-gradient(140deg,#c8a878,#9a7c4e)"></button>
-    <button type="button" data-k="olive" aria-label="زيتوني" style="background:linear-gradient(140deg,#5f7040,#3f4c28)"></button>
-    <button type="button" data-k="rose" aria-label="وردي" style="background:linear-gradient(140deg,#b06a74,#8a4a54)"></button>
-    <button type="button" data-k="amber" aria-label="عنبري" style="background:linear-gradient(140deg,#c98a2a,#9a6414)"></button>
-    <button type="button" data-k="turquoise" aria-label="فيروزي" style="background:linear-gradient(140deg,#17857f,#0d5f5a)"></button>
-    <button type="button" data-k="navy" aria-label="كحلي" style="background:linear-gradient(140deg,#1b3a6b,#122a4e)"></button>
-    <button type="button" data-k="violet" aria-label="بنفسجي" style="background:linear-gradient(140deg,#6a4f9a,#4a3570)"></button>
-    <button type="button" data-k="charcoal" aria-label="فحمي" style="background:linear-gradient(140deg,#3a3f44,#23272b)"></button>
-    <button type="button" data-k="night" aria-label="ليلي" style="background:linear-gradient(140deg,#2f6f8f,#16202c)"></button>
+  <div class="jn-sw-grid">
+    <button type="button" class="jn-sw-b" data-k="bronze" onclick="jnTheme('bronze')" aria-label="برونزي" title="برونزي" style="background:linear-gradient(135deg,#8a5a30 0%,#8a5a30 52%,#f6f0e4 52%,#f6f0e4 100%)"></button>
+    <button type="button" class="jn-sw-b" data-k="gold" onclick="jnTheme('gold')" aria-label="ذهبي" title="ذهبي" style="background:linear-gradient(135deg,#7d5430 0%,#7d5430 52%,#f7f2e6 52%,#f7f2e6 100%)"></button>
+    <button type="button" class="jn-sw-b" data-k="emerald" onclick="jnTheme('emerald')" aria-label="زمردي" title="زمردي" style="background:linear-gradient(135deg,#0b5a46 0%,#0b5a46 52%,#f2f6f2 52%,#f2f6f2 100%)"></button>
+    <button type="button" class="jn-sw-b" data-k="sky" onclick="jnTheme('sky')" aria-label="سماوي" title="سماوي" style="background:linear-gradient(135deg,#17607e 0%,#17607e 52%,#e9f4fb 52%,#e9f4fb 100%)"></button>
+    <button type="button" class="jn-sw-b" data-k="sand" onclick="jnTheme('sand')" aria-label="رملي" title="رملي" style="background:linear-gradient(135deg,#8b6b34 0%,#8b6b34 52%,#f7f0e2 52%,#f7f0e2 100%)"></button>
+    <button type="button" class="jn-sw-b" data-k="olive" onclick="jnTheme('olive')" aria-label="زيتوني" title="زيتوني" style="background:linear-gradient(135deg,#5f6b2a 0%,#5f6b2a 52%,#f5f6ec 52%,#f5f6ec 100%)"></button>
+    <button type="button" class="jn-sw-b" data-k="rose" onclick="jnTheme('rose')" aria-label="وردي" title="وردي" style="background:linear-gradient(135deg,#9d3b52 0%,#9d3b52 52%,#fdf1f3 52%,#fdf1f3 100%)"></button>
+    <button type="button" class="jn-sw-b" data-k="amber" onclick="jnTheme('amber')" aria-label="عنبري" title="عنبري" style="background:linear-gradient(135deg,#a8681a 0%,#a8681a 52%,#fdf6e8 52%,#fdf6e8 100%)"></button>
+    <button type="button" class="jn-sw-b" data-k="turquoise" onclick="jnTheme('turquoise')" aria-label="فيروزي" title="فيروزي" style="background:linear-gradient(135deg,#0f6f6a 0%,#0f6f6a 52%,#eefaf8 52%,#eefaf8 100%)"></button>
+    <button type="button" class="jn-sw-b" data-k="navy" onclick="jnTheme('navy')" aria-label="كحلي" title="كحلي" style="background:linear-gradient(135deg,#3a6ea5 0%,#3a6ea5 52%,#101a2b 52%,#101a2b 100%)"></button>
+    <button type="button" class="jn-sw-b" data-k="violet" onclick="jnTheme('violet')" aria-label="بنفسجي" title="بنفسجي" style="background:linear-gradient(135deg,#5b3f9e 0%,#5b3f9e 52%,#f4f1fb 52%,#f4f1fb 100%)"></button>
+    <button type="button" class="jn-sw-b" data-k="charcoal" onclick="jnTheme('charcoal')" aria-label="فحمي" title="فحمي" style="background:linear-gradient(135deg,#6b7a86 0%,#6b7a86 52%,#1b1d20 52%,#1b1d20 100%)"></button>
+    <button type="button" class="jn-sw-b" data-k="night" onclick="jnTheme('night')" aria-label="ليلي" title="ليلي" style="background:linear-gradient(135deg,#2f6f8f 0%,#2f6f8f 52%,#0f1620 52%,#0f1620 100%)"></button>
   </div></div><button type="button" class="jn-sw-nav" id="jnSwNext" aria-label="ألوان تالية">›</button></div>
 </div>
     </div>
@@ -668,8 +669,8 @@ html.jn-hc .jn-ayah-txt,html.jn-hc .jn-ayah-ref{color:#000!important;text-shadow
 })();
 </script>
 <style id="jn-rowtune">html .jn-col-main>.jn-panel{justify-content:flex-start!important}html .jn-col-main>.jn-panel>.jn-rows,html .jn-col-main>.jn-panel>.jn-news{margin-top:auto!important;margin-bottom:auto!important;flex:0 0 auto!important;justify-content:flex-start!important}html .jn-col-side{align-self:stretch!important;display:flex!important;flex-direction:column!important}html .jn-col-side .jn-side-links{flex:1 1 auto!important;align-content:space-between!important}</style>
-<script id="jn-sw13-js">(function(){var bs=document.querySelectorAll(".jn-sw-track button"),per=4,pg=0;function paint(){for(var i=0;i<bs.length;i++){bs[i].style.display=(i>=pg*per&&i<pg*per+per)?"":"none";}var p=document.getElementById("jnSwPrev"),n=document.getElementById("jnSwNext");if(p)p.style.opacity=pg===0?".4":"1";if(n)n.style.opacity=(pg>=Math.ceil(bs.length/per)-1)?".4":"1";}var p=document.getElementById("jnSwPrev"),n=document.getElementById("jnSwNext");if(p)p.onclick=function(e){e.preventDefault();if(pg>0){pg--;paint();}};if(n)n.onclick=function(e){e.preventDefault();if(pg<Math.ceil(bs.length/per)-1){pg++;paint();}};paint();})();</script>
-<style id="jn-sw13">.jn-sw-wrap{display:flex;align-items:center;gap:6px;margin-bottom:4px}.jn-sw{flex:1 1 auto;overflow:hidden}.jn-sw-track{display:flex;gap:8px}.jn-sw-track button{flex:0 0 calc(25% - 6px);height:44px;border-radius:11px;border:2px solid transparent;cursor:pointer;padding:0;position:relative}.jn-sw-nav{flex:0 0 auto;width:30px;height:44px;border-radius:10px;border:1.5px solid #C9A227;background:#fffdf4;color:#0C3A2E;font-size:22px;line-height:1;cursor:pointer;font-family:inherit;padding:0}.jn-sw-nav:hover{background:#F3E9CF}</style>
+
+
 <style id="jn-identity">:root{--jn-green:var(--t-accent,#0C3A2E);--jn-green2:var(--t-accent,#15503E);--jn-gold:var(--t-accent2,#B4882B);--jn-gold2:#E4C778;--jn-paper:var(--t-bg1,#F6EFDF);--jn-card:var(--t-card,#FFFCF4);--jn-line:var(--t-line,#E5D8BC);--jn-ink:var(--t-ink,#1F2E27);--jn-muted:var(--t-muted,#6E6152);--jn-soft:var(--t-soft,#FAF4E4)}
 html body{background:var(--jn-paper)!important;background-image:none!important;color:var(--jn-ink)!important}
 html header{background:linear-gradient(180deg,#0C3A2E,#092A21)!important;border-bottom:3px solid var(--jn-gold)!important}
@@ -749,7 +750,7 @@ html .hero-veil{background:linear-gradient(270deg,rgba(9,40,31,.62) 0%,rgba(9,40
 html .bk button{background:#FFFCF4!important;border:1px solid #E5D8BC!important;color:#1E3A2E!important;box-shadow:0 2px 8px rgba(12,58,46,.08)!important}
 html .bk button:hover{background:#F3E9CF!important;border-color:#B4882B!important}
 
-:root[data-jqt="bronze"],:root[data-jqt="gold"],:root[data-jqt="emerald"],:root[data-jqt="sky"]{--t-bg1:#F6EFDF;--t-bg2:#F1E7D2;--t-card:#FFFCF4;--t-ink:#1F2E27;--t-muted:#6E6152;--t-line:#E5D8BC;--t-accent:#0C3A2E;--t-accent2:#B4882B;--t-h1:#0C3A2E;--t-h2:#0C3A2E;--t-soft:#F1E7D2;--bg:#F6EFDF;--card:#FFFCF4;--ink:#1F2E27;--muted:#6E6152;--line:#E5D8BC;--brand:#0C3A2E;--brand2:#B4882B;--link:#0C3A2E;--jq-paper:#F6EFDF;--jq-card:#FFFCF4;--jq-ink:#1F2E27;--jq-muted:#6E6152;--jq-line:#E5D8BC;--jq-green:#0C3A2E;--jq-green-d:#0C3A2E;--jq-gold:#B4882B}
+
 html .jn-topbar{background:linear-gradient(90deg,#0C3A2E,#15503E)!important;border-bottom:2px solid #B4882B!important}
 html .hero-in{background:linear-gradient(270deg,rgba(8,34,26,.58) 0%,rgba(8,34,26,.22) 46%,rgba(8,34,26,0) 74%)!important}
 html .hero h1{text-shadow:0 3px 10px rgba(4,20,15,.95),0 0 26px rgba(4,20,15,.75)!important}
@@ -867,6 +868,25 @@ if(cnt){
 </script>
 <script src="/js/site-nav.js" defer></script><style id="jn-nogap">html #bm-btn,html .bm-bar,html #bm-bar{display:none!important}</style>
 <script id="jn-myday">(function(){function fix(){var d=document.getElementById("daybox"),c=document.getElementById("mydayc");if(!d||!c)return;var vis=getComputedStyle(d).display!=="none";if(vis){c.style.removeProperty("display");}else{c.style.setProperty("display","none","important");var sib=c.nextElementSibling;if(sib&&sib.classList.contains("card")){sib.style.setProperty("grid-column","1 / -1","important");}}}fix();[600,1500,3000,6000].forEach(function(t){setTimeout(fix,t)});var d=document.getElementById("daybox");if(d&&window.MutationObserver){new MutationObserver(fix).observe(d,{attributes:true,attributeFilter:["style"]});}})();</script>
+<style id="jn-theme-v2">.jn-sw-grid{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.jn-sw-grid .jn-sw-b{flex:0 0 calc(20% - 8px);height:46px;min-width:42px;border-radius:12px;border:2px solid rgba(12,58,46,.3);cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.14)}.jn-sw-grid .jn-sw-b.on{border-color:#0C3A2E;box-shadow:0 0 0 3px #C9A227}.jn-p-x{position:absolute;top:4px;left:6px;width:30px;height:30px;border-radius:50%;border:1.5px solid #C9A227;background:#fffdf4;color:#0C3A2E;font-size:20px;line-height:1;font-family:inherit;cursor:pointer;padding:0}@media(max-width:520px){.jn-sw-grid .jn-sw-b{flex:0 0 calc(25% - 8px);height:44px}}</style>
+<script id="jn-theme-v2">(function(){
+var P={bronze:["#f6f0e4","#efe6d4","#fffdf8","#2b2118","#6b5b45","#dfd3c0","#8a5a30","#a8763f","#efe6d4"],gold:["#f7f2e6","#f1e8d4","#fffdf7","#2a2214","#6b5a41","#e7dcc2","#7d5430","#b3893f","#f1e8d4"],emerald:["#f2f6f2","#e7efe8","#ffffff","#16241e","#54655c","#d9e5dc","#0b5a46","#0d6b52","#e7efe8"],sky:["#e9f4fb","#d7ebf7","#ffffff","#16242c","#4a6070","#cfe3ec","#17607e","#1b6d8c","#d7ebf7"],sand:["#f7f0e2","#efe3cc","#fffcf5","#2d2617","#6f6247","#e3d6ba","#8b6b34","#a9853f","#efe3cc"],olive:["#f5f6ec","#eaecd8","#ffffff","#23261a","#5c6347","#dde0c4","#5f6b2a","#7c8a3a","#eaecd8"],rose:["#fdf1f3","#f8e2e7","#fffdfd","#2c1a1e","#6d4a51","#f0d3d9","#9d3b52","#c25b74","#f8e2e7"],amber:["#fdf6e8","#f8ead0","#fffdf7","#2b2113","#6b5a3d","#f0dcb8","#a8681a","#c98429","#f8ead0"],turquoise:["#eefaf8","#d9f2ee","#ffffff","#12282a","#47635f","#c7e8e2","#0f6f6a","#15938c","#d9f2ee"],navy:["#101a2b","#16223a","#16223a","#e6edf7","#9fb0c9","#24334f","#3a6ea5","#4f86c0","#16223a"],violet:["#f4f1fb","#e9e2f7","#ffffff","#221b33","#5a4f74","#ddd3f0","#5b3f9e","#7a5fc0","#e9e2f7"],charcoal:["#1b1d20","#23262a","#23262a","#e9ecef","#a3adb6","#343a40","#6b7a86","#8b9aa6","#23262a"],night:["#0f1620","#16202c","#16202c","#e8eef4","#9fb0bf","#26333f","#2f6f8f","#4a90b0","#16202c"]};
+var ORDER=["t-bg1","t-bg2","t-card","t-ink","t-muted","t-line","t-accent","t-accent2","t-soft"];
+var ALIAS={ "t-bg1":["--bg","--jq-paper"],"t-card":["--card","--jq-card"],"t-ink":["--ink","--jq-ink"],"t-muted":["--muted","--jq-muted"],"t-line":["--line","--jq-line"],"t-accent":["--brand","--link","--jq-green"],"t-accent2":["--brand2","--jq-gold"] };
+function mark(k){var b=document.querySelectorAll(".jn-sw-b"),i;for(i=0;i<b.length;i++){if(b[i].getAttribute("data-k")===k){b[i].className="jn-sw-b on";}else{b[i].className="jn-sw-b";}}}
+window.jnTheme=function(k){var p=P[k];if(!p){return;}var r=document.documentElement,st=r.style,i,j,al;
+ for(i=0;i<ORDER.length;i++){st.setProperty("--"+ORDER[i],p[i]);al=ALIAS[ORDER[i]];if(al){for(j=0;j<al.length;j++){st.setProperty(al[j],p[i]);}}}
+ r.setAttribute("data-jqt",k);
+ var cls=(" "+r.className+" ").replace(/ jn-theme-[a-z]+ /g," ").replace(/\s+/g," ").replace(/^ | $/g,"");
+ r.className=(cls?cls+" ":"")+"jn-theme-"+k;
+ try{if(document.body){document.body.style.setProperty("background-color",p[0],"important");document.body.style.setProperty("color",p[3],"important");}}catch(e){}
+ try{localStorage.setItem("jq_theme",k);}catch(e){}
+ mark(k);};
+window.jqSetTheme=window.jnTheme;
+window.jnClose=function(){var p=document.getElementById("jnPanel");if(p){p.className=(" "+p.className+" ").replace(/\s*on\s*/g," ").replace(/^ | $/g,"");}};
+function init(){var k=null;try{k=localStorage.getItem("jq_theme");}catch(e){}if(!k){k=document.documentElement.getAttribute("data-jqt")||"bronze";}if(!P[k]){k="bronze";}window.jnTheme(k);}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init);}else{init();}
+})();</script>
 </body></html>
 
 
