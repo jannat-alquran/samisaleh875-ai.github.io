@@ -6,6 +6,196 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
   if (window.__jq191) return;
   window.__jq191 = 1;
   var d = {
+      catQuran: {
+        ar: "القرآن الكريم",
+        en: "The Holy Quran",
+        fr: "Le Saint Coran",
+        ur: "قرآن کریم",
+        id: "Al-Quran",
+        tr: "Kur'an-ı Kerim",
+        es: "El Sagrado Corán",
+        de: "Der Heilige Koran"
+      },
+      catTafsir: {
+        ar: "التفسير وعلومه",
+        en: "Tafsir & its sciences",
+        fr: "Exégèse et ses sciences",
+        ur: "تفسیر و علوم",
+        id: "Tafsir & ilmunya",
+        tr: "Tefsir ve ilimleri",
+        es: "Tafsir y sus ciencias",
+        de: "Tafsir & seine Wissenschaften"
+      },
+      catHadith: {
+        ar: "الحديث الشريف",
+        en: "Hadith",
+        fr: "Hadith",
+        ur: "حدیث شریف",
+        id: "Hadis",
+        tr: "Hadis",
+        es: "Hadiz",
+        de: "Hadith"
+      },
+      catFiqh: {
+        ar: "الفقه وأحكامه",
+        en: "Fiqh & rulings",
+        fr: "Fiqh et règles",
+        ur: "فقہ و احکام",
+        id: "Fikih & hukum",
+        tr: "Fıkıh ve hükümler",
+        es: "Fiqh y normas",
+        de: "Fiqh & Regeln"
+      },
+      catSeera: {
+        ar: "السيرة النبوية",
+        en: "Prophet's biography",
+        fr: "Biographie du Prophète",
+        ur: "سیرت النبی",
+        id: "Sirah Nabi",
+        tr: "Peygamber'in hayatı",
+        es: "Biografía del Profeta",
+        de: "Lebensgeschichte des Propheten"
+      },
+      catMore: {
+        ar: "المزيد",
+        en: "More",
+        fr: "Plus",
+        ur: "مزید",
+        id: "Lainnya",
+        tr: "Daha fazla",
+        es: "Más",
+        de: "Mehr"
+      },
+      tileWorld: {
+        ar: "محتوى عالمي",
+        en: "Global content",
+        fr: "Contenu mondial",
+        ur: "عالمی مواد",
+        id: "Konten global",
+        tr: "Küresel içerik",
+        es: "Contenido global",
+        de: "Globale Inhalte"
+      },
+      tileWorldS: {
+        ar: "بجميع اللغات",
+        en: "In all languages",
+        fr: "En toutes langues",
+        ur: "تمام زبانوں میں",
+        id: "Dalam semua bahasa",
+        tr: "Tüm dillerde",
+        es: "En todos los idiomas",
+        de: "In allen Sprachen"
+      },
+      tileLib: {
+        ar: "مكتبة مرئية",
+        en: "Video library",
+        fr: "Vidéothèque",
+        ur: "ویڈیو لائبریری",
+        id: "Perpustakaan video",
+        tr: "Video kütüphanesi",
+        es: "Biblioteca de vídeo",
+        de: "Videobibliothek"
+      },
+      tileLibS: {
+        ar: "محاضرات ودروس",
+        en: "Lectures & lessons",
+        fr: "Conférences et leçons",
+        ur: "لیکچرز اور اسباق",
+        id: "Ceramah & pelajaran",
+        tr: "Dersler ve sohbetler",
+        es: "Conferencias y lecciones",
+        de: "Vorträge & Lektionen"
+      },
+      tileRadio: {
+        ar: "إذاعة القرآن",
+        en: "Quran radio",
+        fr: "Radio du Coran",
+        ur: "قرآن ریڈیو",
+        id: "Radio Al-Quran",
+        tr: "Kur'an radyosu",
+        es: "Radio del Corán",
+        de: "Koran-Radio"
+      },
+      tileRadioS: {
+        ar: "تلاوات مميزة",
+        en: "Selected recitations",
+        fr: "Récitations choisies",
+        ur: "منتخب تلاوتیں",
+        id: "Tilawah pilihan",
+        tr: "Seçkin tilavetler",
+        es: "Recitaciones selectas",
+        de: "Ausgewählte Rezitationen"
+      },
+      tileManasik: {
+        ar: "مناسك الحج والعمرة",
+        en: "Hajj & Umrah rites",
+        fr: "Rites du Hajj et de la Omra",
+        ur: "حج و عمرہ کے مناسک",
+        id: "Manasik Haji & Umrah",
+        tr: "Hac ve Umre menasiki",
+        es: "Ritos de Hach y Umrah",
+        de: "Hadsch- & Umra-Riten"
+      },
+      tileManasikS: {
+        ar: "خطوة بخطوة",
+        en: "Step by step",
+        fr: "Étape par étape",
+        ur: "قدم بہ قدم",
+        id: "Langkah demi langkah",
+        tr: "Adım adım",
+        es: "Paso a paso",
+        de: "Schritt für Schritt"
+      },
+      tilePrayer: {
+        ar: "أوقات الصلاة والقبلة",
+        en: "Prayer times & Qibla",
+        fr: "Horaires de prière et Qibla",
+        ur: "اوقات نماز و قبلہ",
+        id: "Waktu salat & kiblat",
+        tr: "Namaz vakitleri ve kıble",
+        es: "Horarios de oración y alquibla",
+        de: "Gebetszeiten & Qibla"
+      },
+      tilePrayerS: {
+        ar: "تحديد القبلة",
+        en: "Qibla direction",
+        fr: "Direction de la Qibla",
+        ur: "قبلہ کی سمت",
+        id: "Arah kiblat",
+        tr: "Kıble yönü",
+        es: "Dirección de la alquibla",
+        de: "Qibla-Richtung"
+      },
+      tileCalc: {
+        ar: "حسابات إسلامية",
+        en: "Islamic calculators",
+        fr: "Calculateurs islamiques",
+        ur: "اسلامی حسابات",
+        id: "Kalkulator Islami",
+        tr: "İslami hesaplar",
+        es: "Calculadoras islámicas",
+        de: "Islamische Rechner"
+      },
+      tileCalcS: {
+        ar: "الزكاة والمواريث",
+        en: "Zakat & inheritance",
+        fr: "Zakat et héritage",
+        ur: "زکوٰۃ و وراثت",
+        id: "Zakat & waris",
+        tr: "Zekât ve miras",
+        es: "Zakat y herencia",
+        de: "Zakat & Erbe"
+      },
+      searchBtn: {
+        ar: "بحث",
+        en: "Search",
+        fr: "Rechercher",
+        ur: "تلاش",
+        id: "Cari",
+        tr: "Ara",
+        es: "Buscar",
+        de: "Suchen"
+      },
       brandName: {
         ar: "جَنَّة القرآن",
         en: "Jannat Al-Quran",
