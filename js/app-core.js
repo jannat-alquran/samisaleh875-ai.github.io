@@ -40,7 +40,7 @@ function _kid() {
     return _regenerator().w(function (_context2) {
       while (1) switch (_context2.p = _context2.n) {
         case 0:
-          $("ka").src = "https://cdn.mp3quran.net/audio/muhammad-minshawi/r3/" + pad(a) + ".mp3", $("ka").play().catch(function () {}), $("kt").textContent = "...";
+          audioSolo("ka"), $("ka").src = "https://cdn.mp3quran.net/audio/muhammad-minshawi/r3/" + pad(a) + ".mp3", $("ka").play().catch(function () {}), $("kt").textContent = "...";
           _context2.p = 1;
           _t2 = $("kt");
           _context2.n = 2;
@@ -2151,7 +2151,7 @@ function playSurah() {
     alert("هذا القارئ ليس عنده هذه السورة في الموقع، اختر قارئاً آخر");
     return;
   }
-  $("qa").src = a.u + (a.p ? pad(cur) : cur) + ".mp3", $("qa").play().catch(function () {});
+  audioSolo("qa"), $("qa").src = a.u + (a.p ? pad(cur) : cur) + ".mp3", $("qa").play().catch(function () {});
 }
 function go(a) {
   var t = cur + a;
@@ -2623,28 +2623,81 @@ function drawMoods() {
 }
 function playMood(a) {
   var t = MOODS[a],
-    e = document.getElementById("ra");
-  RTOK++;
+    e = document.getElementById("ra"),
+    tok = ++RTOK,
+    n = document.getElementById("rmsg");
+  if (!t || !e) return;
+  audioSolo("ra");
   RPLAY = false;
   RSEL = -1;
+  RMOOD = a;
   try {
+    e.onended = null;
+    e.onerror = null;
+    e.onplaying = null;
+    e.onwaiting = null;
+    e.onstalled = null;
+    e.pause();
+  } catch (_) {}
+  rBar();
+  drawR();
+  if (n) n.textContent = "جارٍ الاتصال بـ «" + t[0] + "»…";
+  e.onplaying = function () {
+    if (tok !== RTOK) return;
+    RPLAY = true;
     rBar();
     drawR();
-  } catch (_) {}
-  try {
-    e.pause();
-  } catch (_unused29) {}
-  e.src = t[1], e.play().catch(function () {});
-  var n = document.getElementById("rmsg");
-  n && (n.textContent = "يُبث الآن: " + t[2] + " — من mp3quran");
+    if (n) n.textContent = "يعمل الآن: " + t[2];
+  };
+  e.onerror = function () {
+    if (tok !== RTOK) return;
+    RPLAY = false;
+    rBar();
+    drawR();
+    if (n) n.textContent = "تعذّر تشغيل «" + t[0] + "» الآن. جرّب اختيارها مرة أخرى.";
+  };
+  e.onended = function () {
+    if (tok !== RTOK) return;
+    RPLAY = false;
+    rBar();
+    drawR();
+    if (n) n.textContent = "انتهى بث «" + t[0] + "».";
+  };
+  e.src = t[1];
+  var p = e.play();
+  p && p.catch && p.catch(function (err) {
+    if (tok !== RTOK) return;
+    RPLAY = false;
+    rBar();
+    drawR();
+    if (n) n.textContent = err && err.name === "NotAllowedError" ? "اضغط زر التشغيل في المشغّل لإكمال الاستماع." : "تعذّر بدء «" + t[0] + "». تحقّق من الاتصال ثم أعد المحاولة.";
+  });
 }
 drawMoods();
 function radioList() {
   return R;
 }
 var RPLAY = false,
+  RMOOD = -1,
   RVOL = 1,
   RMUTE = false;
+/* مصدر صوت واحد بس: قبل تشغيل أي مشغّل، نوقف الاتنين التانيين.
+   غرفة التركيز (مطر/أمواج) مش عناصر <audio> وبتفضل زي ما هي. */
+function audioSolo(keep) {
+  var ids = ["ra", "qa", "ka"], i, el;
+  for (i = 0; i < ids.length; i++) {
+    if (ids[i] === keep) { continue; }
+    el = document.getElementById(ids[i]);
+    if (el && !el.paused) { try { el.pause(); } catch (e) {} }
+  }
+  if (keep !== "ra" && RPLAY) {
+    RPLAY = false;
+    try { rBar(); drawR(); } catch (e) {}
+    var mm = document.getElementById("rmsg"),
+      act = RSEL >= 0 && R[RSEL] ? R[RSEL][0] : (RMOOD >= 0 && MOODS[RMOOD] ? MOODS[RMOOD][0] : "");
+    if (mm && act) { mm.textContent = "الراديو اتوقف مؤقتًا — «" + act + "»."; }
+  }
+}
 try {
   var _jv = localStorage.getItem("jqc_vol");
   if (_jv != null) {
@@ -2662,13 +2715,15 @@ function rBar() {
     t = $("rbs"),
     p = $("rbp"),
     a = $("ra"),
-    x = typeof RSEL == "number" && RSEL >= 0 ? R[RSEL] : null;
+    x = typeof RSEL == "number" && RSEL >= 0 ? R[RSEL] : null,
+    mood = typeof RMOOD == "number" && RMOOD >= 0 ? MOODS[RMOOD] : null,
+    active = x || mood;
   if (a) {
     a.volume = RVOL;
     a.muted = RMUTE;
   }
   if (!b) return;
-  if (x) {
+  if (active) {
     b.classList.add("on");
     document.body.classList.add("rb-on");
   } else {
@@ -2676,8 +2731,8 @@ function rBar() {
     document.body.classList.remove("rb-on");
   }
   if (p) p.innerHTML = RPLAY ? '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/></svg>' : '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19 12z" fill="currentColor"/></svg>';
-  if (n && x) n.textContent = x[0];
-  if (t && x) t.textContent = RPLAY ? "يُبثّ الآن" : "متوقف مؤقتًا";
+  if (n && active) n.textContent = x ? x[0] : mood[0];
+  if (t && active) t.textContent = RPLAY ? "يُبثّ الآن" : "متوقف مؤقتًا";
   var v = $("rbv");
   if (v && Math.round(RVOL * 100) !== +v.value) v.value = String(Math.round(RVOL * 100));
   rVolIcon();
@@ -2718,17 +2773,24 @@ function muteRadio() {
 }
 function toggleRadio() {
   var a = $("ra"),
-    m = $("rmsg");
-  if (!a || typeof RSEL != "number" || RSEL < 0 || !R[RSEL]) return;
+    m = $("rmsg"),
+    x = typeof RSEL == "number" && RSEL >= 0 ? R[RSEL] : null,
+    mood = typeof RMOOD == "number" && RMOOD >= 0 ? MOODS[RMOOD] : null,
+    active = x || mood;
+  if (!a || !active) return;
   if (a.paused) {
+    audioSolo("ra");
+    if (x && x[1] !== 1 && a.currentSrc) {
+      try { a.src = a.currentSrc; } catch (e) {}
+    }
     var pr = a.play();
     pr && pr.catch && pr.catch(function () {});
     RPLAY = true;
-    if (m) m.textContent = "يعمل الآن: " + R[RSEL][0];
+    if (m) m.textContent = "يعمل الآن: " + (x ? x[0] : mood[2]);
   } else {
     a.pause();
     RPLAY = false;
-    if (m) m.textContent = "متوقف مؤقتًا — «" + R[RSEL][0] + "».";
+    if (m) m.textContent = "متوقف مؤقتًا — «" + (x ? x[0] : mood[0]) + "».";
   }
   rBar();
   drawR();
@@ -2739,11 +2801,14 @@ function closeRadio() {
   RTOK++;
   RPLAY = false;
   RSEL = -1;
+  RMOOD = -1;
   if (a) {
     try {
       a.onended = null;
       a.onerror = null;
       a.onplaying = null;
+      a.onwaiting = null;
+      a.onstalled = null;
       a.pause();
       a.removeAttribute("src");
       a.load();
@@ -2768,8 +2833,10 @@ function playRadio(i) {
     return;
   }
   RSEL = i || 0;
+  RMOOD = -1;
   tok = ++RTOK;
   RPLAY = true;
+  audioSolo("ra");
   rBar();
   a.onended = null;
   a.onerror = null;
@@ -2801,26 +2868,44 @@ function playRadio(i) {
       });
     })();
   } else {
-    /* بث مباشر: مفيش «يُبثّ الآن» غير لما الصوت يشتغل فعلًا، ومحاولة تانية بعد ٨ ثواني */
+    /* بث مباشر: مفيش «يُبثّ الآن» غير لما الصوت يشتغل فعلًا.
+       المحاولات محدودة (عدد المصادر البديلة)، ومفيش حلقة إعادة محاولة لا نهائية. */
     RPLAY = false;
     rBar();
     drawR();
     var started = false,
       tries = 0,
+      stalls = 0,
+      busy = false,
       wd = null;
     var alts = [x[2]];
     if (x[2].indexOf("zeno.fm") >= 0) alts.push("https://stream.radiojar.com/8s5u5tpdtwzuv");else if (x[2].indexOf("backup.qurango.net") >= 0) alts.push(x[2].replace("backup.qurango.net", "qurango.net"));else if (x[2].indexOf("qurango.net") >= 0) alts.push(x[2].replace("qurango.net", "backup.qurango.net"));
-    function fail() {
-      if (tok !== RTOK || started) return;
+    function clearWd() {
+      if (wd) {
+        clearTimeout(wd);
+        wd = null;
+      }
+    }
+    function fail(mid) {
+      if (tok !== RTOK) return;
+      if (mid !== 1 && started) return;
+      clearWd();
+      busy = false;
       RPLAY = false;
       rBar();
       drawR();
       if (m) m.innerHTML = 'تعذّر تشغيل بث «' + rEsc(x[0]) + '» الآن. <button type="button" class="rr-b" onclick="playRadio(' + (i || 0) + ')">إعادة المحاولة</button>';
     }
+    function retryNext() {
+      tries++;
+      a.src = alts[tries % alts.length];
+      var p4 = a.play();
+      p4 && p4.catch && p4.catch(function () {});
+    }
     function arm() {
-      if (wd) clearTimeout(wd);
+      clearWd();
       wd = setTimeout(function () {
-        if (tok !== RTOK || started) return;
+        if (tok !== RTOK || started || busy) return;
         tries++;
         if (tries >= alts.length) {
           fail();
@@ -2833,17 +2918,50 @@ function playRadio(i) {
         arm();
       }, 8000);
     }
+    /* البث وقف في نصّه (شبكة قطعت أو المصدر سكت): محاولتين إعادة اتصال بالكتير */
+    function onStall() {
+      if (tok !== RTOK || busy) return;
+      stalls++;
+      if (stalls > 2) {
+        fail(1);
+        return;
+      }
+      busy = true;
+      say("الشبكة بطيئة على «" + x[0] + "» — بنحاول نعيد الاتصال…");
+      clearWd();
+      wd = setTimeout(function () {
+        busy = false;
+        if (tok !== RTOK || started === false) return;
+        if (!a.paused) return;
+        retryNext();
+        arm();
+      }, 5000);
+    }
     a.onplaying = function () {
       started = true;
-      if (wd) clearTimeout(wd);
+      busy = false;
+      stalls = 0;
+      clearWd();
       if (tok !== RTOK) return;
       RPLAY = true;
       rBar();
       drawR();
       say("يعمل الآن: " + x[0] + (tries > 0 ? " (مصدر بديل)" : ""));
     };
+    a.onwaiting = function () {
+      if (tok !== RTOK || !started || busy) return;
+      say("الشبكة بطيئة — بنستنى الصوت يرجع…");
+    };
+    a.onstalled = function () {
+      if (tok !== RTOK || !started) return;
+      onStall();
+    };
     a.onerror = function () {
-      if (tok !== RTOK || started) return;
+      if (tok !== RTOK || busy) return;
+      if (started) {
+        onStall();
+        return;
+      }
       tries++;
       if (tries >= alts.length) {
         fail();
