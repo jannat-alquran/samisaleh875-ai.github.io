@@ -157,13 +157,13 @@
       try {
         var host = a11y || document.querySelector('sami-a11y');
         if (!host) return false;
-        host.style.setProperty('position', 'static', 'important');
+        if (host.parentNode !== document.body) document.body.appendChild(host);
+        host.style.setProperty('position', 'fixed', 'important');
         host.style.setProperty('inset', 'auto', 'important');
+        host.style.setProperty('inset-block-start', '12px', 'important');
+        host.style.setProperty('inset-inline-end', '12px', 'important');
         host.style.setProperty('display', 'block', 'important');
-        host.style.setProperty('flex', '0 0 auto', 'important');
-        host.style.setProperty('margin', '0', 'important');
-        host.style.setProperty('z-index', 'auto', 'important');
-        if (host.parentNode !== bar) bar.appendChild(host);
+        host.style.setProperty('z-index', '2147483000', 'important');
         return true;
       } catch (e) { return false; }
     }
