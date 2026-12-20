@@ -29,6 +29,13 @@
     st2.id = 'jnav-identity';
     st2.textContent = css2;
     document.head.appendChild(st2);
+    var hd = document.querySelector("header");
+    if (hd) {
+      hd.style.setProperty("background","linear-gradient(180deg,#0C3A2E,#092A21)","important");
+      hd.style.setProperty("border-bottom","3px solid #C8A24A","important");
+      var h1 = hd.querySelector("h1");
+      if (h1) h1.style.setProperty("color","#FFF8E7","important");
+    }
   });
 
   ready(function () {
