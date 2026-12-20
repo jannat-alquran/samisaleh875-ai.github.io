@@ -705,10 +705,36 @@ window.addEventListener('load',function(){setTimeout(run,900)});
 setInterval(run,1200);
 })();
 ;
-/* أيقونة الألوان = لوحة ألوان SVG مضمّنة (طلب سامي ٢٠ ديسمبر: الأيقونة الملوّنة القديمة تتشال من الهيدر) */
-(function(){function f(){var b=document.getElementById("sami_colors")||document.getElementById("jqtBtn");if(!b)return;if(b.querySelector("svg"))return;b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;color:#fff"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H13a2 2 0 0 1 0-4h4a4 4 0 0 0 0-8h-5z"></path><circle cx="7.5" cy="10" r="1.1" fill="#fff" stroke="none"></circle><circle cx="10" cy="6.6" r="1.1" fill="#fff" stroke="none"></circle><circle cx="14.5" cy="6.6" r="1.1" fill="#fff" stroke="none"></circle></svg>';b.style.padding="0";b.style.overflow="visible";b.style.borderRadius="12px";b.style.display="flex";b.style.alignItems="center";b.style.justifyContent="center";}
-[400,1200,2500,4000].forEach(function(ms){setTimeout(f,ms)});})();
-;
+/* أيقونة زر الألوان: شعار الموقع نفسه بدل رمز لوحة الألوان القديم. */
+(function(){
+  function applySiteMark(){
+    var b=document.getElementById("sami_colors")||document.getElementById("jqtBtn");
+    if(!b)return;
+    if(b.dataset.siteMarkApplied==="1")return;
+    b.innerHTML='<span class="sami-site-logo-small" aria-hidden="true"></span>';
+    b.dataset.siteMarkApplied="1";
+    b.setAttribute("aria-label","ألوان الموقع");
+    b.title="ألوان الموقع";
+    b.style.padding="0";
+    b.style.overflow="hidden";
+    b.style.borderRadius="12px";
+    b.style.display="flex";
+    b.style.alignItems="center";
+    b.style.justifyContent="center";
+    b.style.width="46px";
+    b.style.height="46px";
+    b.style.minWidth="46px";
+    b.style.flex="0 0 46px";
+    var share=document.getElementById("shbtn");
+    if(share&&b.parentNode===share.parentNode&&b.nextElementSibling!==share){
+      share.parentNode.insertBefore(b,share);
+    }
+  }
+  [400,1200,2500,4000].forEach(function(ms){setTimeout(applySiteMark,ms)});
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",applySiteMark);
+  else applySiteMark();
+  new MutationObserver(applySiteMark).observe(document.documentElement,{childList:true,subtree:true});
+})();
 
 /* ===== ١٤ لوحة ألوان: القايمة كلها بأسماء عربية، والاختيار بيتحفظ في jq_theme ===== */
 (function(){
