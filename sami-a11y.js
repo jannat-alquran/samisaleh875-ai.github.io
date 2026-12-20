@@ -110,7 +110,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       /* ٢٠ ديسمبر: لو الموقع عنده مبدّل ألوان خاص (theme.js في جَنَّة) ننادي دالته
          عشان الاختيار يتحفظ ويتزامن مع لوحة الموقع — وإلا نحطّ السمة مباشرة. */
       if (palette) {
-        if (typeof window.jqSetTheme === 'function') { try { window.jqSetTheme(palette); } catch (e) {} }
+        if (!window.__jqaPalOnce) { window.__jqaPalOnce = 1; if (typeof window.jqSetTheme === 'function') { try { window.jqSetTheme(palette); } catch (e) {} } }
         else if (root.getAttribute('data-jqt') !== palette) root.setAttribute('data-jqt', palette);
       }
       if (appearance === null) return;
@@ -519,7 +519,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       read(false);
       refreshAppearance();
     });
-    var watchAppearance = new MutationObserver(appearanceApply);
+    var __appQueued = false; function __scheduleAppearance() { if (__appQueued) return; __appQueued = true; (window.requestAnimationFrame || function (f) { setTimeout(f, 16); })(function () { __appQueued = false; appearanceApply(); }); } var watchAppearance = new MutationObserver(__scheduleAppearance);
     watchAppearance.observe(root, {
       attributes: true,
       attributeFilter: ['data-theme', 'data-jqt', 'data-jqdark']
