@@ -30,7 +30,7 @@
 
   ready(function () {
     var css = ''
-      + '.jnav-bar{position:sticky;top:0;right:0;left:0;z-index:99990;display:flex;gap:8px;align-items:center;'
+      + '.jnav-bar{position:fixed;top:0;right:0;left:0;z-index:99990;display:flex;gap:8px;align-items:center;'
       + 'justify-content:center;padding:8px 12px;background:linear-gradient(180deg,#0C3A2E,#0A2C22);'
       + 'border-bottom:3px solid #C9A227;box-shadow:0 4px 14px rgba(0,0,0,.22);direction:rtl;'
       + "font-family:Amiri,'Noto Naskh Arabic',Tahoma,sans-serif}"
@@ -41,7 +41,7 @@
       + '.jnav-bar .jnav-home{background:#C9A227;color:#1B1408}'
       + '.jnav-bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}'
       + '@media(max-width:420px){.jnav-bar button,.jnav-bar a{min-height:44px;padding:0 12px;font-size:16px;gap:6px}}'
-      + '';
+      + 'body{padding-top:66px!important}';
     var st = document.createElement('style');
     st.id = 'jnav-css';
     st.textContent = css;
@@ -73,7 +73,7 @@
     bar.appendChild(back);
     bar.appendChild(fwd);
     bar.appendChild(home);
-    document.body.insertBefore(bar, document.body.firstChild);
+    document.documentElement.appendChild(bar);
     document.body.classList.add('jnav-on');
   });
 })();
