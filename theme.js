@@ -8,7 +8,11 @@
   function get(){var p=param();if(p)return p;try{var v=localStorage.getItem(KEY);return NAMES[v]?v:DEF}catch(e){return DEF}}
   function set(k){
     if(!NAMES[k])k=DEF;
-    document.documentElement.setAttribute('data-jqt',k);
+    var r=document.documentElement;
+    r.setAttribute('data-jqt',k);
+    /* كلاس متوافق مع jn-theme-* — نفس القيمة، عشان ما يبقاش فيه كتابين */
+    var cls=(' '+r.className+' ').replace(/ jn-theme-[a-z]+ /g,' ').replace(/\s+/g,' ').replace(/^ | $/g,'');
+    r.className=(cls?cls+' ':'')+'jn-theme-'+k;
     try{localStorage.setItem(KEY,k)}catch(e){}
     paint();
   }
