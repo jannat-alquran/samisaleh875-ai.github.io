@@ -16,8 +16,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     var legacyKey = 'sami.a11y.v1';
     var sizes = [0.9, 1, 1.15, 1.3, 1.5, 1.75, 2];
     var english = !/^ar(?:-|$)/i.test(document.documentElement.lang || 'ar');
-    var msg = english ? ['Text, contrast and colours', 'Smaller text', 'Larger text', 'High contrast', 'Reset', 'Close', 'Site colour', 'Dark mode', 'Light mode'] : ['حجم الخط والتباين والألوان', 'تصغير الخط', 'تكبير الخط', 'تباين عالي', 'رجوع للوضع الأصلي', 'إغلاق', 'لون الموقع', 'الوضع الليلي', 'الوضع الفاتح'];
-    var PALETTES = [['bronze','برونزي'],['gold','ذهبي'],['emerald','زمردي'],['sky','سماوي'],['sand','رملي'],['olive','زيتوني'],['rose','وردي'],['amber','عنبري'],['turquoise','فيروزي'],['navy','كحلي'],['violet','بنفسجي'],['charcoal','فحمي'],['night','ليلي']];
+    var msg = english ? ['Text, contrast and colours', 'Smaller text', 'Larger text', 'High contrast', 'Reset', 'Close', 'Site colour', 'Dark mode', 'Light mode'] : ['حجم الخط والتباين والألوان', 'تصغير الخط', 'تكبير الخط', 'تباين عالٍ', 'استعادة الإعدادات الأصلية', 'إغلاق', 'لون الموقع', 'الوضع الليلي', 'الوضع النهاري'];
+    var PALETTES = [['bronze','برونزي'],['gold','ذهبي'],['emerald','زمردي'],['sky','سماوي'],['sand','رملي'],['olive','زيتوني'],['rose','وردي'],['amber','كهرماني'],['turquoise','فيروزي'],['navy','كحلي'],['violet','بنفسجي'],['charcoal','فحمي'],['night','أسود']];
+    var SWATCH = {bronze:['#f6f0e4','#8a5a30'],gold:['#f7f2e6','#C9A227'],emerald:['#f2f6f2','#0b5a46'],sky:['#e9f4fb','#17607e'],sand:['#f7f0e2','#886933'],olive:['#f5f6ec','#5f6b2a'],rose:['#fdf1f3','#9d3b52'],amber:['#fdf6e8','#9b6018'],turquoise:['#eefaf8','#0f6f6a'],navy:['#101a2b','#3a6ea5'],violet:['#f4f1fb','#5b3f9e'],charcoal:['#1b1d20','#62707b'],night:['#0f1620','#D8C39A']};
     var PDEF = 'bronze';
     var root = document.documentElement;
     var index = 1,
@@ -142,10 +143,53 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     var shadow = host.attachShadow({
       mode: 'open'
     });
-    shadow.innerHTML = "<style>\n      :host{all:initial;display:block;position:fixed;inset-block-end:var(--sami-a11y-bottom,max(12px,env(safe-area-inset-bottom)));inset-block-start:auto;inset-inline-end:var(--sami-a11y-edge,12px);z-index:2147483000;color:var(--si-ink,#121212);color-scheme:light;font:16px/1.4 system-ui,sans-serif;direction:".concat(english ? 'ltr' : 'rtl', "}\n      :host([data-side=\"start\"]){inset-inline-start:var(--sami-a11y-edge,12px);inset-inline-end:auto}:host([data-side=\"start\"]) section{inset-inline-start:0;inset-inline-end:auto}:host([data-mounted]) section{inset-block-start:calc(100% + 6px)!important;inset-block-end:auto!important}\n      button{font:inherit;box-sizing:border-box;min-inline-size:44px;min-block-size:44px;padding:7px 11px;color:var(--si-card,#fff);background:var(--si-hd1,#123a34);border:2px solid var(--si-line,#fff);border-radius:9px;cursor:pointer}#toggle{font:900 17px/1 system-ui,Tahoma,sans-serif!important;color:var(--si-ink,#123a34)!important;background:var(--si-card,#fff)!important;border:2px solid var(--si-hd1,#123a34)!important;min-inline-size:44px;min-block-size:44px;border-radius:12px}button:focus-visible{outline:3px solid #0759c4;outline-offset:2px}button:disabled{opacity:.65;cursor:default}\n      #toggle{font-weight:800;font-size:23px;box-shadow:0 1px 5px #0005}section{box-sizing:border-box;position:absolute;inset-inline-end:0;inset-block-end:calc(100% + 6px);inset-block-start:auto;inline-size:min(280px,calc(100vw - 28px));max-block-size:calc(100dvh - 82px);overflow:auto;padding:12px;background:var(--si-card,#fff);color:var(--si-ink,#121212);border:2px solid var(--si-hd1,#123a34);border-radius:10px;box-shadow:0 3px 14px #0005}section[hidden]{display:none}section button{margin-block:3px}output{display:inline-block;min-inline-size:64px;text-align:center;font-weight:bold}\n      #high,#reset,#close,#dark{display:block;inline-size:100%}#high[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#ffed59}\n      .grp{margin-block-start:10px;padding-block-start:8px;border-block-start:1px solid var(--si-line,#d7d7d7)}.grp[hidden]{display:none}.grp>strong{display:block;margin-block-end:6px}\n      #pals{display:grid;grid-template-columns:1fr 1fr;gap:6px}#pals button{margin:0;min-block-size:42px;font-size:14px}\n      #pals button[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#000}\n      #dark[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#000}\n    </style><button type=\"button\" id=\"toggle\" aria-label=\"").concat(msg[0], "\" aria-expanded=\"false\" aria-controls=\"tools\">Aa</button><section id=\"tools\" hidden aria-label=\"").concat(msg[0], "\"><strong>").concat(msg[0], "</strong><div><button type=\"button\" id=\"minus\" aria-label=\"").concat(msg[1], "\">\u2212</button><output aria-live=\"polite\"></output><button type=\"button\" id=\"plus\" aria-label=\"").concat(msg[2], "\">+</button></div><button type=\"button\" id=\"high\" aria-pressed=\"false\">").concat(msg[3], "</button><div class=\"grp\" id=\"palwrap\" hidden><strong>").concat(msg[6], "</strong><div id=\"pals\"></div></div><div class=\"grp\" id=\"darkwrap\" hidden><button type=\"button\" id=\"dark\" aria-pressed=\"false\">").concat(msg[7], "</button></div><button type=\"button\" id=\"reset\">").concat(msg[4], "</button><button type=\"button\" id=\"close\">").concat(msg[5], "</button></section>");
+    shadow.innerHTML = "<style>\n      :host{all:initial;display:block;position:fixed;inset-block-end:var(--sami-a11y-bottom,max(12px,env(safe-area-inset-bottom)));inset-block-start:auto;inset-inline-end:var(--sami-a11y-edge,12px);z-index:2147483000;color:var(--si-ink,#121212);color-scheme:light;font:16px/1.4 system-ui,sans-serif;direction:".concat(english ? 'ltr' : 'rtl', "}\n      :host([data-side=\"start\"]){inset-inline-start:var(--sami-a11y-edge,12px);inset-inline-end:auto}:host([data-side=\"start\"]) section{inset-inline-start:0;inset-inline-end:auto}:host([data-mounted]) section{inset-block-start:calc(100% + 6px)!important;inset-block-end:auto!important}\n      button{font:inherit;box-sizing:border-box;min-inline-size:44px;min-block-size:44px;padding:7px 11px;color:var(--si-card,#fff);background:var(--si-hd1,#123a34);border:2px solid var(--si-line,#fff);border-radius:9px;cursor:pointer}#toggle{font:900 17px/1 system-ui,Tahoma,sans-serif!important;color:var(--si-ink,#123a34)!important;background:var(--si-card,#fff)!important;border:2px solid var(--si-hd1,#123a34)!important;min-inline-size:44px;min-block-size:44px;border-radius:12px}button:focus-visible{outline:3px solid #0759c4;outline-offset:2px}button:disabled{opacity:.65;cursor:default}\n      #toggle{font-weight:800;font-size:23px;box-shadow:0 1px 5px #0005;padding:3px!important;background:#0a0714!important;border-color:#0a0714!important;overflow:hidden}section{box-sizing:border-box;position:absolute;inset-inline-end:0;inset-block-end:calc(100% + 6px);inset-block-start:auto;inline-size:min(280px,calc(100vw - 28px));max-block-size:calc(100dvh - 82px);overflow:auto;padding:12px;background:var(--si-card,#fff);color:var(--si-ink,#121212);border:2px solid var(--si-hd1,#123a34);border-radius:10px;box-shadow:0 3px 14px #0005}section[hidden]{display:none}section button{margin-block:3px}output{display:inline-block;min-inline-size:64px;text-align:center;font-weight:bold}\n      #high,#reset,#close,#dark{display:block;inline-size:100%}#high[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#ffed59}\n      .grp{margin-block-start:10px;padding-block-start:8px;border-block-start:1px solid var(--si-line,#d7d7d7)}.grp[hidden]{display:none}.grp>strong{display:block;margin-block-end:6px}\n      #pals{display:grid;grid-template-columns:1fr 1fr;gap:6px}#pals button{display:flex!important;align-items:center;justify-content:center;gap:7px}#pals .sw{inline-size:18px;block-size:18px;border-radius:50%;flex:0 0 auto;border:1px solid rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.25)}#pals button{margin:0;min-block-size:42px;font-size:14px}\n      #pals button[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#000}\n      #dark[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#000}\n    </style><button type=\"button\" id=\"toggle\" aria-label=\"").concat(msg[0], "\" aria-expanded=\"false\" aria-controls=\"tools\"><img src='/brand/jannat-v1/colors-jannat-256.png' alt='' width='34' height='34' style='display:block;width:34px;height:34px;border-radius:9px;object-fit:cover'></button><section id=\"tools\" hidden aria-label=\"").concat(msg[0], "\"><strong>").concat(msg[0], "</strong><div><button type=\"button\" id=\"plus\" aria-label=\"").concat(msg[2], "\">+</button><output aria-live=\"polite\"></output><button type=\"button\" id=\"minus\" aria-label=\"").concat(msg[1], "\">\u2212</button></div><button type=\"button\" id=\"high\" aria-pressed=\"false\">").concat(msg[3], "</button><div class=\"grp\" id=\"palwrap\" hidden><strong>").concat(msg[6], "</strong><div id=\"pals\"></div></div><div class=\"grp\" id=\"darkwrap\" hidden><button type=\"button\" id=\"dark\" aria-pressed=\"false\">").concat(msg[7], "</button></div><button type=\"button\" id=\"reset\">").concat(msg[4], "</button><button type=\"button\" id=\"close\">").concat(msg[5], "</button></section>");
+    var panelHost = null, panelShadow = null;
     var q = function q(s) {
-      return shadow.querySelector(s);
+      return (panelShadow && panelShadow.querySelector(s)) || shadow.querySelector(s);
     };
+    var qa = function qa(s) {
+      var inPanel = panelShadow && panelShadow.querySelectorAll(s).length;
+      return (inPanel ? panelShadow : shadow).querySelectorAll(s);
+    };
+    /* 20 Dec (v2.7): اللوحة تتنقل لـdocument.body قبل الفتح — أي أب عليه backdrop-filter/transform
+       بيبقى هو المرجع لـposition:fixed، فاللوحة كانت بتتحسب بالنسبة للهيدر وتطلع بره الشاشة. */
+    function ensurePanel() {
+      try {
+        var sec = shadow.querySelector('section');
+        if (!sec) return;
+        if (!panelHost || !panelHost.isConnected) {
+          panelHost = document.createElement('sami-a11y-panel');
+          panelHost.setAttribute('data-sami-a11y-panel', '');
+          panelHost.dir = host.dir || 'rtl';
+          panelShadow = panelHost.attachShadow({ mode: 'open' });
+          var st = shadow.querySelector('style');
+          if (st) panelShadow.appendChild(st.cloneNode(true));
+          var extra = document.createElement('style');
+          extra.textContent = ':host{all:initial;display:block;position:fixed;inset:0;width:0;height:0;z-index:2147483001;pointer-events:none;direction:' + (english ? 'ltr' : 'rtl') + '}section{pointer-events:auto}';
+          /* ٢٠ ديسمبر: عنوان الپانل كان مقصوص من فوق، وصف التكبير كان متداخل (الرقم فوق الزرارين). */
+          extra.textContent += '\n#tools>strong{display:block;padding-block:6px 8px;line-height:1.7;overflow:visible;white-space:normal}' +
+            '\n#tools>div:not(.grp){display:flex;align-items:center;gap:8px;flex-wrap:nowrap}' +
+            '\n#tools>div:not(.grp)>button{flex:0 0 44px;min-inline-size:44px;min-block-size:44px;padding:0;font-size:20px;line-height:1}' +
+            '\n#tools>div:not(.grp)>output{flex:1 1 auto;min-inline-size:0;text-align:center;white-space:nowrap;letter-spacing:0;unicode-bidi:isolate}' +
+            '\n#tools{padding-block-start:14px}' +
+            '\n#pals button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
+          panelShadow.appendChild(extra);
+          panelShadow.addEventListener('keydown', onKeydown);
+          document.body.appendChild(panelHost);
+        }
+        if (sec.parentNode !== panelShadow) panelShadow.appendChild(sec);
+        /* ٢٠ ديسمبر: الهوست كان بيفضل display:none على بعض المواقع (جَنَّة) فالپانل بيفتح جواه ومش بيبان.
+           بنفرض الظهور inline — الـinline بيكسب أي قاعدة في صفحة الموقع. */
+        panelHost.style.setProperty('display', 'block', 'important');
+        panelHost.style.setProperty('position', 'fixed', 'important');
+        panelHost.style.setProperty('width', '0', 'important');
+        panelHost.style.setProperty('height', '0', 'important');
+        panelHost.style.setProperty('z-index', '2147483001', 'important');
+        panelHost.style.setProperty('pointer-events', 'none', 'important');
+        if (panelHost.style.inset === '') panelHost.style.setProperty('inset', '0', 'important');
+      } catch (e) {}
+    }
     var theme = document.createElement('style');
     theme.textContent = "html[data-sami-contrast],html[data-sami-contrast] body{background:#000!important;color:#fff!important}\n    html[data-sami-contrast] body :where(:not(sami-a11y,svg,svg *,img,picture,video,canvas,iframe)){color:#fff!important;background-image:none!important;border-color:#fff!important;text-shadow:none!important;box-shadow:none!important}\n    html[data-sami-contrast] body :where(div,section,article,aside,main,header,footer,nav,figure,figcaption,fieldset,form,dialog,details,summary,blockquote,pre,p,h1,h2,h3,h4,h5,h6,ul,ol,li,dl,dt,dd,table,thead,tbody,tfoot,caption,tr,th,td,button,input,select,textarea,[role=\"button\"]:not(a,span,strong,em,b,i,small,mark,code)){background-color:#000!important}\n    html[data-sami-contrast] body :where(span,a,strong,em,b,i,small,mark,code,abbr,cite,del,dfn,kbd,label,q,s,samp,sub,sup,time,u,var){background-color:transparent!important}\n    html[data-sami-contrast] body :is(a,a *){color:#ffed59!important;text-decoration:underline!important}\n    html[data-sami-contrast] body :where(button,input,select,textarea,[role=\"button\"]){outline:1px solid #fff;outline-offset:-1px}\n    html[data-sami-contrast] body :focus-visible{outline:3px solid #ffed59!important;outline-offset:2px!important}\n    html[data-sami-contrast] body :where([aria-pressed=\"true\"],[aria-current=\"page\"],:checked){outline:2px solid #ffed59!important}";
     document.head.append(theme);
@@ -302,7 +346,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         dbtn.setAttribute('aria-pressed', String(dark));
         dbtn.textContent = dark ? msg[8] : msg[7];
       }
-      var _iterator6 = _createForOfIteratorHelper(shadow.querySelectorAll('#pals button')),
+      var _iterator6 = _createForOfIteratorHelper(qa('#pals button')),
         _step6;
       try {
         for (_iterator6.s(); !(_step6 = _iterator6.n()).done;) {
@@ -322,6 +366,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     }
     function show(open) {
       var focus = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+      if (open) ensurePanel();
       /* 20 Dec: panel must stay on screen - if the toggle sits in the top half, open downward */
       try {
         var hostEl = shadow.host;
@@ -343,6 +388,23 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         sec.style.setProperty('max-height', Math.max(180, vh - 24) + 'px', 'important');
         sec.style.setProperty('overflow', 'auto', 'important');
         sec.style.setProperty('z-index', '2147483001', 'important');
+        /* v2.8: لو فيه هيدر ثابت/لاصق فوق، اللوحة تبدأ تحته — عشان متغطيش أي زرار شغّال */
+        var lim = 0, p = host.parentElement;
+        while (p && p !== document.body) {
+          var pcs = getComputedStyle(p);
+          if (p.tagName === 'HEADER' || pcs.position === 'sticky' || pcs.position === 'fixed') {
+            var pr = p.getBoundingClientRect();
+            if (pr.top < vh * 0.6 && pr.bottom > 0) lim = Math.max(lim, pr.bottom);
+          }
+          p = p.parentElement;
+        }
+        if (lim > 0) {
+          var avail = vh - lim - 20;
+          if (avail > 220) {
+            sec.style.setProperty('max-block-size', avail + 'px', 'important');
+            sec.style.setProperty('max-height', avail + 'px', 'important');
+          }
+        }
       } catch (e) {}
       q('section').hidden = !open;
       q('#toggle').setAttribute('aria-expanded', String(open));
@@ -390,7 +452,16 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
             var b = document.createElement('button');
             b.type = 'button';
             b.dataset.k = k;
-            b.textContent = label;
+            var dot = document.createElement('span');
+            dot.className = 'sw';
+            dot.setAttribute('aria-hidden', 'true');
+            var sw = SWATCH[k] || ['#888888', '#444444'];
+            dot.style.setProperty('background', sw[0], 'important');
+            dot.style.setProperty('box-shadow', 'inset 0 0 0 3px ' + sw[1], 'important');
+            var lbl = document.createElement('span');
+            lbl.textContent = label;
+            b.appendChild(dot);
+            b.appendChild(lbl);
             b.onclick = function () {
               palette = k;
               save();
@@ -441,14 +512,17 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       attributes: true,
       attributeFilter: ['class']
     });
-    shadow.addEventListener('keydown', function (e) {
+    function onKeydown(e) {
       if (e.key === 'Escape' && !q('section').hidden) {
         e.stopPropagation();
         show(false);
       }
-    });
+    }
+    shadow.addEventListener('keydown', onKeydown);
     document.addEventListener('pointerdown', function (e) {
-      if (!q('section').hidden && !e.composedPath().includes(host)) show(false, false);
+      var path = e.composedPath ? e.composedPath() : [];
+      var inHost = path.indexOf(host) > -1 || (panelHost && path.indexOf(panelHost) > -1);
+      if (!q('section').hidden && !inHost) show(false, false);
     });
     window.addEventListener('storage', function (e) {
       if (e.key === key || e.key === null) {
