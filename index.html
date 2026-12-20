@@ -50,12 +50,21 @@
   <div class="jn-p-row"><span>حجم الخط</span><div class="jn-p-size"><button type="button" id="jnSzDn" aria-label="تصغير الخط">−</button><b id="jnSzVal">١٠٠٪</b><button type="button" id="jnSzUp" aria-label="تكبير الخط">+</button></div></div>
   <button type="button" class="jn-p-btn" id="jnHc">تباين عالي</button>
   <p class="jn-p-lab">لون الموقع</p>
-  <div class="jn-sw">
+  <div class="jn-sw-wrap"><button type="button" class="jn-sw-nav" id="jnSwPrev" aria-label="ألوان سابقة">‹</button><div class="jn-sw"><div class="jn-sw-track">
     <button type="button" data-k="bronze" aria-label="برونزي" style="background:linear-gradient(140deg,#a8763f,#8a5a30)"></button>
-    <button type="button" data-k="sky" aria-label="سماوي" style="background:linear-gradient(140deg,#1b6d8c,#17607e)"></button>
     <button type="button" data-k="gold" aria-label="ذهبي" style="background:linear-gradient(140deg,#b3893f,#7d5430)"></button>
     <button type="button" data-k="emerald" aria-label="زمردي" style="background:linear-gradient(140deg,#0d6b52,#073f32)"></button>
-  </div>
+    <button type="button" data-k="sky" aria-label="سماوي" style="background:linear-gradient(140deg,#1b6d8c,#17607e)"></button>
+    <button type="button" data-k="sand" aria-label="رملي" style="background:linear-gradient(140deg,#c8a878,#9a7c4e)"></button>
+    <button type="button" data-k="olive" aria-label="زيتوني" style="background:linear-gradient(140deg,#5f7040,#3f4c28)"></button>
+    <button type="button" data-k="rose" aria-label="وردي" style="background:linear-gradient(140deg,#b06a74,#8a4a54)"></button>
+    <button type="button" data-k="amber" aria-label="عنبري" style="background:linear-gradient(140deg,#c98a2a,#9a6414)"></button>
+    <button type="button" data-k="turquoise" aria-label="فيروزي" style="background:linear-gradient(140deg,#17857f,#0d5f5a)"></button>
+    <button type="button" data-k="navy" aria-label="كحلي" style="background:linear-gradient(140deg,#1b3a6b,#122a4e)"></button>
+    <button type="button" data-k="violet" aria-label="بنفسجي" style="background:linear-gradient(140deg,#6a4f9a,#4a3570)"></button>
+    <button type="button" data-k="charcoal" aria-label="فحمي" style="background:linear-gradient(140deg,#3a3f44,#23272b)"></button>
+    <button type="button" data-k="night" aria-label="ليلي" style="background:linear-gradient(140deg,#2f6f8f,#16202c)"></button>
+  </div></div><button type="button" class="jn-sw-nav" id="jnSwNext" aria-label="ألوان تالية">›</button></div>
 </div>
     </div>
   </div>
@@ -564,7 +573,7 @@ font:600 14px 'Cairo',sans-serif;z-index:2147483002;opacity:0;transition:opacity
   window.addEventListener('load',function(){setTimeout(move,500);setTimeout(move,1500);});
 })();
 </script>
-<style id="jn-strip">main>section:not(.hero),main>div.shelf,main~*:not(script):not(style):not(#ssheet):not(#vimgm):not(#jqlang):not(#updb):not(#btt):not(#toTop):not(#foot){display:none!important}</style>
+<style id="jn-strip">main>section:not(.hero):not(.on),main>div.shelf,main~*:not(script):not(style):not(#ssheet):not(#vimgm):not(#jqlang):not(#updb):not(#btt):not(#toTop):not(#foot){display:none!important}</style>
 <style id="jn-icons-css">
 .jfoot .fdl,.jfoot .fdl *{background:#0e7490!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;-webkit-text-stroke:0!important;opacity:1!important}
 .bm-bar{display:none!important}
@@ -659,7 +668,9 @@ html.jn-hc .jn-ayah-txt,html.jn-hc .jn-ayah-ref{color:#000!important;text-shadow
 })();
 </script>
 <style id="jn-rowtune">html .jn-col-main>.jn-panel{justify-content:flex-start!important}html .jn-col-main>.jn-panel>.jn-rows,html .jn-col-main>.jn-panel>.jn-news{margin-top:auto!important;margin-bottom:auto!important;flex:0 0 auto!important;justify-content:flex-start!important}html .jn-col-side{align-self:stretch!important;display:flex!important;flex-direction:column!important}html .jn-col-side .jn-side-links{flex:1 1 auto!important;align-content:space-between!important}</style>
-<style id="jn-identity">:root{--jn-green:#0C3A2E;--jn-green2:#15503E;--jn-gold:#B4882B;--jn-gold2:#E4C778;--jn-paper:#F6EFDF;--jn-card:#FFFCF4;--jn-line:#E5D8BC;--jn-ink:#1F2E27;--jn-muted:#6E6152}
+<script id="jn-sw13-js">(function(){var bs=document.querySelectorAll(".jn-sw-track button"),per=4,pg=0;function paint(){for(var i=0;i<bs.length;i++){bs[i].style.display=(i>=pg*per&&i<pg*per+per)?"":"none";}var p=document.getElementById("jnSwPrev"),n=document.getElementById("jnSwNext");if(p)p.style.opacity=pg===0?".4":"1";if(n)n.style.opacity=(pg>=Math.ceil(bs.length/per)-1)?".4":"1";}var p=document.getElementById("jnSwPrev"),n=document.getElementById("jnSwNext");if(p)p.onclick=function(e){e.preventDefault();if(pg>0){pg--;paint();}};if(n)n.onclick=function(e){e.preventDefault();if(pg<Math.ceil(bs.length/per)-1){pg++;paint();}};paint();})();</script>
+<style id="jn-sw13">.jn-sw-wrap{display:flex;align-items:center;gap:6px;margin-bottom:4px}.jn-sw{flex:1 1 auto;overflow:hidden}.jn-sw-track{display:flex;gap:8px}.jn-sw-track button{flex:0 0 calc(25% - 6px);height:44px;border-radius:11px;border:2px solid transparent;cursor:pointer;padding:0;position:relative}.jn-sw-nav{flex:0 0 auto;width:30px;height:44px;border-radius:10px;border:1.5px solid #C9A227;background:#fffdf4;color:#0C3A2E;font-size:22px;line-height:1;cursor:pointer;font-family:inherit;padding:0}.jn-sw-nav:hover{background:#F3E9CF}</style>
+<style id="jn-identity">:root{--jn-green:var(--t-accent,#0C3A2E);--jn-green2:var(--t-accent,#15503E);--jn-gold:var(--t-accent2,#B4882B);--jn-gold2:#E4C778;--jn-paper:var(--t-bg1,#F6EFDF);--jn-card:var(--t-card,#FFFCF4);--jn-line:var(--t-line,#E5D8BC);--jn-ink:var(--t-ink,#1F2E27);--jn-muted:var(--t-muted,#6E6152);--jn-soft:var(--t-soft,#FAF4E4)}
 html body{background:var(--jn-paper)!important;background-image:none!important;color:var(--jn-ink)!important}
 html header{background:linear-gradient(180deg,#0C3A2E,#092A21)!important;border-bottom:3px solid var(--jn-gold)!important}
 html .hero{border-bottom:3px solid var(--jn-gold)!important}
@@ -682,9 +693,9 @@ html .jn-tile .jn-ic{background:rgba(255,255,255,.14)!important;color:#F3E3BB!im
 html .jn-panel, html .jn-side-links{background:var(--jn-card)!important;border:1px solid var(--jn-line)!important;box-shadow:0 6px 18px rgba(12,58,46,.07)!important}
 html .jn-panel-h h3{color:var(--jn-green)!important}
 html .jn-panel-h a{color:#8A6420!important}
-html .jn-rows li{background:#FAF4E4!important;border:1px solid #EADFC4!important}
+html .jn-rows li{background:var(--jn-soft,#FAF4E4)!important;border:1px solid var(--jn-line,#EADFC4)!important}
 html .jn-rows a, html .jn-news a, html .jn-side-links a{color:#1E3A2E!important}
-html .jn-side-links a{background:#FAF4E4!important;border:1px solid #EADFC4!important}
+html .jn-side-links a{background:var(--jn-soft,#FAF4E4)!important;border:1px solid var(--jn-line,#EADFC4)!important}
 html .jn-side-links svg{stroke:#0C3A2E!important}
 html .jn-ayah{background:linear-gradient(180deg,rgba(9,40,31,.86),rgba(22,58,44,.74)),url('/ayah-bg.jpg') 12% 35%/cover no-repeat!important;border:1px solid #2E4A3A!important}
 html .jn-ayah .jn-panel-h h3{color:var(--jn-gold2)!important}
@@ -738,24 +749,23 @@ html .hero-veil{background:linear-gradient(270deg,rgba(9,40,31,.62) 0%,rgba(9,40
 html .bk button{background:#FFFCF4!important;border:1px solid #E5D8BC!important;color:#1E3A2E!important;box-shadow:0 2px 8px rgba(12,58,46,.08)!important}
 html .bk button:hover{background:#F3E9CF!important;border-color:#B4882B!important}
 
+:root[data-jqt="bronze"],:root[data-jqt="gold"],:root[data-jqt="emerald"],:root[data-jqt="sky"]{--t-bg1:#F6EFDF;--t-bg2:#F1E7D2;--t-card:#FFFCF4;--t-ink:#1F2E27;--t-muted:#6E6152;--t-line:#E5D8BC;--t-accent:#0C3A2E;--t-accent2:#B4882B;--t-h1:#0C3A2E;--t-h2:#0C3A2E;--t-soft:#F1E7D2;--bg:#F6EFDF;--card:#FFFCF4;--ink:#1F2E27;--muted:#6E6152;--line:#E5D8BC;--brand:#0C3A2E;--brand2:#B4882B;--link:#0C3A2E;--jq-paper:#F6EFDF;--jq-card:#FFFCF4;--jq-ink:#1F2E27;--jq-muted:#6E6152;--jq-line:#E5D8BC;--jq-green:#0C3A2E;--jq-green-d:#0C3A2E;--jq-gold:#B4882B}
 html .jn-topbar{background:linear-gradient(90deg,#0C3A2E,#15503E)!important;border-bottom:2px solid #B4882B!important}
 html .hero-in{background:linear-gradient(270deg,rgba(8,34,26,.58) 0%,rgba(8,34,26,.22) 46%,rgba(8,34,26,0) 74%)!important}
 html .hero h1{text-shadow:0 3px 10px rgba(4,20,15,.95),0 0 26px rgba(4,20,15,.75)!important}
 html .hero .sub,html .hero .line{text-shadow:0 2px 8px rgba(4,20,15,.95),0 0 16px rgba(4,20,15,.7)!important}
-:root[data-jqt="bronze"]{--t-bg1:#F6EFDF;--t-bg2:#F1E7D2;--t-card:#FFFCF4;--t-ink:#1F2E27;--t-muted:#6E6152;--t-line:#E5D8BC;--t-accent:#0C3A2E;--t-accent2:#B4882B;--t-h1:#0C3A2E;--t-h2:#0C3A2E;--t-soft:#F1E7D2;--bg:#F6EFDF;--card:#FFFCF4;--ink:#1F2E27;--muted:#6E6152;--line:#E5D8BC;--brand:#0C3A2E;--brand2:#B4882B;--link:#0C3A2E;--jq-paper:#F6EFDF;--jq-card:#FFFCF4;--jq-ink:#1F2E27;--jq-muted:#6E6152;--jq-line:#E5D8BC;--jq-green:#0C3A2E;--jq-green-d:#0C3A2E;--jq-gold:#B4882B}
+
 
 html .jn-tile.t-gold,html .jn-tile.t-teal{color:#241B08!important}
 html .jn-tile.t-gold b,html .jn-tile.t-gold small,html .jn-tile.t-teal b,html .jn-tile.t-teal small{color:#241B08!important}
 html .jn-tile.t-gold .jn-ic,html .jn-tile.t-teal .jn-ic{background:rgba(255,255,255,.35)!important;color:#241B08!important}
 html .bk button{background:#FFFCF4!important;border:1px solid #E5D8BC!important;color:#1E3A2E!important}
 </style>
+<script id="jn-theme-fix">window.jqSetTheme=function(k){try{document.documentElement.setAttribute("data-jqt",k);localStorage.setItem("jq_theme",k);}catch(e){document.documentElement.setAttribute("data-jqt",k);}};</script>
 <script id="jn-live">(function(){
 'use strict';
 var IDX=[{"t":"أذكار الصباح والمساء كاملة مكتوبة مع عدّاد","u":"/adhkar.html"},{"t":"تطبيقات، معراج وموسوعة الشطرنج","u":"/apps.html"},{"t":"الحديث الشريف، أحاديث نبوية من مصادر معتمدة","u":"/hadith.html"},{"t":"جنة القرءان | القرآن الكريم كامل، التفسير، أذكار الصباح والمساء، مواقيت الصلاة، الرقية الشرعية","u":"/"},{"t":"تعليم القرآن للأطفال بالمصحف المعلم، ركن الأطفال","u":"/kids.html"},{"t":"مكتبات إسلامية مجانية وقانونية، كتب الفقه والحديث","u":"/lib.html"},{"t":"المصحف — اقرأ سور القرءان كاملة بالرسم العثماني","u":"/quran.html"},{"t":"إذاعة القرآن الكريم بث مباشر على مدار الساعة","u":"/radio.html"},{"t":"الرقية الشرعية من القرآن والسنة، مكتوبة ومسموعة","u":"/ruqya.html"},{"t":"تفسير القرآن الكريم مكتوب آية بآية، وتفسير السور كاملة","u":"/tafsir.html"},{"t":"أذكار الصباح والمساء وأذكار اليوم والليلة","u":"/adhkar/"},{"t":"أعلام وأماكن القرآن — كل اسم ومكان وآياته","u":"/alam/"},{"t":"الآية كاملة: نص وتفسير وصوت — جنة القرءان","u":"/ayah/"},{"t":"خالد محمد خالد: كتبه وأماكن إتاحتها","u":"/khaled-mohamed-khaled/"},{"t":"ختمة العيلة — وزّع الأجزاء وتابعوا الختمة","u":"/khatma/"},{"t":"معجم غريب القرآن — ابحث بالكلمة أو بجذرها","u":"/m3jam/"},{"t":"مراجعة التسميع — تكرار متباعد على اللي حفظته","u":"/muraja3a/"},{"t":"العدّاد الحي لمواقيت الصلاة — جنة القرءان","u":"/prayer-times/"},{"t":"ابحث بمشكلتك — كلام بسيط وآية تخص اللي إنت فيه","u":"/problems/"},{"t":"القرآن الكريم كامل بالرسم العثماني — فهرس ١١٤ سورة | جَنَّة القرءان","u":"/quran/"},{"t":"مخطط رمضان — ٣٠ يوم تتابع فيها عبادتك","u":"/ramadan/"},{"t":"دفتر التدبر — اكتب تدبرك واحفظه في جهازك","u":"/tadabbur/"},{"t":"تفسير القرآن الكريم آية بآية من مصادر معتمدة","u":"/tafsir/"},{"t":"علم التجويد: المخارج والصفات وأحكام النون والميم والمدود — جنة القرءان","u":"/tajweed/"},{"t":"موسوعة العلماء","u":"/ulama/"},{"t":"حاسبة الزكاة: النصاب والحول والمقدار الواجب","u":"/zakat/"},{"t":"عبد الباسط عبد الصمد","u":"/ulama/abdulbasit.html"},{"t":"عبد الحليم محمود","u":"/ulama/abdulhalim-mahmoud.html"},{"t":"أبو داود","u":"/ulama/abu-dawud.html"},{"t":"أبو حنيفة النعمان","u":"/ulama/abu-hanifa.html"},{"t":"أحمد بن حنبل","u":"/ulama/ahmad-hanbal.html"},{"t":"عائشة أم المؤمنين","u":"/ulama/aisha.html"},{"t":"محمد ناصر الدين الألباني","u":"/ulama/albani.html"},{"t":"البغوي","u":"/ulama/baghawi.html"},{"t":"محمود علي البنا","u":"/ulama/banna.html"},{"t":"البخاري","u":"/ulama/bukhari.html"},{"t":"طه الفشني","u":"/ulama/fashni.html"},{"t":"فاطمة الجوزدانية","u":"/ulama/fatima-juzdaniyya.html"},{"t":"صالح الفوزان","u":"/ulama/fawzan.html"},{"t":"محمد الغزالي السقا","u":"/ulama/ghazali.html"},{"t":"محمود خليل الحصري","u":"/ulama/husari.html"},{"t":"ابن عاشور","u":"/ulama/ibn-ashur.html"},{"t":"عبد العزيز بن باز","u":"/ulama/ibn-baz.html"},{"t":"ابن حجر العسقلاني","u":"/ulama/ibn-hajar.html"},{"t":"ابن كثير","u":"/ulama/ibn-kathir.html"},{"t":"ابن ماجه","u":"/ulama/ibn-majah.html"},{"t":"محمد بن صالح العثيمين","u":"/ulama/ibn-uthaymin.html"},{"t":"موسوعة العلماء","u":"/ulama/index.html"},{"t":"كريمة المروزية","u":"/ulama/karima.html"},{"t":"جلال الدين المحلي","u":"/ulama/mahalli.html"},{"t":"مالك بن أنس","u":"/ulama/malik.html"},{"t":"محمد صديق المنشاوي","u":"/ulama/minshawi.html"},{"t":"مسلم","u":"/ulama/muslim.html"},{"t":"مصطفى إسماعيل","u":"/ulama/mustafa-ismail.html"},{"t":"النسائي","u":"/ulama/nasai.html"},{"t":"النووي","u":"/ulama/nawawi.html"},{"t":"يوسف القرضاوي","u":"/ulama/qaradawi.html"},{"t":"القرطبي","u":"/ulama/qurtubi.html"},{"t":"محمد رفعت","u":"/ulama/rifat.html"},{"t":"محمد متولي الشعراوي","u":"/ulama/shaarawi.html"},{"t":"عبد الفتاح الشعشاعي","u":"/ulama/shaashai.html"},{"t":"الشافعي","u":"/ulama/shafii.html"},{"t":"أبو العينين شعيشع","u":"/ulama/shuayshi.html"},{"t":"جلال الدين السيوطي","u":"/ulama/suyuti.html"},{"t":"ابن جرير الطبري","u":"/ulama/tabari.html"},{"t":"محمد سيد طنطاوي","u":"/ulama/tantawi.html"},{"t":"أحمد الطيب","u":"/ulama/tayeb.html"},{"t":"الترمذي","u":"/ulama/tirmidhi.html"},{"t":"أم الدرداء الصغرى","u":"/ulama/umm-darda.html"},{"t":"مولد بطاقات الآيات — اعمل بطاقة آية ونزّلها","u":"/cards/"},{"t":"أسماء الله الحسنى التسعة والتسعين مع معانيها","u":"/asma/"},{"t":"أدعية من القرآن ومن حصن المسلم — أدعية الأنبياء والأدعية المبوّبة","u":"/duaa/"},{"t":"قصص الأنبياء","u":"/qasas/"},{"t":"الأربعون النووية — اثنان وأربعون حديثًا بنصها","u":"/nawawi/"},{"t":"دليل الحج والعمرة","u":"/manasik/"},{"t":"علوم القرآن: المكي والمدني وأسباب النزول والناسخ والمنسوخ والإعجاز","u":"/ulum/"},{"t":"النووي","u":"/ulama/ibn-aljazari.html"},{"t":"النووي","u":"/ulama/dhahabi.html"},{"t":"النووي","u":"/ulama/ibn-abd-albarr.html"},{"t":"النووي","u":"/ulama/shawkani.html"},{"t":"حول المشروع","u":"/about/"},{"t":"المكتبة — ٢٤ كتابًا إسلاميًا للتحميل المباشر","u":"/maktaba/"},{"t":"حاسبة الميراث: الفروض والتعصيب والحجب بأمثلة","u":"/irth/"},{"t":"أسئلة وأجوبة إسلامية موثّقة — ١٧٩ سؤالًا بمصادرها","u":"/qaall/"},{"t":"تقويم السيرة","u":"/sira/"},{"t":"محطات السيرة","u":"/seera/"},{"t":"أدعية الأنبياء","u":"/ad3iya/"},{"t":"فضل الأسماء الحسنى","u":"/asmaa/"},{"t":"رجال حول الرسول","u":"/rijal/"},{"t":"آيات الصلاة والحفظ","u":"/salahayat/"},{"t":"وصايا نبوية مختصرة","u":"/wasaya/"},{"t":"لطائف لغوية","u":"/lugha/"},{"t":"بوابة المهتدين الجدد","u":"/muhtadi/"},{"t":"جهات الفتوى الرسمية — أين تسأل عن فتواك","u":"/fatwa/"},{"t":"فتاوى موثقة من دار الإفتاء المصرية","u":"/fatawa/"},{"t":"القرآن والقبلة","u":"/app/"},{"t":"الجمعيات الخيرية","u":"/charity/"},{"t":"متاحف ومصادر تراثية","u":"/heritage/"},{"t":"المصادر والحقوق","u":"/rights/"},{"t":"مواقع إسلامية مفيدة","u":"/sites/"},{"t":"ابن تيمية","u":"/ulama/ibn-taymiyyah.html"},{"t":"ابن القيم","u":"/ulama/ibn-al-qayyim.html"},{"t":"ابن مالك","u":"/ulama/ibn-malik.html"},{"t":"الزمخشري","u":"/ulama/zamakhshari.html"},{"t":"القراءات — نص القرآن بالروايات (حفص · ورش · قالون · الدوري) — جنة القرءان","u":"/qiraat/"},{"t":"شجرة الحفظ — حفظ القرآن خطوة بخطوة — جنة القرءان","u":"/hifz/"}];
 function norm(s){return (s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\s+/g,' ').trim();}
-function paintBG(){var n=document.documentElement.getAttribute('data-jqt')==='night';var c=n?'#0F1620':'#F6EFDF';document.documentElement.style.setProperty('background',c,'important');document.body.style.setProperty('background',c,'important');document.body.style.setProperty('background-image','none','important');}
-paintBG();
-if(window.MutationObserver){new MutationObserver(paintBG).observe(document.documentElement,{attributes:true,attributeFilter:['data-jqt','class']});}
 var rev=[].slice.call(document.querySelectorAll('.jn-cat,.jn-tile,.jn-panel,.jn-ayah,.jn-side-links'));
 rev.forEach(function(el,i){el.classList.add('jn-reveal');el.style.transitionDelay=((i%6)*55)+'ms';});
 function showAll(){rev.forEach(function(el){el.classList.add('in');});}
