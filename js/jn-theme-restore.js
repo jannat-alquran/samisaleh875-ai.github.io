@@ -44,7 +44,7 @@
     r.setAttribute('data-jn-dark', '1');
     try {
       var css = 'html[data-jn-dark="1"] body{background:' + p[0] + '!important;color:' + p[3] + '!important}'
-        + 'html[data-jn-dark="1"] .card,html[data-jn-dark="1"] .ex,html[data-jn-dark="1"] .box,html[data-jn-dark="1"] section{background:' + p[2] + '!important;border-color:' + p[5] + '!important;color:' + p[3] + '!important}'
+        + 'html[data-jn-dark="1"] .card,html[data-jn-dark="1"] .ex,html[data-jn-dark="1"] .aya,html[data-jn-dark="1"] .box,html[data-jn-dark="1"] section{background:' + p[2] + '!important;border-color:' + p[5] + '!important;color:' + p[3] + '!important}'
         + 'html[data-jn-dark="1"] h1,html[data-jn-dark="1"] h2,html[data-jn-dark="1"] h3,html[data-jn-dark="1"] h4,html[data-jn-dark="1"] .card h1,html[data-jn-dark="1"] .card h2,html[data-jn-dark="1"] .card h3{color:#E4C778!important}'
         + 'html[data-jn-dark="1"] p,html[data-jn-dark="1"] li,html[data-jn-dark="1"] td,html[data-jn-dark="1"] th,html[data-jn-dark="1"] span{color:' + p[3] + '!important}'
         + 'html[data-jn-dark="1"] a{color:#D9B455!important}'
