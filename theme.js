@@ -2,8 +2,8 @@
 (function(){
   'use strict';
   var KEY='jq_theme', DEF='bronze';
-  var NAMES={gold:'ذهبي',emerald:'زمردي',bronze:'برونزي',sky:'سماوي'};
-  var DOTS={gold:'linear-gradient(140deg,#b3893f,#7d5430)',emerald:'linear-gradient(140deg,#0d6b52,#073f32)',bronze:'linear-gradient(140deg,#a8763f,#8a5a30)',sky:'linear-gradient(140deg,#1b6d8c,#17607e)'};
+  var NAMES={gold:'ذهبي',emerald:'زمردي',bronze:'برونزي',sky:'سماوي',sand:'رملي',olive:'زيتوني',rose:'وردي',amber:'كهرماني',turquoise:'فيروزي',navy:'كحلي',violet:'بنفسجي',charcoal:'فحمي',night:'أسود'};
+  var DOTS={gold:'linear-gradient(140deg,#b3893f,#7d5430)',emerald:'linear-gradient(140deg,#0d6b52,#073f32)',bronze:'linear-gradient(140deg,#a8763f,#8a5a30)',sky:'linear-gradient(140deg,#1b6d8c,#17607e)',sand:'linear-gradient(140deg,#a17c3f,#886933)',olive:'linear-gradient(140deg,#77853a,#5f6b2a)',rose:'linear-gradient(140deg,#b8576e,#9d3b52)',amber:'linear-gradient(140deg,#b8762a,#9b6018)',turquoise:'linear-gradient(140deg,#158781,#0f6f6a)',navy:'linear-gradient(140deg,#5b8fc4,#3a6ea5)',violet:'linear-gradient(140deg,#7355b8,#5b3f9e)',charcoal:'linear-gradient(140deg,#8a97a2,#62707b)',night:'linear-gradient(140deg,#c2a877,#7e735a)'};
   function param(){try{var m=location.search.match(/[?&]jqt=([a-z]+)/);return m&&NAMES[m[1]]?m[1]:null}catch(e){return null}}
   function get(){var p=param();if(p)return p;try{var v=localStorage.getItem(KEY);return NAMES[v]?v:DEF}catch(e){return DEF}}
   function set(k){

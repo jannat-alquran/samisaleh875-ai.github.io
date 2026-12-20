@@ -1,4 +1,49 @@
 /* ===== أربع لوحات لونية للموقع — ذهبي / زمردي / برونزي (الافتراضي) / سماوي ===== */
+:root[data-jqt="sand"]{
+  --t-bg1:#f7f0e2; --t-bg2:#efe3cd; --t-accent:#886933; --t-accent2:#a17c3f;
+  --t-ink:#1f2a33; --t-muted:#4d5f6b; --t-card:#fffdf8; --t-line:#dfd3bd;
+  --t-h1:#7f622f; --t-h2:#7f622f; --t-soft:#f7f0e2;
+}
+:root[data-jqt="olive"]{
+  --t-bg1:#f3f5e9; --t-bg2:#e6ead4; --t-accent:#5f6b2a; --t-accent2:#77853a;
+  --t-ink:#1f2a33; --t-muted:#4d5f6b; --t-card:#ffffff; --t-line:#d9dfc4;
+  --t-h1:#5f6b2a; --t-h2:#5f6b2a; --t-soft:#f3f5e9;
+}
+:root[data-jqt="rose"]{
+  --t-bg1:#fdf0f2; --t-bg2:#f8dfe4; --t-accent:#9d3b52; --t-accent2:#b8576e;
+  --t-ink:#1f2a33; --t-muted:#4d5f6b; --t-card:#ffffff; --t-line:#f0ccd4;
+  --t-h1:#9d3b52; --t-h2:#9d3b52; --t-soft:#fdf0f2;
+}
+:root[data-jqt="amber"]{
+  --t-bg1:#fdf4e6; --t-bg2:#f8e6c8; --t-accent:#9b6018; --t-accent2:#b8762a;
+  --t-ink:#1f2a33; --t-muted:#4d5f6b; --t-card:#ffffff; --t-line:#f0d9b5;
+  --t-h1:#9b6018; --t-h2:#9b6018; --t-soft:#fdf4e6;
+}
+:root[data-jqt="turquoise"]{
+  --t-bg1:#e9f7f4; --t-bg2:#d3efe9; --t-accent:#0f6f6a; --t-accent2:#158781;
+  --t-ink:#1f2a33; --t-muted:#4d5f6b; --t-card:#ffffff; --t-line:#c3e6df;
+  --t-h1:#0f6f6a; --t-h2:#0f6f6a; --t-soft:#e9f7f4;
+}
+:root[data-jqt="navy"]{
+  --t-bg1:#101a2b; --t-bg2:#16233a; --t-accent:#3a6ea5; --t-accent2:#5b8fc4;
+  --t-ink:#eef2f7; --t-muted:#b9c3cf; --t-card:#16233a; --t-line:#2b3d59;
+  --t-h1:#5b8fc4; --t-h2:#588cc3; --t-soft:#101a2b;
+}
+:root[data-jqt="violet"]{
+  --t-bg1:#f3f0fb; --t-bg2:#e5ddf7; --t-accent:#5b3f9e; --t-accent2:#7355b8;
+  --t-ink:#1f2a33; --t-muted:#4d5f6b; --t-card:#ffffff; --t-line:#d9cfef;
+  --t-h1:#5b3f9e; --t-h2:#5b3f9e; --t-soft:#f3f0fb;
+}
+:root[data-jqt="charcoal"]{
+  --t-bg1:#17191c; --t-bg2:#1f2226; --t-accent:#62707b; --t-accent2:#8a97a2;
+  --t-ink:#eef2f7; --t-muted:#b9c3cf; --t-card:#1f2226; --t-line:#33383d;
+  --t-h1:#8a97a2; --t-h2:#808e99; --t-soft:#17191c;
+}
+:root[data-jqt="night"]{
+  --t-bg1:#0d1014; --t-bg2:#14181e; --t-accent:#7e735a; --t-accent2:#c2a877;
+  --t-ink:#eef2f7; --t-muted:#b9c3cf; --t-card:#14181e; --t-line:#2a2f36;
+  --t-h1:#c2a877; --t-h2:#887d64; --t-soft:#0d1014;
+}
 :root[data-jqt="gold"]{
   --t-bg1:#f7f2e6; --t-bg2:#f1e8d4; --t-accent:#7d5430; --t-accent2:#b3893f;
   --t-ink:#2a2214; --t-muted:#6b5a41; --t-card:#fffdf7; --t-line:#e7dcc2;
