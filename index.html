@@ -1966,6 +1966,20 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 </style>
 
 
+<script id="jn-a11y-place">(function(){function place(){var a=document.querySelector('sami-a11y'),icons=document.querySelector('.jn-icons');
+if(!a||!icons)return;
+try{if(icons.firstElementChild!==a)icons.insertBefore(a,icons.firstElementChild);}catch(e){}
+a.style.setProperty('position','static','important');a.style.setProperty('inset','auto','important');
+a.style.setProperty('margin','0','important');a.style.setProperty('display','inline-block','important');
+a.style.setProperty('flex','0 0 auto','important');a.style.setProperty('width','auto','important');a.style.setProperty('height','auto','important');
+var t=a.shadowRoot&&a.shadowRoot.getElementById('toggle');
+if(t){var sm=window.innerWidth<=430,s=sm?'38px':'44px';
+t.style.setProperty('width',s,'important');t.style.setProperty('height',s,'important');
+t.style.setProperty('min-inline-size',s,'important');t.style.setProperty('min-block-size',s,'important');
+var im=t.querySelector('img');if(im){var i=sm?'30px':'34px';im.style.setProperty('width',i,'important');im.style.setProperty('height',i,'important');}}}
+function run(){place();setTimeout(place,400);setTimeout(place,1200);setTimeout(place,2500);setTimeout(place,4200);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+window.addEventListener('load',run);window.addEventListener('resize',function(){setTimeout(place,120);});})();</script>
 </body></html>
 
 
