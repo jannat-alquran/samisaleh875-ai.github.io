@@ -110,6 +110,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       /* ٢٠ ديسمبر: لو الموقع عنده مبدّل ألوان خاص (theme.js في جَنَّة) ننادي دالته
          عشان الاختيار يتحفظ ويتزامن مع لوحة الموقع — وإلا نحطّ السمة مباشرة. */
       if (palette) {
+        var domPal = root.getAttribute('data-jqt');
+        if (domPal && domPal !== palette && domPal !== window.__jqaLast) { palette = domPal; persist(); }
+        window.__jqaLast = palette;
         if (typeof window.jqSetTheme === 'function') { try { window.jqSetTheme(palette); } catch (e) {} }
         else if (root.getAttribute('data-jqt') !== palette) root.setAttribute('data-jqt', palette);
       }
