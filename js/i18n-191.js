@@ -6,6 +6,26 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
   if (window.__jq191) return;
   window.__jq191 = 1;
   var d = {
+      ttsBtn: {
+        ar: "استمع للصفحة",
+        en: "Listen to this page",
+        fr: "Écouter la page",
+        ur: "صفحہ سنیں",
+        id: "Dengarkan halaman",
+        tr: "Sayfayı dinle",
+        es: "Escuchar la página",
+        de: "Seite anhören"
+      },
+      dlBtn: {
+        ar: "تنزيل الصفحة",
+        en: "Download page",
+        fr: "Télécharger la page",
+        ur: "صفحہ ڈاؤن لوڈ کریں",
+        id: "Unduh halaman",
+        tr: "Sayfayı indir",
+        es: "Descargar página",
+        de: "Seite herunterladen"
+      },
       catQuran: {
         ar: "القرآن الكريم",
         en: "The Holy Quran",
