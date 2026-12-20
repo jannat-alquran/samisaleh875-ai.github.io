@@ -882,6 +882,12 @@ window.jnTheme=function(k){var p=P[k];if(!p){return;}var r=document.documentElem
  try{if(document.body){document.body.style.setProperty("background-color",p[0],"important");document.body.style.setProperty("color",p[3],"important");}}catch(e){}
  try{localStorage.setItem("jq_theme",k);}catch(e){}
  mark(k);};
+var ARD="٠١٢٣٤٥٦٧٨٩";
+function jnToLatin(v){var o="",i,c,k;v=String(v==null?"":v);for(i=0;i<v.length;i++){c=v.charAt(i);k=ARD.indexOf(c);o+=(k>=0?String(k):c);}return o;}
+window.jnArNum=function(v){var t=jnToLatin(v).replace(/[^0-9]/g,"");if(!t){return "";}var out="",c=0,i,ch,r="";for(i=t.length-1;i>=0;i--){out=t.charAt(i)+out;c++;if(c%3===0&&i>0){out="\u066C"+out;}}for(i=0;i<out.length;i++){ch=out.charAt(i);if(ch==="\u066C"){r+=ch;}else{r+=ARD.charAt(parseInt(ch,10));}}return r;};
+function jnFixNums(){var b=document.querySelectorAll("#sami-counter b,.jn-num"),i,v;for(i=0;i<b.length;i++){v=b[i].textContent;if(/[0-9٠-٩]/.test(v)){b[i].textContent=window.jnArNum(v);}}}
+function jnNumsBind(){jnFixNums();setTimeout(jnFixNums,1500);setTimeout(jnFixNums,4000);}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",jnNumsBind);}else{jnNumsBind();}
 window.jqSetTheme=window.jnTheme;
 function jnPlace(){var p=document.getElementById("jnPanel");if(!p||p.className.indexOf("on")<0){return;}if(window.innerWidth<560){var h=document.querySelector(".jn-topbar")||document.querySelector(".jn-top-in")||document.querySelector("header");var hb=h?h.getBoundingClientRect().bottom:60;if(hb<50){hb=60;}p.style.position="fixed";p.style.top=Math.round(hb+10)+"px";p.style.left="8px";p.style.right="8px";p.style.width="auto";p.style.maxHeight="calc(100vh - "+(Math.round(hb)+24)+"px)";}else{p.style.position="";p.style.top="";p.style.left="";p.style.right="";p.style.width="";p.style.maxHeight="";}}
 function jnBind(){var b=document.getElementById("jnColors");if(b){b.addEventListener("click",function(){setTimeout(jnPlace,60);});}var p=document.getElementById("jnPanel");if(p){p.addEventListener("click",function(e){if(e.target&&e.target.className==="jn-sw-b"){setTimeout(jnPlace,10);}});}}
