@@ -157,20 +157,6 @@
       try {
         var host = a11y || document.querySelector('sami-a11y');
         if (!host) return false;
-        try {
-          var hdEl = bar && bar.closest ? bar.closest('header') : null;
-          var barHidden = !bar || !bar.getClientRects || bar.getClientRects().length === 0 || (hdEl && getComputedStyle(hdEl).display === 'none');
-          if (barHidden) {
-            if (host.parentNode !== document.body) document.body.appendChild(host);
-            host.style.setProperty('position', 'fixed', 'important');
-            host.style.setProperty('inset', 'auto', 'important');
-            host.style.setProperty('inset-block-start', '12px', 'important');
-            host.style.setProperty('inset-inline-end', '12px', 'important');
-            host.style.setProperty('display', 'block', 'important');
-            host.style.setProperty('z-index', '2147483000', 'important');
-            return true;
-          }
-        } catch (e) {}
         host.style.setProperty('position', 'static', 'important');
         host.style.setProperty('inset', 'auto', 'important');
         host.style.setProperty('display', 'block', 'important');
@@ -178,6 +164,21 @@
         host.style.setProperty('margin', '0', 'important');
         host.style.setProperty('z-index', 'auto', 'important');
         if (host.parentNode !== bar) bar.appendChild(host);
+        try {
+          var rr = host.getBoundingClientRect();
+          var off = rr.width < 20 || rr.height < 20 || rr.left < 0 || rr.top < 0 || rr.right > (window.innerWidth + 1) || rr.bottom > (window.innerHeight + 1);
+          var hdEl = bar && bar.closest ? bar.closest('header') : null;
+          var hdHidden = hdEl && getComputedStyle(hdEl).display === 'none';
+          if (off || hdHidden) {
+            if (host.parentNode !== document.body) document.body.appendChild(host);
+            host.style.setProperty('position', 'fixed', 'important');
+            host.style.setProperty('inset', 'auto', 'important');
+            host.style.setProperty('inset-block-start', '12px', 'important');
+            host.style.setProperty('inset-inline-end', '12px', 'important');
+            host.style.setProperty('display', 'block', 'important');
+            host.style.setProperty('z-index', '2147483000', 'important');
+          }
+        } catch (e) {}
         return true;
       } catch (e) { return false; }
     }
