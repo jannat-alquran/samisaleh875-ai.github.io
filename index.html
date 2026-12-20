@@ -48,6 +48,7 @@
         <div class="jv-art-caption"><span>اقْرَأْ</span><i></i><span>وَارْتَقِ</span></div>
       </div>
     </div>
+    <div id="jvSearchMount" class="jv-search-mount" aria-label="البحث في الموسوعة"></div>
     <div class="jv-stage-bottom"><span>اقرأ • تدبّر • تعلّم • اعمل</span><span>رحلة إيمانية في فضاء رقمي متجدد</span></div>
   </section>
   <section class="jv-control-deck" aria-label="لوحة التحكم الرقمية">
@@ -160,7 +161,7 @@
 <script src="hifz.js" defer></script><script src="mood.js" defer></script><script src="offline.js" defer></script><script src="ayat.js"></script>
 <script src="tadabburlog.js"></script>
 <script src="hifzplan.js"></script><script src="asklearn.js"></script><script src="sira.js"></script><script src="/js/mawsu3a.js?v=3"></script>
-<link rel="stylesheet" href="theme.css?v=20261220a"><link rel="stylesheet" href="features.css?v=20261219a"><link rel="stylesheet" href="/brand/jannat-v3/home.css?v=20261220e"><script src="theme.js?v=20261220a"></script><script src="features.js"></script><script defer src="sami-a11y.js?v=3.4"></script>
+<link rel="stylesheet" href="theme.css?v=20261220a"><link rel="stylesheet" href="features.css?v=20261219a"><link rel="stylesheet" href="/brand/jannat-v3/home.css?v=20261220f"><script src="theme.js?v=20261220a"></script><script src="features.js"></script><script defer src="sami-a11y.js?v=3.4"></script>
 <script defer src="/qfont.js"></script>
 <script defer src="qaall.js?v=2"></script>
 <script defer src="kidsletters.js?v=20261218a"></script>
@@ -191,7 +192,7 @@ html body .v{font-size:21px!important}
 <script src="js/wirds.js?v=20261219wirds5"></script>
 <script src="js/data-late.js?v=20261219d1" defer></script>
 
-<link rel="stylesheet" href="/brand/jannat-v3/home.css?v=20261220e">
+<link rel="stylesheet" href="/brand/jannat-v3/home.css?v=20261220f">
 <script id="jv-digital-home">
 (function(){
  function tick(){
@@ -204,7 +205,8 @@ html body .v{font-size:21px!important}
   if(remain)remain.textContent='مضى من اليوم '+Math.floor(p)+'٪';
  }
  function init(){
-  var verse=document.querySelector('#home>.card.hero'),mount=document.getElementById('jvVerseMount');
+  var verse=document.querySelector('#home>.card.hero'),mount=document.getElementById('jvVerseMount'),globalSearch=document.getElementById('sami-sbar'),searchMount=document.getElementById('jvSearchMount');
+  if(globalSearch&&searchMount&&!searchMount.contains(globalSearch))searchMount.appendChild(globalSearch);
   if(verse&&mount&&!mount.contains(verse))mount.appendChild(verse);
   tick();setInterval(tick,1000);
   var n=0,count=document.getElementById('jvDhikrCount'),plus=document.getElementById('jvCountPlus'),reset=document.getElementById('jvCountReset');

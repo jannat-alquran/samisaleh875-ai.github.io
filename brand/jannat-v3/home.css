@@ -680,3 +680,76 @@ html body.dark #home .shelf-row>.card,html body.dark section:not(#home)>.card{
 @media(max-width:900px){.jv-stage-body{grid-template-columns:1fr .75fr}.jv-deck-grid{grid-template-columns:1fr 1fr}.jv-journey-widget{grid-column:1/-1}.jv-discover-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jv-stage{min-height:520px}}
 @media(max-width:600px){#home>.jv-digital-home{gap:17px;padding-top:8px}.jv-stage{min-height:0;padding:19px 18px 15px;border-radius:21px}.jv-stage-top{font-size:9px;letter-spacing:.06em}.jv-stage-body{grid-template-columns:1fr;min-height:0}.jv-stage-copy{padding:36px 0 4px}.jv-stage h1{font-size:clamp(48px,13vw,66px)}.jv-stage-description{font-size:15px;line-height:1.9;margin:10px 0 19px}.jv-stage-art{position:absolute;left:-30px;top:85px;width:145px;min-height:145px;opacity:.19;pointer-events:none}.jv-arch{width:125px;height:145px}.arch-inner{width:100px;height:120px}.jv-art-star{font-size:65px}.jv-art-caption{display:none}.jv-stage-actions{gap:8px}.jv-stage-actions button{width:100%;min-height:48px}.jv-stage-bottom{font-size:9px;gap:8px;line-height:1.6}.jv-control-deck,.jv-discover{padding:15px;border-radius:18px}.jv-deck-grid{grid-template-columns:1fr 1fr;gap:9px}.jv-widget{padding:13px;min-height:155px}.jv-clock-widget strong,.jv-counter-widget>strong{font-size:34px}.jv-journey-widget{grid-column:1/-1;min-height:0}.jv-discover-grid{grid-template-columns:1fr 1fr;gap:9px}.jv-world-card{min-height:160px;padding:13px;border-radius:14px}.jv-world-card b{font-size:15px}.jv-world-symbol{font-size:28px;margin-bottom:8px}.jv-discover-heading h2{font-size:21px}.jv-discover-heading p{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.jv-art-star{animation:none}.jv-world-card,.jv-stage-actions button{transition:none}}
+
+
+/* Jannat Quran — blue & gold architectural portal redesign */
+:root{--jv-blue:#082b69;--jv-blue2:#0b55a4;--jv-gold:#d9b66f;--jv-ink:#102c61;--jv-paper:#f2f7ff}
+html body{background:#eaf2ff!important;color:var(--jv-ink)!important}
+header{background:linear-gradient(100deg,#061d4d,#0b3b83 60%,#08285f)!important;color:#fff!important;border-bottom:2px solid #d6b46d!important;box-shadow:0 8px 28px #08275b38!important}
+header *,header h1,header button,header #phd,header #rnav{color:#fff!important}
+header button,header #phd,header #rnav{border-color:#d6b46d66!important}
+header .brand-logo{filter:drop-shadow(0 2px 8px #d8b66d88)}
+main{max-width:1540px!important;padding:16px clamp(10px,2vw,28px) 34px!important}
+#home{max-width:1500px!important}
+#home>.jv-digital-home{gap:20px!important;padding:8px 0 22px!important}
+.jv-stage{min-height:600px!important;border:2px solid #d9b86f!important;border-radius:28px!important;padding:clamp(22px,3.2vw,48px)!important;color:#fff!important;background:linear-gradient(90deg,rgba(3,24,69,.82) 0%,rgba(5,45,112,.55) 48%,rgba(4,31,83,.18) 100%),linear-gradient(0deg,rgba(3,22,63,.48),transparent 48%),url('/hero_azhar_c.jpg') center 43%/cover no-repeat!important;box-shadow:0 22px 60px #082b6940!important}
+.jv-stage:before{inset:10px!important;border:1px solid #f1d99b88!important;border-radius:20px!important;background:linear-gradient(135deg,transparent 45%,#fff1 100%),repeating-linear-gradient(45deg,transparent 0 42px,#fff1 43px 44px)!important}
+.jv-stage:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 78% 38%,#5ab5ff22,transparent 36%)}
+.jv-stage-top,.jv-stage-bottom{color:#fff8e9!important;text-shadow:0 2px 8px #001b4e}
+.jv-stage-top{font-size:12px!important;letter-spacing:.08em!important}
+.jv-stage-body{grid-template-columns:1fr .72fr!important;min-height:390px!important}
+.jv-stage-copy{max-width:760px;padding:30px 0!important}
+.jv-stage-overline{color:#ffe2a1!important;font-weight:800;text-shadow:0 2px 8px #001b4e}
+.jv-stage h1{font-size:clamp(58px,8vw,108px)!important;color:#fff!important;text-shadow:0 5px 25px #00133f!important}
+.jv-stage h1 em{color:#ffdc91!important}
+.jv-stage-description{max-width:680px!important;color:#fff!important;text-shadow:0 2px 9px #001b4e;font-weight:700}
+.jv-action-primary{background:linear-gradient(135deg,#ffe9b5,#c69a4c)!important;color:#09265e!important;border:1px solid #fff0c6!important;box-shadow:0 8px 25px #00143c66!important}
+.jv-action-glass{background:#082b69a8!important;color:#fff!important;border:1px solid #f4d99c!important}
+.jv-stage-art{opacity:.9!important;filter:drop-shadow(0 8px 22px #001b4e)}
+.jv-art-star{color:#ffe3a1!important;text-shadow:0 0 45px #fff9!important}
+.jv-arch{border-color:#f2d99b!important;box-shadow:0 0 55px #e5c47b44,inset 0 0 40px #e5c47b22!important}
+.jv-stage-bottom{border-color:#f2d99b77!important}
+.jv-search-mount{position:relative;z-index:3;max-width:850px;margin:0 auto 24px}
+.jv-search-mount .sami-sbar{display:flex!important;align-items:center;gap:10px!important;width:100%!important;max-width:850px!important;margin:0 auto!important;padding:8px 10px!important;border:2px solid #d9b66f!important;border-radius:18px!important;background:#fff!important;box-shadow:0 12px 32px #001b4e55!important}
+.jv-search-mount .sami-sbar input{min-height:54px!important;border:0!important;background:transparent!important;color:#102c61!important;font-size:18px!important;font-weight:700}
+.jv-search-mount .sami-sbar input::placeholder{color:#66758f!important}
+.jv-search-mount .sami-sbar button{width:100px!important;height:52px!important;border:0!important;border-radius:13px!important;background:linear-gradient(135deg,#1262c3,#082f79)!important;color:#fff!important;font-weight:800}
+body>#sami-sbar{display:none}
+#home .mx-top{margin:14px 0 22px!important}
+#home .mx-search input{border:1px solid #c8d7ed!important;background:#fff!important;border-radius:14px!important;box-shadow:0 5px 18px #173c7610}
+#home .mx-chips{gap:10px!important;padding:8px 0 13px!important}
+#home .mx-chips button{border:1px solid #c4d4ec!important;background:#fff!important;color:#102e66!important;border-radius:13px!important;box-shadow:0 3px 10px #173c7610}
+#home .mx-chips button.on{background:linear-gradient(135deg,#0d58ad,#082c70)!important;color:#fff!important;border-color:#d9b66f!important}
+.jv-control-deck,.jv-discover{background:linear-gradient(145deg,#fff,#edf4ff)!important;border:1px solid #c7d8f1!important;border-radius:22px!important;box-shadow:0 12px 35px #0c397514!important}
+.jv-deck-heading h2,.jv-discover-heading h2{color:#0b3479!important}
+.jv-deck-heading small,.jv-discover-heading small{color:#a47a31!important}
+.jv-widget{border:1px solid #d6e1f1!important;box-shadow:0 8px 22px #082d6510!important}
+.jv-clock-widget strong,.jv-counter-widget>strong{color:#0c438d!important}
+.jv-counter-controls button:first-child{background:#0d57ad!important;border-color:#0d57ad!important}
+.jv-journey-links button{background:#f4f8ff!important;border-color:#d8e3f3!important;color:#123b79!important}
+.jv-world-card{border:1px solid #e4c982!important;box-shadow:0 8px 20px #092d641c!important;min-height:205px!important}
+.world-quran{background:linear-gradient(0deg,#08275fe8,#08275f33),url('/kaaba_ayah_px.jpg') center/cover!important}
+.world-tafsir{background:linear-gradient(145deg,#1459a8,#092c70)!important}
+.world-hadith{background:linear-gradient(145deg,#146c7d,#073d61)!important}
+.world-adhkar{background:linear-gradient(145deg,#258b68,#07543e)!important}
+.world-prayer{background:linear-gradient(145deg,#1b75a6,#123a78)!important}
+.world-library{background:linear-gradient(145deg,#96712e,#4e3515)!important}
+.jv-world-card b{font-size:20px!important}
+.jv-verse-mount>.card.hero{border:2px solid #d9b66f!important;box-shadow:0 14px 35px #0a36721c!important}
+@media(max-width:900px){.jv-stage{min-height:540px!important}.jv-stage-body{grid-template-columns:1fr .48fr!important}}
+@media(max-width:600px){
+ main{padding:9px 10px 24px!important}
+ .jv-stage{min-height:0!important;padding:18px 15px 14px!important;background-position:54% center!important;border-radius:20px!important}
+ .jv-stage-body{grid-template-columns:1fr!important;min-height:0!important}
+ .jv-stage-copy{padding:32px 0 12px!important;max-width:100%}
+ .jv-stage h1{font-size:clamp(46px,12vw,65px)!important}
+ .jv-stage-description{font-size:15px!important;max-width:90%!important}
+ .jv-stage-art{position:absolute!important;left:-15px!important;top:90px!important;width:125px!important;min-height:140px!important;opacity:.28!important}
+ .jv-search-mount{margin:12px 0 18px!important}
+ .jv-search-mount .sami-sbar{padding:5px!important;gap:4px!important}
+ .jv-search-mount .sami-sbar input{font-size:15px!important;min-height:48px!important;padding:8px!important}
+ .jv-search-mount .sami-sbar button{width:66px!important;height:46px!important}
+ .jv-stage-bottom{font-size:9px!important}
+ .jv-world-card{min-height:155px!important}
+ .jv-world-card b{font-size:15px!important}
+}
