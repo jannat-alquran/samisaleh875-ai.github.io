@@ -194,9 +194,10 @@
           return b;
         }
         var colorsBtn = mkBtn('sami_colors', 'الألوان', '');
-        /* أيقونة الألوان = /brand/jannat-v1/icon-192.png — ممنوع تغييرها أو استبدالها بأي ملف تاني (أصل من أصول سامي) */
-        colorsBtn.innerHTML = '<img src="/brand/jannat-v1/icon-192.png?v=2" alt="" style="width:100%;height:100%;border-radius:12px;display:block">';
-        colorsBtn.style.padding = '0'; colorsBtn.style.overflow = 'hidden'; colorsBtn.style.borderRadius = '12px';
+        /* أيقونة الألوان = أيقونة لوحة ألوان SVG مضمّنة (طلب سامي ٢٠ ديسمبر: الأيقونة الملوّنة القديمة تتشال) */
+        colorsBtn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;color:#fff"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H13a2 2 0 0 1 0-4h4a4 4 0 0 0 0-8h-5z"></path><circle cx="7.5" cy="10" r="1.1" fill="#fff" stroke="none"></circle><circle cx="10" cy="6.6" r="1.1" fill="#fff" stroke="none"></circle><circle cx="14.5" cy="6.6" r="1.1" fill="#fff" stroke="none"></circle></svg>';
+        colorsBtn.style.padding = '0'; colorsBtn.style.overflow = 'visible'; colorsBtn.style.borderRadius = '12px';
+        colorsBtn.style.display = 'flex'; colorsBtn.style.alignItems = 'center'; colorsBtn.style.justifyContent = 'center';
         bar.appendChild(colorsBtn);
         var bg = document.getElementById('burger');
         if (bg) bar.appendChild(bg);
