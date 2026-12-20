@@ -39,6 +39,8 @@
   });
 
   ready(function () {
+    /* الرئيسية عندها شريط تحكّمها الخاص تحت الهيرو — لا نكرّره فوق */
+    if (document.getElementById('jnHero') || document.getElementById('home')) return;
     var css = ''
       + '.jnav-bar{position:fixed;top:0;right:0;left:0;z-index:99990;display:flex;gap:8px;align-items:center;'
       + 'justify-content:center;padding:8px 12px;background:linear-gradient(180deg,#0C3A2E,#0A2C22);'
