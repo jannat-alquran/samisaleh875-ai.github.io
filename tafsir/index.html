@@ -102,7 +102,7 @@ html[data-jn-dark="1"] .msg{color:#9FB0BF!important}
       pos=document.getElementById('pos'),aya=document.getElementById('ayaText'),
       taf=document.getElementById('tafText'),go=document.getElementById('go'),
       prev=document.getElementById('prev'),next=document.getElementById('next');
-  var CACHE={},cur={s:1,a:1},busy=false;
+  var CACHE={},LOCAL_TAFSIR_CACHE={},LOCAL_QURAN_PROMISE=null,cur={s:1,a:1},busy=false;
   var AR=['\u0660','\u0661','\u0662','\u0663','\u0664','\u0665','\u0666','\u0667','\u0668','\u0669'];
   function ar(n){var t=String(n),o='',i;for(i=0;i<t.length;i++){o+=AR[+t.charAt(i)];}return o;}
   function nameOf(s){var i;for(i=0;i<S.length;i++){if(S[i][0]===s){return S[i][1];}}return '';}
@@ -113,28 +113,65 @@ html[data-jn-dark="1"] .msg{color:#9FB0BF!important}
     prev.disabled=(s===1&&a===1);next.disabled=(s===114&&a===countOf(114));
     try{localStorage.setItem('jq_tafsir_last',s+':'+a);}catch(e){}
     if(history.replaceState){history.replaceState(null,'','#/'+s+'/'+a);}else{location.hash='#/'+s+'/'+a;}}
-  function fail(m){taf.innerHTML='<div class="msg">تعذّر جلب التفسير دلوقتي ('+m+'). اتأكد من الاتصال وجرّب تاني.</div>';
-    aya.textContent='—';busy=false;}
-  function render(s,a,text,tafir){aya.textContent=text;taf.innerHTML='<p>'+tafir+'</p>';busy=false;}
+  function showMessage(message){var note=document.createElement('div');note.className='msg';note.textContent=message;taf.appendChild(note);}
+  function render(s,a,text,tafir,local){
+    aya.textContent=text;
+    var p=document.createElement('p');p.textContent=tafir;taf.innerHTML='';taf.appendChild(p);
+    if(local){showMessage('يُعرض النص من النسخة المحلية المحفوظة بالموقع.');}
+    busy=false;
+  }
+  function localQuran(){
+    if(!LOCAL_QURAN_PROMISE){
+      LOCAL_QURAN_PROMISE=fetch('/app/data/quran.json',{cache:'force-cache'}).then(function(r){
+        if(!r.ok){throw new Error('quran HTTP '+r.status);}
+        return r.json();
+      });
+    }
+    return LOCAL_QURAN_PROMISE;
+  }
+  function localTafsir(s){
+    if(!LOCAL_TAFSIR_CACHE[s]){
+      var n=('00'+s).slice(-3);
+      LOCAL_TAFSIR_CACHE[s]=fetch('/tafsir/m/'+n+'.json',{cache:'force-cache'}).then(function(r){
+        if(!r.ok){throw new Error('tafsir HTTP '+r.status);}
+        return r.json();
+      });
+    }
+    return LOCAL_TAFSIR_CACHE[s];
+  }
+  function fail(m,s,a,k){
+    Promise.all([localQuran(),localTafsir(s)]).then(function(data){
+      var verses=data[0],tafsir=data[1],verse='',explanation=tafsir[String(a)];
+      for(var i=0;i<verses.length;i++){
+        if(verses[i][0]===s&&verses[i][1]===a){verse=verses[i][2];break;}
+      }
+      if(!verse||!explanation){throw new Error('local data missing');}
+      CACHE[k]=[verse,explanation];
+      render(s,a,verse,explanation,true);
+    }).catch(function(){
+      taf.innerHTML='<div class="msg">تعذّر الاتصال بالمصدر الخارجي، ولم تكتمل قراءة النسخة المحلية. راجع اتصالك وحاول مرة أخرى.</div>';
+      aya.textContent='—';busy=false;
+    });
+  }
   function load(s,a){
     if(busy){return;}busy=true;
     var k=s+':'+a;
-    if(CACHE[k]){render(s,a,CACHE[k][0],CACHE[k][1]);return;}
+    if(CACHE[k]){render(s,a,CACHE[k][0],CACHE[k][1],false);return;}
     aya.textContent='…';taf.innerHTML='<div class="msg">جارٍ التحميل…</div>';
     var url='https://api.alquran.cloud/v1/ayah/'+s+':'+a+'/editions/quran-uthmani,ar.muyassar';
     var x=new XMLHttpRequest();x.open('GET',url,true);x.timeout=20000;
     x.onload=function(){
-      if(x.status<200||x.status>=300){fail('HTTP '+x.status);return;}
-      var d;try{d=JSON.parse(x.responseText);}catch(e){fail('parse');return;}
-      if(!d||!d.data||d.data.length<2){fail('no data');return;}
+      if(x.status<200||x.status>=300){fail('HTTP '+x.status,s,a,k);return;}
+      var d;try{d=JSON.parse(x.responseText);}catch(e){fail('parse',s,a,k);return;}
+      if(!d||!d.data||d.data.length<2){fail('no data',s,a,k);return;}
       var t1='',t2='',i;
       for(i=0;i<d.data.length;i++){if(d.data[i].edition.identifier==='quran-uthmani'){t1=d.data[i].text;}else{t2=d.data[i].text;}}
-      if(!t1||!t2){fail('empty');return;}
-      CACHE[k]=[t1,t2];render(s,a,t1,t2);
+      if(!t1||!t2){fail('empty',s,a,k);return;}
+      CACHE[k]=[t1,t2];render(s,a,t1,t2,false);
     };
-    x.onerror=function(){fail('شبكة');};
-    x.ontimeout=function(){fail('انتهت المدة');};
-    try{x.send();}catch(e){fail('send');}
+    x.onerror=function(){fail('شبكة',s,a,k);};
+    x.ontimeout=function(){fail('انتهت المدة',s,a,k);};
+    try{x.send();}catch(e){fail('send',s,a,k);}
   }
   function goTo(s,a){s=+s||1;a=+a||1;if(s<1)s=1;if(s>114)s=114;var c=countOf(s);if(a<1)a=1;if(a>c)a=c;setPos(s,a);load(s,a);}
   function step(d){
