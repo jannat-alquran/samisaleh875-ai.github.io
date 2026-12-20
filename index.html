@@ -1971,10 +1971,8 @@ h.style.setProperty('inset','auto auto 12px 12px','important');
 h.style.setProperty('inset-block','auto 12px','important');
 h.style.setProperty('inset-inline','auto 12px','important');
 h.style.removeProperty('--sami-a11y-top');}
-function watch(){var h=document.querySelector('sami-a11y');if(!h)return setTimeout(watch,400);
-fix();try{new MutationObserver(function(){var cs=getComputedStyle(h);if(cs.left!=='12px'||cs.top!=='auto')fix();}).observe(h,{attributes:true,attributeFilter:['style']});}catch(e){}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
-setTimeout(fix,800);setTimeout(fix,2500);})();</script>
+function run(){fix();setTimeout(fix,700);setTimeout(fix,1800);setTimeout(fix,3500);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);})();</script>
 
 </body></html>
 
