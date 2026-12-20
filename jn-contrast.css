@@ -57,3 +57,10 @@ section.jn-ayah .jn-ayah-more,.jn-ayah .jn-ayah-more{background:#f6e7bd!importan
 .jn-tile small,.jn-panel small,.jn-rows small,.jn-news small,.card small,.sub,.muted,.src,.source,.jn-src,figcaption,small{color:var(--t-muted)!important;opacity:1!important}
 .jn-tile small,.jn-panel small,.jn-rows small,.jn-news small,.card small,small{font-weight:600!important}
 #dm_t,#dm_c .src,#sn_c .src{color:var(--t-ink)!important;opacity:1!important}
+
+/* ١٢) نص الكروت الملونة — أبيض على الغامق، وداكن على الذهبي */
+.jn-tile b,.jn-tile small,.jn-tile .jn-ic{color:#fff!important;opacity:1!important}
+.jn-tile.t-gold b,.jn-tile.t-gold small,.jn-tile.t-gold .jn-ic{color:#241b08!important}
+.jn-tile.t-gold .jn-ic{background:rgba(255,255,255,.35)!important}
+/* ١٣) لافتات الهيرو فوق الصورة */
+#jqHero .k,#jqHero #jqHeroS,#jqHero #jqHeroS *{background:#0b2436!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;opacity:1!important;padding:2px 10px!important;border-radius:999px!important;display:inline-block!important}
