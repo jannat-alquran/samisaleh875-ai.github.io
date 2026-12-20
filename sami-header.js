@@ -153,6 +153,21 @@
       });
     }
     [200, 800, 2000, 4000].forEach(function (t) { setTimeout(ensureIcons, t); });
+    function a11yTopPx() {
+      var t = 12;
+      try {
+        if (window.innerWidth <= 560) {
+          var b0 = document.querySelector('.jn-topbar') || document.querySelector('.sami-headbar');
+          var r0 = b0 ? b0.getBoundingClientRect() : null;
+          if (!r0 || r0.height < 20) {
+            var h0 = document.querySelector('header');
+            r0 = h0 ? h0.getBoundingClientRect() : null;
+          }
+          if (r0 && r0.height >= 20) t = Math.round(r0.bottom + 8);
+        }
+      } catch (e) {}
+      return t;
+    }
     function placeA11y() {
       try {
         var host = a11y || document.querySelector('sami-a11y');
@@ -160,7 +175,7 @@
         if (host.parentNode !== document.body) document.body.appendChild(host);
         host.style.setProperty('position', 'fixed', 'important');
         host.style.setProperty('inset', 'auto', 'important');
-        host.style.setProperty('inset-block-start', '12px', 'important');
+        host.style.setProperty('inset-block-start', a11yTopPx() + 'px', 'important');
         host.style.setProperty('inset-inline-end', '12px', 'important');
         host.style.setProperty('display', 'block', 'important');
         host.style.setProperty('z-index', '2147483000', 'important');
@@ -232,8 +247,7 @@
         })();
         function park2(){
           try {
-            var hr = hd.getBoundingClientRect();
-            var top = Math.round(hr.bottom + 12) + 'px';
+            var top = a11yTopPx() + 'px';
             document.documentElement.style.setProperty('--sami-a11y-top', top);
             var a = document.querySelector('sami-a11y');
             if (a) {
