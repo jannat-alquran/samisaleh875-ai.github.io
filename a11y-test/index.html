@@ -43,29 +43,10 @@
     </nav>
 
     <div class="jn-icons">
-      <button class="jn-ico" type="button" id="jnColors" data-existing-a11y="1" aria-label="حجم الخط والألوان" title="حجم الخط والألوان"><img src="/brand/jannat-v1/colors-jannat-256.png" alt="" width="44" height="44" style="display:block;width:44px;height:44px;border-radius:12px;object-fit:cover"></button>
+      
       <button class="jn-ico" type="button" id="jnLang" aria-label="اللغة" title="اللغة"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.6 12h16.8M12 3.5c2.2 2.4 3.4 5.4 3.4 8.5s-1.2 6.1-3.4 8.5c-2.2-2.4-3.4-5.4-3.4-8.5S9.8 5.9 12 3.5z"/></svg></button>
       <button class="jn-ico" type="button" id="jnApp" onclick="if(window.SamiInstall){SamiInstall.open()}else{location.href='/apps.html'}" aria-label="تثبيت التطبيق" title="تثبيت التطبيق"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6"/><path d="M10.6 5.4h2.8"/><path d="M12 10v5.2M9.6 12.8L12 15.2l2.4-2.4"/></svg></button>
-<div id="jnPanel" role="dialog" aria-label="حجم الخط والألوان" data-existing-a11y="1">
-  <button type="button" class="jn-p-x" onclick="jnClose()" aria-label="إغلاق">×</button>
-  <div class="jn-p-row"><span>حجم الخط</span><div class="jn-p-size"><button type="button" id="jnSzDn" aria-label="تصغير الخط">−</button><b id="jnSzVal">١٠٠٪</b><button type="button" id="jnSzUp" aria-label="تكبير الخط">+</button></div></div>
-  <button type="button" class="jn-p-btn" id="jnHc">تباين عالي</button>
-  <p class="jn-p-lab">لون الموقع</p>
-  <div class="jn-sw-grid">
-    <button type="button" class="jn-sw-b" data-k="bronze" onclick="jnTheme('bronze')" aria-label="برونزي" title="برونزي" style="background:linear-gradient(135deg,#8a5a30 0%,#8a5a30 52%,#f6f0e4 52%,#f6f0e4 100%)"></button>
-    <button type="button" class="jn-sw-b" data-k="gold" onclick="jnTheme('gold')" aria-label="ذهبي" title="ذهبي" style="background:linear-gradient(135deg,#7d5430 0%,#7d5430 52%,#f7f2e6 52%,#f7f2e6 100%)"></button>
-    <button type="button" class="jn-sw-b" data-k="emerald" onclick="jnTheme('emerald')" aria-label="زمردي" title="زمردي" style="background:linear-gradient(135deg,#0b5a46 0%,#0b5a46 52%,#f2f6f2 52%,#f2f6f2 100%)"></button>
-    <button type="button" class="jn-sw-b" data-k="sky" onclick="jnTheme('sky')" aria-label="سماوي" title="سماوي" style="background:linear-gradient(135deg,#17607e 0%,#17607e 52%,#e9f4fb 52%,#e9f4fb 100%)"></button>
-    <button type="button" class="jn-sw-b" data-k="sand" onclick="jnTheme('sand')" aria-label="رملي" title="رملي" style="background:linear-gradient(135deg,#8b6b34 0%,#8b6b34 52%,#f7f0e2 52%,#f7f0e2 100%)"></button>
-    <button type="button" class="jn-sw-b" data-k="olive" onclick="jnTheme('olive')" aria-label="زيتوني" title="زيتوني" style="background:linear-gradient(135deg,#5f6b2a 0%,#5f6b2a 52%,#f5f6ec 52%,#f5f6ec 100%)"></button>
-    <button type="button" class="jn-sw-b" data-k="rose" onclick="jnTheme('rose')" aria-label="وردي" title="وردي" style="background:linear-gradient(135deg,#9d3b52 0%,#9d3b52 52%,#fdf1f3 52%,#fdf1f3 100%)"></button>
-    <button type="button" class="jn-sw-b" data-k="amber" onclick="jnTheme('amber')" aria-label="عنبري" title="عنبري" style="background:linear-gradient(135deg,#a8681a 0%,#a8681a 52%,#fdf6e8 52%,#fdf6e8 100%)"></button>
-    <button type="button" class="jn-sw-b" data-k="turquoise" onclick="jnTheme('turquoise')" aria-label="فيروزي" title="فيروزي" style="background:linear-gradient(135deg,#0f6f6a 0%,#0f6f6a 52%,#eefaf8 52%,#eefaf8 100%)"></button>
-    <button type="button" class="jn-sw-b" data-k="navy" onclick="jnTheme('navy')" aria-label="كحلي" title="كحلي" style="background:linear-gradient(135deg,#3a6ea5 0%,#3a6ea5 52%,#101a2b 52%,#101a2b 100%)"></button>
-    <button type="button" class="jn-sw-b" data-k="violet" onclick="jnTheme('violet')" aria-label="بنفسجي" title="بنفسجي" style="background:linear-gradient(135deg,#5b3f9e 0%,#5b3f9e 52%,#f4f1fb 52%,#f4f1fb 100%)"></button>
-    <button type="button" class="jn-sw-b" data-k="charcoal" onclick="jnTheme('charcoal')" aria-label="فحمي" title="فحمي" style="background:linear-gradient(135deg,#6b7a86 0%,#6b7a86 52%,#1b1d20 52%,#1b1d20 100%)"></button>
-    <button type="button" class="jn-sw-b" data-k="night" onclick="jnTheme('night')" aria-label="ليلي" title="ليلي" style="background:linear-gradient(135deg,#2f6f8f 0%,#2f6f8f 52%,#0f1620 52%,#0f1620 100%)"></button>
-  </div></div>
+
 </div>
     </div>
   </div>
@@ -604,61 +585,7 @@ html.jn-hc .jn-ayah-txt,html.jn-hc .jn-ayah-ref{color:#000!important;text-shadow
 #jnPanel{width:calc(100vw - 20px)}
 }
 </style>
-<script id="jn-icons-js">
-(function(){
-  var SCALES=[0.9,1,1.15,1.3,1.5,1.75,2];
-  var LABELS=['٩٠٪','١٠٠٪','١١٥٪','١٣٠٪','١٥٠٪','١٧٥٪','٢٠٠٪'];
-  var idx=1, prev=new Map();
-  try{var v=parseInt(localStorage.getItem('jn.font'),10);if(v>=0&&v<SCALES.length)idx=v}catch(e){}
-  function restore(){prev.forEach(function(old,el){if(old==='')el.style.removeProperty('font-size');else el.style.setProperty('font-size',old,'important')});prev.clear()}
-  function scale(){
-    restore();
-    var k=SCALES[idx];
-    if(k===1)return;
-    var all=document.querySelectorAll('body *');
-    for(var i=0;i<all.length;i++){
-      var el=all[i];
-      if(!(el instanceof HTMLElement))continue;
-      if(el.closest('#jnPanel,sami-a11y,script,style'))continue;
-      if(!el.matches('input,textarea,select,button')){
-        var has=false,ns=el.childNodes;
-        for(var j=0;j<ns.length;j++){if(ns[j].nodeType===3&&ns[j].textContent.trim()){has=true;break}}
-        if(!has)continue;
-      }
-      var px=parseFloat(getComputedStyle(el).fontSize);
-      if(px>0){prev.set(el,el.style.getPropertyValue('font-size'));el.style.setProperty('font-size',(Math.round(px*k*100)/100)+'px','important')}
-    }
-  }
-  var panel=document.getElementById('jnPanel'),val=document.getElementById('jnSzVal');
-  function syncVal(){if(val)val.textContent=LABELS[idx]}
-  function setIdx(n){idx=Math.max(0,Math.min(SCALES.length-1,n));try{localStorage.setItem('jn.font',idx)}catch(e){}syncVal();scale()}
-  var dn=document.getElementById('jnSzDn'),up=document.getElementById('jnSzUp');
-  if(dn)dn.onclick=function(e){e.preventDefault();setIdx(idx-1)};
-  if(up)up.onclick=function(e){e.preventDefault();setIdx(idx+1)};
-  var hc=document.getElementById('jnHc');
-  function hcState(){var on=document.documentElement.classList.contains('jn-hc');if(hc){hc.classList.toggle('on',on);hc.textContent=on?'التباين العالي مفعّل':'تباين عالي'}}
-  if(hc)hc.onclick=function(e){e.preventDefault();var on=!document.documentElement.classList.contains('jn-hc');document.documentElement.classList.toggle('jn-hc',on);try{localStorage.setItem('jn.hc',on?'1':'0')}catch(x){}hcState()};
-  try{if(localStorage.getItem('jn.hc')==='1')document.documentElement.classList.add('jn-hc')}catch(e){}
-  hcState();
-  var sws=document.querySelectorAll('.jn-sw button');
-  function paintSw(){var cur=null;try{cur=localStorage.getItem('jq_theme')}catch(e){}if(!cur)cur=document.documentElement.getAttribute('data-jqt')||'bronze';
-    for(var i=0;i<sws.length;i++)sws[i].classList.toggle('on',sws[i].getAttribute('data-k')===cur)}
-  for(var i=0;i<sws.length;i++){(function(b){b.onclick=function(e){e.preventDefault();var k=b.getAttribute('data-k');if(window.jqSetTheme)window.jqSetTheme(k);else{document.documentElement.setAttribute('data-jqt',k);try{localStorage.setItem('jq_theme',k)}catch(x){}}paintSw()}})(sws[i])}
-  paintSw();
-  var btn=document.getElementById('jnColors');
-  if(btn)btn.onclick=function(e){e.preventDefault();if(!panel)return;panel.classList.toggle('on');paintSw();syncVal()};
-  var lang=document.getElementById('jnLang');
-  if(lang)lang.onclick=function(e){e.preventDefault();var d=document.getElementById('jqlang');if(d){d.classList.add('on')}if(panel)panel.classList.remove('on')};
-  document.addEventListener('click',function(e){
-    if(!panel||!panel.classList.contains('on'))return;
-    if(panel.contains(e.target)||(btn&&btn.contains(e.target)))return;
-    panel.classList.remove('on');
-  });
-  document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&panel)panel.classList.remove('on')});
-  syncVal();
-  window.addEventListener('load',function(){if(idx!==1)scale()});
-})();
-</script>
+
 <style id="jn-rowtune">html .jn-col-main>.jn-panel{justify-content:flex-start!important}html .jn-col-main>.jn-panel>.jn-rows,html .jn-col-main>.jn-panel>.jn-news{margin-top:auto!important;margin-bottom:auto!important;flex:0 0 auto!important;justify-content:flex-start!important}html .jn-col-side{align-self:stretch!important;display:flex!important;flex-direction:column!important}html .jn-col-side .jn-side-links{flex:1 1 auto!important;align-content:space-between!important}</style>
 
 
