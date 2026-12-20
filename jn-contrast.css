@@ -25,7 +25,8 @@
 
 /* ٦) أسطح غامقة ثابتة — نص فاتح */
 .jn-tile.t-teal{background:linear-gradient(160deg,#8a6a12,#5f4708)!important;color:#fff!important}
-.jn-tile.t-teal b,.jn-tile.t-teal small,.jn-tile.t-teal .jn-ic{color:#fff!important;opacity:1!important;background:rgba(255,255,255,.18)!important}
+.jn-tile.t-teal b,.jn-tile.t-teal small{color:#fff!important;opacity:1!important;background:none!important}
+.jn-tile.t-teal .jn-ic{color:#fff!important;background:rgba(255,255,255,.18)!important}
 #shykh_box a.b,#shykh_box a.b *,#share span{color:#e8c97a!important}
 .jn-cat-on,.jn-cat-on *{color:#fff!important}
 .jn-cat-on{background:#8b6b34!important}
