@@ -534,3 +534,78 @@ html body.dark #home .shelf-row>.card,html body.dark section:not(#home)>.card{
  background:linear-gradient(150deg,#122c25,#0b211c)!important;
  border-color:rgba(216,184,121,.24)!important;
 }
+
+
+/* Jannat Quran — immersive portal experience */
+#home>.jv-portal{
+ position:relative;isolation:isolate;overflow:hidden;min-height:590px;margin:22px 0 26px;
+ display:flex;align-items:center;justify-content:center;text-align:center;
+ padding:clamp(42px,7vw,88px) clamp(20px,5vw,64px);
+ border:1px solid rgba(220,190,125,.62);border-radius:34px;color:#fff8e9;
+ background:
+  radial-gradient(ellipse at 50% 45%,rgba(33,119,87,.34),transparent 38%),
+  radial-gradient(ellipse at 12% 95%,rgba(196,151,79,.15),transparent 38%),
+  radial-gradient(ellipse at 88% 8%,rgba(185,151,91,.18),transparent 34%),
+  linear-gradient(132deg,#041b17 0%,#082c24 38%,#0d4939 68%,#061e19 100%);
+ box-shadow:0 28px 85px rgba(3,28,21,.26),inset 0 1px 0 rgba(255,255,255,.14);
+}
+#home>.jv-portal:before{
+ content:"";position:absolute;inset:13px;border:1px solid rgba(222,190,126,.34);border-radius:24px;pointer-events:none;
+ background:
+  repeating-linear-gradient(45deg,transparent 0 30px,rgba(232,201,145,.035) 31px 32px),
+  repeating-linear-gradient(-45deg,transparent 0 30px,rgba(232,201,145,.028) 31px 32px);
+}
+#home>.jv-portal:after{
+ content:"۞";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ font-size:clamp(300px,48vw,620px);line-height:1;color:rgba(220,190,125,.055);
+ pointer-events:none;z-index:-1;
+}
+.jv-portal-content{position:relative;z-index:2;max-width:900px;width:100%;margin:auto}
+.jv-portal-kicker{display:flex;align-items:center;justify-content:center;gap:13px;color:#e4c88f;font-size:13px;letter-spacing:.12em;margin-bottom:20px}
+.jv-portal-kicker span{width:34px;height:1px;background:linear-gradient(90deg,transparent,#d7b775)}
+.jv-portal-emblem{width:76px;height:76px;margin:0 auto 16px;border:1px solid rgba(220,190,125,.55);border-radius:50%;display:grid;place-items:center;color:#e6c98e;font-size:42px;box-shadow:0 0 0 8px rgba(220,190,125,.055),0 0 40px rgba(220,190,125,.12)}
+.jv-portal-eyebrow{margin:0 0 4px;color:#d7bd8a;font-size:15px;letter-spacing:.16em}
+.jv-portal h1{margin:0;color:#fff6e5!important;font-family:inherit;font-size:clamp(43px,7vw,82px);font-weight:800;line-height:1.35;letter-spacing:-.035em;text-shadow:0 5px 35px rgba(0,0,0,.28)}
+.jv-portal-lead{margin:12px auto 30px;color:rgba(255,247,228,.82);font-size:clamp(17px,2vw,23px);line-height:1.9}
+.jv-portal-actions{display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap}
+.jv-portal-actions button{min-height:54px;padding:13px 25px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.jv-portal-primary{border:1px solid rgba(255,255,255,.36);background:linear-gradient(135deg,#d9bd83,#a98248);color:#15291f;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.jv-portal-primary span{display:inline-block;margin-inline-start:10px;font-size:20px}
+.jv-portal-secondary{border:1px solid rgba(224,196,139,.55);background:rgba(255,255,255,.07);color:#fff8e9;backdrop-filter:blur(10px)}
+.jv-portal-foot{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:32px;color:rgba(238,216,174,.72);font-size:13px;letter-spacing:.1em}
+.jv-portal-foot i{width:4px;height:4px;border-radius:50%;background:#d9bb7d}
+.jv-portal-side{position:absolute;z-index:1;inset-inline-end:clamp(18px,4vw,55px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:13px;color:rgba(229,200,145,.55);font-size:10px;letter-spacing:.14em;writing-mode:vertical-rl}
+.jv-portal-side b{font-size:42px;font-weight:400;writing-mode:horizontal-tb;color:rgba(229,200,145,.45)}
+.jv-portal-orbit{position:absolute;width:260px;height:260px;border:1px solid rgba(219,188,124,.13);border-radius:50%;pointer-events:none}
+.jv-portal-orbit:before,.jv-portal-orbit:after{content:"";position:absolute;inset:22px;border:1px solid rgba(219,188,124,.1);transform:rotate(45deg)}
+.jv-portal-orbit:after{transform:rotate(22.5deg);border-radius:30%}
+.jv-portal-orbit-a{left:-115px;bottom:-120px}
+.jv-portal-orbit-b{right:-130px;top:-130px;width:340px;height:340px}
+#home>.jv-entry-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 30px}
+.jv-entry{display:flex;align-items:center;gap:13px;min-width:0;text-align:right;padding:18px 16px;border:1px solid rgba(160,130,82,.28);border-radius:19px;background:linear-gradient(145deg,#fffdf8,#f2eadb);box-shadow:0 10px 28px rgba(28,39,29,.07);color:#153e31;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.jv-entry-icon{flex:0 0 46px;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#0b4938,#0e6b4d);color:#e7c98d;font-size:25px}
+.jv-entry span:nth-child(2){display:flex;flex-direction:column;gap:4px;min-width:0}
+.jv-entry b{font-size:15px;color:#173e31}
+.jv-entry small{font-size:11px;line-height:1.6;color:#6d7568}
+.jv-entry strong{margin-inline-start:auto;color:#a78349;font-size:19px}
+@media(hover:hover) and (pointer:fine){.jv-portal-actions button:hover{transform:translateY(-3px);filter:brightness(1.08)}.jv-entry:hover{transform:translateY(-4px);border-color:#c8a767;box-shadow:0 17px 35px rgba(28,39,29,.12)}}
+@media(max-width:900px){#home>.jv-entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jv-portal-side{opacity:.45}}
+@media(max-width:600px){
+ #home>.jv-portal{min-height:520px;margin:12px 0 18px;padding:42px 20px;border-radius:23px}
+ #home>.jv-portal:before{inset:8px;border-radius:16px}
+ .jv-portal-kicker{font-size:10px;gap:8px;letter-spacing:.06em}
+ .jv-portal-kicker span{width:18px}
+ .jv-portal-emblem{width:62px;height:62px;font-size:34px}
+ .jv-portal h1{font-size:clamp(42px,12vw,58px)}
+ .jv-portal-lead{font-size:16px;margin-bottom:23px}
+ .jv-portal-actions{flex-direction:column}
+ .jv-portal-actions button{width:min(100%,290px)}
+ .jv-portal-side{display:none}
+ .jv-portal-foot{margin-top:25px}
+ #home>.jv-entry-grid{gap:9px;margin-bottom:22px}
+ .jv-entry{padding:12px 10px;gap:9px;border-radius:15px}
+ .jv-entry-icon{width:38px;height:38px;flex-basis:38px;font-size:21px;border-radius:11px}
+ .jv-entry b{font-size:13px}
+ .jv-entry small{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.jv-portal-actions button,.jv-entry{transition:none}}
