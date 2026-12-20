@@ -11,7 +11,7 @@
     const msg = english
       ? ['Text, contrast and colours','Smaller text','Larger text','High contrast','Reset','Close','Site colour','Dark mode','Light mode']
       : ['حجم الخط والتباين والألوان','تصغير الخط','تكبير الخط','تباين عالي','رجوع للوضع الأصلي','إغلاق','لون الموقع','الوضع الليلي','الوضع الفاتح'];
-    const PALETTES = [['bronze','برونزي'],['sky','سماوي'],['gold','ذهبي'],['emerald','زمردي']];
+    const PALETTES = [['bronze','برونزي'],['gold','ذهبي'],['emerald','زمردي'],['sky','سماوي'],['sand','رملي'],['olive','زيتوني'],['rose','وردي'],['amber','عنبري'],['turquoise','فيروزي'],['navy','كحلي'],['violet','بنفسجي'],['charcoal','فحمي'],['night','ليلي']];
     const PDEF = 'bronze';
     const root = document.documentElement;
     let index = 1, contrast = false, palette = null, appearance = null;
@@ -40,7 +40,7 @@
         if (attr && body) break;
         try { visit(sheet.cssRules || []); } catch (_) {}
       }
-      const palettes = (root.hasAttribute('data-jqt') || getComputedStyle(root).getPropertyValue('--t-bg1').trim() !== '');
+      const palettes = (root.hasAttribute('data-jqt') || getComputedStyle(root).getPropertyValue('--t-bg1').trim() !== '' || (function(){try{var ls=document.styleSheets;for(var i=0;i<ls.length;i++){if((ls[i].href||'').indexOf('sami-themes')>=0)return true;}return !!document.querySelector('link[href*="sami-themes"]');}catch(e){return false;}})());
       return {attr,body,palettes};
     }
     let caps = capabilities();
