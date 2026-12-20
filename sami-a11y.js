@@ -1,4 +1,4 @@
-/* © سامي صالح. Shared accessibility control, v2.2. No network requests. */
+/* © سامي صالح. Shared accessibility control, v2.3. No network requests. */
 (() => {
   'use strict';
   const script = document.currentScript;
@@ -167,7 +167,7 @@
     q('#plus').onclick=()=>{index=Math.min(index+1,sizes.length-1);save();if(q('#plus').disabled)q('#minus').focus();};
     q('#minus').onclick=()=>{index=Math.max(index-1,0);save();if(q('#minus').disabled)q('#plus').focus();};
     q('#high').onclick=()=>{contrast=!contrast;save();};
-    q('#reset').onclick=()=>{index=1;contrast=false;if(caps.palettes)palette=PDEF;if(caps.attr||caps.body)appearance='light';save();};
+    q('#reset').onclick=()=>{index=1;contrast=false;if(caps.palettes){palette=PDEF;try{localStorage.setItem('jq_theme',PDEF);}catch(_){}}if(caps.attr||caps.body)appearance='light';save();};
 
     function setupAppearance() {
       if (caps.palettes && !q('#pals').children.length) {
