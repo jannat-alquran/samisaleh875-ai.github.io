@@ -1,7 +1,7 @@
 /* تحسينات عربية: إخراج زرار «وضع كبير» من الفلوت + تاريخ هجري صحيح. ممنوع لمس أي section */
 (function () {
   function unfloat() {
-    ['#bm-bar', 'sami-a11y'].forEach(function (sel) {
+    ['#bm-bar'].forEach(function (sel) { /* sami-a11y مش هنا: زرار الوصولية لازم يفضل ثابت في الشاشة */
       var el = document.querySelector(sel);
       if (!el) return;
       if (getComputedStyle(el).position !== 'fixed') return;
