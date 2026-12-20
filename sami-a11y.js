@@ -18,7 +18,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     var english = !/^ar(?:-|$)/i.test(document.documentElement.lang || 'ar');
     var msg = english ? ['Text, contrast and colours', 'Smaller text', 'Larger text', 'High contrast', 'Reset', 'Close', 'Site colour', 'Dark mode', 'Light mode'] : ['حجم الخط والتباين والألوان', 'تصغير الخط', 'تكبير الخط', 'تباين عالٍ', 'استعادة الإعدادات الأصلية', 'إغلاق', 'لون الموقع', 'الوضع الليلي', 'الوضع النهاري'];
     var PALETTES = [['bronze','برونزي'],['gold','ذهبي'],['emerald','زمردي'],['sky','سماوي'],['sand','رملي'],['olive','زيتوني'],['rose','وردي'],['amber','كهرماني'],['turquoise','فيروزي'],['navy','كحلي'],['violet','بنفسجي'],['charcoal','فحمي'],['night','أسود']];
-    var SWATCH = {bronze:['#f6f0e4','#8a5a30'],gold:['#f7f2e6','#C9A227'],emerald:['#f2f6f2','#0b5a46'],sky:['#e9f4fb','#17607e'],sand:['#f7f0e2','#886933'],olive:['#f5f6ec','#5f6b2a'],rose:['#fdf1f3','#9d3b52'],amber:['#fdf6e8','#9b6018'],turquoise:['#eefaf8','#0f6f6a'],navy:['#101a2b','#3a6ea5'],violet:['#f4f1fb','#5b3f9e'],charcoal:['#1b1d20','#62707b'],night:['#0f1620','#D8C39A']};
+    var SWATCH = {bronze:['#f6f0e4','#8a5a30'],gold:['#f7f2e6','#7d5430'],emerald:['#f2f6f2','#0b5a46'],sky:['#e9f4fb','#17607e'],sand:['#f7f0e2','#8b6b34'],olive:['#f5f6ec','#5f6b2a'],rose:['#fdf1f3','#9d3b52'],amber:['#fdf6e8','#a8681a'],turquoise:['#eefaf8','#0f6f6a'],navy:['#101a2b','#3a6ea5'],violet:['#f4f1fb','#5b3f9e'],charcoal:['#1b1d20','#6b7a86'],night:['#0f1620','#2f6f8f']};
     var PDEF = 'bronze';
     var root = document.documentElement;
     var index = 1,
@@ -110,7 +110,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       /* ٢٠ ديسمبر: لو الموقع عنده مبدّل ألوان خاص (theme.js في جَنَّة) ننادي دالته
          عشان الاختيار يتحفظ ويتزامن مع لوحة الموقع — وإلا نحطّ السمة مباشرة. */
       if (palette) {
-        if (!window.__jqaPalOnce) { window.__jqaPalOnce = 1; if (typeof window.jqSetTheme === 'function') { try { window.jqSetTheme(palette); } catch (e) {} } }
+        if (typeof window.jqSetTheme === 'function') { try { window.jqSetTheme(palette); } catch (e) {} }
         else if (root.getAttribute('data-jqt') !== palette) root.setAttribute('data-jqt', palette);
       }
       if (appearance === null) return;
@@ -472,8 +472,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
             dot.className = 'sw';
             dot.setAttribute('aria-hidden', 'true');
             var sw = SWATCH[k] || ['#888888', '#444444'];
-            dot.style.setProperty('background', sw[0], 'important');
-            dot.style.setProperty('box-shadow', 'inset 0 0 0 3px ' + sw[1], 'important');
+            dot.style.setProperty('background', sw[1], 'important');
+            dot.style.setProperty('box-shadow', 'inset 0 0 0 3px ' + sw[0], 'important');
             var lbl = document.createElement('span');
             lbl.textContent = label;
             b.appendChild(dot);
