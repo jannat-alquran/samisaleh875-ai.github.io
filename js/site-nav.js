@@ -8,6 +8,26 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
   }
+
+  /* هوية موحّدة + إخفاء «وضع كبير ومريح» على كل الصفحات الداخلية */
+  ready(function () {
+    var css2 = ''
+      + '#bm-btn,.bm-bar,#bm-bar{display:none!important}'
+      + 'html body{background:#F6EFDF!important;background-image:none!important;color:#1F2E27!important}'
+      + 'html .card,html .site,html .box,html .panel{background:#FFFCF4!important;border-color:#E5D8BC!important;box-shadow:0 6px 18px rgba(12,58,46,.07)!important}'
+      + 'html h1,html h2,html h3,html .card h2,html .card h3{color:#0C3A2E!important}'
+      + 'html .card a,html .card a:visited{color:#8A6420!important}'
+      + 'html .b,html button.b{background:#0C3A2E!important;color:#F3E3BB!important;border-color:#C9A227!important}'
+      + 'html .card{transition:transform .2s ease,box-shadow .2s ease}'
+      + 'html .card:hover{box-shadow:0 12px 26px rgba(12,58,46,.13)!important}'
+      + 'html a:focus-visible,html button:focus-visible{outline:3px solid #C9A227!important;outline-offset:2px}'
+      + 'html .jnav-bar a,html .jnav-bar button{color:#0C3A2E!important}';
+    var st2 = document.createElement('style');
+    st2.id = 'jnav-identity';
+    st2.textContent = css2;
+    document.head.appendChild(st2);
+  });
+
   ready(function () {
     var css = ''
       + '.jnav-bar{position:fixed;top:0;right:0;left:0;z-index:99990;display:flex;gap:8px;align-items:center;'
