@@ -95,9 +95,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tools{display:flex;align-items:center;gap:0;justify-content:flex-end;justify-self:end;padding:5px;border-radius:999px;border:1px solid rgba(226,193,118,.45);background:rgba(6,20,38,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .tools>*+*{border-inline-start:1px solid rgba(226,193,118,.28)}
 .tools a,.tools button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:0;color:var(--gold-1);background:none}
-.tools #btnPalette{width:auto;padding:0 8px;border:0;border-radius:50%;background:none;box-shadow:none}
-.tools #btnPalette .ci{display:block;width:30px;height:30px;border-radius:50%;box-shadow:0 0 10px rgba(226,193,118,.45)}
-.tools #btnPalette .ci{width:30px;height:30px}
+.tools #btnPalette{width:40px;height:40px;padding:0;border:0;border-radius:999px;background:none;box-shadow:none;color:var(--gold-1)}
+.tools #btnPalette svg{width:20px;height:20px}
+.tools #btnPalette svg{width:20px;height:20px}
 .tools a:hover,.tools button:hover{background:rgba(226,193,118,.14);border-color:var(--line-2)}
 .tools svg{width:20px;height:20px}
 .tools .aa{width:auto;padding:0 10px;gap:2px;white-space:nowrap;font-size:15px;font-weight:800;letter-spacing:.5px}
@@ -268,8 +268,8 @@ body.light .foot .copy{color:#39485a}
   .tools{gap:0;padding:3px}
   .tools a,.tools button{width:30px;height:30px}
   .tools #btnShare{display:inline-flex}
-  .tools #btnPalette{width:auto;padding:0 3px}
-  .tools #btnPalette .ci{width:24px;height:24px}
+  .tools #btnPalette{width:40px;height:40px;padding:0;border:0;border-radius:999px;background:none;box-shadow:none;color:var(--gold-1)}
+  .tools #btnPalette svg{width:20px;height:20px}
   .tools .aa{padding:0 6px;font-size:13.5px}
   .brand{justify-self:center;padding:0 2px;min-width:0}
   .brand h1{font-size:19px;white-space:nowrap}
@@ -278,8 +278,8 @@ body.light .foot .copy{color:#39485a}
   .tools{padding:2px}
   .tools a,.tools button{width:26px;height:26px}
   .tools svg{width:15px;height:15px}
-  .tools #btnPalette{padding:0 2px}
-  .tools #btnPalette .ci{width:20px;height:20px}
+  .tools #btnPalette{width:40px;height:40px;padding:0;border:0;border-radius:999px;background:none;box-shadow:none;color:var(--gold-1)}
+  .tools #btnPalette svg{width:20px;height:20px}
   .tools .aa{padding:0 4px;font-size:12px}
   .tools svg{width:18px;height:18px}
   .nav{gap:3px}
@@ -385,8 +385,8 @@ body.light .foot .copy{color:#39485a}body.light .foot .sadaqa{color:#8a5f24}
   .tools{gap:0;padding:3px}
   .tools a,.tools button{width:30px;height:30px}
   .tools #btnShare{display:inline-flex}
-  .tools #btnPalette{width:auto;padding:0 3px}
-  .tools #btnPalette .ci{width:24px;height:24px}
+  .tools #btnPalette{width:40px;height:40px;padding:0;border:0;border-radius:999px;background:none;box-shadow:none;color:var(--gold-1)}
+  .tools #btnPalette svg{width:20px;height:20px}
   .tools .aa{padding:0 6px;font-size:13.5px}
   .brand{justify-self:center;padding:0 2px;min-width:0}
   .brand h1{font-size:19px;white-space:nowrap}
@@ -395,8 +395,8 @@ body.light .foot .copy{color:#39485a}body.light .foot .sadaqa{color:#8a5f24}
   .tools{padding:2px}
   .tools a,.tools button{width:26px;height:26px}
   .tools svg{width:15px;height:15px}
-  .tools #btnPalette{padding:0 2px}
-  .tools #btnPalette .ci{width:20px;height:20px}
+  .tools #btnPalette{width:40px;height:40px;padding:0;border:0;border-radius:999px;background:none;box-shadow:none;color:var(--gold-1)}
+  .tools #btnPalette svg{width:20px;height:20px}
   .tools .aa{padding:0 4px;font-size:12px}
   .tools svg{width:18px;height:18px}
   .nav{gap:3px}
@@ -487,7 +487,7 @@ body.light .foot .copy{color:#39485a}body.light .foot .sadaqa{color:#8a5f24}
   .stage .tools a,.stage .tools button{width:calc(33*var(--u));height:calc(33*var(--u))}
   .stage .tools svg{width:calc(18*var(--u));height:calc(18*var(--u))}
   .stage .tools .aa{font-size:calc(16*var(--u));padding:0 calc(5*var(--u))}
-  .stage .tools #btnPalette .ci{width:calc(24*var(--u));height:calc(24*var(--u))}
+  .stage .tools #btnPalette svg{width:20px;height:20px}
   .stage .pt{position:absolute;left:calc(103*var(--u));top:8.8%;width:calc(367.86*var(--u));height:calc(402*var(--u));min-height:0;margin:0;max-width:none;overflow:visible;padding:calc(11*var(--u)) calc(12*var(--u)) calc(10*var(--u));border-radius:calc(24*var(--u));border-width:calc(3*var(--u));z-index:4;line-height:1.6;display:flex;flex-direction:column;justify-content:flex-start;gap:calc(2*var(--u));box-sizing:border-box}
   .stage .pt-lamp{display:none}
   .stage .pt-city{font-size:calc(25*var(--u));gap:calc(8*var(--u));line-height:1.25}
@@ -776,7 +776,7 @@ body.light .sami-counts{color:#4d6a8a}
     <div class="tools">
       <a href="/search" aria-label="بحث في الموسوعة" title="بحث"><svg><use href="#i-search"/></svg></a>
       <a href="https://samisaleh875-ai.github.io/app/quran-qibla-1.3.33-notif.apk" download aria-label="تحميل تطبيق الأندرويد" title="تحميل التطبيق"><svg><use href="#i-dl"/></svg></a>
-      <button type="button" id="btnPalette" aria-label="لون الموقع" title="لون الموقع"><img class="ci" src="/brand/jannat-live/colors-jannat-256.png" alt="" width="30" height="30"></button>
+      <button type="button" id="btnPalette" aria-label="لون الموقع" title="لون الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><circle cx="12" cy="12" r="9.1"/><path d="M12 2.9a9.1 9.1 0 0 1 0 18.2z" fill="currentColor" stroke="none"/></svg></button>
       <button type="button" id="btnMode" aria-label="الوضع الليلي والنهاري" title="الوضع الليلي والنهاري"><svg class="ic-moon"><use href="#i-moon"/></svg><svg class="ic-sun"><use href="#i-sun"/></svg></button>
       <button type="button" class="aa" id="btnFont" aria-label="حجم الخط" title="حجم الخط"><b>A<i class="up"></i>A</b></button>
       <button type="button" id="btnShare" aria-label="مشاركة الصفحة" title="مشاركة"><svg><use href="#i-share"/></svg></button>
@@ -852,7 +852,7 @@ body.light .sami-counts{color:#4d6a8a}
       <a href="/terms">الشروط</a>
     </div>
     <p class="all"><a href="https://rawabti.pages.dev" target="_blank" rel="noopener">كل روابطي</a></p>
-    <div id="sami-counter" class="sami-counts" role="status" aria-label="إحصاءات الموقع">زوار الموقع <b>—</b><span class="sep">·</span> اليوم <b>—</b><span class="sep">·</span> تحميلات التطبيق <b>—</b><span class="sep sami-upd" dir="rtl">· آخر تحديث —</span></div>
+    <div id="sami-counter" class="sami-counts" role="status" aria-label="إحصاءات الموقع">زوار الموقع <b>—</b><span class="sep">·</span> اليوم <b>—</b><span class="sep">·</span> تحميلات التطبيق <b>—</b><a class="sami-dl" href="/app/jannat-alquran.apk" aria-label="تحميل التطبيق" title="تحميل التطبيق" style="display:inline-flex;align-items:center;vertical-align:-4px;margin-inline-start:6px;color:inherit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg></a><span class="sep sami-upd" dir="rtl">· آخر تحديث —</span></div>
     <!-- خلفية المشهد (brand/jannat-live/scene-wide.jpg): مقصوصة من صورة تصميم سامي نفسه (1000070028-c0b3c085-2f008149.jpg) بعرض كامل، مع إزالة عناصر الواجهة المطبوعة فوقها (الكارت والعنوان والزر) وتمديد الأرضية لأسفل — محلية، لا تحتاج ترخيصًا خارجيًا. -->
   </div>
 </footer>
