@@ -20,3 +20,12 @@
 
 ## رجوع
 - تاج `jannat-pre-sweep-e80db54` = حالة ما قبل مسحة ٢١ ديسمبر.
+
+## فحص الوضع الغامق على كل الصفحات (فايرفوكس حقيقي)
+```
+curl -sS https://samisaleh875-ai.github.io/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' > /tmp/all_urls.txt
+python3 tools/dark-audit.py /tmp/all_urls.txt /tmp/audit.json 1366
+```
+لكل صفحة: عناصر خلفيتها luminance > 0.6 ومساحتها > 2500px² (عيب «قالب فاتح جوه غامق»)،
+ونصوص تباينها < 4.5:1. الناتج JSON فيه selector + الألوان + النسبة.
+تنبيه: عناصر الخلفية المتدرّجة أو `background-clip:text` تطلع إيجابيات كاذبة في فحص التباين.
