@@ -41,6 +41,7 @@
     r.setAttribute('data-jqt', k);
     var dark = (k === 'night' || k === 'charcoal' || k === 'navy');
     if (!dark) { return; }
+    if (r.hasAttribute('data-jn-warm')) { return; }   /* الرئيسية: بالِتة دافية متعمدة */
     r.setAttribute('data-jn-dark', '1');
     try {
       var css = 'html[data-jn-dark="1"] body{background:' + p[0] + '!important;color:' + p[3] + '!important}'

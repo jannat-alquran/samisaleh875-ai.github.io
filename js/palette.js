@@ -58,6 +58,7 @@
     r.setAttribute('data-jqt', k);
     var cls = (' ' + r.className + ' ').replace(/ jn-theme-[a-z]+ /g,' ').replace(/\s+/g,' ').replace(/^ | $/g,'');
     r.className = (cls ? cls + ' ' : '') + 'jn-theme-' + k;
+    if (r.hasAttribute('data-jn-warm')) { return; }   /* الرئيسية: بالِتة دافية متعمدة */
     r.setAttribute('data-jn-dark','1');
     try{ if (document.body){ document.body.style.setProperty('background-color', p[0], 'important'); document.body.style.setProperty('color', p[2], 'important'); document.body.classList.add('dark'); } }catch(e){}
     try{ localStorage.setItem(KEY, k); }catch(e){}
