@@ -488,7 +488,7 @@ body.light .foot .copy{color:#39485a}body.light .foot .sadaqa{color:#8a5f24}
   .stage .tools svg{width:calc(18*var(--u));height:calc(18*var(--u))}
   .stage .tools .aa{font-size:calc(16*var(--u));padding:0 calc(5*var(--u))}
   .stage .tools #btnPalette .ci{width:calc(24*var(--u));height:calc(24*var(--u))}
-  .stage .pt{position:absolute;left:calc(103*var(--u));top:8.8%;width:calc(367.86*var(--u));height:calc(402*var(--u));min-height:0;margin:0;max-width:none;overflow:hidden;padding:calc(11*var(--u)) calc(12*var(--u)) calc(10*var(--u));border-radius:calc(24*var(--u));border-width:calc(3*var(--u));z-index:4;line-height:1.6;display:flex;flex-direction:column;justify-content:flex-start;gap:calc(2*var(--u));box-sizing:border-box}
+  .stage .pt{position:absolute;left:calc(103*var(--u));top:8.8%;width:calc(367.86*var(--u));height:calc(402*var(--u));min-height:0;margin:0;max-width:none;overflow:visible;padding:calc(11*var(--u)) calc(12*var(--u)) calc(10*var(--u));border-radius:calc(24*var(--u));border-width:calc(3*var(--u));z-index:4;line-height:1.6;display:flex;flex-direction:column;justify-content:flex-start;gap:calc(2*var(--u));box-sizing:border-box}
   .stage .pt-lamp{display:none}
   .stage .pt-city{font-size:calc(25*var(--u));gap:calc(8*var(--u));line-height:1.25}
   .stage .pt-city svg{width:calc(17*var(--u));height:calc(17*var(--u))}
@@ -579,6 +579,9 @@ body.light .sami-counts{color:#4d6a8a}
     .stage .pt-cell svg{width:16px;height:16px}
     .stage .pt-row{gap:5px;margin-top:9px}
   }
+  .pt-pick .srch{width:100%;font-family:inherit;font-size:16px;font-weight:700;color:#0b2035;background:#fdf6e6;border:1.5px solid rgba(226,193,118,.9);border-radius:11px;padding:10px 12px;margin:0 0 8px;text-align:right}
+  .pt-pick .srch::placeholder{color:#6b7f96;font-weight:600}
+  body.light .pt-pick .srch{background:#fffdf7;color:#12241f}
 </style>
 </head>
 <body>
@@ -781,6 +784,7 @@ body.light .sami-counts{color:#4d6a8a}
 <aside class="pt" aria-label="مواقيت الصلاة اليوم"><svg class="pt-lamp" viewBox="0 0 58 114" aria-hidden="true"><use href="#i-lantern"/></svg>
         <button class="pt-city" id="pCityBtn" type="button" aria-expanded="false" aria-controls="pPick"><svg><use href="#i-pin"/></svg><span id="pCityLbl">القاهرة</span><svg class="ch"><use href="#i-chev"/></svg></button>
         <div class="pt-pick" id="pPick" hidden>
+          <input class="srch" id="pCitySearch" type="search" inputmode="search" placeholder="ابحث عن مدينة…" aria-label="ابحث عن مدينة">
           <button class="geo" id="pGeo" type="button"><svg><use href="#i-pin"/></svg>استخدم موقعي</button>
           <label for="pCitySel">المدينة</label>
           <select id="pCitySel"></select>
@@ -867,6 +871,29 @@ body.light .sami-counts{color:#4d6a8a}
     {n: "القاهرة", lat: 30.0444, lng: 31.2357},
     {n: "الإسكندرية", lat: 31.2001, lng: 29.9187},
     {n: "الجيزة", lat: 30.0131, lng: 31.2089},
+    {n: "العاشر من رمضان", lat: 30.2960, lng: 31.7450},
+    {n: "الزقازيق", lat: 30.5877, lng: 31.5020},
+    {n: "المنصورة", lat: 31.0409, lng: 31.3785},
+    {n: "طنطا", lat: 30.7865, lng: 31.0004},
+    {n: "بنها", lat: 30.4660, lng: 31.1848},
+    {n: "شبرا الخيمة", lat: 30.1286, lng: 31.2422},
+    {n: "دمياط", lat: 31.4165, lng: 31.8133},
+    {n: "بورسعيد", lat: 31.2653, lng: 32.3019},
+    {n: "الإسماعيلية", lat: 30.5965, lng: 32.2715},
+    {n: "السويس", lat: 29.9668, lng: 32.5498},
+    {n: "كفر الشيخ", lat: 31.1107, lng: 30.9388},
+    {n: "دمنهور", lat: 31.0341, lng: 30.4682},
+    {n: "مرسى مطروح", lat: 31.3543, lng: 27.2373},
+    {n: "الفيوم", lat: 29.3084, lng: 30.8428},
+    {n: "بني سويف", lat: 29.0661, lng: 31.0994},
+    {n: "المنيا", lat: 28.0871, lng: 30.7618},
+    {n: "أسيوط", lat: 27.1809, lng: 31.1837},
+    {n: "سوهاج", lat: 26.5591, lng: 31.6957},
+    {n: "قنا", lat: 26.1551, lng: 32.7160},
+    {n: "الأقصر", lat: 25.6872, lng: 32.6396},
+    {n: "أسوان", lat: 24.0889, lng: 32.8998},
+    {n: "الغردقة", lat: 27.2579, lng: 33.8116},
+    {n: "شرم الشيخ", lat: 27.9158, lng: 34.3300},
     {n: "مكة المكرمة", lat: 21.3891, lng: 39.8579},
     {n: "المدينة المنورة", lat: 24.5247, lng: 39.5692},
     {n: "الرياض", lat: 24.7136, lng: 46.6753},
@@ -904,6 +931,9 @@ body.light .sami-counts{color:#4d6a8a}
              method: parseInt(saved.method, 10) || 5, gps: !!saved.gps};
     }
   } catch (e) {}
+  function normAr(t){
+    return String(t||"").replace(/[\u064B-\u0652\u0670]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();
+  }
   function saveLoc(){ try { localStorage.setItem("jq_prayer_loc", JSON.stringify(loc)); } catch (e) {} }
   var times = null;
 
@@ -1175,6 +1205,23 @@ body.light .sami-counts{color:#4d6a8a}
     if (loc.gps) { sel.insertBefore(o2, sel.firstChild); sel.value = "gps"; }
     else {
       for (i = 0; i < CITIES.length; i++) if (CITIES[i].n === loc.label) sel.value = String(i);
+    }
+    var srch = document.getElementById("pCitySearch");
+    if (srch && sel){
+      srch.addEventListener("input", function(){
+        var q = normAr(srch.value), i, o, hit = 0;
+        for (i = 0; i < sel.options.length; i++){
+          o = sel.options[i];
+          if (o.value === "gps"){ o.hidden = false; continue; }
+          var nm = CITIES[parseInt(o.value, 10)];
+          var ok = !q || (nm && normAr(nm.n).indexOf(q) !== -1);
+          o.hidden = !ok;
+          if (ok && !hit) { sel.value = o.value; hit = 1; }
+        }
+      });
+      srch.addEventListener("keydown", function(ev){
+        if (ev.key === "Enter"){ ev.preventDefault(); sel.dispatchEvent(new Event("change")); }
+      });
     }
     var ms = document.getElementById("pMethodSel");
     if (ms) ms.value = String(loc.method);
