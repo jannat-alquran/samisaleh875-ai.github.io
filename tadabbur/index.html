@@ -4,7 +4,9 @@
 <meta name="description" content="دفتر التدبر — اكتب تدبرك واحفظه في جهازك — اختر آية، اكتب اللي فهمته منها بكلامك، ويتحفظ في جهازك انت لوحدك. مفيش حساب، ومفيش حاجة بتطلع من جهازك.">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/tadabbur/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="جنة القرءان"><meta property="og:locale" content="ar_AR">
-<script>try{if(localStorage.getItem('sami.bigmode')==='1')document.documentElement.classList.add('bm')}catch(e){}</script>
+<script>function arN(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]});}</script>
+<script>
+try{if(localStorage.getItem('sami.bigmode')==='1')document.documentElement.classList.add('bm')}catch(e){}</script>
 <style>
 :root{--paper:#dff0f8;--card:#fffdf8;--ink:#16303a;--muted:#4a6570;--line:#cfe3ec;--brand:#0e7490;--brand-d:#0a5b73}
 html,body{background:var(--paper);color:var(--ink)}
@@ -90,11 +92,11 @@ footer.jfoot a{color:var(--brand)}
  function saveAll(a){try{localStorage.setItem(KEY,JSON.stringify(a)); return true}catch(e){return false}}
  var data=load();
  var sel=$('pick');
- AYAT.forEach(function(a,i){var o=document.createElement('option'); o.value=i; o.textContent=a[2]+' — آية '+a[1]; sel.appendChild(o);});
+ AYAT.forEach(function(a,i){var o=document.createElement('option'); o.value=i; o.textContent=a[2]+' — آية '+arN(a[1]); sel.appendChild(o);});
  function showAyah(){
   var a=AYAT[Number(sel.value)||0];
   $('ayahText').textContent=a[3];
-  $('ayahRef').textContent='سورة '+a[2]+' — الآية '+a[1];
+  $('ayahRef').textContent='سورة '+a[2]+' — الآية '+arN(a[1]);
  }
  sel.addEventListener('change',showAyah); showAyah();
  // daily question, stable per day
@@ -109,7 +111,7 @@ footer.jfoot a{color:var(--brand)}
    var card=document.createElement('div');
    card.style.cssText='border:1px solid #cfe3ec;border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff';
    var h=document.createElement('div'); h.style.cssText='font-size:17px;color:#4a6570;margin-bottom:6px';
-   h.textContent='سورة '+it.surah+' — آية '+it.ayah+' · '+fmt(it.ts);
+   h.textContent='سورة '+it.surah+' — آية '+arN(it.ayah)+' · '+fmt(it.ts);
    var t=document.createElement('div'); t.style.cssText='font-size:19px;line-height:1.9;color:#0b1b22';
    t.textContent=it.note;
    var b=document.createElement('button'); b.type='button'; b.textContent='🗑 امسح';
