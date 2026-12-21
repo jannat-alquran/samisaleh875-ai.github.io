@@ -16,7 +16,7 @@
   function isAr() { return !window.QI || QI.lang === 'ar'; }
   function L(a, e) { return isAr() ? a : e; }
   function digits() {
-    try { var x = JSON.parse(localStorage.getItem('qapp2.set') || '{}'); return x.digits === 'ar' ? 'ar' : 'lat'; } catch (e) { return 'lat'; }
+    try { var x = JSON.parse(localStorage.getItem('qapp2.set') || '{}'); if (window.QI && window.QI.lang && window.QI.lang !== 'ar') return 'lat'; return x.digits === 'lat' ? 'lat' : 'ar'; } catch (e) { return 'ar'; }
   }
   function arn(n) {
     var t = String(n);

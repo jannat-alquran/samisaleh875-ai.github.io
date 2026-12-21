@@ -20,7 +20,7 @@
   function isAr() { return !window.QI || QI.lang === 'ar'; }
   function L(ar, en) { return isAr() ? ar : en; }
   function digits() {
-    try { var s = JSON.parse(localStorage.getItem('qapp2.set') || '{}'); return s.digits === 'ar' ? 'ar' : 'lat'; } catch (e) { return 'lat'; }
+    try { var s = JSON.parse(localStorage.getItem('qapp2.set') || '{}'); if (window.QI && window.QI.lang && window.QI.lang !== 'ar') return 'lat'; return s.digits === 'lat' ? 'lat' : 'ar'; } catch (e) { return 'ar'; }
   }
   function arn(n) {
     var s = String(n);

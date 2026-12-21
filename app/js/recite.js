@@ -9,7 +9,7 @@
   function pad3(n) { var s = String(n); return s.length === 1 ? '00' + s : (s.length === 2 ? '0' + s : s); }
   function T(k, v) { return window.QI ? QI.t(k, v) : k; }
   function digits() {
-    try { var s = JSON.parse(localStorage.getItem('qapp2.set') || '{}'); return s.digits === 'ar' ? 'ar' : 'lat'; } catch (e) { return 'lat'; }
+    try { var s = JSON.parse(localStorage.getItem('qapp2.set') || '{}'); if (window.QI && window.QI.lang && window.QI.lang !== 'ar') return 'lat'; return s.digits === 'lat' ? 'lat' : 'ar'; } catch (e) { return 'ar'; }
   }
   function arn(n) {
     var s = String(n);
