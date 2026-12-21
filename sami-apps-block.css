@@ -1,0 +1,30 @@
+/* بلوك «تطبيقاتي» — خط كبير وواضح */
+.sami-apps{margin:22px auto 8px;max-width:900px;padding:0 12px;direction:rtl;text-align:right}
+.sami-apps details{background:var(--sc-panel,#fffdf8);border:1px solid var(--sc-line,#e2dccb);border-radius:16px;padding:6px 12px}
+.sami-apps summary{cursor:pointer;font-size:20px;font-weight:900;padding:12px 4px;list-style:none;display:flex;align-items:center;gap:10px;color:var(--sc-ink,#1d2a24)}
+.sami-apps summary::-webkit-details-marker{display:none}
+.sami-apps summary .sa-ic{font-size:20px}
+.sami-apps summary b{font-weight:900;opacity:.75}
+.sa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;padding:8px 2px 14px}
+.sa-card{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--sc-line,#e2dccb);border-radius:14px;
+  background:var(--sc-panel2,#f6f2e8);color:inherit;text-decoration:none;min-height:72px}
+.sa-card:hover{filter:brightness(.97)}
+.sa-ico{width:44px;height:44px;border-radius:11px;object-fit:cover;flex:0 0 auto}
+.sa-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.sa-name{font-size:19px;font-weight:900;line-height:1.35}
+.sa-desc{font-size:16px;opacity:.85;line-height:1.5}
+.sa-meta{font-size:15px;opacity:.7}
+.sa-dl{font-size:17px;font-weight:900;padding:10px 14px;border-radius:999px;background:var(--sc-accent,#0b5c88);color:#fff;flex:0 0 auto}
+@media(max-width:520px){
+  .sami-apps{margin:18px auto 10px;padding:0 10px}
+  .sami-apps details{padding:4px 10px}
+  .sami-apps summary{font-size:19px;padding:12px 2px}
+  .sa-grid{grid-template-columns:1fr;gap:9px;padding:6px 0 16px}
+  .sa-card{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"ico txt" "ico dl";gap:8px 12px;align-items:start;padding:11px;min-height:0}
+  .sa-ico{grid-area:ico;width:44px;height:44px;align-self:start}
+  .sa-txt{grid-area:txt}
+  .sa-dl{grid-area:dl;justify-self:stretch;text-align:center;font-size:16px;padding:8px 12px;align-self:center}
+  .sa-name{font-size:18px;line-height:1.4}
+  .sa-desc{font-size:15px;line-height:1.5}
+  .sa-meta{font-size:14px}
+}
