@@ -16,7 +16,7 @@ SKIP = ('script', 'style')
 
 class TextScan(HTMLParser):
     def __init__(self):
-        super().__init__(convert_charrefs=True)
+        super().__init__(convert_charrefs=False)
         self.depth = 0
         self.hits = []
     def handle_starttag(self, tag, attrs):
@@ -25,9 +25,19 @@ class TextScan(HTMLParser):
     def handle_endtag(self, tag):
         if tag in SKIP and self.depth:
             self.depth -= 1
+    def handle_entityref(self, name):
+        # convert_charrefs=False: الكيانات بتوصل هنا لوحدها، فبنجمعها مع النص
+        self._txt = getattr(self, '_txt', '') + '&' + name + ';'
+
+    def handle_charref(self, name):
+        self._txt = getattr(self, '_txt', '') + '&#' + name + ';'
+
     def handle_data(self, data):
         if self.depth:
+            self._txt = ''
             return
+        data = getattr(self, '_txt', '') + data
+        self._txt = ''
         t = data.strip()
         if not t:
             return

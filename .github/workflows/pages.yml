@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -22,8 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: اختبار وحدات الحارس (بيمنع رجوع ثقب الوسوم المهرّبة)
+        run: python3 .github/scripts/test_html_guard.py
       - name: فحص الكود الظاهر كنص في كل صفحات HTML
         run: python3 .github/scripts/html-guard.py
+      - name: بوابات النشر الرخيصة (الثيم · اللينكات · شريط التنقّل)
+        run: python3 .github/scripts/gate_static.py
 
   build:
     needs: guard
@@ -48,3 +52,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      - name: تاج لكل نشر ناجح (للرجوع بأمر واحد)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="deploy-$(date -u +%Y%m%d-%H%M)-${GITHUB_SHA::7}"
+          git init -q tagrepo && cd tagrepo
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git tag "$TAG" FETCH_HEAD
+          git push -q origin "refs/tags/$TAG"
+          echo "tagged $TAG"

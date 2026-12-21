@@ -11,5 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: اختبار وحدات الحارس
+        run: python3 .github/scripts/test_html_guard.py
       - name: فحص كل صفحات HTML
         run: python3 .github/scripts/html-guard.py
+      - name: بوابات النشر الرخيصة
+        run: python3 .github/scripts/gate_static.py
