@@ -1,8 +1,7 @@
 name: sitemap-check
 on:
-  push:
-    branches: [main]
-    paths-ignore: ['**/*.md', '.github/**']
+  # ٢١ ديسمبر: مش على كل push — أسبوعي + يدوي. الفحص اليومي/المستمر مكانه منظومة الفحص،
+  # والـpush المتكرر كان بيبعت إيميلات فشل لسامي على أي تعديل صغير.
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
