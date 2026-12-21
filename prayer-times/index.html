@@ -99,6 +99,7 @@ html[data-jn-theme="dark"] .qib .deg{color:#E4C778!important}
   <div class="card" id="cdCard">
     <h2>الصلاة القادمة</h2>
     <div id="cd">—<small>جارٍ حساب المواقيت…</small></div>
+     <p class="note" style="font-size:19px">الساعة الآن <b id="pClock">—</b></p>
   </div>
 
   <div class="card">
@@ -230,6 +231,7 @@ html[data-jn-theme="dark"] .qib .deg{color:#E4C778!important}
       if(done){return;}
       done=true;
       if(t){clearTimeout(t);t=null;}
+      try{if(ok&&data&&data.data&&data.data.meta&&data.data.meta.timezone){window.__prayerTz=data.data.meta.timezone;}}catch(e){}
       cb(ok?data:null);
     }
     CANCEL.push(function(){
@@ -416,5 +418,33 @@ html[data-jn-theme="dark"] .qib .deg{color:#E4C778!important}
 <script src="/sami-a11y.js?v=3.12" defer></script>
 <script src="/js/jn-theme-restore.js" defer></script>
 <script src="/js/jn-bar.js" defer></script>
+<script>
+(function(){
+  function pad(n){return n<10?"0"+n:""+n}
+  function ar(x){return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+  function tick(){
+    var el=document.getElementById("pClock"); if(!el) return;
+    var d=new Date(), txt;
+    try{ txt=new Intl.DateTimeFormat("ar-EG",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true,timeZone:(window.__prayerTz||undefined)}).format(d); }
+    catch(e){ txt=ar(pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())); }
+    el.textContent=txt;
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
 </body>
+<script>
+(function(){
+  function pad(n){return n<10?"0"+n:""+n}
+  function ar(x){return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+  function tick(){
+    var el=document.getElementById("pClock"); if(!el) return;
+    var d=new Date(), txt;
+    try{ txt=new Intl.DateTimeFormat("ar-EG",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true,timeZone:(window.__prayerTz||undefined)}).format(d); }
+    catch(e){ txt=ar(pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())); }
+    el.textContent=txt;
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
 </html>

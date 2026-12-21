@@ -776,6 +776,7 @@ body.light .sami-counts{color:#4d6a8a}
         <div class="pt-div"></div>
         <div class="pt-rem"><svg><use href="#i-clock"/></svg><span>متبقى على <b id="pName2">الفجر</b></span></div>
         <div class="pt-count" id="pCount">08:17:26</div>
+         <div class="pt-now"><span class="k">الساعة الآن</span><span class="v" id="pClock">—</span></div>
         <div class="pt-done" id="pDone"></div>
       </aside>
 <nav class="tiles" aria-label="أقسام الموسوعة">
@@ -954,6 +955,18 @@ body.light .sami-counts{color:#4d6a8a}
 
   window.addEventListener("resize", function(){ if (times) render(); });
 
+  /* ساعة حيّة بوقت المدينة المختارة (أو وقت الجهاز) */
+  function jnClock(){
+    var el=document.getElementById("pClock"); if(!el) return;
+    var d=new Date(), txt;
+    try{
+      var tz=window.__prayerTz||"";
+      txt=new Intl.DateTimeFormat("ar-EG",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true,timeZone:tz||undefined}).format(d);
+    }catch(e){ txt=ar(pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())); }
+    el.textContent=txt;
+  }
+  jnClock(); setInterval(jnClock,1000);
+
   function loadTimes(){
     var url = "https://api.aladhan.com/v1/timings/" + Math.floor(Date.now() / 1000) +
       "?latitude=" + loc.lat + "&longitude=" + loc.lng + "&method=" + loc.method;
@@ -966,6 +979,7 @@ body.light .sami-counts{color:#4d6a8a}
         var tm = j && j.data && j.data.timings;
         if (!tm || !tm.Isha){ fallback(); return; }
         done = true; clearTimeout(t);
+        try { window.__prayerTz = (j.data && j.data.meta && j.data.meta.timezone) || ""; } catch(e){}
         times = {Fajr: tm.Fajr, Sunrise: tm.Sunrise || FALLBACK.Sunrise, Dhuhr: tm.Dhuhr, Asr: tm.Asr, Maghrib: tm.Maghrib, Isha: tm.Isha};
         render();
       })["catch"](function(){ clearTimeout(t); fallback(); });
