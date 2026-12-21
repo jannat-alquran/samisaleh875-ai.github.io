@@ -43,7 +43,8 @@
     + '.jn-drawer .jn-dr-head{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:linear-gradient(180deg,#061225,#0a1c33)!important;border-bottom:1.5px solid rgba(226,193,118,.55)}'
     + '.jn-drawer .jn-dr-t{color:#f7e3b0!important;font-weight:800;font-size:19px}'
     + '.jn-drawer .jn-dr-x{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(226,193,118,.45);background:rgba(255,255,255,.06)!important;color:#f7e3b0!important;cursor:pointer}'
-    + '.jn-drawer .jn-dr-body{max-height:calc(100% - 64px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 34px}'
+    + '.jn-drawer .jn-dr-body{box-sizing:border-box;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 34px}'
+    + 'html.jn-dr-open sami-a11y{display:none!important}'
     + '.jn-drawer .jn-dr-home,.jn-drawer .jn-dr-fwd{display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;min-height:48px;padding:0 13px;margin:0 0 10px;border-radius:12px;border:1.5px solid rgba(226,193,118,.5);background:rgba(255,255,255,.07)!important;color:#f7e3b0!important;font:inherit;font-size:18px;font-weight:800;text-decoration:none;cursor:pointer}'
     + '.jn-drawer .jn-dr-g{margin:15px 0 0}'
     + '.jn-drawer .jn-dr-gt{color:#c9a24e!important;font-size:15px;font-weight:800;margin:0 2px 7px}'
@@ -124,8 +125,20 @@ var darkCss=''
     dr.setAttribute("aria-label", "قائمة جنة القرءان"); dr.setAttribute("aria-hidden", "true");
     dr.innerHTML = drawerHTML();
     document.body.appendChild(dr);
-    function openDr() { dr.classList.add("on"); dr.setAttribute("aria-hidden", "false"); document.getElementById("jnMenuBtn").setAttribute("aria-expanded", "true"); }
-    function closeDr() { dr.classList.remove("on"); dr.setAttribute("aria-hidden", "true"); document.getElementById("jnMenuBtn").setAttribute("aria-expanded", "false"); }
+    function openDr() {
+      dr.classList.add("on"); dr.setAttribute("aria-hidden", "false");
+      document.documentElement.classList.add("jn-dr-open");
+      var fabs = document.querySelectorAll("sami-a11y");
+      for (var fi = 0; fi < fabs.length; fi++) { fabs[fi].setAttribute("data-jn-fab", fabs[fi].style.display || ""); fabs[fi].style.setProperty("display", "none", "important"); }
+      document.getElementById("jnMenuBtn").setAttribute("aria-expanded", "true");
+    }
+    function closeDr() {
+      dr.classList.remove("on"); dr.setAttribute("aria-hidden", "true");
+      document.documentElement.classList.remove("jn-dr-open");
+      var fabs2 = document.querySelectorAll("sami-a11y[data-jn-fab]");
+      for (var fj = 0; fj < fabs2.length; fj++) { fabs2[fj].style.removeProperty("display"); fabs2[fj].removeAttribute("data-jn-fab"); }
+      document.getElementById("jnMenuBtn").setAttribute("aria-expanded", "false");
+    }
     /* شريط واحد: الهيدر القديم بيتشال — بس لو مبقى فيه روابط تنقّل (التنقّل بقى في الدرج) */
     try {
       var oldHd = document.querySelectorAll("body>header, body>div>header");
