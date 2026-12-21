@@ -102,7 +102,10 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      # التاج مش شرط للنشر: لو فشل (توكن الـActions مش مسموح له يعمل ref على كوميت
+      # فيه تغيير في .github/workflows) النشر يفضل ناجح ويتسجل تحذير.
       - name: تاج لكل نشر ناجح (للرجوع بأمر واحد)
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
