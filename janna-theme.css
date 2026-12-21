@@ -224,3 +224,11 @@ html[data-jn-dark="1"] body, html[data-jn-theme="dark"] body{
   --aH1:#16202C; --aH2:#0F1B2C; --aH3:#1B2739;
   --aInk:#E8F0F8; --aInk2:#C8D6E4; --aGold:#E4C778;
 }
+
+/* ===== بقايا تيل/فاتح ظهرت في كنس ٢١ ديسمبر ===== */
+html[data-jn-dark="1"] body strong, html[data-jn-theme="dark"] body strong{ color:#E8F0F8 !important; }
+html[data-jn-dark="1"] body small, html[data-jn-theme="dark"] body small{ color:#9FB0C4 !important; }
+html[data-jn-dark="1"] #hKidsStars, html[data-jn-theme="dark"] #hKidsStars,
+html[data-jn-dark="1"] .kidsstar, html[data-jn-theme="dark"] .kidsstar{
+  background:transparent !important; color:#E4C778 !important; border-color:#26333F !important;
+}
