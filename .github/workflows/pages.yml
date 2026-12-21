@@ -25,24 +25,8 @@ concurrency:
 jobs:
   guard:
     runs-on: ubuntu-latest
-    outputs:
-      web: ${{ steps.changes.outputs.web }}
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 2
-      - name: هل فيه تغيير في HTML/CSS/JS؟
-        id: changes
-        run: |
-          set -euo pipefail
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "web=true" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          if git diff --name-only HEAD^ HEAD 2>/dev/null | grep -qiE '\.(html|css|js|mjs)$|check_pages_rendered\.py|pages\.yml'; then
-            echo "web=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "web=false" >> "$GITHUB_OUTPUT"
-          fi
       - name: اختبار وحدات الحارس (بيمنع رجوع ثقب الوسوم المهرّبة)
         run: python3 .github/scripts/test_html_guard.py
       - name: فحص الكود الظاهر كنص في كل صفحات HTML
@@ -52,9 +36,9 @@ jobs:
       - name: بوابة التدرّجات (أخضر/تيل/أزرق ممنوع)
         run: python3 .github/scripts/gate_gradients.py
 
+  # بوابة العرض بتشتغل على كل push لـmain — البوابة اللي بتتخطى مش بوابة.
   render:
     needs: guard
-    if: ${{ needs.guard.outputs.web == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
