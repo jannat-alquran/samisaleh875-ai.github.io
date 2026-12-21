@@ -642,7 +642,7 @@
     "سياسة الخصوصية": "Privacy policy",
     "تواصل معنا": "Contact us",
     "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم": "An ongoing charity on behalf of Sami Saleh, his parents and his siblings. May Allah accept it from them.",
-    "© 2026 سامي صالح — جميع الحقوق محفوظة": "© 2026 Sami Saleh — All rights reserved",
+    "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة": "© 2026 Sami Saleh — All rights reserved",
     "5 د": "5 min",
     "10 د": "10 min",
     "15 د": "15 min"

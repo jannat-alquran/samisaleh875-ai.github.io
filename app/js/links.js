@@ -527,7 +527,7 @@
         '<button class="rbClose" id="rbClose" type="button" aria-label="' + L('إغلاق', 'Close') + '">' + IC.close + '</button>' +
       '</div>' +
     '</div></div>';
-  var RIGHTS = { ar: '\u00A9 2026 \u0633\u0627\u0645\u064A \u0635\u0627\u0644\u062D \u2014 \u062C\u0645\u064A\u0639 \u0627\u0644\u062D\u0642\u0648\u0642 \u0645\u062D\u0641\u0648\u0638\u0629',
+  var RIGHTS = { ar: '\u00A9 \u0662\u0660\u0662\u0666 \u0633\u0627\u0645\u064A \u0635\u0627\u0644\u062D \u2014 \u062C\u0645\u064A\u0639 \u0627\u0644\u062D\u0642\u0648\u0642 \u0645\u062D\u0641\u0648\u0638\u0629',
     en: '\u00A9 2026 Sami Saleh \u2014 All rights reserved.' };
   var lg = (window.QI && QI.lang) || 'ar';
   var own = document.getElementById('ownerLine');
