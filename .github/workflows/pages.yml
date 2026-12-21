@@ -38,7 +38,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "web=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          if git diff --name-only HEAD^ HEAD 2>/dev/null | grep -qiE '\.(html|css|js|mjs)$'; then
+          if git diff --name-only HEAD^ HEAD 2>/dev/null | grep -qiE '\.(html|css|js|mjs)$|check_pages_rendered\.py|pages\.yml'; then
             echo "web=true" >> "$GITHUB_OUTPUT"
           else
             echo "web=false" >> "$GITHUB_OUTPUT"

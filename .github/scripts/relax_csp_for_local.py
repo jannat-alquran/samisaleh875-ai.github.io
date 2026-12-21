@@ -22,6 +22,16 @@ for base, _dirs, files in os.walk(ROOT):
                 src = f.read()
         except Exception:
             continue
+        # صفحات فيها <base href> بتشير للنطاق الحقيقي: لازم تتحول للأصل المحلي
+        # وإلا الاختبار بيحمّل أصول الموقع الحقيقي مش النسخة اللي هتتنشر.
+        if "<base " in src:
+            src2 = re.sub(r'<base[^>]*href="https?://[^"]*"[^>]*>', '<base href="/">', src)
+            if src2 != src:
+                src = src2
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(src)
+                changed += 1
+
         if "Content-Security-Policy" not in src:
             continue
 
