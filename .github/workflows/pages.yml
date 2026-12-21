@@ -1,12 +1,17 @@
 name: pages
 
 # نشر جنة القرءان عبر GitHub Actions مع حارس قبل النشر.
-# لو حارس HTML فشل، خطوة الـdeploy ما بتشتغلش والموقع يفضل على آخر نشر سليم.
+# لو حارس HTML أو بوابة العرض فشلت، الـbuild والـdeploy ما بيشتغلوش والموقع يفضل على آخر نشر سليم.
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "فحص بس من غير نشر (الـbuild والـdeploy يتخطّوا)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -20,19 +25,76 @@ concurrency:
 jobs:
   guard:
     runs-on: ubuntu-latest
+    outputs:
+      web: ${{ steps.changes.outputs.web }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - name: هل فيه تغيير في HTML/CSS/JS؟
+        id: changes
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "web=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if git diff --name-only HEAD^ HEAD 2>/dev/null | grep -qiE '\.(html|css|js|mjs)$'; then
+            echo "web=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "web=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: اختبار وحدات الحارس (بيمنع رجوع ثقب الوسوم المهرّبة)
         run: python3 .github/scripts/test_html_guard.py
       - name: فحص الكود الظاهر كنص في كل صفحات HTML
         run: python3 .github/scripts/html-guard.py
-      - name: بوابات النشر الرخيصة (الثيم · اللينكات · شريط التنقّل)
+      - name: بوابات النشر الرخيصة (الثيم · اللينكات · شريط التنقّل · طريق الرئيسية)
         run: python3 .github/scripts/gate_static.py
       - name: بوابة التدرّجات (أخضر/تيل/أزرق ممنوع)
         run: python3 .github/scripts/gate_gradients.py
 
-  build:
+  render:
     needs: guard
+    if: ${{ needs.guard.outputs.web == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: تجهيز نسخة محلية من الموقع
+        run: |
+          mkdir -p _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ _site/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: تركيب Playwright وفايرفوكس (محاولتين، ولو فشل → البوابة تفشل)
+        run: |
+          set -euo pipefail
+          ok=0
+          for i in 1 2; do
+            if pip install --quiet playwright && python -m playwright install --with-deps firefox; then ok=1; break; fi
+            echo "محاولة $i فشلت — إعادة"; sleep 10
+          done
+          if [ "$ok" != "1" ]; then echo "::error::البيئة مش قادرة تشغّل فايرفوكس — البوابة مابتعّديش"; exit 1; fi
+      - name: بوابة العرض (لقطات + سحب أفقي + كونسول) على العيّنة المعلنة
+        run: |
+          set -euo pipefail
+          (cd _site && python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &)
+          for i in $(seq 1 30); do
+            if curl -sf -o /dev/null http://127.0.0.1:8080/; then break; fi
+            sleep 1
+          done
+          python3 .github/scripts/check_pages_rendered.py --base http://127.0.0.1:8080 --out render-artifacts
+      - name: رفع اللقطات مع أي فشل
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-artifacts
+          path: render-artifacts/
+          if-no-files-found: warn
+
+  build:
+    needs: [guard, render]
+    if: ${{ !cancelled() && !inputs.dry_run && needs.guard.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -47,6 +109,7 @@ jobs:
 
   deploy:
     needs: build
+    if: ${{ !cancelled() && !inputs.dry_run && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
