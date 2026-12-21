@@ -47,11 +47,15 @@ var darkCss=''
  + 'html[data-jn-theme="dark"] .meta,html[data-jn-theme="dark"] .src,html[data-jn-theme="dark"] small{color:#9fb3c8!important}'
  + 'html[data-jn-theme="dark"] input,html[data-jn-theme="dark"] select,html[data-jn-theme="dark"] textarea{background:#16263c!important;color:#e8f0f8!important;border-color:#2a4058!important}'
  + 'html[data-jn-theme="dark"] nav a{color:#8fd0e8!important}'
- + 'html[data-jn-theme="dark"] .toc a,html[data-jn-theme="dark"] .links a{background:#16202C!important;border-color:#26333F!important;color:#D9B455!important}'
+ + 'html[data-jn-theme="dark"] .toc a,html[data-jn-theme="dark"] .links a{background:#16202C!important;border-color:#26333F!important;color:#E4C778!important}'
  + 'html[data-jn-theme="dark"] .toc a small{color:#9FB0C0!important}'
  + 'html[data-jn-theme="dark"] .drawer,html[data-jn-theme="dark"] .tabs,html[data-jn-theme="dark"] .navband,html[data-jn-theme="dark"] .cats,html[data-jn-theme="dark"] .logo-panel,html[data-jn-theme="dark"] .search,html[data-jn-theme="dark"] .sheet{background:#111f33!important;border-color:#22344a!important;color:#e8f0f8!important}'
  + 'html[data-jn-theme="dark"] .tabs a{color:#9fb3c8!important}'
- + 'html[data-jn-theme="dark"] .tabs a.on{color:#ffd777!important}';
+ + 'html[data-jn-theme="dark"] .tabs a.on{color:#ffd777!important}'
+ + 'html[data-jn-theme="dark"] .ft,html[data-jn-theme="dark"] #drawer,html[data-jn-theme="dark"] .snf_in,html[data-jn-theme="dark"] .lib a,html[data-jn-theme="dark"] .kids a,html[data-jn-theme="dark"] q{background:#111f33!important;color:#e8f0f8!important;border-color:#22344a!important}'
+ + 'html[data-jn-theme="dark"] .ft p,html[data-jn-theme="dark"] .ft .q,html[data-jn-theme="dark"] .ft .a,html[data-jn-theme="dark"] #drawer a{color:#e8f0f8!important}'
+ + 'html[data-jn-theme="dark"] .nav a.on,html[data-jn-theme="dark"] nav a.on,html[data-jn-theme="dark"] .on{color:#ffd777!important;background:#1b2c46!important}'
+ + 'html[data-jn-theme="dark"] .jnav-home{color:#12241f!important}';
   var st2 = document.createElement("style"); st2.id="jn-theme-css"; st2.textContent=darkCss; document.head.appendChild(st2);
   var st = document.createElement("style"); st.id = "jn-bar-css"; st.textContent = css; document.head.appendChild(st);
   var book = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.4 4.4 5.5 4.5v13c2.9-.1 5 .5 6.5 2 1.5-1.5 3.6-2.1 6.5-2v-13c-2.9-.1-5 .5-6.5 2z"/><path d="M12 6.5v13"/></svg>';
