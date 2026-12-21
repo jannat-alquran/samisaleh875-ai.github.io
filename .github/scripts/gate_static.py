@@ -25,6 +25,7 @@ ALLOW_NO_THEME = {
 SKIP_DIRS = {".git", "node_modules", "_site"}
 
 HREF = re.compile(r'(?:href|src)\s*=\s*["\']([^"\']+)["\']', re.I)
+HOME_ROUTE = re.compile(r'(href\s*=\s*["\'](?:\./|/|index\.html|/\.\./)?["\']|jn-bar\.js|site-nav\.js)', re.I)
 NAV = re.compile(r'jn-bar\.js|site-nav\.js|<header\b', re.I)
 
 
@@ -89,6 +90,9 @@ def main():
         # 3) شريط التنقّل
         if not NAV.search(raw):
             problems.append((r, "nav", "مفيش header ولا jn-bar.js/site-nav.js"))
+        # 4) طريق للرئيسية: لينك للجذر أو jn-bar.js (بيحقن «الرئيسية» في كل صفحة)
+        if not HOME_ROUTE.search(raw):
+            problems.append((r, "home", "مفيش طريق للرئيسية (لينك للجذر ولا jn-bar.js)"))
         # 2) اللينكات
         base = page_base(f, raw)
         for link in HREF.findall(raw):
@@ -108,7 +112,7 @@ def main():
     if len(problems) > 60:
         print(f"... و{len(problems) - 60} مشكلة كمان")
     print(f"gate-static: فحص {n} صفحة — {len(problems)} مشكلة "
-          f"(theme={kinds.get('theme',0)} nav={kinds.get('nav',0)} link={kinds.get('link',0)})")
+          f"(theme={kinds.get('theme',0)} nav={kinds.get('nav',0)} home={kinds.get('home',0)} link={kinds.get('link',0)})")
     return 1 if problems else 0
 
 

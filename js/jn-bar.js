@@ -37,7 +37,7 @@
     + 'body{padding-top:56px!important}'
     + 'body>header,body>div>header,header.sticky{top:56px!important}'
     + 'body>header[data-jn-off],body>div>header[data-jn-off]{display:none!important}'
-    + '@media(max-width:520px){.jn-bar .sami-headbar-apk{display:none!important}}'
+    + '@media(max-width:520px){.jn-bar .sami-headbar-apk{display:none!important}.jn-bar .jn-brand span{display:none}.jn-bar .jn-home span,.jn-bar .jn-fwd span,.jn-bar .jn-back span{display:none}.jn-bar a,.jn-bar button{min-width:40px;justify-content:center;padding:0 8px}}'
     + '@media(max-width:420px){body>header,body>div>header,header.sticky{top:52px!important}}'
     + '@media(max-width:420px){.jn-bar{height:52px;padding:0 8px}body{padding-top:52px!important}.jn-bar .jn-brand{font-size:17px}.jn-bar a,.jn-bar button{min-height:38px;padding:0 9px;font-size:15px}}'
     + 'html[data-jn-theme="light"] .jn-bar{background:linear-gradient(180deg,#fffdf7,#f7edd6);border-bottom-color:#c9a24e}'
@@ -67,12 +67,16 @@ var darkCss=''
   var st2 = document.createElement("style"); st2.id="jn-theme-css"; st2.textContent=darkCss; document.head.appendChild(st2);
   var st = document.createElement("style"); st.id = "jn-bar-css"; st.textContent = css; document.head.appendChild(st);
   var book = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.4 4.4 5.5 4.5v13c2.9-.1 5 .5 6.5 2 1.5-1.5 3.6-2.1 6.5-2v-13c-2.9-.1-5 .5-6.5 2z"/><path d="M12 6.5v13"/></svg>';
+  var home = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>';
+  var arrowL = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
   var arrow = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   function build() {
     if (document.getElementById("jnBar")) return;
     var bar = document.createElement("div");
     bar.className = "jn-bar"; bar.id = "jnBar"; bar.setAttribute("role", "navigation"); bar.setAttribute("aria-label", "شريط جنة القرءان");
-    bar.innerHTML = '<a class="jn-brand" href="/">' + book + '<span>جنة القرءان</span></a>'
+    bar.innerHTML = '<a class="jn-home" id="jnHomeBtn" href="/">' + home + '<span>الرئيسية</span></a>'
+      + '<a class="jn-brand" href="/">' + book + '<span>جنة القرءان</span></a>'
+      + '<button class="jn-fwd" id="jnFwdBtn" type="button" aria-label="تقدم">' + arrowL + '<span>تقدم</span></button>'
       + '<button class="jn-back" id="jnBackBtn" type="button" aria-label="رجوع">' + arrow + '<span>رجوع</span></button>'
       + '<button id="jnThemeBtn" type="button"></button>';
     document.body.insertBefore(bar, document.body.firstChild);
@@ -114,6 +118,9 @@ var darkCss=''
     } catch (e) {}
     document.getElementById("jnBackBtn").addEventListener("click", function () {
       if (window.history && window.history.length > 1) window.history.back(); else location.href = "/";
+    });
+    document.getElementById("jnFwdBtn").addEventListener("click", function () {
+      if (window.history && window.history.length > 1) window.history.forward(); else location.href = "/";
     });
     document.getElementById("jnThemeBtn").addEventListener("click", function () {
       setTheme(getTheme() === "light" ? "dark" : "light");
