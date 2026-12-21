@@ -1,0 +1,71 @@
+/* شريط جَنَّة الموحّد: شعار + رجوع + وضع ليلي — نفس المفتاح (jq_portal_theme) في كل الصفحات */
+(function () {
+  "use strict";
+  if (window.__jnBar) return; window.__jnBar = 1;
+  var KEY = "jq_portal_theme";
+  function getTheme() { try { return localStorage.getItem(KEY) === "light" ? "light" : "dark"; } catch (e) { return "dark"; } }
+  function setTheme(t) { try { localStorage.setItem(KEY, t); } catch (e) {} apply(t); }
+  function apply(t) {
+    var h = document.documentElement;
+    h.setAttribute("data-jn-theme", t);
+    if (t === "light") h.classList.add("light"); else h.classList.remove("light");
+    var b = document.getElementById("jnThemeBtn");
+    if (b) { b.setAttribute("aria-label", t === "light" ? "الوضع الليلي" : "الوضع النهاري"); b.innerHTML = t === "light" ? moon : sun; }
+  }
+  var moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></svg>';
+  var css = ''
+    + '.jn-bar{position:fixed;top:0;right:0;left:0;z-index:9998;height:56px;display:flex;align-items:center;gap:10px;'
+    + 'padding:0 12px;box-sizing:border-box;background:linear-gradient(180deg,#061225,#0a1c33);'
+    + 'border-bottom:1.5px solid rgba(226,193,118,.55);box-shadow:0 6px 18px rgba(0,0,0,.45);'
+    + "font-family:'CairoJQ','Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;direction:rtl}"
+    + '.jn-bar a,.jn-bar button{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border-radius:12px;'
+    + 'border:1.5px solid rgba(226,193,118,.45);background:rgba(255,255,255,.06);color:#f7e3b0;text-decoration:none;'
+    + 'font:inherit;font-size:16px;font-weight:800;cursor:pointer;line-height:1;touch-action:manipulation}'
+    + '.jn-bar a:active,.jn-bar button:active{transform:translateY(1px)}'
+    + '.jn-bar .jn-brand{flex:1 1 auto;min-width:0;overflow:hidden;justify-content:flex-start;border:0;background:none;color:#fff;font-size:19px;padding:0 4px;white-space:nowrap}'
+    + '.jn-bar .jn-brand span{overflow:hidden;text-overflow:ellipsis}'
+    + '.jn-bar .jn-brand svg{width:26px;height:26px;color:#e2c176}'
+    + '.jn-bar .jn-ico{width:19px;height:19px;display:block}'
+    + '.jn-bar #jnThemeBtn{padding:0;width:44px;justify-content:center}'
+    + '@media(max-width:420px){.jn-bar #jnThemeBtn{width:40px}}'
+    + '.jn-bar .jn-back span{font-size:15px}'
+    + 'body{padding-top:56px!important}'
+    + 'body>header,body>div>header,header.sticky{top:56px!important}'
+    + '@media(max-width:420px){body>header,body>div>header,header.sticky{top:52px!important}}'
+    + '@media(max-width:420px){.jn-bar{height:52px;padding:0 8px}body{padding-top:52px!important}.jn-bar .jn-brand{font-size:17px}.jn-bar a,.jn-bar button{min-height:38px;padding:0 9px;font-size:15px}}'
+    + 'html[data-jn-theme="light"] .jn-bar{background:linear-gradient(180deg,#fffdf7,#f7edd6);border-bottom-color:#c9a24e}'
+    + 'html[data-jn-theme="light"] .jn-bar .jn-brand{color:#12241f}'
+    + 'html[data-jn-theme="light"] .jn-bar a,html[data-jn-theme="light"] .jn-bar button{background:#fffdf7;color:#8a6420;border-color:#c9a24e}';
+var darkCss=''
+ + 'html[data-jn-theme="dark"]{--bg:#0b1524;--card:#111f33;--ink:#e8f0f8;--muted:#9fb3c8;--line:#22344a;--chip:#16263c;--brand:#7fd3e3;--sky:#0b1524;--sky2:#0e1c30;--gold:#ffd777}'
+ + 'html[data-jn-theme="dark"] body{background:#0b1524!important;color:#e8f0f8!important}'
+ + 'html[data-jn-theme="dark"] .card,html[data-jn-theme="dark"] section.card,html[data-jn-theme="dark"] main .card,html[data-jn-theme="dark"] .t,html[data-jn-theme="dark"] details,html[data-jn-theme="dark"] .zk,html[data-jn-theme="dark"] .box,html[data-jn-theme="dark"] .panel{background:#111f33!important;border-color:#22344a!important;color:#e8f0f8!important}'
+ + 'html[data-jn-theme="dark"] h1,html[data-jn-theme="dark"] h2,html[data-jn-theme="dark"] h3,html[data-jn-theme="dark"] .a,html[data-jn-theme="dark"] .ay,html[data-jn-theme="dark"] p,html[data-jn-theme="dark"] li,html[data-jn-theme="dark"] summary{color:#e8f0f8!important}'
+ + 'html[data-jn-theme="dark"] a{color:#8fd0e8!important}'
+ + 'html[data-jn-theme="dark"] .meta,html[data-jn-theme="dark"] .src,html[data-jn-theme="dark"] small{color:#9fb3c8!important}'
+ + 'html[data-jn-theme="dark"] input,html[data-jn-theme="dark"] select,html[data-jn-theme="dark"] textarea{background:#16263c!important;color:#e8f0f8!important;border-color:#2a4058!important}'
+ + 'html[data-jn-theme="dark"] nav a{color:#8fd0e8!important}';
+  var st2 = document.createElement("style"); st2.id="jn-theme-css"; st2.textContent=darkCss; document.head.appendChild(st2);
+  var st = document.createElement("style"); st.id = "jn-bar-css"; st.textContent = css; document.head.appendChild(st);
+  var book = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.4 4.4 5.5 4.5v13c2.9-.1 5 .5 6.5 2 1.5-1.5 3.6-2.1 6.5-2v-13c-2.9-.1-5 .5-6.5 2z"/><path d="M12 6.5v13"/></svg>';
+  var arrow = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  function build() {
+    if (document.getElementById("jnBar")) return;
+    var bar = document.createElement("div");
+    bar.className = "jn-bar"; bar.id = "jnBar"; bar.setAttribute("role", "navigation"); bar.setAttribute("aria-label", "شريط جنة القرءان");
+    bar.innerHTML = '<a class="jn-brand" href="/">' + book + '<span>جنة القرءان</span></a>'
+      + '<button class="jn-back" id="jnBackBtn" type="button" aria-label="رجوع">' + arrow + '<span>رجوع</span></button>'
+      + '<button id="jnThemeBtn" type="button"></button>';
+    document.body.insertBefore(bar, document.body.firstChild);
+    document.getElementById("jnBackBtn").addEventListener("click", function () {
+      if (window.history && window.history.length > 1) window.history.back(); else location.href = "/";
+    });
+    document.getElementById("jnThemeBtn").addEventListener("click", function () {
+      setTheme(getTheme() === "light" ? "dark" : "light");
+    });
+    apply(getTheme());
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  apply(getTheme());
+})();

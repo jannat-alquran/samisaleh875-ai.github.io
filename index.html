@@ -134,6 +134,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pt{order:2;position:relative;text-align:center;background:linear-gradient(180deg,#00182f 0%,#041c36 100%);border:2.5px solid rgba(246,222,160,.88);border-radius:20px;padding:14px 16px 16px;box-shadow:0 0 0 1px rgba(255,232,180,.28),0 0 34px rgba(226,193,118,.34),0 16px 38px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.10)}
 .pt-city{display:flex;align-items:center;justify-content:center;gap:7px;font-size:19px;font-weight:800;color:#fff}
 .pt-city svg{width:16px;height:16px;color:var(--gold-2)}
+.pt-city{cursor:pointer;background:none;border:0;font-family:inherit;padding:3px 6px;border-radius:10px;width:100%;min-height:32px}
+.pt-city:hover,.pt-city:focus-visible{background:rgba(255,255,255,.08)}
+.pt-city .ch{width:13px;height:13px;color:var(--gold-2);opacity:.9}
+.pt-pick{position:absolute;top:calc(100% + 8px);left:6px;right:6px;z-index:60;background:linear-gradient(180deg,#031c33,#062a4a);border:2px solid rgba(246,222,160,.9);border-radius:16px;padding:12px 12px 14px;box-shadow:0 18px 40px rgba(0,0,0,.62),0 0 26px rgba(226,193,118,.28);text-align:right;color:#fff}
+.pt-pick[hidden]{display:none}
+.pt-pick label{display:block;font-size:14px;font-weight:700;color:#f7e3b0;margin:10px 2px 5px}
+.pt-pick label:first-of-type{margin-top:2px}
+.pt-pick select{width:100%;font-family:inherit;font-size:16px;font-weight:700;color:#0b2035;background:#fdf6e6;border:1.5px solid rgba(226,193,118,.9);border-radius:11px;padding:9px 34px 9px 12px;text-align:right;appearance:none;-webkit-appearance:none;-moz-appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a6420' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 11px center;background-size:15px 15px}
+@media (max-width:760px){.pt-pick{top:52px}}
+.pt-pick .geo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;font-family:inherit;font-size:16px;font-weight:800;color:#08192b;background:linear-gradient(180deg,#F7E3B0,#C9A24E);border:0;border-radius:12px;cursor:pointer;margin-top:2px}
+.pt-pick .geo svg{width:17px;height:17px}
+.pt-pick .msg{font-size:13.5px;color:#ffd9a8;margin:8px 2px 0;min-height:1.1em}
+body.light .pt-pick{background:linear-gradient(180deg,#fffdf7,#fdf3dd);color:#12241f;border-color:#c9a24e}
+body.light .pt-pick label{color:#8a6420}
+body.light .pt-city{color:#12241f}
 .pt-head{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:3px;font-size:14px;font-weight:700;color:var(--ink-3)}
 .pt-head svg{width:15px;height:15px;color:var(--gold-2)}
 .pt-now{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
@@ -740,7 +755,19 @@ body.light .sami-counts{color:#4d6a8a}
   <a class="cta" href="/quran/"><svg class="ch"><use href="#i-chev"/></svg><span>اقرأ القرآن الكريم</span><svg><use href="#i-quran"/></svg></a>
 </section>
 <aside class="pt" aria-label="مواقيت الصلاة اليوم"><svg class="pt-lamp" viewBox="0 0 58 114" aria-hidden="true"><use href="#i-lantern"/></svg>
-        <div class="pt-city"><svg><use href="#i-pin"/></svg>القاهرة</div>
+        <button class="pt-city" id="pCityBtn" type="button" aria-expanded="false" aria-controls="pPick"><svg><use href="#i-pin"/></svg><span id="pCityLbl">القاهرة</span><svg class="ch"><use href="#i-chev"/></svg></button>
+        <div class="pt-pick" id="pPick" hidden>
+          <button class="geo" id="pGeo" type="button"><svg><use href="#i-pin"/></svg>استخدم موقعي</button>
+          <label for="pCitySel">المدينة</label>
+          <select id="pCitySel"></select>
+          <label for="pMethodSel">طريقة الحساب</label>
+          <select id="pMethodSel">
+            <option value="5">مصر</option>
+            <option value="4">أم القرى</option>
+            <option value="3">رابطة العالم الإسلامي</option>
+          </select>
+          <p class="msg" id="pMsg"></p>
+        </div>
         <div class="pt-head"><svg><use href="#i-mosque"/></svg>مواقيت الصلاة اليوم</div>
         <div class="pt-now"><span class="k" id="pName">العشاء</span><span class="v" id="pTime">07:19 م</span></div>
         <div class="pt-div"></div>
@@ -776,7 +803,7 @@ body.light .sami-counts{color:#4d6a8a}
 <footer class="foot">
   <div class="wrap">
     <p class="sadaqa">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</p>
-    <p class="copy">جميع الحقوق محفوظة &copy; جنة القرءان</p>
+    <p class="copy">&copy; ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</p>
     <div class="links">
       <a href="/about/">عن الموقع</a>
       <a href="/apps">تطبيقاتي</a>
@@ -810,6 +837,48 @@ body.light .sami-counts{color:#4d6a8a}
   var ORDER = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
   var PRAYERS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
   var AR = {Fajr: "الفجر", Sunrise: "الشروق", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء"};
+  var CITIES = [
+    {n: "القاهرة", lat: 30.0444, lng: 31.2357},
+    {n: "الإسكندرية", lat: 31.2001, lng: 29.9187},
+    {n: "الجيزة", lat: 30.0131, lng: 31.2089},
+    {n: "مكة المكرمة", lat: 21.3891, lng: 39.8579},
+    {n: "المدينة المنورة", lat: 24.5247, lng: 39.5692},
+    {n: "الرياض", lat: 24.7136, lng: 46.6753},
+    {n: "جدة", lat: 21.4858, lng: 39.1925},
+    {n: "الدمام", lat: 26.4207, lng: 50.0888},
+    {n: "دبي", lat: 25.2048, lng: 55.2708},
+    {n: "أبوظبي", lat: 24.4539, lng: 54.3773},
+    {n: "الدوحة", lat: 25.2854, lng: 51.5310},
+    {n: "الكويت", lat: 29.3759, lng: 47.9774},
+    {n: "المنامة", lat: 26.2285, lng: 50.5860},
+    {n: "مسقط", lat: 23.5880, lng: 58.3829},
+    {n: "عمّان", lat: 31.9539, lng: 35.9106},
+    {n: "القدس", lat: 31.7683, lng: 35.2137},
+    {n: "غزة", lat: 31.5017, lng: 34.4668},
+    {n: "بيروت", lat: 33.8938, lng: 35.5018},
+    {n: "دمشق", lat: 33.5138, lng: 36.2765},
+    {n: "بغداد", lat: 33.3152, lng: 44.3661},
+    {n: "الخرطوم", lat: 15.5007, lng: 32.5599},
+    {n: "طرابلس", lat: 32.8872, lng: 13.1913},
+    {n: "تونس", lat: 36.8065, lng: 10.1815},
+    {n: "الجزائر", lat: 36.7538, lng: 3.0588},
+    {n: "الرباط", lat: 34.0209, lng: -6.8416},
+    {n: "نواكشوط", lat: 18.0735, lng: -15.9582},
+    {n: "إستانبول", lat: 41.0082, lng: 28.9784},
+    {n: "لندن", lat: 51.5074, lng: -0.1278},
+    {n: "باريس", lat: 48.8566, lng: 2.3522},
+    {n: "برلين", lat: 52.5200, lng: 13.4050},
+    {n: "نيويورك", lat: 40.7128, lng: -74.0060}
+  ];
+  var loc = {label: "القاهرة", lat: 30.0444, lng: 31.2357, method: 5, gps: false};
+  try {
+    var saved = JSON.parse(localStorage.getItem("jq_prayer_loc") || "null");
+    if (saved && typeof saved.lat === "number" && typeof saved.lng === "number"){
+      loc = {label: String(saved.label || "القاهرة"), lat: saved.lat, lng: saved.lng,
+             method: parseInt(saved.method, 10) || 5, gps: !!saved.gps};
+    }
+  } catch (e) {}
+  function saveLoc(){ try { localStorage.setItem("jq_prayer_loc", JSON.stringify(loc)); } catch (e) {} }
   var times = null;
 
   function pad(n){ return (n < 10 ? "0" : "") + n; }
@@ -903,7 +972,7 @@ body.light .sami-counts{color:#4d6a8a}
 
   function loadTimes(){
     var url = "https://api.aladhan.com/v1/timings/" + Math.floor(Date.now() / 1000) +
-      "?latitude=" + CAIRO.lat + "&longitude=" + CAIRO.lng + "&method=5";
+      "?latitude=" + loc.lat + "&longitude=" + loc.lng + "&method=" + loc.method;
     var done = false;
     function fallback(){ if (done) return; done = true; times = FALLBACK; render(); }
     var t = setTimeout(fallback, 6000);
@@ -1034,6 +1103,79 @@ body.light .sami-counts{color:#4d6a8a}
     b.setAttribute("data-done", "1");
     b.title = "تم نسخ الرابط";
   };
+
+  // ===== اختيار المدينة وطريقة الحساب =====
+  function cityLabel(){
+    var el = document.getElementById("pCityLbl");
+    if (el) el.textContent = loc.label;
+  }
+  function reload(){
+    times = null;
+    cityLabel();
+    var m = document.getElementById("pMsg");
+    if (m) m.textContent = "";
+    loadTimes();
+  }
+  function buildPicker(){
+    var sel = document.getElementById("pCitySel");
+    if (!sel) return;
+    var i, o;
+    for (i = 0; i < CITIES.length; i++){
+      o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = CITIES[i].n;
+      sel.appendChild(o);
+    }
+    var o2 = document.createElement("option");
+    o2.value = "gps"; o2.textContent = "موقعي (GPS)";
+    if (loc.gps) { sel.insertBefore(o2, sel.firstChild); sel.value = "gps"; }
+    else {
+      for (i = 0; i < CITIES.length; i++) if (CITIES[i].n === loc.label) sel.value = String(i);
+    }
+    var ms = document.getElementById("pMethodSel");
+    if (ms) ms.value = String(loc.method);
+    cityLabel();
+
+    var btn = document.getElementById("pCityBtn"), panel = document.getElementById("pPick");
+    if (btn && panel){
+      btn.addEventListener("click", function(){
+        var open = panel.hasAttribute("hidden");
+        if (open) panel.removeAttribute("hidden"); else panel.setAttribute("hidden", "");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    if (sel) sel.addEventListener("change", function(){
+      if (sel.value === "gps") return;
+      var c = CITIES[parseInt(sel.value, 10)];
+      if (!c) return;
+      loc.label = c.n; loc.lat = c.lat; loc.lng = c.lng; loc.gps = false;
+      saveLoc(); reload();
+    });
+    if (ms) ms.addEventListener("change", function(){
+      loc.method = parseInt(ms.value, 10) || 5;
+      saveLoc(); reload();
+    });
+    var geo = document.getElementById("pGeo");
+    if (geo) geo.addEventListener("click", function(){
+      var m = document.getElementById("pMsg");
+      if (!navigator.geolocation){ if (m) m.textContent = "جهازك مش بيدعم تحديد الموقع — اختار مدينتك من القائمة."; return; }
+      if (m) m.textContent = "بنجيب موقعك...";
+      geo.disabled = true;
+      navigator.geolocation.getCurrentPosition(function(pos){
+        geo.disabled = false;
+        loc.lat = pos.coords.latitude; loc.lng = pos.coords.longitude;
+        loc.label = "موقعي"; loc.gps = true;
+        saveLoc();
+        var s2 = document.getElementById("pCitySel");
+        if (s2) s2.value = "gps";
+        reload();
+      }, function(){
+        geo.disabled = false;
+        if (m) m.textContent = "مفيش إذن للموقع — اختار مدينتك من القائمة.";
+      }, {timeout: 10000, maximumAge: 600000});
+    });
+  }
+  buildPicker();
 
   loadTimes();
   setInterval(tick, 1000);
