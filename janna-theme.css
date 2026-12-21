@@ -218,3 +218,9 @@ html[data-jn-dark="1"] body #aHero .aHeroLbl, html[data-jn-theme="dark"] body #a
 html[data-jn-dark="1"] body .tm, html[data-jn-theme="dark"] body .tm{
   unicode-bidi:isolate !important; direction:ltr !important;
 }
+
+/* /app/: متغيّرات التطبيق نفسها (css/alive.css) كانت تيل */
+html[data-jn-dark="1"] body, html[data-jn-theme="dark"] body{
+  --aH1:#16202C; --aH2:#0F1B2C; --aH3:#1B2739;
+  --aInk:#E8F0F8; --aInk2:#C8D6E4; --aGold:#E4C778;
+}
