@@ -74,6 +74,24 @@ var darkCss=''
       + '<button class="jn-back" id="jnBackBtn" type="button" aria-label="رجوع">' + arrow + '<span>رجوع</span></button>'
       + '<button id="jnThemeBtn" type="button"></button>';
     document.body.insertBefore(bar, document.body.firstChild);
+    /* شريط واحد: الهيدر القديم وشريط site-nav بيتشالوا، وزرار اللغة بينتقل */
+    try {
+      var oldHd = document.querySelectorAll("body>header, body>div>header");
+      for (var oi = 0; oi < oldHd.length; oi++) {
+        var hd = oldHd[oi];
+        if (!hd) continue;
+        var lb = hd.querySelector("#lb, .lb, [class*='lang']");
+        if (lb && !document.getElementById("jnLangBtn")) {
+          var clone = lb.cloneNode(true);
+          clone.id = "jnLangBtn";
+          clone.addEventListener("click", function () { try { lb.click(); } catch (e) {} });
+          bar.insertBefore(clone, bar.firstChild);
+        }
+        hd.style.display = "none";
+      }
+      var jnav = document.querySelector(".jnav-bar");
+      if (jnav) jnav.style.display = "none";
+    } catch (e) {}
     document.getElementById("jnBackBtn").addEventListener("click", function () {
       if (window.history && window.history.length > 1) window.history.back(); else location.href = "/";
     });

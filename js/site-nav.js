@@ -13,10 +13,6 @@
   ready(function () {
     var css2 = ''
       + '#bm-btn,.bm-bar,#bm-bar{display:none!important}'
-      + 'html body{background:#F6EFDF!important;background-image:none!important;color:#1F2E27!important}'
-      + 'html .card,html .site,html .box,html .panel{background:#FFFCF4!important;border-color:#E5D8BC!important;box-shadow:0 6px 18px rgba(12,58,46,.07)!important}'
-      + 'html h1,html h2,html h3,html .card h2,html .card h3{color:#E8F0F8!important}'
-      + 'html .card a,html .card a:visited{color:#8A6420!important}'
       + 'html .b,html button.b{background:#C9A24E!important;color:#0B1524!important;border-color:#E4C778!important}'
       + 'html .card{transition:transform .2s ease,box-shadow .2s ease}'
       + 'html .card:hover{box-shadow:0 12px 26px rgba(12,58,46,.13)!important}'
