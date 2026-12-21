@@ -165,3 +165,7 @@ html[data-jn-dark="1"] body button:not(.b):not(.on):not(.ttsb),
 html[data-jn-theme="dark"] body button:not(.b):not(.on):not(.ttsb){
   background:#16202C !important; color:#E8F0F8 !important; border-color:#26333F !important;
 }
+
+html[data-jn-dark="1"] body button.dkf, html[data-jn-theme="dark"] body button.dkf{
+  background:#16202C !important; color:#E8F0F8 !important; border-color:#26333F !important;
+}
