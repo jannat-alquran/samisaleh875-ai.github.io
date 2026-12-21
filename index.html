@@ -131,6 +131,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pt-rem b{font-weight:800;color:#fff}
 .pt-rem svg{width:15px;height:15px;color:var(--gold-2)}
 .pt-count{margin-top:3px;font-size:31px;font-weight:800;color:#ffffff;letter-spacing:1px;font-variant-numeric:tabular-nums;direction:ltr;text-align:center}
+.pt-done{margin-top:5px;font-size:11.5px;font-weight:700;line-height:1.7;color:var(--ink-3);opacity:.78;text-align:center}
+.pt-done span{white-space:nowrap}
+.pt-done span+span::before{content:"· ";opacity:.6}
+.pt-done .more{opacity:.6}
 /* ===== البلاطات ===== */
 .tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:15px;margin:6px 0 0}
 .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:9px;min-height:118px;padding:15px 8px 12px;text-align:center;border:1px solid transparent;border-radius:14px;background-image:linear-gradient(180deg,#00152a 0%,#062c50 100%),linear-gradient(155deg,#f7e3b0 0%,#d8b46a 26%,#8a6626 52%,#c9a24e 74%,#f4e0a8 100%);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 9px 24px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .16s ease,box-shadow .16s ease}
@@ -214,6 +218,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .pt-rem{font-size:12px}
   .pt-link{font-size:11.5px;margin-top:5px;line-height:1.6;padding-bottom:2px}
   .pt-count{font-size:20px;letter-spacing:1.5px;text-align:center}
+  .pt-done{font-size:10.5px;margin-top:4px}
   .pt-now{justify-content:center}
   .tiles{grid-template-columns:repeat(2,1fr);gap:10px}
   .tile{min-height:112px;padding:13px 6px 10px}
@@ -283,6 +288,7 @@ body.light .pt{background:rgba(255,255,255,.94);border-color:#d9e4f2}
 body.light .pt-city,body.light .pt-now .k,body.light .pt-count{color:#0d2745}
 body.light .pt-now .v{color:#8a6a2a}
 body.light .pt-head,body.light .pt-rem{color:#3f5876}
+body.light .pt-done{color:#5b7391;opacity:1}
 body.light .lead{color:#1d3352;text-shadow:none}
 body.light .hello{color:#8a6a2a}
 body.light .stats{background-image:linear-gradient(#fff,#fff),linear-gradient(155deg,#e9dcbe,#c9a24d 60%,#e9dcbe)}
@@ -329,6 +335,7 @@ body.light .foot .copy,body.light .foot .sadaqa{color:#48607e}
   .pt-rem{font-size:12px}
   .pt-link{font-size:11.5px;margin-top:5px;line-height:1.6;padding-bottom:2px}
   .pt-count{font-size:20px;letter-spacing:1.5px;text-align:center}
+  .pt-done{font-size:10.5px;margin-top:4px}
   .pt-now{justify-content:center}
   .tiles{grid-template-columns:repeat(2,1fr);gap:10px}
   .tile{min-height:112px;padding:13px 6px 10px}
@@ -398,6 +405,7 @@ body.light .pt{background:rgba(255,255,255,.94);border-color:#d9e4f2}
 body.light .pt-city,body.light .pt-now .k,body.light .pt-count{color:#0d2745}
 body.light .pt-now .v{color:#8a6a2a}
 body.light .pt-head,body.light .pt-rem{color:#3f5876}
+body.light .pt-done{color:#5b7391;opacity:1}
 body.light .lead{color:#1d3352;text-shadow:none}
 body.light .hello{color:#8a6a2a}
 body.light .stats{background-image:linear-gradient(#fff,#fff),linear-gradient(155deg,#e9dcbe,#c9a24d 60%,#e9dcbe)}
@@ -421,6 +429,7 @@ body.light .foot .copy,body.light .foot .sadaqa{color:#48607e}
   .stage{position:relative;--u:calc(100vw / 1536);background:#061225;line-height:0}
   .stage-bg{display:block;width:100%;height:auto}
   .stage .topbar{position:absolute;left:0;top:0;width:100%;height:100%;background:none;border:0;padding:0;z-index:6;pointer-events:none;line-height:1.8}
+  body.light .stage .topbar{background:none;border:0}
   .stage .bar{display:block;position:static;width:100%;height:100%;max-width:none;margin:0;padding:0;min-height:0}
   .stage .nav,.stage .brand,.stage .tools{position:absolute;pointer-events:auto}
   .stage .nav{left:calc(955*var(--u));top:calc(35*var(--u));width:calc(543*var(--u));height:calc(58*var(--u));padding:calc(3*var(--u));border-radius:calc(26*var(--u));display:flex;align-items:center;justify-content:space-between;gap:0;background:rgba(2,20,42,.94);border:1px solid rgba(226,193,118,.45);box-shadow:0 6px 18px rgba(0,0,0,.35)}
@@ -450,17 +459,18 @@ body.light .foot .copy,body.light .foot .sadaqa{color:#48607e}
   .stage .tools #btnPalette .ci{width:calc(24*var(--u));height:calc(24*var(--u))}
   .stage .pt{position:absolute;left:5.6%;top:15.2%;width:16.7%;height:25.6%;margin:0;max-width:none;padding:calc(16*var(--u)) calc(10*var(--u)) calc(12*var(--u));border-radius:calc(24*var(--u));border-width:calc(3*var(--u));z-index:4;line-height:1.8;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box}
   .stage .pt-lamp{display:none}
-  .stage .pt-city{font-size:calc(21*var(--u));gap:calc(7*var(--u));line-height:1.25}
+  .stage .pt-city{font-size:calc(25*var(--u));gap:calc(8*var(--u));line-height:1.25}
   .stage .pt-city svg{width:calc(17*var(--u));height:calc(17*var(--u))}
   .stage .pt-head{font-size:calc(15*var(--u));gap:calc(6*var(--u));margin-top:calc(6*var(--u));line-height:1.3}
   .stage .pt-head svg{width:calc(16*var(--u));height:calc(16*var(--u))}
-  .stage .pt-now{margin-top:calc(12*var(--u));gap:calc(10*var(--u));line-height:1.2}
-  .stage .pt-now .k{font-size:calc(23*var(--u))}
-  .stage .pt-now .v{font-size:calc(31*var(--u))}
-  .stage .pt-div{margin:calc(10*var(--u)) 0}
-  .stage .pt-rem{font-size:calc(16*var(--u));gap:calc(7*var(--u));line-height:1.25}
+  .stage .pt-now{margin-top:calc(9*var(--u));gap:calc(10*var(--u));line-height:1.2}
+  .stage .pt-now .k{font-size:calc(27*var(--u))}
+  .stage .pt-now .v{font-size:calc(37*var(--u))}
+  .stage .pt-div{margin:calc(8*var(--u)) 0}
+  .stage .pt-rem{font-size:calc(17*var(--u));gap:calc(7*var(--u));line-height:1.25}
   .stage .pt-rem svg{width:calc(16*var(--u));height:calc(16*var(--u))}
-  .stage .pt-count{font-size:calc(32*var(--u));margin-top:calc(6*var(--u));line-height:1.15}
+  .stage .pt-count{font-size:calc(38*var(--u));margin-top:calc(5*var(--u));line-height:1.1}
+  .stage .pt-done{font-size:calc(11.5*var(--u));margin-top:calc(4*var(--u));line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .cta-hit{position:absolute;left:calc(1076*var(--u));top:calc(390*var(--u));width:calc(364*var(--u));height:calc(62*var(--u));border-radius:calc(31*var(--u));display:block;z-index:5}
   .cta-hit:hover{box-shadow:0 0 0 calc(2*var(--u)) rgba(255,240,190,.55),0 0 calc(24*var(--u)) rgba(255,220,140,.45)}
 }
@@ -702,7 +712,6 @@ body.light .sami-counts{color:#4d6a8a}
     <div class="tools">
       <a href="/search" aria-label="بحث في الموسوعة" title="بحث"><svg><use href="#i-search"/></svg></a>
       <a href="https://samisaleh875-ai.github.io/app/quran-qibla-1.3.33-notif.apk" download aria-label="تحميل تطبيق الأندرويد" title="تحميل التطبيق"><svg><use href="#i-dl"/></svg></a>
-      <button type="button" id="btnInstall" aria-label="تثبيت الموقع كتطبيق" title="تثبيت التطبيق"><svg><use href="#i-install"/></svg></button>
       <button type="button" id="btnPalette" aria-label="لون الموقع" title="لون الموقع"><img class="ci" src="/brand/jannat-live/colors-jannat-256.png" alt="" width="30" height="30"></button>
       <button type="button" id="btnMode" aria-label="الوضع الليلي والنهاري" title="الوضع الليلي والنهاري"><svg class="ic-moon"><use href="#i-moon"/></svg><svg class="ic-sun"><use href="#i-sun"/></svg></button>
       <button type="button" class="aa" id="btnFont" aria-label="حجم الخط" title="حجم الخط"><b>A<i class="up"></i>A</b></button>
@@ -724,6 +733,7 @@ body.light .sami-counts{color:#4d6a8a}
         <div class="pt-div"></div>
         <div class="pt-rem"><svg><use href="#i-clock"/></svg><span>متبقى على <b id="pName2">الفجر</b></span></div>
         <div class="pt-count" id="pCount">08:17:26</div>
+        <div class="pt-done" id="pDone"></div>
       </aside>
 <nav class="tiles" aria-label="أقسام الموسوعة">
     <a class="tile" href="/prayer-times/"><span class="ic"><svg><use href="#i-mosque"/></svg></span><span class="lb">الصلاة<br>ومواعيتها</span></a>
@@ -783,9 +793,10 @@ body.light .sami-counts{color:#4d6a8a}
 (function(){
   "use strict";
   var CAIRO = {lat: 30.0444, lng: 31.2357};
-  var FALLBACK = {Fajr: "05:14", Dhuhr: "11:53", Asr: "14:41", Maghrib: "16:59", Isha: "18:23"};
-  var ORDER = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
-  var AR = {Fajr: "الفجر", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء"};
+  var FALLBACK = {Fajr: "05:14", Sunrise: "06:47", Dhuhr: "11:53", Asr: "14:41", Maghrib: "16:59", Isha: "18:23"};
+  var ORDER = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
+  var PRAYERS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+  var AR = {Fajr: "الفجر", Sunrise: "الشروق", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء"};
   var times = null;
 
   function pad(n){ return (n < 10 ? "0" : "") + n; }
@@ -807,47 +818,56 @@ body.light .sami-counts{color:#4d6a8a}
     return ar(pad(h12) + ":" + m + " " + suffix);
   }
 
+  /* الصلاة الجاية: الشروق مش صلاة، فمش بيدخل في الترتيب */
   function nextPrayer(){
     if (!times) return null;
-    var now = new Date();
-    var i, d, best = null;
-    for (i = 0; i < ORDER.length; i++){
-      d = toDate(times[ORDER[i]], now);
-      if (d.getTime() > now.getTime()){ best = {name: ORDER[i], at: d}; break; }
+    var now = new Date(), i, d;
+    for (i = 0; i < PRAYERS.length; i++){
+      d = toDate(times[PRAYERS[i]], now);
+      if (d.getTime() > now.getTime()) return {name: PRAYERS[i], at: d};
     }
-    if (!best){
-      var tomorrow = new Date(now.getTime() + 86400000);
-      best = {name: "Fajr", at: toDate(times.Fajr, tomorrow)};
-    }
-    return best;
+    var tomorrow = new Date(now.getTime() + 86400000);
+    return {name: "Fajr", at: toDate(times.Fajr, tomorrow)};
   }
 
-  function currentPrayer(){
-    if (!times) return null;
-    var now = new Date(), i, d, last = null;
-    for (i = 0; i < ORDER.length; i++){
-      d = toDate(times[ORDER[i]], now);
-      if (d.getTime() <= now.getTime()) last = {name: ORDER[i], at: d};
+  /* اللي فات: كل صلاة قبل الجاية، ومعاها الشروق — «انتهى» بس لو فعلاً عدّى */
+  function paintDone(p){
+    var now = new Date(), el = document.getElementById("pDone"), any = false;
+    el.textContent = "";
+    for (var i = 0; i < ORDER.length; i++){
+      var n = ORDER[i];
+      if (!times[n]) continue;
+      var d = toDate(times[n], now);
+      if (d.getTime() >= p.at.getTime()) continue;
+      if (any) el.appendChild(document.createTextNode(" "));
+      var sp = document.createElement("span");
+      sp.textContent = AR[n] + " " + to12(times[n]) + (d.getTime() <= now.getTime() ? " — انتهى" : "");
+      el.appendChild(sp);
+      any = true;
     }
-    if (!last){
-      var yest = new Date(now.getTime() - 86400000);
-      last = {name: "Isha", at: toDate(times.Isha, yest)};
-    }
-    return last;
+    el.style.display = any ? "" : "none";
   }
 
-  function render(){
-    var p = nextPrayer(), c = currentPrayer();
-    if (!p || !c) return;
-    document.getElementById("pName").textContent = AR[c.name];
-    document.getElementById("pTime").textContent = to12(times[c.name]);
+  function paint(p){
+    document.getElementById("pName").textContent = AR[p.name];
+    document.getElementById("pTime").textContent = to12(times[p.name]);
     document.getElementById("pName2").textContent = AR[p.name];
+    paintDone(p);
+  }
+
+  var shown = null;
+  function render(){
+    var p = nextPrayer();
+    if (!p) return;
+    shown = p.name + p.at.getTime();
+    paint(p);
     tick();
   }
 
   function tick(){
     var p = nextPrayer();
     if (!p) return;
+    if (shown !== p.name + p.at.getTime()){ shown = p.name + p.at.getTime(); paint(p); }
     var ms = p.at.getTime() - (new Date()).getTime();
     if (ms < 0) ms = 0;
     var s = Math.floor(ms / 1000);
@@ -855,6 +875,8 @@ body.light .sami-counts{color:#4d6a8a}
     document.getElementById("pCount").textContent = ar(pad(h) + ":" + pad(m) + ":" + pad(sec));
     if (ms <= 1000) render();
   }
+
+  window.addEventListener("resize", function(){ if (times) render(); });
 
   function loadTimes(){
     var url = "https://api.aladhan.com/v1/timings/" + Math.floor(Date.now() / 1000) +
@@ -868,7 +890,7 @@ body.light .sami-counts{color:#4d6a8a}
         var tm = j && j.data && j.data.timings;
         if (!tm || !tm.Isha){ fallback(); return; }
         done = true; clearTimeout(t);
-        times = {Fajr: tm.Fajr, Dhuhr: tm.Dhuhr, Asr: tm.Asr, Maghrib: tm.Maghrib, Isha: tm.Isha};
+        times = {Fajr: tm.Fajr, Sunrise: tm.Sunrise || FALLBACK.Sunrise, Dhuhr: tm.Dhuhr, Asr: tm.Asr, Maghrib: tm.Maghrib, Isha: tm.Isha};
         render();
       })["catch"](function(){ clearTimeout(t); fallback(); });
     } catch (e) { fallback(); }
@@ -957,13 +979,6 @@ body.light .sami-counts{color:#4d6a8a}
   // ===== تثبيت الموقع كتطبيق =====
   var deferredPrompt = null;
   window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; });
-  document.getElementById("btnInstall").onclick = function(){
-    if (deferredPrompt){ try { deferredPrompt.prompt(); } catch (e) {} deferredPrompt = null; return; }
-    var standalone = false;
-    try { standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) {}
-    if (standalone) { toast("الموقع مثبّت على جهازك خلاص."); return; }
-    toast("للتثبيت: من قائمة المتصفح اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».");
-  };
 
   // حجم الخط
   var sizes = [17, 19, 21];

@@ -8,6 +8,21 @@
 <meta name="description" content="مسار التعلّم في موسوعة جنة القرءان: حفظ القرآن ومراجعته، أحكام التلاوة والقراءات، التفسير، والمتون والكتب.">
 <link rel="icon" href="/brand/jannat-v1/icon-192.png">
 <link rel="stylesheet" href="/brand/jannat-live/sub.css">
+<style>
+/* الوضع النهاري: الصفحة بتتبع اختيار الزائر المحفوظ من الرئيسية */
+body.light{background:#eef4fb;color:#152238}
+body.light .topbar{background:linear-gradient(180deg,#f7fbff,#e7eff9);border-bottom-color:#c9d8ea}
+body.light .bar h1{color:#0d2745}
+body.light .bar a.home{color:#8a6a2a;border-color:#d6e2f0;background:#fff}
+body.light h2{color:#0d2745}
+body.light .lead{color:#3f5876}
+body.light .card{background:#fff;border-color:#dbe5f1}
+body.light .card:hover{border-color:#c9a24d}
+body.light .card b{color:#152238}
+body.light .card span{color:#546c8a}
+body.light .foot{border-top-color:#dbe5f1;color:#546c8a}
+body.light .foot a{color:#8a6a2a}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap bar">
@@ -54,5 +69,8 @@
 <footer class="foot"><div class="wrap">
   <a href="/">الرئيسية</a> · <a href="/sections/">كل الأقسام</a> · <a href="/about/">عن الموقع</a>
 </div></footer>
+<script>
+try{ if((localStorage.getItem('jq_portal_theme')||'')==='light') document.body.className='light'; }catch(e){}
+</script>
 </body>
 </html>
