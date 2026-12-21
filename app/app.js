@@ -435,7 +435,7 @@
     var m = (up === false ? Math.floor(h * 60) : Math.ceil(h * 60)) % 1440; if (m < 0) m += 1440;
     var hh = Math.floor(m / 60), mm = m % 60, out;
     if (st.clock === '24') {
-      out = '<span class="tm" dir="ltr">' + ar((hh < 10 ? '0' : '') + hh) + ':' + ar((mm < 10 ? '0' : '') + mm) + '</span>';
+      out = '<span class="tm" dir="ltr">' + ar(String(hh)) + ':' + ar((mm < 10 ? '0' : '') + mm) + '</span>';
     } else {
       var h12 = hh % 12; if (h12 === 0) h12 = 12;
       out = '<span class="tm" dir="ltr">' + ar(String(h12)) + ':' + ar((mm < 10 ? '0' : '') + mm) + '</span>' +
