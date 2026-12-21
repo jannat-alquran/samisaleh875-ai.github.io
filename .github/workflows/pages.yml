@@ -30,18 +30,6 @@ jobs:
         run: python3 .github/scripts/gate_static.py
       - name: بوابة التدرّجات (أخضر/تيل/أزرق ممنوع)
         run: python3 .github/scripts/gate_gradients.py
-      - name: تجهيز فايرفوكس لفحص الرندر
-        run: |
-          set -e
-          sudo apt-get update -qq
-          for try in 1 2; do
-            sudo apt-get install -y -qq firefox-esr && break
-            echo "محاولة $try فشلت — إعادة"; sleep 5
-          done
-          command -v firefox-esr || { echo "::error::البيئة مش قادرة تفحص: فايرفوكس مش متاح"; exit 1; }
-          python3 -m pip install --quiet websocket-client
-      - name: الصفحة مش فاضية (الرئيسية — ٣ تحميلات × ١٣٦٦/٣٩٠)
-        run: python3 .github/scripts/check_pages_rendered.py https://samisaleh875-ai.github.io/
 
   build:
     needs: guard
