@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
 <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/brand/jannat-v1/apple-touch-icon-180.png?v=2">
-<link rel="stylesheet" href="/janna-theme.css?v=20261221a"></head><body><header><a class="brand" href="./"><span class="only-ar">جنة القرءان</span><span class="only-en">Jannat Al-Quran</span></a><button id="lb" class="lb" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span id="lbt">EN</span></button></header><main><div class="only-ar"><h1>حقوق الملكية</h1>
+<link rel="stylesheet" href="/janna-theme.css?v=20261221a"></head><body><main><div class="only-ar"><h1>حقوق الملكية</h1>
 <p>© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</p>
 <p>الكود البرمجي والتصميم والمحتوى الأصلي لهذا الموقع ملك لـ <b>سامي صالح</b>. لا يجوز نسخها أو إعادة نشرها أو بيعها أو استخدامها في أي غرض تجاري إلا بإذن مسبق.</p>
 <h2>المصادر والحقوق</h2>
@@ -43,7 +43,30 @@
 <ul><li>“The importance of the Quran in our lives” — an open mushaf, by <b>Aidin 786</b>, <b>CC BY-SA 4.0</b> — <a href="https://commons.wikimedia.org/wiki/File:Quran_payandeh.jpg" target="_blank" rel="noopener">Quran payandeh</a>.</li><li>“The virtue of sending blessings on the Prophet ﷺ” — the Green Dome and minaret of the Prophet’s Mosque, <b>CC0</b> — <a href="https://commons.wikimedia.org/wiki/File:Close-up_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_(Al_Masjid-e-Nabawi).jpg" target="_blank" rel="noopener">Green Dome close-up</a>.</li><li>“Ramadan, the month of good” — a Ramadan lantern, by <b>Ibrahim.ID</b>, <b>CC BY-SA 3.0</b> — <a href="https://commons.wikimedia.org/wiki/File:Fanous_Ramadan.jpg" target="_blank" rel="noopener">Fanous Ramadan</a>.</li></ul>
 <p>Audio recitations on the site come from public sources: mp3quran.net, audio files from cdn.islamic.network (Quran Foundation), everyayah.com, and radio streams from backup.qurango.net and stream.radiojar.com. The site carries no advertising. A simple visitor counter runs on Cloudflare Workers and counts visits without identifying anyone — see the <a href="/privacy.html">privacy policy</a>. The full source and licence list is kept in <code>CREDITS.md</code> in the repository.</p>
 </div></main><footer class="jfoot" id="foot"><div class="fapp"><a class="fdl" href="https://samisaleh875-ai.github.io/app/quran-qibla-1.3.33-notif.apk" rel="noopener">⬇ تحميل تطبيق جنة القرءان (APK)</a><div style="margin-top:8px;font-size:15px;line-height:1.8;text-align:right"><div>تطبيق جنة القرءان هو نفس الموسوعة في جيبك، على أندرويد.</div><div>بخط كبير يناسب العين، ويفتح دائمًا على أحدث نسخة من الموقع.</div><div>حمّله مرة واحدة، واقرأ واستمع في أي وقت.</div></div></div><nav class="flinks" aria-label="روابط الموقع"><a href="/">الرئيسية</a><a href="/about/">حول المشروع</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="/contact.html">اتصل بنا</a></nav><div class="ded">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div><div class="fcopy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</div><div style="margin-top:8px"><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a></div>
-</footer><script>(function(){var t=document.getElementById("lbt"),b=document.getElementById("lb");function isEn(){return document.documentElement.lang==="en"}function paint(){t.textContent=isEn()?"عربي":"EN";b.setAttribute("aria-label",isEn()?"التبديل إلى العربية":"Switch to English");document.title=isEn()?"Copyright | Jannat Al-Quran":"حقوق الملكية | جنة القرءان"}b.addEventListener("click",function(){var to=isEn()?"ar":"en";try{localStorage.setItem("lg",to);localStorage.setItem("jq_lang",to)}catch(e){}document.documentElement.lang=to;document.documentElement.dir=to==="en"?"ltr":"rtl";paint()});paint()})();</script><script defer src="/sami-a11y.js?v=3.12"></script>
+</footer><script>(function(){
+  function isEn(){return document.documentElement.lang==="en"}
+  function paint(b,t){t.textContent=isEn()?"عربي":"EN";b.setAttribute("aria-label",isEn()?"التبديل إلى العربية":"Switch to English");document.title=isEn()?"Copyright | Jannat Al-Quran":"حقوق الملكية | جنة القرءان"}
+  function build(){
+    var bar=document.querySelector(".jnav-bar");
+    if(!bar){return setTimeout(build,120)}
+    if(document.getElementById("lb")){return}
+    var b=document.createElement("button");
+    b.id="lb";b.type="button";
+    b.style.cssText="flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:12px;border:1.5px solid rgba(226,193,118,.45);background:rgba(255,255,255,.06);color:#f7e3b0;font:inherit;font-size:15px;font-weight:800;cursor:pointer;line-height:1";
+    b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span id="lbt">EN</span>';
+    var t=b.querySelector("#lbt");
+    b.addEventListener("click",function(){
+      var to=isEn()?"ar":"en";
+      try{localStorage.setItem("lg",to);localStorage.setItem("jq_lang",to)}catch(e){}
+      document.documentElement.lang=to;
+      document.documentElement.dir=to==="en"?"ltr":"rtl";
+      paint(b,t);
+    });
+    bar.appendChild(b);
+    paint(b,t);
+  }
+  if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",build)}else{build()}
+})();</script><script defer src="/sami-a11y.js?v=3.12"></script>
 <script defer src="/qfont.js"></script>
 <script defer src="https://sami-stats.samisaleh875.workers.dev/c.js?site=jannat"></script>
 
