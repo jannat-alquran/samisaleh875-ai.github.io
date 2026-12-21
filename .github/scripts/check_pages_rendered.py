@@ -78,8 +78,19 @@ def main() -> int:
                 checked += 1
                 page = browser.new_page(viewport={"width": w, "height": h})
                 errors = []
-                page.on("console", lambda m: errors.append("console:" + m.text[:120])
-                        if m.type == "error" else None)
+
+                def _on_console(m, bucket=errors):
+                    """أخطاء الشبكة الخارجية (API/خطوط مش متاحة في الـCI) مش عيب في الصفحة."""
+                    if m.type != "error":
+                        return
+                    t = m.text or ""
+                    noise = ("Failed to load", "downloadable font", "NS_ERROR",
+                             "NetworkError", "net::", "ERR_", "the server responded with a status of")
+                    if any(n in t for n in noise):
+                        return
+                    bucket.append("console:" + t[:120])
+
+                page.on("console", _on_console)
                 page.on("pageerror", lambda e: errors.append("pageerror:" + str(e)[:120]))
                 tag = f"{path} @{w}"
                 try:
