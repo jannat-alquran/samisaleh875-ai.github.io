@@ -87,7 +87,16 @@ var darkCss=''
           clone.addEventListener("click", function () { try { lb.click(); } catch (e) {} });
           bar.insertBefore(clone, bar.firstChild);
         }
-        hd.style.display = "none";
+        /* نخفي الهيدر القديم بس لو مكرر اللوجو — أي عنصر له وظيفة يفضل مكانه */
+        var ctrls = hd.querySelectorAll("a, button, input, select");
+        var onlyBrand = true;
+        for (var k = 0; k < ctrls.length; k++) {
+          var el2 = ctrls[k];
+          var href = el2.getAttribute && el2.getAttribute("href");
+          var isBrand = el2.tagName === "A" && href && /^(\.\/|\/)?$/.test(href);
+          if (!isBrand) { onlyBrand = false; break; }
+        }
+        if (onlyBrand) hd.style.display = "none";
       }
       var jnav = document.querySelector(".jnav-bar");
       if (jnav) jnav.style.display = "none";
