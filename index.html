@@ -919,29 +919,9 @@ body.light .sami-counts{color:#4d6a8a}
   /* اللي فات: على الكمبيوتر آخر صلاة فاتت بس (من غير الشروق ومن غير نقط)،
      وعلى الموبايل كل اللي فات ومعاه الشروق. «انتهى» بس لو فعلاً عدّى. */
   function paintDone(p){
-    var now = new Date(), el = document.getElementById("pDone");
-    var wide = false;
-    try { wide = window.matchMedia("(min-width:761px)").matches; } catch (e) { wide = window.innerWidth >= 761; }
-    var items = [], i, n, d, isPrayer;
-    for (i = 0; i < ORDER.length; i++){
-      n = ORDER[i];
-      if (!times[n]) continue;
-      d = toDate(times[n], now);
-      if (d.getTime() >= p.at.getTime()) continue;
-      isPrayer = (n !== "Sunrise");
-      if (wide && !(isPrayer && d.getTime() <= now.getTime())) continue;
-      items.push({n: n, passed: d.getTime() <= now.getTime()});
-    }
-    if (wide && items.length > 1) items = items.slice(items.length - 1);
-    el.textContent = "";
-    if (!items.length){ el.style.display = "none"; return; }
-    el.style.display = "";
-    for (i = 0; i < items.length; i++){
-      if (i) el.appendChild(document.createTextNode(" "));
-      var sp = document.createElement("span");
-      sp.textContent = AR[items[i].n] + " " + to12(times[items[i].n]) + (items[i].passed ? " — انتهى" : "");
-      el.appendChild(sp);
-    }
+    /* الصلوات اللي فاتت مش بتتعرض خالص — الكارت بيوري الصلاة القادمة بس */
+    var el = document.getElementById("pDone");
+    if (el){ el.textContent = ""; el.style.display = "none"; }
   }
 
   function paint(p){
