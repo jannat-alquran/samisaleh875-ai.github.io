@@ -234,7 +234,7 @@
     var d = document.createElement('div');
     d.className = 'sheet'; d.id = 'imgSheet';
     d.innerHTML = '<div class="panel">' +
-      '<div class="phead"><h2>الصورة جاهزة</h2><button class="x" type="button">✕</button></div>' +
+      '<div class="phead"><h٢>الصورة جاهزة</h٢><button class="x" type="button">✕</button></div>' +
       '<img class="imgout" alt="صورة جاهزة للمشاركة" src="' + url + '">' +
       '<p class="note">اضغط مطوّلاً على الصورة لحفظها أو إرسالها، أو استخدم الزر أدناه.</p>' +
       '<a class="rmore" id="imgDl" href="' + url + '" download="' + name + '">حفظ الصورة</a>' +

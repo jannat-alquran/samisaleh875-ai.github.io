@@ -113,7 +113,7 @@
 
   var sheet = document.createElement('div');
   sheet.id = 'thmSheet';
-  sheet.innerHTML = '<div class="box"><h3>لون الموقع</h3>' +
+  sheet.innerHTML = '<div class="box"><h٣>لون الموقع</h٣>' +
     Object.keys(NAMES).map(function (k) {
       return '<button class="opt" type="button" data-k="' + k + '"><span class="dot" style="background:' + DOTS[k] + '"></span><span class="nm">' + NAMES[k] + '</span><span class="ck"></span></button>';
     }).join('') +
