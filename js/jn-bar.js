@@ -7,6 +7,9 @@
   function setTheme(t) { try { localStorage.setItem(KEY, t); } catch (e) {} apply(t); }
   function apply(t) {
     var h = document.documentElement;
+    if (h.hasAttribute("data-jn-warm")) {   /* الرئيسية: بالِتة دافية متعمدة — الثيم ميتفعّلش */
+      h.removeAttribute("data-jn-dark"); h.removeAttribute("data-jn-theme"); return;
+    }
     h.setAttribute("data-jn-theme", t);
     if (t === "dark") h.setAttribute("data-jn-dark", "1"); else h.removeAttribute("data-jn-dark");
     if (t === "light") h.classList.add("light"); else h.classList.remove("light");
