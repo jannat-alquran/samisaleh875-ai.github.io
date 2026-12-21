@@ -7697,7 +7697,7 @@ window.addEventListener("load", function () {
   }
   lastGood();
   try {
-    fetch('/counters.json', {
+    fetch('/counters.json?t='+Date.now(), {
       cache: 'no-store',
       mode: 'cors'
     }).then(function (r) {

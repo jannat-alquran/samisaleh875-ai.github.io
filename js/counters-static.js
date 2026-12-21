@@ -26,7 +26,7 @@
   }
   function wait(n) { if (find()) { apply(); return; } if (n > 0) setTimeout(function () { wait(n - 1); }, 300); }
   try {
-    fetch('/counters.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    fetch('/counters.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d) return;
       if (typeof d.total === 'number' && d.total > 0) V = d.total;
       if (typeof d.today === 'number' && d.today > 0) T = d.today;

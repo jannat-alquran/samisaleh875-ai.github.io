@@ -1310,7 +1310,7 @@ function apply(){var el=find();if(!el)return;
  if(!s){s=document.createElement('span');s.className='sep sami-upd';s.setAttribute('dir','rtl');s.textContent=tx;el.appendChild(s)}
  else if(s.textContent!==tx)s.textContent=tx}
 function wait(n){if(find()){apply();return}if(n>0)setTimeout(function(){wait(n-1)},300)}
-try{fetch('/counters.json',{cache:'no-store',mode:'cors'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||d.ok===false)return;if(typeof d.total==='number')V=d.total;if(typeof d.today==='number')T=d.today;if(typeof d.dl==='number')D=d.dl;UPD=stamp();apply()}).catch(function(){})}catch(e){}
+try{fetch('/counters.json?t='+Date.now(),{cache:'no-store',mode:'cors'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||d.ok===false)return;if(typeof d.total==='number')V=d.total;if(typeof d.today==='number')T=d.today;if(typeof d.dl==='number')D=d.dl;UPD=stamp();apply()}).catch(function(){})}catch(e){}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){wait(120)});else wait(120);
 window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(apply,5000)});
 })();</script>
