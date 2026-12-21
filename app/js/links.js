@@ -516,7 +516,7 @@
       '<input class="rsearch" id="rSearch" type="search" inputmode="search" autocomplete="off" placeholder="' + L('اكتب أول حروف اسم الشيخ…', 'Type the first letters of the name…') + '">' +
       '<div class="rlist" id="rList"></div>' +
       '<button class="rmore" type="button" id="rMore" hidden>' + L('عرض المزيد', 'Show more') + '</button>' +
-      '<p class="rnote">' + L('بث مباشر من mp٣quran.net — جميع الإذاعات والقرّاء هنا متحقَّقون ويعملون.', 'Live streams from mp3quran.net, every one checked and working.') +
+      '<p class="rnote">' + L('بث مباشر من mp3quran.net — جميع الإذاعات والقرّاء هنا متحقَّقون ويعملون.', 'Live streams from mp3quran.net, every one checked and working.') +
         ' <a href="' + SRC + '" target="_blank" rel="noopener">mp3quran.net</a></p>' +
       '</div>' +
       '<div class="rbar" id="rBar">' +
