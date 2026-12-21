@@ -1547,7 +1547,8 @@ setLang(function () {
   return a || (a = "ar"), a;
 }());
 function hideSplash() {
-  $("splash").classList.add("hide");
+  var sp = $("splash");
+  if (sp && sp.classList) sp.classList.add("hide");
 }
 setTimeout(hideSplash, 3200);
 var inited = {};
