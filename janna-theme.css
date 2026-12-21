@@ -135,3 +135,13 @@ html[data-jn-dark="1"] body .jn-panel span, html[data-jn-theme="dark"] body .jn-
   color:#E8F0F8 !important;
 }
 html[data-jn-dark="1"] body .jn-panel a, html[data-jn-theme="dark"] body .jn-panel a{ color:#E4C778 !important; }
+
+/* كروت الأرفف: gradient أخضر من home.css (html[data-jqdark="1"] #home .shelf-row>.card) */
+html[data-jn-dark="1"] body #home .shelf-row > .card,
+html[data-jn-theme="dark"] body #home .shelf-row > .card,
+html[data-jn-dark="1"] body .shelf-row > .card,
+html[data-jn-theme="dark"] body .shelf-row > .card,
+html[data-jn-dark="1"] body .shelf-row > div,
+html[data-jn-theme="dark"] body .shelf-row > div{
+  background:#16202C !important; background-image:none !important; border-color:#26333F !important; color:#E8F0F8 !important;
+}
