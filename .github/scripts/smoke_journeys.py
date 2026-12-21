@@ -39,8 +39,18 @@ def journey_surah(browser, base, w, h, rec):
     try:
         p.goto(f"{base}/quran/?cb={int(time.time()*1000)}", wait_until="load", timeout=45000)
         p.wait_for_timeout(1500)
+        # ١) كل كروت السور لازم تشاور على /quran/N.html — مش الأول بس
+        bad = p.evaluate("""() => {
+          const rows = [...document.querySelectorAll('a.srow')];
+          return rows.map(a => a.getAttribute('href')).filter(h => !/^\/quran\/\d+\.html$/.test(h || ''));
+        }""")
+        total_cards = p.evaluate("() => document.querySelectorAll('a.srow').length")
+        rec.rec("كل كروت السور تشاور على /quran/N.html", len(bad) == 0 and total_cards >= 100,
+                f"{len(bad)} كارت غلط من {total_cards}" + (f" — مثال: {bad[0]}" if bad else ""))
+
         card = p.evaluate("""() => {
-          const a = document.querySelector('a[href^="/quran/"][href$=".html"]');
+          const rows = [...document.querySelectorAll('a.srow')];
+          const a = rows[Math.floor(rows.length / 2)] || document.querySelector('a[href^="/quran/"][href$=".html"]');
           if (!a) return null;
           a.scrollIntoView({block:'center'});
           const r = a.getBoundingClientRect();
