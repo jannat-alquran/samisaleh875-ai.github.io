@@ -8,6 +8,7 @@
   function apply(t) {
     var h = document.documentElement;
     h.setAttribute("data-jn-theme", t);
+    if (t === "dark") h.setAttribute("data-jn-dark", "1"); else h.removeAttribute("data-jn-dark");
     if (t === "light") h.classList.add("light"); else h.classList.remove("light");
     var b = document.getElementById("jnThemeBtn");
     if (b) { b.setAttribute("aria-label", t === "light" ? "الوضع الليلي" : "الوضع النهاري"); b.innerHTML = t === "light" ? moon : sun; }
