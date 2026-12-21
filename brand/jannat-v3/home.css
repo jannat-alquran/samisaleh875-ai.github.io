@@ -376,7 +376,7 @@ header button,#phd button{
   backdrop-filter:blur(10px);
 }
 #sami-sbar{
-  background:linear-gradient(110deg,#092d25,#125440)!important;
+  background:linear-gradient(110deg,#16202C,#111F33)!important;
   border:1px solid rgba(216,184,121,.55)!important;
   border-radius:18px!important;
   box-shadow:0 12px 32px rgba(4,32,24,.18)!important;
@@ -531,7 +531,7 @@ html body.dark #home>.card.hero{
   linear-gradient(128deg,#03130f,#082b22 55%,#061a15)!important;
 }
 html body.dark #home .shelf-row>.card,html body.dark section:not(#home)>.card{
- background:linear-gradient(150deg,#122c25,#0b211c)!important;
+ background:linear-gradient(150deg,#16202C,#111F33)!important;
  border-color:rgba(216,184,121,.24)!important;
 }
 
@@ -719,7 +719,7 @@ body>#sami-sbar{display:none}
 #home .mx-search input{border:1px solid #c8d7ed!important;background:#fff!important;border-radius:14px!important;box-shadow:0 5px 18px #173c7610}
 #home .mx-chips{gap:10px!important;padding:8px 0 13px!important}
 #home .mx-chips button{border:1px solid #c4d4ec!important;background:#fff!important;color:#102e66!important;border-radius:13px!important;box-shadow:0 3px 10px #173c7610}
-#home .mx-chips button.on{background:linear-gradient(135deg,#0d58ad,#082c70)!important;color:#fff!important;border-color:#d9b66f!important}
+#home .mx-chips button.on{background:linear-gradient(135deg,#E4C778,#C9A24E)!important;color:#0B1524!important;border-color:#d9b66f!important}
 .jv-control-deck,.jv-discover{background:linear-gradient(145deg,#fff,#edf4ff)!important;border:1px solid #c7d8f1!important;border-radius:22px!important;box-shadow:0 12px 35px #0c397514!important}
 .jv-deck-heading h2,.jv-discover-heading h2{color:#0b3479!important}
 .jv-deck-heading small,.jv-discover-heading small{color:#a47a31!important}
@@ -756,15 +756,15 @@ body>#sami-sbar{display:none}
 
 
 /* Final structural correction: make the portal search native markup, not JS relocation */
-#phd{background:linear-gradient(135deg,#155db6,#082c70)!important;color:#fff!important;border:1px solid #e1c17d!important;box-shadow:none!important}
-#rnav{background:linear-gradient(135deg,#155db6,#082c70)!important;color:#fff!important;border:1px solid #e1c17d!important;box-shadow:none!important}
+#phd{background:linear-gradient(135deg,#16202C,#111F33)!important;color:#fff!important;border:1px solid #e1c17d!important;box-shadow:none!important}
+#rnav{background:linear-gradient(135deg,#16202C,#111F33)!important;color:#fff!important;border:1px solid #e1c17d!important;box-shadow:none!important}
 header{background:linear-gradient(100deg,#061b49,#0b3b83 58%,#08275d)!important;color:#fff!important;border-bottom:2px solid #d9b66f!important;box-shadow:0 8px 24px #071f4b35!important}
 header h1,header .brand-logo,header #burger,header #shbtn{color:#fff!important}
 header button{background:#0b3a7a!important;color:#fff!important;border:1px solid #d9b66f!important}
 .jv-search-mount{display:block!important;position:relative!important;z-index:4!important}
 .jv-search-mount .sami-sbar{position:relative!important;top:auto!important;z-index:1!important;display:flex!important;width:min(100%,900px)!important;margin:0 auto!important;padding:8px!important;gap:10px!important;background:#fff!important;border:2px solid #d9b66f!important;border-radius:18px!important;box-shadow:0 12px 32px #001b4e55!important}
 .jv-search-mount .sami-sbar input{flex:1!important;min-height:54px!important;background:#fff!important;color:#102c61!important;border:0!important;font-size:18px!important}
-.jv-search-mount .sami-sbar button{width:94px!important;height:52px!important;background:linear-gradient(135deg,#155db6,#082c70)!important;color:#fff!important;border:0!important;border-radius:13px!important}
+.jv-search-mount .sami-sbar button{width:94px!important;height:52px!important;background:linear-gradient(135deg,#E4C778,#C9A24E)!important;color:#0B1524!important;border:0!important;border-radius:13px!important}
 body>#sami-sbar{display:none!important}
 
 /* Living dashboard and expanded digital library */
