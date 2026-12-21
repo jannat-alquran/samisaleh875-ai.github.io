@@ -113,3 +113,25 @@ html[data-jn-dark="1"] button.on, html[data-jn-theme="dark"] button.on,
 html[data-jn-dark="1"] .on.b, html[data-jn-theme="dark"] .on.b{
   background:#C9A24E !important; color:#0B1524 !important; border-color:#E4C778 !important;
 }
+
+/* ===== القوالب القديمة: الأخضر القديم (G>B) -> كحلي #16202C ===== */
+html[data-jn-dark="1"] body main, html[data-jn-theme="dark"] body main{
+  background:#0B1524 !important; background-image:none !important;
+}
+html[data-jn-dark="1"] body .card, html[data-jn-theme="dark"] body .card,
+html[data-jn-dark="1"] body .bk, html[data-jn-theme="dark"] body .bk,
+html[data-jn-dark="1"] body section, html[data-jn-theme="dark"] body section{
+  background:#16202C !important; background-image:none !important;
+}
+html[data-jn-dark="1"] body #jnHero, html[data-jn-theme="dark"] body #jnHero,
+html[data-jn-dark="1"] body .hero, html[data-jn-theme="dark"] body .hero,
+html[data-jn-dark="1"] body #home, html[data-jn-theme="dark"] body #home{
+  background:#16202C !important; background-image:none !important;
+}
+html[data-jn-dark="1"], html[data-jn-theme="dark"]{ background:#0B1524 !important; }
+html[data-jn-dark="1"] body .jn-panel h3, html[data-jn-theme="dark"] body .jn-panel h3,
+html[data-jn-dark="1"] body .jn-panel h2, html[data-jn-theme="dark"] body .jn-panel h2,
+html[data-jn-dark="1"] body .jn-panel span, html[data-jn-theme="dark"] body .jn-panel span{
+  color:#E8F0F8 !important;
+}
+html[data-jn-dark="1"] body .jn-panel a, html[data-jn-theme="dark"] body .jn-panel a{ color:#E4C778 !important; }
