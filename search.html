@@ -53,7 +53,8 @@
  function loc(){try{document.querySelectorAll(SEL).forEach(function(el){
    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];
    while(w.nextNode()){var t=w.currentNode.nodeValue;if(/[0-9]/.test(t))ns.push(w.currentNode);}
-   ns.forEach(function(n){n.nodeValue=window.arNum(n.nodeValue).replace(/([٠-٩])\s+(آية)/g,"$1\u00A0$2")});
+   var KEEP=/[A-Za-z0-9][A-Za-z0-9.\-]*\.(?:com|net|org|app|io|eg|dev|cloud)\b|CC BY/i;
+   ns.forEach(function(n){var v=n.nodeValue;if(KEEP.test(v))return;n.nodeValue=window.arNum(v).replace(/([٠-٩])\s+(آية)/g,"$1\u00A0$2")});
  })}catch(e){}}
  function run(){loc();setTimeout(loc,600);setTimeout(loc,1800)}
  window.addEventListener('load',function(){try{if(window.show&&!window.show.__loc){var s0=window.show;window.show=function(a,b){s0(a,b);run()};window.show.__loc=1}}catch(e){}run()});
