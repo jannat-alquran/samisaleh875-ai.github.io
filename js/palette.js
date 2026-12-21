@@ -49,6 +49,7 @@
   function get(){ try{ var v = localStorage.getItem(KEY); return P[v] ? v : DEF; }catch(e){ return DEF; } }
 
   function apply(k){
+    if (document.documentElement.hasAttribute('data-jn-warm')) { return; }  /* الرئيسية: بالِتة دافية متعمدة */
     if (!P[k]) k = DEF;
     var p = P[k], r = document.documentElement, st = r.style, i, j, list;
     for (i = 0; i < ORDER.length; i++){
