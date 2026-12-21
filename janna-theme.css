@@ -202,3 +202,7 @@ html[data-jn-dark="1"] body .ded-line, html[data-jn-theme="dark"] body .ded-line
 html[data-jn-dark="1"] body .owner-line, html[data-jn-theme="dark"] body .owner-line{
   color:#C8D6E4 !important;
 }
+
+html[data-jn-dark="1"] body a, html[data-jn-theme="dark"] body a{ color:#E4C778 !important; }
+html[data-jn-dark="1"] body a.b, html[data-jn-theme="dark"] body a.b,
+html[data-jn-dark="1"] body a.btn, html[data-jn-theme="dark"] body a.btn{ color:#0B1524 !important; }
