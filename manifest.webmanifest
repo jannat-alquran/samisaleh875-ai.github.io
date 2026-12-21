@@ -8,8 +8,8 @@
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#e6f4fd",
- "theme_color": "#0f5c4a",
+ "background_color": "#0B1524",
+ "theme_color": "#16202C",
  "icons": [
   {
    "src": "/brand/jannat-v1/icon-192.png?v=2",
