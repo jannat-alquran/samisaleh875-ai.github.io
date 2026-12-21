@@ -61,6 +61,24 @@ body{background-color:#fff7e5;color:#12241f}
 button,.btn,.b{border-radius:12px}
 input,select,textarea{border-radius:10px}
 </style>
+
+<style id="jn-dark-unified">
+/* الوضع الليلي (من الشريط الموحّد jn-bar أو من الوضع الغامق) — نفس الألوان المقروءة */
+html[data-jn-theme="dark"]{--bg1:#0F1620;--card:#16202C;--ink:#E8EEF4;--line:#26333F;--green:#7FBFA6;--gold:#D9B455;--soft:#1B2732}
+html[data-jn-theme="dark"] header{background:linear-gradient(180deg,#12241E,#0B1713)}
+html[data-jn-theme="dark"] .btn{background:#1D4B3B;color:#E4C778}
+html[data-jn-theme="dark"] .card{background:#16202C!important;border-color:#26333F!important;color:#E8EEF4!important;box-shadow:none!important}
+html[data-jn-theme="dark"] .card h2,html[data-jn-theme="dark"] h1{color:#9FD8C0!important}
+html[data-jn-theme="dark"] .p{border-color:#26333F!important;color:#E8EEF4!important}
+html[data-jn-theme="dark"] .p b{color:#E4C778!important}
+html[data-jn-theme="dark"] .p.on{background:#1B2732!important}
+html[data-jn-theme="dark"] .p.on b{color:#E4C778!important}
+html[data-jn-theme="dark"] select{background:#16202C!important;color:#E8EEF4!important;border-color:#26333F!important}
+html[data-jn-theme="dark"] #cd{color:#9FD8C0!important}
+html[data-jn-theme="dark"] .note,html[data-jn-theme="dark"] .sub,html[data-jn-theme="dark"] footer{color:#9FB0BF!important}
+html[data-jn-theme="dark"] footer a{color:#E4C778!important}
+html[data-jn-theme="dark"] .qib .deg{color:#E4C778!important}
+</style>
 </head>
 <body>
 <header>
@@ -112,7 +130,9 @@ input,select,textarea{border-radius:10px}
   function pad2(n){return (n<10?'0':'')+n;}
   var NAMES=[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
   var CITY=[['القاهرة',30.0444,31.2357],['الإسكندرية',31.2001,29.9187],['الجيزة',30.0131,31.2089],['المنصورة',31.0409,31.3785],['طنطا',30.7885,31.0019],['بورسعيد',31.2653,32.3019],['أسيوط',27.1809,31.1837],['أسوان',24.0889,32.8998]];
-  var ST={lat:30.0444,lon:31.2357,label:'القاهرة',timings:null,tom:null,timer:null};
+  var ST={lat:30.0444,lon:31.2357,label:'القاهرة',timings:null,tom:null,timer:null,tz:''};
+  var REQ=0;        /* رقم آخر طلب: أي رد غير تابع لآخر طلب بيتجاهل */
+  var CANCEL=[];    /* دوال إلغاء الطلبات الجارية */
 
   function dark(){
     var k='';
@@ -151,7 +171,17 @@ input,select,textarea{border-radius:10px}
   function save(){try{localStorage.setItem('jq_pn',JSON.stringify({lat:ST.lat,lon:ST.lon,label:ST.label}));}catch(e){}}
   function load(){try{var o=JSON.parse(localStorage.getItem('jq_pn')||'null');if(o&&o.lat!=null){ST.lat=o.lat;ST.lon=o.lon;ST.label=o.label||'';return true;}}catch(e){}return false;}
 
-  function mins(t){var p=String(t||'00:00').split(':');return (+p[0])*60+(+p[1]);}
+  function mins(t){
+    var p=String(t==null?'':t).replace(/[^0-9:]/g,'').split(':');
+    return (parseInt(p[0],10)||0)*60+(parseInt(p[1],10)||0);
+  }
+  function hasTime(v){return /^\s*[0-9]{1,2}:[0-9]{2}/.test(String(v==null?'':v));}
+  var NEED=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+  function okTimings(t){
+    if(!t){return false;}
+    for(var i=0;i<NEED.length;i++){if(!hasTime(t[NEED[i]])){return false;}}
+    return true;
+  }
 
   function qibla(lat,lon){
     var R=Math.PI/180;
@@ -160,29 +190,94 @@ input,select,textarea{border-radius:10px}
     return (b+360)%360;
   }
 
-  function dayStr(off){
-    var x=new Date(Date.now()+off*86400000);
+  /* وقت المدينة المختارة نفسها، مش وقت جهاز الزائر.
+     المنطقة الزمنية بناخدها من رد المصدر (meta.timezone)؛ لو المتصفح مايدعمهاش بنرجع لوقت الجهاز. */
+  function tzNow(tz){
+    if(!tz||!window.Intl||!Intl.DateTimeFormat){return null;}
+    try{
+      var f=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+      if(f.formatToParts){
+        var parts=f.formatToParts(new Date()),o={},i;
+        for(i=0;i<parts.length;i++){o[parts[i].type]=parts[i].value;}
+        if(!o.year||!o.hour){return null;}
+        return {d:+o.day,mo:+o.month,y:+o.year,h:(+o.hour)%24,mi:+o.minute,s:+o.second};
+      }
+      var t=f.format(new Date()),m=/^(\d{2})\/(\d{2})\/(\d{4}),?\s+(\d{2}):(\d{2}):(\d{2})/.exec(t);
+      if(!m){return null;}
+      return {d:+m[1],mo:+m[2],y:+m[3],h:(+m[4])%24,mi:+m[5],s:+m[6]};
+    }catch(e){return null;}
+  }
+  function locDate(off){
+    var n=tzNow(ST.tz);
+    if(n){
+      var d=new Date(Date.UTC(n.y,n.mo-1,n.d));
+      d.setUTCDate(d.getUTCDate()+(off||0));
+      return pad2(d.getUTCDate())+'-'+pad2(d.getUTCMonth()+1)+'-'+d.getUTCFullYear();
+    }
+    var x=new Date(Date.now()+(off||0)*86400000);
     return pad2(x.getDate())+'-'+pad2(x.getMonth()+1)+'-'+x.getFullYear();
   }
+  function dayStr(off){return locDate(off);}
 
-  function getJSON(u,cb){
-    if(window.fetch){
-      var done=false;
-      var t=setTimeout(function(){if(!done){done=true;cb(null);}},12000);
-      fetch(u).then(function(r){return r.json();}).then(function(j){if(!done){done=true;clearTimeout(t);cb(j);}}).catch(function(){if(!done){done=true;clearTimeout(t);cb(null);}});
-    }else{
-      var x=new XMLHttpRequest();
-      x.open('GET',u,true);
-      x.onreadystatechange=function(){if(x.readyState===4){cb(x.status===200?JSON.parse(x.responseText):null);}};
-      x.send();
+  function cancelAll(){
+    while(CANCEL.length){try{CANCEL.pop()();}catch(e){}}
+  }
+
+  function getJSON(u,cb,ms){
+    var done=false,t=null,xhr=null,ctl=null;
+    ms=ms||12000;
+    function fin(ok,data){
+      if(done){return;}
+      done=true;
+      if(t){clearTimeout(t);t=null;}
+      cb(ok?data:null);
     }
+    CANCEL.push(function(){
+      done=true;
+      if(t){clearTimeout(t);t=null;}
+      if(ctl){try{ctl.abort();}catch(e){}}
+      if(xhr){try{xhr.abort();}catch(e){}}
+    });
+    t=setTimeout(function(){fin(false,null);},ms);
+    if(window.fetch){
+      var opts={cache:'no-store'};
+      if(window.AbortController){ctl=new AbortController();opts.signal=ctl.signal;}
+      fetch(u,opts).then(function(r){
+        if(!r||!r.ok){throw new Error('HTTP '+(r&&r.status));}
+        return r.json();
+      }).then(function(j){fin(true,j);}).catch(function(){fin(false,null);});
+      return;
+    }
+    try{
+      xhr=new XMLHttpRequest();
+      xhr.open('GET',u,true);
+      xhr.timeout=ms;
+      xhr.onreadystatechange=function(){
+        if(xhr.readyState!==4){return;}
+        if(xhr.status!==200){fin(false,null);return;}
+        var j=null;
+        try{j=JSON.parse(xhr.responseText);}catch(e){j=null;}
+        if(j){fin(true,j);}else{fin(false,null);}
+      };
+      xhr.ontimeout=function(){fin(false,null);};
+      xhr.onerror=function(){fin(false,null);};
+      xhr.send();
+    }catch(e){fin(false,null);}
   }
 
   function url(ds){return 'https://api.aladhan.com/v1/timings/'+ds+'?latitude='+ST.lat+'&longitude='+ST.lon+'&method=5';}
 
   function renderCity(){
-    var sel=document.getElementById('citySel'),i,o;
+    var sel=document.getElementById('citySel'),i,o,found=false;
     sel.innerHTML='';
+    for(i=0;i<CITY.length;i++){if(CITY[i][0]===ST.label){found=true;}}
+    if(!found&&ST.label){
+      o=document.createElement('option');
+      o.value='-1';
+      o.textContent=ST.label;
+      o.selected=true;
+      sel.appendChild(o);
+    }
     for(i=0;i<CITY.length;i++){
       o=document.createElement('option');
       o.value=String(i);
@@ -216,14 +311,15 @@ input,select,textarea{border-radius:10px}
 
   function tick(){
     if(!ST.timings){return;}
-    var now=new Date(),cur=now.getHours()*60+now.getMinutes()+now.getSeconds()/60,i,pick=null;
+    var now=new Date(),tz=tzNow(ST.tz),nowH=tz?tz.h:now.getHours(),nowM=tz?tz.mi:now.getMinutes(),nowSec=tz?tz.s:now.getSeconds(),
+      cur=nowH*60+nowM+nowSec/60,i,pick=null;
     for(i=0;i<NAMES.length;i++){
       if(mins(ST.timings[NAMES[i][0]])>cur){pick={n:NAMES[i][1],t:ST.timings[NAMES[i][0]],day:0};break;}
     }
     if(!pick&&ST.tom){pick={n:'الفجر',t:ST.tom.Fajr,day:1};}
     if(!pick){pick={n:'الفجر',t:ST.timings.Fajr,day:1};}
     var tgt=mins(pick.t)*60+pick.day*86400;
-    var nowS=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
+    var nowS=nowH*3600+nowM*60+nowSec;
     var left=Math.max(0,Math.round(tgt-nowS));
     var h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
     var cd=document.getElementById('cd');
@@ -238,6 +334,11 @@ input,select,textarea{border-radius:10px}
   }
 
   function fail(){
+    if(ST.timer){clearInterval(ST.timer);ST.timer=null;}
+    ST.timings=null;
+    ST.tom=null;
+    document.getElementById('plist').innerHTML='';
+    document.getElementById('hijri').textContent='';
     document.getElementById('cd').innerHTML='—';
     var sm=document.createElement('small');
     sm.className='msg';
@@ -245,28 +346,48 @@ input,select,textarea{border-radius:10px}
     document.getElementById('cd').appendChild(sm);
   }
 
-  function start(){
+  function start(depth){
+    var tok=++REQ;
+    cancelAll();
+    ST.timings=null;
+    ST.tom=null;
+    if(ST.timer){clearInterval(ST.timer);ST.timer=null;}
+    document.getElementById('plist').innerHTML='';
+    document.getElementById('hijri').textContent='';
+    var cd=document.getElementById('cd');
+    cd.innerHTML='—';
+    var sm0=document.createElement('small');
+    sm0.textContent='جارٍ حساب المواقيت…';
+    cd.appendChild(sm0);
+    document.getElementById('where').textContent='جارٍ جلب مواقيت '+ST.label+'…';
     getJSON(url(dayStr(0)),function(j){
-      if(!j||!j.data||!j.data.timings){fail();return;}
+      if(tok!==REQ){return;}
+      if(!j||!j.data||!okTimings(j.data.timings)){fail();return;}
+      ST.tz=(j.data.meta&&j.data.meta.timezone)||ST.tz||'';
+      /* لو تاريخ جهاز الزائر مختلف عن تاريخ المدينة، نطلب تاريخ المدينة مرة واحدة بس */
+      if(!depth&&ST.tz&&j.data.date&&j.data.date.gregorian&&j.data.date.gregorian.date&&j.data.date.gregorian.date!==locDate(0)){
+        start(1);
+        return;
+      }
       ST.timings=j.data.timings;
       try{
         var hh=j.data.date.hijri;
         document.getElementById('hijri').textContent='التاريخ الهجري: '+hh.day+' '+hh.month.ar+' '+hh.year+'هـ';
       }catch(e){}
       render();
-      if(ST.timer){clearInterval(ST.timer);}
       tick();
       ST.timer=setInterval(tick,1000);
       getJSON(url(dayStr(1)),function(t2){
-        if(t2&&t2.data&&t2.data.timings){ST.tom=t2.data.timings;}
+        if(tok!==REQ){return;}
+        if(t2&&t2.data&&okTimings(t2.data.timings)){ST.tom=t2.data.timings;}
       });
     });
   }
 
   function setCity(i){
+    if(!CITY[i]){return;}
     ST.lat=CITY[i][1];ST.lon=CITY[i][2];ST.label=CITY[i][0];
     save();
-    document.getElementById('where').textContent='جارٍ جلب مواقيت '+ST.label+'…';
     start();
   }
 
@@ -280,7 +401,7 @@ input,select,textarea{border-radius:10px}
       document.getElementById('where').textContent='جارٍ تحديد موقعك…';
       navigator.geolocation.getCurrentPosition(function(p){
         ST.lat=p.coords.latitude;ST.lon=p.coords.longitude;ST.label='موقعك الحالي';
-        save();renderCity();start();
+        save();start();renderCity();
       },function(){
         document.getElementById('where').textContent='لم يُسمح بالوصول للموقع. المواقيت معروضة لمدينة '+ST.label+'.';
       },{timeout:9000,maximumAge:600000});
