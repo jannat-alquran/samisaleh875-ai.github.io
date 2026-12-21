@@ -169,3 +169,26 @@ html[data-jn-theme="dark"] body button:not(.b):not(.on):not(.ttsb){
 html[data-jn-dark="1"] body button.dkf, html[data-jn-theme="dark"] body button.dkf{
   background:#16202C !important; color:#E8F0F8 !important; border-color:#26333F !important;
 }
+
+/* /app/ — مكونات التطبيق */
+html[data-jn-dark="1"] body .aCard, html[data-jn-theme="dark"] body .aCard,
+html[data-jn-dark="1"] body .aSeg, html[data-jn-theme="dark"] body .aSeg,
+html[data-jn-dark="1"] body .aBar, html[data-jn-theme="dark"] body .aBar,
+html[data-jn-dark="1"] body #tabs, html[data-jn-theme="dark"] body #tabs,
+html[data-jn-dark="1"] body .tabs, html[data-jn-theme="dark"] body .tabs,
+html[data-jn-dark="1"] body .aBtn, html[data-jn-theme="dark"] body .aBtn{
+  background:#16202C !important; background-image:none !important;
+  color:#E8F0F8 !important; border-color:#26333F !important;
+}
+html[data-jn-dark="1"] body #tabs .on, html[data-jn-theme="dark"] body #tabs .on,
+html[data-jn-dark="1"] body .tabs .on, html[data-jn-theme="dark"] body .tabs .on{
+  background:#C9A24E !important; color:#0B1524 !important;
+}
+html[data-jn-dark="1"] body .aHeroLbl, html[data-jn-theme="dark"] body .aHeroLbl,
+html[data-jn-dark="1"] body .aHeroName, html[data-jn-theme="dark"] body .aHeroName,
+html[data-jn-dark="1"] body .aHeroCount, html[data-jn-theme="dark"] body .aHeroCount,
+html[data-jn-dark="1"] body .aHeroCur, html[data-jn-theme="dark"] body .aHeroCur,
+html[data-jn-dark="1"] body #hDate, html[data-jn-theme="dark"] body #hDate{
+  color:#E8F0F8 !important;
+}
+html[data-jn-dark="1"] body .aLinkBtn, html[data-jn-theme="dark"] body .aLinkBtn{ color:#E4C778 !important; }
