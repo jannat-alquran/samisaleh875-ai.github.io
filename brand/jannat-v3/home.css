@@ -491,7 +491,7 @@ header button,#phd button{
   border-color:#c6a15e!important;
   box-shadow:0 7px 18px rgba(8,62,45,.18)!important;
 }
-#home .shelf-h h2{color:#174b39!important}
+#home .shelf-h h2{color:#E8F0F8!important}
 #home .shelf-h .ln{background:linear-gradient(90deg,transparent,rgba(173,139,78,.58))!important}
 #home .shelf-row>.card,section:not(#home)>.card{
   border:1px solid rgba(164,133,82,.24)!important;
@@ -646,7 +646,7 @@ html body.dark #home .shelf-row>.card,html body.dark section:not(#home)>.card{
 .jv-deck-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:13px}
 .jv-widget{min-height:170px;border-radius:18px;padding:17px 18px;background:#fff;border:1px solid #e9e2d5;box-shadow:0 7px 22px rgba(34,44,33,.045)}
 .jv-widget-label{display:flex;justify-content:space-between;color:#69766c;font-size:13px}.jv-widget-label span{color:#b18d54;font-size:19px}
-.jv-clock-widget strong{display:block;color:#174b39;font-size:42px;line-height:1.4;font-weight:800;font-variant-numeric:tabular-nums}
+.jv-clock-widget strong{display:block;color:#E8F0F8;font-size:42px;line-height:1.4;font-weight:800;font-variant-numeric:tabular-nums}
 .jv-clock-widget>div:nth-of-type(2){color:#6e766e;font-size:12px}
 .jv-day-track{height:5px;background:#e9e5d9;border-radius:8px;overflow:hidden;margin-top:12px}.jv-day-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#0b6045,#c6a366);border-radius:8px}
 .jv-widget small{display:block;color:#92978d;font-size:10px;margin-top:7px}
