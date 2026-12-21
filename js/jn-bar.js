@@ -37,7 +37,18 @@
     + 'body{padding-top:56px!important}'
     + 'body>header,body>div>header,header.sticky{top:56px!important}'
     + 'body>header[data-jn-off],body>div>header[data-jn-off]{display:none!important}'
-    + '@media(max-width:520px){.jn-bar .sami-headbar-apk{display:none!important}.jn-bar .jn-brand span{display:none}.jn-bar .jn-home span,.jn-bar .jn-fwd span,.jn-bar .jn-back span{display:none}.jn-bar a,.jn-bar button{min-width:40px;justify-content:center;padding:0 8px}}'
+    + '@media(max-width:520px){.jn-bar .jn-brand span{display:none}.jn-bar{padding:0 8px;gap:7px}.jn-bar .jn-home,.jn-bar .jn-back{padding:0 9px;font-size:15px}}'
+    + '.jn-drawer{position:fixed;top:0;right:0;left:0;bottom:0;z-index:10000;display:none;background:#0a1626!important;direction:rtl}'
+    + '.jn-drawer.on{display:block}'
+    + '.jn-drawer .jn-dr-head{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:linear-gradient(180deg,#061225,#0a1c33)!important;border-bottom:1.5px solid rgba(226,193,118,.55)}'
+    + '.jn-drawer .jn-dr-t{color:#f7e3b0!important;font-weight:800;font-size:19px}'
+    + '.jn-drawer .jn-dr-x{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(226,193,118,.45);background:rgba(255,255,255,.06)!important;color:#f7e3b0!important;cursor:pointer}'
+    + '.jn-drawer .jn-dr-body{max-height:calc(100% - 64px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 34px}'
+    + '.jn-drawer .jn-dr-home,.jn-drawer .jn-dr-fwd{display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;min-height:48px;padding:0 13px;margin:0 0 10px;border-radius:12px;border:1.5px solid rgba(226,193,118,.5);background:rgba(255,255,255,.07)!important;color:#f7e3b0!important;font:inherit;font-size:18px;font-weight:800;text-decoration:none;cursor:pointer}'
+    + '.jn-drawer .jn-dr-g{margin:15px 0 0}'
+    + '.jn-drawer .jn-dr-gt{color:#c9a24e!important;font-size:15px;font-weight:800;margin:0 2px 7px}'
+    + '.jn-drawer .jn-dr-g a{display:block;padding:11px 12px;margin:6px 0;border-radius:10px;background:rgba(255,255,255,.05)!important;border:1px solid rgba(226,193,118,.22);color:#e8f0f8!important;text-decoration:none;font-size:17px;font-weight:600}'
+    + '.jn-drawer .jn-dr-lang{margin:18px 0 0;display:flex;justify-content:center}'
     + '@media(max-width:420px){body>header,body>div>header,header.sticky{top:52px!important}}'
     + '@media(max-width:420px){.jn-bar{height:52px;padding:0 8px}body{padding-top:52px!important}.jn-bar .jn-brand{font-size:17px}.jn-bar a,.jn-bar button{min-height:38px;padding:0 9px;font-size:15px}}'
     + 'html[data-jn-theme="light"] .jn-bar{background:linear-gradient(180deg,#fffdf7,#f7edd6);border-bottom-color:#c9a24e}'
@@ -70,57 +81,73 @@ var darkCss=''
   var home = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>';
   var arrowL = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
   var arrow = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  var menu = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  var close = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  /* مجموعات الدرج: الرئيسية فوق، وبعدها ٣ مجموعات، وزرار اللغة في الآخر */
+  var GROUPS = [
+    { t: "القرآن والذكر", items: [["quran.html", "القرآن الكريم"], ["tafsir.html", "التفسير"], ["adhkar.html", "الأذكار"], ["hadith.html", "الحديث"]] },
+    { t: "المواقيت والعبادة", items: [["prayer.html", "مواقيت الصلاة"], ["tasbeeh.html", "السبحة"], ["ruqya.html", "الرقية"], ["radio.html", "الإذاعة"]] },
+    { t: "المكتبة والتطبيقات", items: [["lib.html", "المكتبة"], ["kids.html", "الأطفال"], ["apps.html", "التطبيقات"]] }
+  ];
+  function drawerHTML() {
+    var h = '<div class="jn-dr-head"><span class="jn-dr-t">جنة القرءان</span>'
+      + '<button class="jn-dr-x" id="jnDrawerClose" type="button" aria-label="قفل القائمة">' + close + '</button></div>'
+      + '<div class="jn-dr-body">'
+      + '<a class="jn-dr-home" href="/">' + home + '<span>الرئيسية</span></a>'
+      + '<button class="jn-dr-fwd" id="jnDrawerFwd" type="button">' + arrowL + '<span>تقدم</span></button>';
+    for (var gi = 0; gi < GROUPS.length; gi++) {
+      h += '<div class="jn-dr-g"><div class="jn-dr-gt">' + GROUPS[gi].t + '</div>';
+      for (var ii = 0; ii < GROUPS[gi].items.length; ii++) {
+        h += '<a href="/' + GROUPS[gi].items[ii][0] + '">' + GROUPS[gi].items[ii][1] + '</a>';
+      }
+      h += '</div>';
+    }
+    h += '<div class="jn-dr-lang" id="jnDrawerLang"></div></div>';
+    return h;
+  }
   function build() {
     if (document.getElementById("jnBar")) return;
     var bar = document.createElement("div");
     bar.className = "jn-bar"; bar.id = "jnBar"; bar.setAttribute("role", "navigation"); bar.setAttribute("aria-label", "شريط جنة القرءان");
-    bar.innerHTML = '<a class="jn-home" id="jnHomeBtn" href="/">' + home + '<span>الرئيسية</span></a>'
-      + '<a class="jn-brand" href="/">' + book + '<span>جنة القرءان</span></a>'
-      + '<button class="jn-fwd" id="jnFwdBtn" type="button" aria-label="تقدم">' + arrowL + '<span>تقدم</span></button>'
-      + '<button class="jn-back" id="jnBackBtn" type="button" aria-label="رجوع">' + arrow + '<span>رجوع</span></button>'
-      + '<button id="jnThemeBtn" type="button"></button>';
+    /* اللوجو تعريف مش لينك — الرئيسية ليها زرارها */
+    bar.innerHTML = '<span class="jn-brand" aria-hidden="true">' + book + '<span>جنة القرءان</span></span>'
+      + '<a class="jn-home" id="jnHomeBtn" href="/">' + home + '<span>الرئيسية</span></a>'
+      + '<button class="jn-back" id="jnBackBtn" type="button">' + arrow + '<span>رجوع</span></button>'
+      + '<button id="jnThemeBtn" type="button"></button>'
+      + '<button class="jn-menu" id="jnMenuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="jnDrawer">' + menu + '</button>';
     document.body.insertBefore(bar, document.body.firstChild);
-    /* شريط واحد: الهيدر القديم وشريط site-nav بيتشالوا، وزرار اللغة بينتقل */
+    var dr = document.createElement("div");
+    dr.className = "jn-drawer"; dr.id = "jnDrawer"; dr.setAttribute("role", "dialog"); dr.setAttribute("aria-modal", "true");
+    dr.setAttribute("aria-label", "قائمة جنة القرءان"); dr.setAttribute("aria-hidden", "true");
+    dr.innerHTML = drawerHTML();
+    document.body.appendChild(dr);
+    function openDr() { dr.classList.add("on"); dr.setAttribute("aria-hidden", "false"); document.getElementById("jnMenuBtn").setAttribute("aria-expanded", "true"); }
+    function closeDr() { dr.classList.remove("on"); dr.setAttribute("aria-hidden", "true"); document.getElementById("jnMenuBtn").setAttribute("aria-expanded", "false"); }
+    /* شريط واحد: الهيدر القديم بيتشال — بس لو مبقى فيه روابط تنقّل (التنقّل بقى في الدرج) */
     try {
       var oldHd = document.querySelectorAll("body>header, body>div>header");
       for (var oi = 0; oi < oldHd.length; oi++) {
         var hd = oldHd[oi];
         if (!hd) continue;
-        /* ننقل عناصر الهيدر الوظيفية للشريط (نقل مش نسخ: نفس المستمعين) */
-        /* لو الهيدر فيه روابط تنقّل حقيقية: منلمسوش خالص (التنقّل لسه في الدرج) */
-        var navLinks = 0;
-        var asAll = hd.querySelectorAll("a");
-        for (var qi = 0; qi < asAll.length; qi++) {
-          if (/sami-headbar-/.test(asAll[qi].className || "")) continue;
-          var qh = asAll[qi].getAttribute("href") || "";
-          if (!/^(\.\/|\/)?$/.test(qh)) navLinks++;
+        /* زرار اللغة بينتقل للدرج (مش للشريط) */
+        var langs = hd.querySelectorAll("#lb, .sami-headbar-lang");
+        var slot = document.getElementById("jnDrawerLang");
+        for (var li = 0; li < langs.length; li++) {
+          if (slot.querySelector("#lb, .sami-headbar-lang")) break;
+          try { slot.appendChild(langs[li]); } catch (e) {}
         }
-        if (navLinks > 0) continue;
-        var ctrls = hd.querySelectorAll("button, input, select");
-        var movedAny = false;
-        for (var k = ctrls.length - 1; k >= 0; k--) {
-          var el2 = ctrls[k];
-          var href = el2.getAttribute && el2.getAttribute("href");
-          var isBrand = el2.tagName === "A" && href && /^(\.\/|\/)?$/.test(href);
-          if (isBrand) continue;
-          /* زرار لغة واحد بس في الشريط */
-          if (el2.tagName === "BUTTON" && /(^|\s)(lb|sami-headbar-lang)(\s|$)/.test((el2.id || "") + " " + (el2.className || "")) &&
-              bar.querySelector("button#lb, button.sami-headbar-lang")) continue;
-          try { bar.insertBefore(el2, bar.firstChild); movedAny = true; } catch (e) {}
-        }
-        {
-          hd.setAttribute("data-jn-off", "1");
-          hd.style.setProperty("display", "none", "important");
-        }
+        hd.setAttribute("data-jn-off", "1");
+        hd.style.setProperty("display", "none", "important");
       }
       var jnav = document.querySelector(".jnav-bar");
       if (jnav) jnav.style.display = "none";
     } catch (e) {}
+    document.getElementById("jnMenuBtn").addEventListener("click", function () { if (dr.classList.contains("on")) closeDr(); else openDr(); });
+    document.getElementById("jnDrawerClose").addEventListener("click", closeDr);
+    document.getElementById("jnDrawerFwd").addEventListener("click", function () { if (window.history && window.history.length > 1) window.history.forward(); else location.href = "/"; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDr(); });
     document.getElementById("jnBackBtn").addEventListener("click", function () {
       if (window.history && window.history.length > 1) window.history.back(); else location.href = "/";
-    });
-    document.getElementById("jnFwdBtn").addEventListener("click", function () {
-      if (window.history && window.history.length > 1) window.history.forward(); else location.href = "/";
     });
     document.getElementById("jnThemeBtn").addEventListener("click", function () {
       setTheme(getTheme() === "light" ? "dark" : "light");
