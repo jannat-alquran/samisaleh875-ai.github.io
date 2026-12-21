@@ -817,7 +817,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
       '.tv_row b{color:#0d4f5c}',
       '.tv_note{font-size:16px;line-height:1.8;color:#456;margin-top:12px}',
       '.tv_bar{height:20px;border-radius:12px;background:#dceef3;overflow:hidden;margin-top:12px;border:1px solid #bfe6ee}',
-      '.tv_bar i{display:block;height:100%;background:linear-gradient(90deg,#0d9488,#0e7490);width:0}',
+      '.tv_bar i{display:block;height:100%;background:linear-gradient(90deg,#C9A24E,#E4C778);width:0}',
       '.tv_err{font-size:18px;font-weight:700;color:#8a2b2b;background:#fff3f3;border:1.5px solid #f0c9c9;border-radius:12px;padding:12px 14px;margin-top:14px}'
     ].join('');
     document.head.appendChild(s);
