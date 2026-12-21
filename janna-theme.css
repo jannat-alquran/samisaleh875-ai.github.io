@@ -103,3 +103,13 @@ html[data-jn-dark="1"] #jqHeroTaf, html[data-jn-theme="dark"] #jqHeroTaf,
 html[data-jn-dark="1"] main button.on, html[data-jn-theme="dark"] main button.on{
   background:#C9A24E !important; color:#0B1524 !important; border-color:#E4C778 !important;
 }
+
+/* حقول وأزرار خارج main (شريط البحث العلوي وأزرار التبويب) */
+html[data-jn-dark="1"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-jn-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]){
+  background:#0F1B2C !important; color:#E8F0F8 !important; border-color:#26333F !important;
+}
+html[data-jn-dark="1"] button.on, html[data-jn-theme="dark"] button.on,
+html[data-jn-dark="1"] .on.b, html[data-jn-theme="dark"] .on.b{
+  background:#C9A24E !important; color:#0B1524 !important; border-color:#E4C778 !important;
+}
