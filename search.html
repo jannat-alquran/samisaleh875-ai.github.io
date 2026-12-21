@@ -39,6 +39,11 @@
 .bprimary,.mx-chips button.on,#senb.on,.b{background:linear-gradient(180deg,#f7e3b0,#c9a24e)!important;color:#0b2138!important;border-color:#c9a24e!important}
 #ov:not(.on){display:none!important}
 </style>
+<style id="jn-header-fix">
+header{background-image:linear-gradient(180deg,#04182e,#0b2138)!important;background-color:#0b2138!important;border-bottom:1px solid rgba(226,193,118,.45)!important}
+header a,header button,header span,header b{color:#e2c176!important}
+#ov{display:none!important}
+</style>
 </head><body><script>try{localStorage.getItem("th")=="d"&&document.body.classList.add("dark")}catch{}
 </script>
 <div id="splash" onclick="hideSplash()"><h2>جنة القرءان</h2><p>﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p><small>سورة الرعد ٢٨ &nbsp;•&nbsp; أهلاً بك، اضغط للدخول</small></div><div id="toast" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0b2138;color:#fff;padding:8px 16px;border-radius:20px;z-index:60;font-size:16px"></div><div id="lksheet" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;color:#0b2138;z-index:60;padding:12px;box-shadow:0 -4px 18px #0004;border-radius:16px 16px 0 0;direction:ltr"><input id="lk" readonly style="width:100%;font-size:14px"><div style="text-align:center"><button class="b" onclick="copyU($('lk').value)" data-i="copyB">نسخ الرابط</button><a class="b" id="lkgo" target="_blank" data-i="openB">فتح</a><button class="b" onclick="lkHide()" data-i="closeB">إغلاق</button></div><div class="src" data-i="lkn">إن لم يفتح الرابط، انسخه والصقه في المتصفح.</div></div><div id="ov" onclick="menu(0)"></div><aside id="drawer"><h3><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 5.5h5a3.5 3.5 0 0 1 3.5 3.5V20a3 3 0 0 0-3-3H2.5zM21.5 5.5h-5A3.5 3.5 0 0 0 13 9V20a3 3 0 0 1 3-3h5.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg> جنة القرءان</h3><div id="dnav"></div><button id="senb" type="button" onclick="senToggle()" aria-pressed="false">تشغيل وضع كبار السن</button><script>try{localStorage.getItem("jq_senior")==="1"&&document.documentElement.classList.add("senior")}catch{}
