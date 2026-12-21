@@ -117,7 +117,7 @@
   function fillSuras() {
     var S = SURAS();
     if (!S.length) { setTimeout(fillSuras, 400); return; }
-    suraSel.innerHTML = S.map(function (s, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '. ' + s.name + '</option>'; }).join('');
+    suraSel.innerHTML = S.map(function (s, i) { return '<option value="' + (i + 1) + '">' + arn(i + 1) + '. ' + s.name + '</option>'; }).join('');
     var cur = window.qSuraNow || 1;
     suraSel.value = String(cur);
     fillAyas();

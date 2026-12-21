@@ -23,7 +23,7 @@
     if (a.length && a[n - 1] && a[n - 1].name) return L('سورة ','Surah ') + a[n - 1].name;
     var b = window.qSuras || [];
     if (b.length && b[n - 1]) return L('سورة ','Surah ') + b[n - 1];
-    return L('سورة ','Surah ') + n;
+    return L('سورة ','Surah ') + arn(n);
   }
   function reciter() { return reciters ? reciters[ri] : null; }
   function url() { var r = reciter(); return r ? r.s + pad3(sura) + '.mp3' : ''; }

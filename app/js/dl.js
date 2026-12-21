@@ -173,7 +173,7 @@
 
   function paintSelectors() {
     if (el.sura && !el.sura.options.length) {
-      el.sura.innerHTML = suras().map(function (s, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '. ' + s.name + '</option>'; }).join('');
+      el.sura.innerHTML = suras().map(function (s, i) { return '<option value="' + (i + 1) + '">' + arn(i + 1) + '. ' + s.name + '</option>'; }).join('');
       el.sura.value = String(sura);
     }
     if (el.rec && !el.rec.options.length && fulls) {

@@ -154,7 +154,7 @@
 
   /* ---------- التهيئة ---------- */
   function renderSuras(names) {
-    sura.innerHTML = names.map(function (n, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '. ' + n + '</option>'; }).join('');
+    sura.innerHTML = names.map(function (n, i) { return '<option value="' + (i + 1) + '">' + arn(i + 1) + '. ' + n + '</option>'; }).join('');
     var cur = window.qSuraNow || 1;
     sura.selectedIndex = Math.max(0, Math.min(names.length - 1, cur - 1));
     load();

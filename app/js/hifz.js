@@ -220,7 +220,7 @@
   function fillSuras() {
     var list = suras();
     if (!list.length) { setTimeout(fillSuras, 400); return; }
-    suraSel.innerHTML = list.map(function (s, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '. ' + s.name + '</option>'; }).join('');
+    suraSel.innerHTML = list.map(function (s, i) { return '<option value="' + (i + 1) + '">' + arn(i + 1) + '. ' + s.name + '</option>'; }).join('');
     var cur = window.qSuraNow || 1;
     suraSel.value = String(cur);
     fromIn.value = 1;
