@@ -63,6 +63,7 @@ jobs:
         run: |
           mkdir -p _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ _site/
+          python3 .github/scripts/relax_csp_for_local.py _site
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
