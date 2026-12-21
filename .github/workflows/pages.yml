@@ -25,20 +25,41 @@ concurrency:
 jobs:
   guard:
     runs-on: ubuntu-latest
+    outputs:
+      gate_ok: ${{ steps.summary.outputs.gate_ok }}
     steps:
       - uses: actions/checkout@v5
       - name: اختبار وحدات الحارس (بيمنع رجوع ثقب الوسوم المهرّبة)
+        id: units
+        continue-on-error: true
         run: python3 .github/scripts/test_html_guard.py
       - name: فحص الكود الظاهر كنص في كل صفحات HTML
+        id: html
+        continue-on-error: true
         run: python3 .github/scripts/html-guard.py
       - name: بوابات النشر الرخيصة (الثيم · اللينكات · شريط التنقّل · طريق الرئيسية)
+        id: static
+        continue-on-error: true
         run: python3 .github/scripts/gate_static.py
       - name: بوابة التدرّجات (أخضر/تيل/أزرق ممنوع)
+        id: grad
+        continue-on-error: true
         run: python3 .github/scripts/gate_gradients.py
+      - name: ملخّص البوابة (منع النشر بهدوء)
+        id: summary
+        run: |
+          ok=true
+          for pair in "اختبار الحارس=${{ steps.units.outcome }}" "فحص HTML=${{ steps.html.outcome }}" "البوابات الرخيصة=${{ steps.static.outcome }}" "بوابة التدرّجات=${{ steps.grad.outcome }}"; do
+            name="${pair%%=*}"; res="${pair#*=}"
+            if [ "$res" != "success" ]; then echo "::warning::البوابة منعت النشر — $name: $res"; ok=false; fi
+          done
+          echo "gate_ok=$ok" >> "$GITHUB_OUTPUT"
+          if [ "$ok" != "true" ]; then echo "### البوابة منعت النشر — مفيش نشر في الدورة دي" >> "$GITHUB_STEP_SUMMARY"; fi
 
   # بوابة العرض بتشتغل على كل push لـmain — البوابة اللي بتتخطى مش بوابة.
   render:
     needs: guard
+    if: ${{ needs.guard.outputs.gate_ok == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -88,7 +109,7 @@ jobs:
 
   build:
     needs: [guard, render]
-    if: ${{ !cancelled() && !inputs.dry_run && needs.guard.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
+    if: ${{ !cancelled() && !inputs.dry_run && needs.guard.outputs.gate_ok == 'true' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
