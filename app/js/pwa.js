@@ -49,13 +49,13 @@
       '<div class="frcard" role="dialog" aria-modal="true" aria-labelledby="frTitle">' +
         '<h2 class="frt" id="frTitle">' + L('قبل ما تبدأ', 'Before you start') + '</h2>' +
         '<div class="frrow"><span class="fric">' + SVG.bell + '</span><p>' +
-          L('الإشعارات: اسمح بها عشان تنبيه الصلاة يوصلك في وقته.', 'Notifications: allow them so prayer alerts reach you on time.') + '</p></div>' +
+          L('الإشعارات: اسمح بها حتى يصل إليك تنبيه الصلاة في وقته.', 'Notifications: allow them so prayer alerts reach you on time.') + '</p></div>' +
         '<div class="frrow"><span class="fric">' + SVG.pin + '</span><p>' +
-          L('الموقع: اسمح به عشان المواقيت والقبلة تتحسب لمكانك.', 'Location: allow it so times and qibla are calculated for where you are.') + '</p></div>' +
+          L('الموقع: اسمح به حتى تُحسب المواقيت والقبلة لمكانك.', 'Location: allow it so times and qibla are calculated for where you are.') + '</p></div>' +
         (inApp ? '<div class="frrow frbat"><span class="fric">' + SVG.bat + '</span><p>' +
           L('البطارية: من إعدادات أندرويد اعمل استثناء للتطبيق من تحسين البطارية، وإلا التنبيه بيتأخر.', 'Battery: in Android settings, exempt the app from battery optimisation, or alerts arrive late.') + '</p></div>' : '') +
         '<button class="frb" id="frOk" type="button">' + L('تمام', 'Got it') + '</button>' +
-        '<button class="frmore" id="frMore" type="button">' + L('إيه اللي بيحصل؟', 'What is this for?') + '</button>' +
+        '<button class="frmore" id="frMore" type="button">' + L('ما الغرض من هذا؟', 'What is this for?') + '</button>' +
       '</div>';
     document.body.appendChild(w);
     function close() {
