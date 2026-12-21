@@ -1,0 +1,234 @@
+/* janna-theme.css — طبقة تجاوز واحدة لبالِت جَنَّة.
+   بتتحمّل آخر حاجة في كل صفحة، وبتغطي البالِتات القديمة (تيل/أزرق #0e7490 · #0b5f7a · أخضر #0C3A2E · #0b4a3e · كريمي #f6f2e8).
+   القاعدة: كحلي #0B1524/#16202C · نص #E8F0F8 · ذهبي #C9A24E/#E4C778/#FFD777 · سطور #26333F. */
+
+html[data-jn-theme="dark"], html[data-jn-dark="1"]{
+  --navy:#16202C; --navy-d:#111F33; --blue:#C9A24E; --teal:#16202C;
+  --t-accent:#C9A24E; --t-accent2:#E4C778; --t-h1:#E8F0F8; --t-h2:#FFD777;
+  --brand:#C9A24E; --brand2:#E4C778; --link:#E4C778;
+  --jq-green:#C9A24E; --jq-green-d:#8A6A2A; --jq-gold:#E4C778;
+  --t-ink:#E8F0F8; --t-bg1:#0B1524; --t-bg2:#111F33; --t-card:#16202C;
+  --t-line:#26333F; --t-muted:#9FB0C4; --t-soft:#111F33;
+  --bg:#0B1524; --card:#16202C; --ink:#E8F0F8; --muted:#9FB0C4; --line:#26333F;
+  --jq-paper:#0B1524; --jq-card:#16202C; --jq-ink:#E8F0F8; --jq-muted:#9FB0C4; --jq-line:#26333F;
+  background-color:#0B1524; color:#E8F0F8;
+}
+
+html[data-jn-theme="dark"] body, html[data-jn-dark="1"] body{
+  background-color:#0B1524 !important; color:#E8F0F8 !important;
+}
+
+/* الهيدر/الأشرطة: من تيل/أخضر إلى كحلي */
+html[data-jn-theme="dark"] header, html[data-jn-dark="1"] header,
+html[data-jn-theme="dark"] .bar, html[data-jn-dark="1"] .bar,
+html[data-jn-theme="dark"] .phead, html[data-jn-dark="1"] .phead,
+html[data-jn-theme="dark"] .drawer-h, html[data-jn-dark="1"] .drawer-h,
+html[data-jn-theme="dark"] .sami-sbar, html[data-jn-dark="1"] .sami-sbar,
+html[data-jn-theme="dark"] .jnav-bar, html[data-jn-dark="1"] .jnav-bar,
+html[data-jn-theme="dark"] .topbar, html[data-jn-dark="1"] .topbar{
+  background:#16202C !important; background-image:none !important;
+  color:#E8F0F8 !important; border-color:#26333F !important;
+}
+
+/* الفوتر */
+html[data-jn-theme="dark"] footer, html[data-jn-dark="1"] footer,
+html[data-jn-theme="dark"] .foot, html[data-jn-dark="1"] .foot,
+html[data-jn-theme="dark"] .jfoot, html[data-jn-dark="1"] .jfoot{
+  background:#111F33 !important; background-image:none !important; color:#C8D6E4 !important;
+}
+html[data-jn-theme="dark"] footer a, html[data-jn-dark="1"] footer a,
+html[data-jn-theme="dark"] .foot a, html[data-jn-dark="1"] .foot a,
+html[data-jn-theme="dark"] .jfoot .fdl, html[data-jn-dark="1"] .jfoot .fdl{ color:#C8D6E4 !important; }
+
+/* الكروت والأسطح */
+html[data-jn-theme="dark"] .card, html[data-jn-dark="1"] .card,
+html[data-jn-theme="dark"] section > .card, html[data-jn-dark="1"] section > .card,
+html[data-jn-theme="dark"] .box, html[data-jn-dark="1"] .box,
+html[data-jn-theme="dark"] .panel, html[data-jn-dark="1"] .panel{
+  background:#16202C !important; border-color:#26333F !important; color:#E8F0F8 !important;
+}
+
+/* النصوص والعناوين واللينكات */
+html[data-jn-theme="dark"] h1, html[data-jn-dark="1"] h1,
+html[data-jn-theme="dark"] h2, html[data-jn-dark="1"] h2,
+html[data-jn-theme="dark"] h3, html[data-jn-dark="1"] h3,
+html[data-jn-theme="dark"] .card h2, html[data-jn-dark="1"] .card h2,
+html[data-jn-theme="dark"] .card h3, html[data-jn-dark="1"] .card h3{ color:#E8F0F8 !important; }
+html[data-jn-theme="dark"] .nav a, html[data-jn-dark="1"] .nav a{ color:#C8D6E4 !important; }
+html[data-jn-theme="dark"] a:not(.b):not(.btn), html[data-jn-dark="1"] a:not(.b):not(.btn){ color:#E4C778; }
+
+/* الأزرار */
+html[data-jn-theme="dark"] .b, html[data-jn-dark="1"] .b,
+html[data-jn-theme="dark"] .btn, html[data-jn-dark="1"] .btn,
+html[data-jn-theme="dark"] button.b, html[data-jn-dark="1"] button.b,
+html[data-jn-theme="dark"] a.b, html[data-jn-dark="1"] a.b,
+html[data-jn-theme="dark"] .back, html[data-jn-dark="1"] .back{
+  background:#C9A24E !important; color:#0B1524 !important; border-color:#E4C778 !important;
+}
+
+/* الحقول */
+html[data-jn-theme="dark"] input, html[data-jn-dark="1"] input,
+html[data-jn-theme="dark"] select, html[data-jn-dark="1"] select,
+html[data-jn-theme="dark"] textarea, html[data-jn-dark="1"] textarea{
+  background:#0F1B2C !important; color:#E8F0F8 !important; border-color:#26333F !important;
+}
+
+/* الجداول */
+html[data-jn-theme="dark"] th, html[data-jn-dark="1"] th{ background:#16202C !important; color:#E8F0F8 !important; border-color:#26333F !important; }
+html[data-jn-theme="dark"] td, html[data-jn-dark="1"] td{ border-color:#26333F !important; }
+
+html[data-jn-theme="dark"] .snf_in, html[data-jn-dark="1"] .snf_in,
+html[data-jn-theme="dark"] #mxq, html[data-jn-dark="1"] #mxq,
+html[data-jn-theme="dark"] #snf_in, html[data-jn-dark="1"] #snf_in,
+html[data-jn-theme="dark"] input[type="search"], html[data-jn-dark="1"] input[type="search"],
+html[data-jn-theme="dark"] .ttsb, html[data-jn-dark="1"] .ttsb{
+  background:#0F1B2C !important; background-image:none !important;
+  color:#E8F0F8 !important; border-color:#26333F !important;
+}
+html[data-jn-theme="dark"] .b.gold, html[data-jn-dark="1"] .b.gold,
+html[data-jn-theme="dark"] button.on, html[data-jn-dark="1"] button.on,
+html[data-jn-theme="dark"] .b.dkf, html[data-jn-dark="1"] .b.dkf{
+  background:#C9A24E !important; color:#0B1524 !important; border-color:#E4C778 !important;
+}
+
+html[data-jn-dark="1"] main input, html[data-jn-theme="dark"] main input,
+html[data-jn-dark="1"] main select, html[data-jn-theme="dark"] main select{
+  background:#0F1B2C !important; color:#E8F0F8 !important; border-color:#26333F !important;
+}
+html[data-jn-dark="1"] main button:not(.b):not(.on), html[data-jn-theme="dark"] main button:not(.b):not(.on){
+  background:#0F1B2C !important; color:#E8F0F8 !important; border-color:#26333F !important;
+}
+html[data-jn-dark="1"] #jqHeroOpen, html[data-jn-theme="dark"] #jqHeroOpen,
+html[data-jn-dark="1"] #jqHeroTaf, html[data-jn-theme="dark"] #jqHeroTaf,
+html[data-jn-dark="1"] main button.on, html[data-jn-theme="dark"] main button.on{
+  background:#C9A24E !important; color:#0B1524 !important; border-color:#E4C778 !important;
+}
+
+/* حقول وأزرار خارج main (شريط البحث العلوي وأزرار التبويب) */
+html[data-jn-dark="1"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-jn-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]){
+  background:#0F1B2C !important; color:#E8F0F8 !important; border-color:#26333F !important;
+}
+html[data-jn-dark="1"] button.on, html[data-jn-theme="dark"] button.on,
+html[data-jn-dark="1"] .on.b, html[data-jn-theme="dark"] .on.b{
+  background:#C9A24E !important; color:#0B1524 !important; border-color:#E4C778 !important;
+}
+
+/* ===== القوالب القديمة: الأخضر القديم (G>B) -> كحلي #16202C ===== */
+html[data-jn-dark="1"] body main, html[data-jn-theme="dark"] body main{
+  background:#0B1524 !important; background-image:none !important;
+}
+html[data-jn-dark="1"] body .card, html[data-jn-theme="dark"] body .card,
+html[data-jn-dark="1"] body .bk, html[data-jn-theme="dark"] body .bk,
+html[data-jn-dark="1"] body section, html[data-jn-theme="dark"] body section{
+  background:#16202C !important; background-image:none !important;
+}
+html[data-jn-dark="1"] body #jnHero, html[data-jn-theme="dark"] body #jnHero,
+html[data-jn-dark="1"] body .hero, html[data-jn-theme="dark"] body .hero,
+html[data-jn-dark="1"] body #home, html[data-jn-theme="dark"] body #home{
+  background:#16202C !important; background-image:none !important;
+}
+html[data-jn-dark="1"], html[data-jn-theme="dark"]{ background:#0B1524 !important; }
+html[data-jn-dark="1"] body .jn-panel h3, html[data-jn-theme="dark"] body .jn-panel h3,
+html[data-jn-dark="1"] body .jn-panel h2, html[data-jn-theme="dark"] body .jn-panel h2,
+html[data-jn-dark="1"] body .jn-panel span, html[data-jn-theme="dark"] body .jn-panel span{
+  color:#E8F0F8 !important;
+}
+html[data-jn-dark="1"] body .jn-panel a, html[data-jn-theme="dark"] body .jn-panel a{ color:#E4C778 !important; }
+
+/* كروت الأرفف: gradient أخضر من home.css (html[data-jqdark="1"] #home .shelf-row>.card) */
+html[data-jn-dark="1"] body #home .shelf-row > .card,
+html[data-jn-theme="dark"] body #home .shelf-row > .card,
+html[data-jn-dark="1"] body .shelf-row > .card,
+html[data-jn-theme="dark"] body .shelf-row > .card,
+html[data-jn-dark="1"] body .shelf-row > div,
+html[data-jn-theme="dark"] body .shelf-row > div{
+  background:#16202C !important; background-image:none !important; border-color:#26333F !important; color:#E8F0F8 !important;
+}
+
+/* زرار تحميل APK في الفوتر كان أخضر #124939 */
+html[data-jn-dark="1"] body .jfoot .fdl, html[data-jn-theme="dark"] body .jfoot .fdl,
+html[data-jn-dark="1"] body a.fdl, html[data-jn-theme="dark"] body a.fdl,
+html[data-jn-dark="1"] body .fapp a, html[data-jn-theme="dark"] body .fapp a{
+  background:#C9A24E !important; background-image:none !important;
+  color:#0B1524 !important; border-color:#E4C778 !important;
+}
+
+/* عناوين وأزرار لسه باللون القديم */
+html[data-jn-dark="1"] body h2, html[data-jn-theme="dark"] body h2,
+html[data-jn-dark="1"] body h3, html[data-jn-theme="dark"] body h3,
+html[data-jn-dark="1"] body h4, html[data-jn-theme="dark"] body h4,
+html[data-jn-dark="1"] body .card h2, html[data-jn-theme="dark"] body .card h2{
+  color:#E8F0F8 !important;
+}
+html[data-jn-dark="1"] body button:not(.b):not(.on):not(.ttsb),
+html[data-jn-theme="dark"] body button:not(.b):not(.on):not(.ttsb){
+  background:#16202C !important; color:#E8F0F8 !important; border-color:#26333F !important;
+}
+
+html[data-jn-dark="1"] body button.dkf, html[data-jn-theme="dark"] body button.dkf{
+  background:#16202C !important; color:#E8F0F8 !important; border-color:#26333F !important;
+}
+
+/* /app/ — مكونات التطبيق */
+html[data-jn-dark="1"] body .aCard, html[data-jn-theme="dark"] body .aCard,
+html[data-jn-dark="1"] body .aSeg, html[data-jn-theme="dark"] body .aSeg,
+html[data-jn-dark="1"] body .aBar, html[data-jn-theme="dark"] body .aBar,
+html[data-jn-dark="1"] body #tabs, html[data-jn-theme="dark"] body #tabs,
+html[data-jn-dark="1"] body .tabs, html[data-jn-theme="dark"] body .tabs,
+html[data-jn-dark="1"] body .aBtn, html[data-jn-theme="dark"] body .aBtn{
+  background:#16202C !important; background-image:none !important;
+  color:#E8F0F8 !important; border-color:#26333F !important;
+}
+html[data-jn-dark="1"] body #tabs .on, html[data-jn-theme="dark"] body #tabs .on,
+html[data-jn-dark="1"] body .tabs .on, html[data-jn-theme="dark"] body .tabs .on{
+  background:#C9A24E !important; color:#0B1524 !important;
+}
+html[data-jn-dark="1"] body .aHeroLbl, html[data-jn-theme="dark"] body .aHeroLbl,
+html[data-jn-dark="1"] body .aHeroName, html[data-jn-theme="dark"] body .aHeroName,
+html[data-jn-dark="1"] body .aHeroCount, html[data-jn-theme="dark"] body .aHeroCount,
+html[data-jn-dark="1"] body .aHeroCur, html[data-jn-theme="dark"] body .aHeroCur,
+html[data-jn-dark="1"] body #hDate, html[data-jn-theme="dark"] body #hDate{
+  color:#E8F0F8 !important;
+}
+html[data-jn-dark="1"] body .aLinkBtn, html[data-jn-theme="dark"] body .aLinkBtn{ color:#E4C778 !important; }
+
+html[data-jn-dark="1"] body #aCompSeg, html[data-jn-theme="dark"] body #aCompSeg{
+  background:#16202C !important; background-image:none !important; color:#E8F0F8 !important; border-color:#26333F !important;
+}
+html[data-jn-dark="1"] body #dedLine, html[data-jn-theme="dark"] body #dedLine,
+html[data-jn-dark="1"] body #ownerLine, html[data-jn-theme="dark"] body #ownerLine,
+html[data-jn-dark="1"] body .ded-line, html[data-jn-theme="dark"] body .ded-line,
+html[data-jn-dark="1"] body .owner-line, html[data-jn-theme="dark"] body .owner-line{
+  color:#C8D6E4 !important;
+}
+
+html[data-jn-dark="1"] body a, html[data-jn-theme="dark"] body a{ color:#E4C778 !important; }
+html[data-jn-dark="1"] body a.b, html[data-jn-theme="dark"] body a.b,
+html[data-jn-dark="1"] body a.btn, html[data-jn-theme="dark"] body a.btn{ color:#0B1524 !important; }
+
+html[data-jn-dark="1"] body #aHero, html[data-jn-theme="dark"] body #aHero{
+  background-image:linear-gradient(160deg,#16202C,#0F1B2C) !important;
+  background-color:#16202C !important; border-color:#26333F !important;
+}
+html[data-jn-dark="1"] body #aHero *, html[data-jn-theme="dark"] body #aHero *{
+  color:#E8F0F8 !important; opacity:1 !important; text-shadow:none !important;
+}
+html[data-jn-dark="1"] body #aHero .aHeroLbl, html[data-jn-theme="dark"] body #aHero .aHeroLbl{ color:#E4C778 !important; }
+html[data-jn-dark="1"] body .tm, html[data-jn-theme="dark"] body .tm{
+  unicode-bidi:isolate !important; direction:ltr !important;
+}
+
+/* /app/: متغيّرات التطبيق نفسها (css/alive.css) كانت تيل */
+html[data-jn-dark="1"] body, html[data-jn-theme="dark"] body{
+  --aH1:#16202C; --aH2:#0F1B2C; --aH3:#1B2739;
+  --aInk:#E8F0F8; --aInk2:#C8D6E4; --aGold:#E4C778;
+}
+
+/* ===== بقايا تيل/فاتح ظهرت في كنس ٢١ ديسمبر ===== */
+html[data-jn-dark="1"] body strong, html[data-jn-theme="dark"] body strong{ color:#E8F0F8 !important; }
+html[data-jn-dark="1"] body small, html[data-jn-theme="dark"] body small{ color:#9FB0C4 !important; }
+html[data-jn-dark="1"] #hKidsStars, html[data-jn-theme="dark"] #hKidsStars,
+html[data-jn-dark="1"] .kidsstar, html[data-jn-theme="dark"] .kidsstar{
+  background:transparent !important; color:#E4C778 !important; border-color:#26333F !important;
+}
