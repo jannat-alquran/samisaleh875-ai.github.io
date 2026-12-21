@@ -289,7 +289,7 @@ html[data-jn-theme="dark"] .qib .deg{color:#E4C778!important}
 
   function renderQibla(){
     var d=qibla(ST.lat,ST.lon);
-    document.getElementById('qdeg').textContent=Math.round(d)+'°';
+    document.getElementById('qdeg').textContent=ar(Math.round(d))+'°';
   }
 
   function render(){
@@ -301,7 +301,7 @@ html[data-jn-theme="dark"] .qib .deg{color:#E4C778!important}
       d.id='p_'+NAMES[i][0];
       el=document.createElement('span');el.textContent=NAMES[i][1];
       d.appendChild(el);
-      el=document.createElement('b');el.textContent=String(ST.timings[NAMES[i][0]]).slice(0,5);
+      el=document.createElement('b');el.textContent=ar(String(ST.timings[NAMES[i][0]]).slice(0,5));
       d.appendChild(el);
       box.appendChild(d);
     }
@@ -323,7 +323,7 @@ html[data-jn-theme="dark"] .qib .deg{color:#E4C778!important}
     var left=Math.max(0,Math.round(tgt-nowS));
     var h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
     var cd=document.getElementById('cd');
-    cd.innerHTML=pad2(h)+':'+pad2(m)+':'+pad2(s);
+    cd.innerHTML=ar(pad2(h)+':'+pad2(m)+':'+pad2(s));
     var sm=document.createElement('small');
     sm.textContent='باقي على صلاة '+pick.n;
     cd.appendChild(sm);
@@ -372,7 +372,7 @@ html[data-jn-theme="dark"] .qib .deg{color:#E4C778!important}
       ST.timings=j.data.timings;
       try{
         var hh=j.data.date.hijri;
-        document.getElementById('hijri').textContent='التاريخ الهجري: '+hh.day+' '+hh.month.ar+' '+hh.year+'هـ';
+        document.getElementById('hijri').textContent='التاريخ الهجري: '+ar(hh.day)+' '+hh.month.ar+' '+ar(hh.year)+'هـ';
       }catch(e){}
       render();
       tick();
