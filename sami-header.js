@@ -303,7 +303,7 @@
     if (!lb) {
       var apk0 = bar.querySelector('.sami-headbar-apk');
       if (apk0) apk0.addEventListener('click', function () {
-        try { fetch('https://sami-stats.samisaleh875.workers.dev/dl?site=' + SITE + '&f=' + encodeURIComponent(APK.split('/').pop()), { method: 'POST', keepalive: true }); } catch (e) {}
+        /* عدّاد التحميلات بقى ملف ثابت /counters.json — مفيش POST للـWorker */
       });
       return;
     }
@@ -375,7 +375,7 @@
 
     var apk = bar.querySelector('.sami-headbar-apk');
     if (apk) apk.addEventListener('click', function () {
-      try { fetch('https://sami-stats.samisaleh875.workers.dev/dl?site=' + SITE + '&f=' + encodeURIComponent(APK.split('/').pop()), { method: 'POST', keepalive: true }); } catch (e) {}
+      /* عدّاد التحميلات بقى ملف ثابت /counters.json — مفيش POST للـWorker */
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);

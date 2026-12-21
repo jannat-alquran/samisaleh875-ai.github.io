@@ -824,7 +824,7 @@ setLang = function (e) {
   };
 }(setLang), renderApk();
 try {
-  fetch("https://sami-stats.samisaleh875.workers.dev/n?site=jannat", {
+  fetch("/counters.json", {
     cache: "no-store",
     mode: "cors"
   }).then(function (e) {

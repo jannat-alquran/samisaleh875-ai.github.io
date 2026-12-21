@@ -5618,7 +5618,7 @@ function qrInit() {
     } else try {
       localStorage.getItem("jq_me") === "1" && (t = !0);
     } catch (_unused155) {}
-    var o = "https://jannat-counter.samisaleh875.workers.dev";
+    var o = "";
     if (t) {
       if (r) try {
         fetch(o + "/own?me=1", {
@@ -7271,7 +7271,7 @@ try {
 /* عدّاد التحميلات: بيقرا dl من sami-stats/n ويصلّح الرقم المعروض */
 /* عدّاد التحميلات: بيقرا dl من sami-stats/n ويصلّح الرقم المعروض */
 (function () {
-  var U = 'https://sami-stats.samisaleh875.workers.dev/n?site=jannat';
+  var U = '/counters.json';
   function ar(n) {
     return String(n).replace(/[0-9]/g, function (d) {
       return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d);
@@ -7697,7 +7697,7 @@ window.addEventListener("load", function () {
   }
   lastGood();
   try {
-    fetch('https://sami-stats.samisaleh875.workers.dev/n?site=jannat', {
+    fetch('/counters.json', {
       cache: 'no-store',
       mode: 'cors'
     }).then(function (r) {
