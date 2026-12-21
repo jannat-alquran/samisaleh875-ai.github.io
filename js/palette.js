@@ -31,7 +31,7 @@
     var s = document.createElement('style'); s.id = 'jn-pal-css';
     s.textContent =
       'html[data-jqt] body{background-color:var(--jn-bg)!important;color:var(--jn-ink)!important}'
-      + 'html[data-jqt] .stage,html[data-jqt] .wrap{background-color:var(--jn-bg)!important}'
+      + 'html[data-jqt]:not([data-jn-warm]) .stage,html[data-jqt]:not([data-jn-warm]) .wrap{background-color:var(--jn-bg)!important}'
       + 'html[data-jqt] a{color:var(--jn-gold)}'
       + '#jnPalSheet{position:fixed;inset:0;z-index:2147482000;display:none;background:rgba(3,10,20,.72);backdrop-filter:blur(3px)}'
       + '#jnPalSheet.on{display:flex;align-items:center;justify-content:center}'
