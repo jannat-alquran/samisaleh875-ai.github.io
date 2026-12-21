@@ -28,6 +28,8 @@ jobs:
         run: python3 .github/scripts/html-guard.py
       - name: بوابات النشر الرخيصة (الثيم · اللينكات · شريط التنقّل)
         run: python3 .github/scripts/gate_static.py
+      - name: بوابة التدرّجات (أخضر/تيل/أزرق ممنوع)
+        run: python3 .github/scripts/gate_gradients.py
 
   build:
     needs: guard
