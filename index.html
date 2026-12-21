@@ -1039,6 +1039,8 @@ body.light .sami-counts{color:#4d6a8a}
       var tz=window.__prayerTz||"";
       txt=new Intl.DateTimeFormat("ar-EG",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true,timeZone:tz||undefined}).format(d);
     }catch(e){ txt=ar(pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())); }
+    /* مفيش صفر زيادة في الأول: ٨:١٧:٢٦ مش ٠٨:١٧:٢٦ */
+    txt = String(txt).replace(/^[٠0](?=[٠-٩0-9])/, "");
     el.textContent=txt;
   }
   jnClock(); setInterval(jnClock,1000);
