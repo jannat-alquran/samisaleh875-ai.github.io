@@ -18,21 +18,11 @@
       + 'html .card:hover{box-shadow:0 12px 26px rgba(12,58,46,.13)!important}'
       + 'html a:focus-visible,html button:focus-visible{outline:3px solid #C9A227!important;outline-offset:2px}'
       + 'html .jnav-bar a,html .jnav-bar button{color:#E8F0F8!important}'
-      + 'html header,html body>header{background:linear-gradient(180deg,#16202C,#111F33)!important;border-bottom:3px solid #C8A24A!important;color:#FFF8E7!important}'
-      + 'html header h1,html header .brand,html header a{color:#FFF8E7!important}'
-      + 'html header button{background:transparent!important;border-color:#C8A24A!important;color:#FFF8E7!important}';
     var st2 = document.createElement('style');
     st2.id = 'jnav-identity';
     st2.textContent = css2;
     document.head.appendChild(st2);
-    var hd = document.querySelector("header");
-    if (hd) {
-      hd.style.setProperty("background","linear-gradient(180deg,#16202C,#111F33)","important");
-      hd.style.setProperty("border-bottom","3px solid #C8A24A","important");
-      var h1 = hd.querySelector("h1");
-      if (h1) h1.style.setProperty("color","#FFF8E7","important");
-    }
-  });
+      });
 
   ready(function () {
     /* الرئيسية عندها شريط تحكّمها الخاص تحت الهيرو — لا نكرّره فوق */

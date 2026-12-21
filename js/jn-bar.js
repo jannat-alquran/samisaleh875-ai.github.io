@@ -80,23 +80,19 @@ var darkCss=''
       for (var oi = 0; oi < oldHd.length; oi++) {
         var hd = oldHd[oi];
         if (!hd) continue;
-        var lb = hd.querySelector("#lb, .lb, [class*='lang']");
-        if (lb && !document.getElementById("jnLangBtn")) {
-          var clone = lb.cloneNode(true);
-          clone.id = "jnLangBtn";
-          clone.addEventListener("click", function () { try { lb.click(); } catch (e) {} });
-          bar.insertBefore(clone, bar.firstChild);
-        }
-        /* نخفي الهيدر القديم بس لو مكرر اللوجو — أي عنصر له وظيفة يفضل مكانه */
+        /* ننقل عناصر الهيدر الوظيفية للشريط (نقل مش نسخ: نفس المستمعين) */
         var ctrls = hd.querySelectorAll("a, button, input, select");
-        var onlyBrand = true;
-        for (var k = 0; k < ctrls.length; k++) {
+        var movedAny = false;
+        for (var k = ctrls.length - 1; k >= 0; k--) {
           var el2 = ctrls[k];
           var href = el2.getAttribute && el2.getAttribute("href");
           var isBrand = el2.tagName === "A" && href && /^(\.\/|\/)?$/.test(href);
-          if (!isBrand) { onlyBrand = false; break; }
+          if (isBrand) continue;
+          try { bar.insertBefore(el2, bar.firstChild); movedAny = true; } catch (e) {}
         }
-        if (onlyBrand) hd.style.display = "none";
+        if (movedAny || hd.querySelectorAll("a, button, input, select").length === 0) {
+          hd.style.display = "none";
+        }
       }
       var jnav = document.querySelector(".jnav-bar");
       if (jnav) jnav.style.display = "none";
