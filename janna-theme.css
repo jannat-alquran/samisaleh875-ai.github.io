@@ -76,3 +76,17 @@ html[data-jn-theme="dark"] textarea, html[data-jn-dark="1"] textarea{
 /* الجداول */
 html[data-jn-theme="dark"] th, html[data-jn-dark="1"] th{ background:#16202C !important; color:#E8F0F8 !important; border-color:#26333F !important; }
 html[data-jn-theme="dark"] td, html[data-jn-dark="1"] td{ border-color:#26333F !important; }
+
+html[data-jn-theme="dark"] .snf_in, html[data-jn-dark="1"] .snf_in,
+html[data-jn-theme="dark"] #mxq, html[data-jn-dark="1"] #mxq,
+html[data-jn-theme="dark"] #snf_in, html[data-jn-dark="1"] #snf_in,
+html[data-jn-theme="dark"] input[type="search"], html[data-jn-dark="1"] input[type="search"],
+html[data-jn-theme="dark"] .ttsb, html[data-jn-dark="1"] .ttsb{
+  background:#0F1B2C !important; background-image:none !important;
+  color:#E8F0F8 !important; border-color:#26333F !important;
+}
+html[data-jn-theme="dark"] .b.gold, html[data-jn-dark="1"] .b.gold,
+html[data-jn-theme="dark"] button.on, html[data-jn-dark="1"] button.on,
+html[data-jn-theme="dark"] .b.dkf, html[data-jn-dark="1"] .b.dkf{
+  background:#C9A24E !important; color:#0B1524 !important; border-color:#E4C778 !important;
+}
