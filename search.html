@@ -661,7 +661,8 @@ function run(){
     while((n=w.nextNode())){
       try{
         var p=n.parentNode; if(!p||skip.test(p.tagName||''))continue;
-        var t=n.nodeValue; if(t&&/[0-9]/.test(t))n.nodeValue=conv(t);
+        var t=n.nodeValue;
+        if(t&&/[0-9]/.test(t)&&!/[A-Za-z0-9][A-Za-z0-9.\-]*\.(?:com|net|org|app|io|eg|dev|cloud)\b|CC BY/i.test(t))n.nodeValue=conv(t);
       }catch(e){}
     }
   }catch(e){}
