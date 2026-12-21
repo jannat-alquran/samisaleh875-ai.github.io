@@ -1,0 +1,28 @@
+/* أنماط صفحات المعاينة الصغيرة (فهرس الأقسام والمفضلة) */
+@font-face{font-family:'CairoJQ';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/cairo/cairo-arabic-400.woff2') format('woff2')}
+@font-face{font-family:'CairoJQ';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/cairo/cairo-arabic-700.woff2') format('woff2')}
+@font-face{font-family:'CairoJQ';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/cairo/cairo-arabic-800.woff2') format('woff2')}
+:root{--navy-0:#050f1f;--navy-2:#0a1d36;--gold-1:#f6e4b0;--gold-2:#e2c176;--gold-3:#c9a24d;--ink:#eef4fc;--ink-2:#cfdcec;--ink-3:#a9bcd4;--line:rgba(224,196,140,.34);--glass:rgba(8,22,40,.72)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy-0);color:var(--ink);font-family:'CairoJQ','Segoe UI',Tahoma,Arial,sans-serif;font-size:17px;line-height:1.85}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.topbar{background:linear-gradient(180deg,#061225,#0a1d36);border-bottom:1px solid var(--line);padding:10px 0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar h1{margin:0;font-size:22px;font-weight:800}
+.bar a.home{font-size:15px;font-weight:700;color:var(--gold-2);border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+h2{font-size:26px;margin:26px 0 6px;font-weight:800;color:#fff}
+.lead{margin:0 0 8px;color:var(--ink-2);font-size:16.5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 26px}
+.card{display:block;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card:hover{border-color:rgba(224,196,140,.6)}
+.card b{display:block;font-size:17px;font-weight:800;color:#fff}
+.card span{display:block;font-size:14px;color:var(--ink-3);margin-top:3px}
+.foot{border-top:1px solid var(--line);padding:16px 0 26px;text-align:center;font-size:14px;color:var(--ink-3)}
+.foot a{color:var(--gold-2)}
+@media (max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}h2{font-size:22px}}
+
+.card{position:relative}
+.card .fav{position:absolute;top:8px;left:10px;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#e2c176;font-size:15px;line-height:1;cursor:pointer}
+.card .fav:hover{background:rgba(226,193,118,.18)}

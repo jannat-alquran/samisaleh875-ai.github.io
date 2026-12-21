@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>المفضلة | جنة القرءان</title>
+<meta name="description" content="أقسامك المفضلة في جنة القرءان محفوظة على جهازك، تفتحها في أي وقت.">
+<link rel="icon" href="/brand/jannat-v1/icon-192.png">
+<link rel="stylesheet" href="/brand/jannat-live/sub.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap bar">
+  <h1>المفضلة</h1>
+  <a class="home" href="/">&rarr; الرئيسية</a>
+</div></header>
+<main class="wrap">
+  <h2>أقسامك المفضّلة</h2>
+  <p class="lead">تُحفظ المفضلة على جهازك وحده، بلا حساب ولا تسجيل. أضف قسمًا من <a href="/sections/" style="color:#e2c176;font-weight:700">فهرس الأقسام</a> بالضغط على النجمة بجواره.</p>
+  <div class="grid" id="favGrid"></div>
+  <p class="lead" id="emptyMsg" style="display:none">لم تُضف شيئًا بعد. ابدأ من فهرس الأقسام واختر ما تحب أن تجده سريعًا.</p>
+  <p class="lead" id="clearWrap" style="display:none"><a href="#" id="clearFav" style="color:#e2c176;font-weight:700">حذف كل المفضلة</a></p>
+</main>
+<footer class="foot"><div class="wrap">
+  <a href="/">الرئيسية</a> · <a href="/sections/">فهرس الأقسام</a> · <a href="https://rawabti.pages.dev" target="_blank" rel="noopener">كل روابطي</a>
+</div></footer>
+<script>
+(function(){
+  var KEY = "jq_portal_favs";
+  var DESCS = {"/quran/": "المصحف كاملًا — ١١٤ سورة", "/tafsir/": "تفسير الآيات من كتب معتمدة", "/qiraat/": "حفص · ورش · قالون · الدوري", "/qurra/": "استمع لأي سورة بأصوات القراء", "/tajweed/": "أحكام التلاوة مبسّطة", "/ulum/": "المكي والمدني وأسباب النزول", "/asma/": "التسعة والتسعون مع معانيها", "/m3jam/": "معاني كلمات القرآن", "/hadith": "أحاديث من مصادر معتمدة", "/ulama/": "تراجم وأعلام الأمة", "/alam/": "كل اسم ومكان وآياته", "/seera/": "سيرة النبي ﷺ", "/sira/": "أحداث ومواقف", "/fatawa/": "فتاوى موثقة", "/learn/": "دروس ومتون", "/cards/": "بطاقات ومقالات قصيرة", "/tadabbur/": "اكتب تدبرك ويُحفظ في جهازك", "/prayer-times/": "مواقيت مدينتك واتجاه القبلة", "/adhkar/": "٢٦٧ ذكرًا بتخريجها", "/ruqya/": "آيات وأدعية", "/radio": "بث القرآن على مدار الساعة", "/ramadan/": "٣٠ يوم تتابع فيها عبادتك", "/manasik/": "خطوة بخطوة", "/zakat/": "النصاب والحول والمقدار", "/hifz/": "حفظ القرآن خطوة بخطوة", "/muraja3a/": "تكرار متباعد على ما حفظته", "/khatma/": "وزّع الأجزاء وتابعوا الختمة", "/lib": "كتب للتحميل المباشر", "/maktaba/": "٢٤ كتابًا إسلاميًا", "/apps": "تطبيقات الموسوعة", "/sites/": "مختارات نرشّحها", "/langs/": "الفاتحة بثماني لغات", "/kids": "تعليم القرآن للأطفال"};
+  var grid = document.getElementById("favGrid");
+  var empty = document.getElementById("emptyMsg");
+  var clearWrap = document.getElementById("clearWrap");
+  function read(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      return arr && arr.length ? arr : [];
+    } catch (e) { return []; }
+  }
+  function write(arr){
+    try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+  function esc(s){
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function render(){
+    var list = read();
+    grid.innerHTML = "";
+    if (!list.length){
+      empty.style.display = "block";
+      clearWrap.style.display = "none";
+      return;
+    }
+    empty.style.display = "none";
+    clearWrap.style.display = "block";
+    var i, a, b, s;
+    for (i = 0; i < list.length; i++){
+      a = document.createElement("a");
+      a.className = "card";
+      a.href = list[i].href;
+      b = document.createElement("b");
+      b.textContent = list[i].name;
+      s = document.createElement("span");
+      var d = list[i].desc || DESCS[list[i].href] || "";
+      s.textContent = d;
+      if (!d) s.style.display = "none";
+      a.appendChild(b);
+      a.appendChild(s);
+      grid.appendChild(a);
+    }
+  }
+  document.getElementById("clearFav").onclick = function(ev){
+    ev.preventDefault();
+    write([]);
+    render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>

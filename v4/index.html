@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>جنة القرءان — موسوعة إسلامية عالمية</title>
+<meta name="description" content="جنة القرءان: موسوعة إسلامية عالمية — القرآن الكريم والتفسير والحديث والسيرة والفقه، أذكار وأدعية، مواقيت الصلاة والقبلة، إذاعة القرآن، ومناسك الحج والعمرة.">
+<link rel="icon" href="/brand/jannat-v1/icon-192.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/KFGQPC-Hafs-V30.woff2" crossorigin>
+<style>
+/* ===== أساسيات ===== */
+:root{
+  --navy:#0b2b62; --navy-d:#022550; --navy-e:#011a3c;
+  --blue:#0a63e0; --blue-d:#0043b0;
+  --ink:#132039; --body:#26344b; --muted:#4a5a72;
+  --line:#dde6f2; --line-2:#c9d7ea;
+  --bg:#f4f8fd; --card:#ffffff;
+  --gold:#e0ab35; --gold-d:#8a6410; --gold-l:#fdf3dc;
+  --r:16px; --wrap:1220px;
+  --ff:"Noto Sans Arabic","Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--body);
+  font-family:var(--ff);font-size:17px;line-height:1.75;font-weight:500;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f0a500;outline-offset:2px;border-radius:6px}
+
+/* ===== الشريط العلوي ===== */
+.topbar{background:linear-gradient(180deg,#06306c,var(--navy-d));color:#fff;border-bottom:2px solid var(--gold)}
+.bar{display:flex;align-items:center;gap:14px;min-height:70px}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brand img{width:44px;height:44px;border-radius:11px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.brand b{display:block;font-size:20px;line-height:1.2;font-weight:800;color:#fff}
+.brand i{display:block;font-size:12.5px;font-style:normal;font-weight:600;color:#d7e5fb;line-height:1.5}
+.mainnav{display:flex;align-items:center;gap:4px;margin-inline-start:18px;flex-wrap:wrap}
+.mainnav a{font-size:15.5px;font-weight:700;color:#eaf2ff;padding:8px 10px;border-radius:9px;white-space:nowrap}
+.mainnav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.mainnav a.on{color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
+.bar-icons{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+.ico{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;padding:0}
+.ico:hover{background:rgba(255,255,255,.24)}
+.ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.burger{display:none}
+.mnav{display:none}
+
+/* ===== الهيرو ===== */
+.hero{position:relative;overflow:hidden;isolation:isolate;background:#bcd7f2}
+.hero-bg{position:absolute;inset:0;background:url("/img/hero-mosque.jpg") left center/cover no-repeat;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(270deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.86) 26%,rgba(255,255,255,.56) 44%,rgba(255,255,255,.10) 62%,rgba(255,255,255,0) 76%)}
+.hero-in{position:relative;padding:clamp(20px,2.4vw,34px) 0 clamp(24px,2.6vw,38px);min-height:clamp(330px,29vw,410px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero-txt{width:min(640px,100%);text-align:right}
+.hero h1{margin:0;font-size:clamp(38px,4.6vw,62px);line-height:1.1;font-weight:800;color:#08265a;letter-spacing:-.5px;text-shadow:0 2px 0 rgba(255,255,255,.55)}
+.hero .sub{margin:8px 0 0;font-size:clamp(20px,2.1vw,27px);font-weight:800;color:#0b2b62;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.hero .lead{margin:10px 0 0;font-size:clamp(16px,1.5vw,19px);font-weight:700;color:#1b3457;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+/* مربع البحث */
+.search{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #cfdcee;border-radius:999px;padding:6px 6px 6px 6px;width:min(560px,100%);margin:20px 0 0;box-shadow:0 10px 26px rgba(4,26,60,.16)}
+.search .mag{width:24px;height:24px;margin-inline-start:10px;flex:0 0 auto;stroke:#3c4f6b;fill:none;stroke-width:2.1;stroke-linecap:round}
+.search input{flex:1 1 auto;min-width:0;border:0;background:transparent;font:inherit;font-size:16.5px;font-weight:600;color:#16233a;padding:11px 6px}
+.search input::placeholder{color:#5d6b82;opacity:1}
+.search button{flex:0 0 auto;border:0;border-radius:999px;background:var(--blue);color:#fff;font-size:16.5px;font-weight:800;padding:12px 30px}
+.search button:hover{background:var(--blue-d)}
+
+/* ===== شريط الأقسام ===== */
+.pills{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:-29px;position:relative;z-index:3}
+.pill{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;background:#fff;border:1px solid var(--line-2);border-radius:14px;box-shadow:0 6px 18px rgba(9,38,80,.10);font-size:15.5px;font-weight:800;color:#0b2b62;padding:8px 10px;text-align:center}
+.pill:hover{border-color:#8fb4e6;box-shadow:0 8px 22px rgba(9,38,80,.16)}
+.pill svg{width:23px;height:23px;flex:0 0 auto;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.p1 svg{stroke:#a9781a}.p2 svg{stroke:#0a63e0}.p3 svg{stroke:#127a2a}.p4 svg{stroke:#0b6a92}.p5 svg{stroke:#7a4bd0}.p6 svg{stroke:#0b2b62}
+
+/* ===== الست كروت الملوّنة ===== */
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:26px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:172px;border-radius:18px;padding:20px 12px;color:#fff;box-shadow:0 10px 22px rgba(9,38,80,.16);overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.tile:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(9,38,80,.24)}
+.tile svg{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:16.5px;font-weight:800;line-height:1.4;display:block}
+.tile span{display:block;font-size:14px;font-weight:700;line-height:1.45;color:#fff;margin-top:-4px}
+.t1{background:linear-gradient(180deg,#0a63e0,#0043b0)}
+.t2{background:linear-gradient(180deg,#157a22,#0b5a15)}
+.t3{background:linear-gradient(180deg,#7b46d8,#3b2a8f)}
+.t4{background:#123c5e}
+.t4 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.t4::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(3,22,44,.12),rgba(3,22,44,.78) 58%,rgba(3,22,44,.88))}
+.t4 b,.t4 span,.t4 svg{position:relative;z-index:2}
+.t5{background:linear-gradient(180deg,#0d6f77,#07525a)}
+.t6{background:linear-gradient(180deg,#f2bb3a,#d79a1b);color:#0b2b62}
+.t6 svg{stroke:#0b2b62}
+.t6 span{color:#12305c}
+
+/* ===== الأعمدة الثلاثة ===== */
+.cols{display:grid;grid-template-columns:1fr 1.34fr 1fr;gap:16px;margin-top:26px;align-items:stretch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;box-shadow:0 6px 18px rgba(9,38,80,.07);display:flex;flex-direction:column;min-width:0}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.chead h2{margin:0;font-size:18.5px;font-weight:800;color:#0b2b62}
+.chead .more{font-size:13.5px;font-weight:800;color:#0a4fc4;white-space:nowrap}
+.chead .more:hover{text-decoration:underline}
+/* أخبار */
+.nitem{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.nitem:first-of-type{border-top:0}
+.nitem .nx{flex:1 1 auto;min-width:0}
+.nitem .tag{display:inline-block;font-size:11.5px;font-weight:800;color:#6d4f06;background:var(--gold-l);border:1px solid #efdcae;border-radius:6px;padding:1px 7px;margin-bottom:3px}
+.nitem b{display:block;font-size:15px;font-weight:800;color:#132039;line-height:1.45}
+.nitem:hover b{color:#0a4fc4}
+.nitem img{width:66px;height:66px;object-fit:cover;border-radius:11px;flex:0 0 auto;border:1px solid var(--line)}
+/* آية اليوم */
+.ayah{background:url("/img/ayah-sky.jpg") center/cover no-repeat,#dceafa;border-color:#c3d9f2;position:relative;overflow:hidden;justify-content:center}
+.ayah::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.74));z-index:0}
+.ayah>*{position:relative;z-index:1}
+.ayah .ahead{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 12px}
+.ayah .ahead h2{margin:0;font-size:20px;font-weight:800;color:#0b2b62}
+.ayah .orn{width:34px;height:26px;fill:none;stroke:#c08c1c;stroke-width:1.7}
+.ayah .v{margin:0;text-align:center;font-size:clamp(21px,2vw,27px);line-height:2.05;font-weight:500;color:#0b2b62;
+  font-family:"KFGQPC Hafs","Noto Naskh Arabic","Amiri",serif}
+.ayah .ref{margin:10px 0 0;text-align:center;font-size:14.5px;font-weight:800;color:#7a5a08}
+.ayah .go{margin:12px 0 2px;text-align:center}
+.ayah .go a{display:inline-block;font-size:13.5px;font-weight:800;color:#0a4fc4}
+.ayah .go a:hover{text-decoration:underline}
+/* أدعية وأذكار */
+.aitem{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.aitem:first-of-type{border-top:0}
+.aitem b{flex:1 1 auto;font-size:15.5px;font-weight:800;color:#132039;line-height:1.45}
+.aitem:hover b{color:#0a4fc4}
+.aitem .ai{width:56px;height:56px;flex:0 0 auto;border-radius:13px;background:var(--gold-l);border:1px solid #eed9a8;display:flex;align-items:center;justify-content:center}
+.aitem .ai svg{width:30px;height:30px;fill:none;stroke:#a5720d;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== شريط الميزات ===== */
+.strip{margin-top:26px;background:linear-gradient(180deg,#03336f,#012550);border-radius:16px;padding:16px 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;box-shadow:0 10px 24px rgba(4,26,60,.16)}
+.sitem{display:flex;align-items:center;justify-content:center;gap:11px;padding:6px 10px;color:#fff;position:relative}
+.sitem+.sitem::before{content:"";position:absolute;inset-inline-start:-3px;top:14%;height:72%;width:1px;background:rgba(255,255,255,.30)}
+.sitem svg{width:38px;height:38px;flex:0 0 auto;fill:none;stroke:#9ecbff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sitem b{font-size:15px;font-weight:800;line-height:1.45;color:#fff}
+
+/* ===== أسفل الصفحة ===== */
+.legal{padding:26px 0 30px;text-align:center}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:14.5px;font-weight:700}
+.flinks a{color:#28466f}
+.flinks a:hover{color:#0a4fc4;text-decoration:underline}
+.ded{display:inline-block;margin:14px auto 0;padding:7px 16px;border:1px solid #d8c9a0;border-radius:10px;background:#fdfaf1;color:#5c4a1e;font-size:13.5px;font-weight:700}
+.counts{margin:12px auto 0;font-size:13.5px;font-weight:700;color:#3d4f6b}
+.copy{margin:12px auto 0;font-size:13.5px;font-weight:700;color:#3d4f6b}
+.myLinks{margin:8px auto 0;font-size:13.5px;font-weight:800}
+.myLinks a{color:#0a4fc4;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== أزرار التنقل العائمة ===== */
+.navbtns{position:fixed;inset-inline-start:12px;bottom:12px;display:flex;flex-direction:column;gap:7px;z-index:40}
+.navbtns button{width:42px;height:42px;border-radius:12px;border:2px solid #0b2b62;background:#fff;color:#0b2b62;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 3px 10px rgba(9,38,80,.18)}
+.navbtns button svg{width:20px;height:20px;fill:currentColor}
+.navbtns button:disabled{opacity:.4}
+.tabbar{display:none}
+
+/* ===== الهاتف ===== */
+@media (max-width:900px){
+  .mainnav{display:none}
+  .burger{display:inline-flex;margin-inline-start:auto}
+  .bar-icons{margin-inline-start:0}
+  .mnav{display:none;position:absolute;inset-inline:0;top:100%;z-index:60;background:#fff;border-top:1px solid var(--line);box-shadow:0 18px 30px rgba(6,30,66,.18);padding:10px 16px 14px}
+  body.navopen .mnav{display:block}
+  .mnav a{display:block;padding:12px 6px;border-bottom:1px solid var(--line);font-size:16.5px;font-weight:800;color:#0b2b62}
+  .mnav a:last-child{border-bottom:0}
+  .topbar{position:relative}
+  .tiles{grid-template-columns:repeat(3,1fr);gap:10px}
+  .tile{min-height:140px;padding:14px 8px;gap:8px}
+  .tile b{font-size:14.5px}
+  .tile span{font-size:12.5px}
+  .tile svg{width:34px;height:34px}
+  .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr;gap:2px;border-radius:14px}
+  .sitem+.sitem::before{display:none}
+  .sitem{justify-content:flex-start;padding:10px 12px}
+  .sitem svg{width:32px;height:32px}
+  .sitem b{font-size:14px}
+}
+@media (max-width:760px){
+  body{padding-bottom:64px}
+  .bar{min-height:62px;gap:10px}
+  .brand img{width:38px;height:38px}
+  .brand b{font-size:17px}
+  .brand i{font-size:11px}
+  .hero-bg{background-position:36% center}
+  .hero::after{display:none}
+  .hero-in{min-height:0;padding:0 16px 0;display:block}
+  .hero-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .hero{margin-bottom:26px;overflow:visible}
+  .hero-in{height:196px}
+  .search{position:absolute;bottom:-26px;inset-inline:16px;width:auto;margin:0;padding:5px;box-shadow:0 8px 20px rgba(4,26,60,.22)}
+  .search input{font-size:15px;padding:10px 4px}
+  .search button{padding:10px 20px;font-size:15px}
+  .pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:44px}
+  .pill{min-height:52px;font-size:13.5px;padding:6px 6px;gap:6px;border-radius:12px}
+  .pill svg{width:20px;height:20px}
+  .tiles{margin-top:14px}
+  .cols{margin-top:14px;gap:12px}
+  .strip{margin-top:14px}
+  .navbtns{display:none}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset-inline:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line-2);box-shadow:0 -4px 16px rgba(6,30,66,.10);padding:6px 4px 8px}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:800;color:#40506b;padding:4px 2px}
+  .tabbar a.on{color:#0a4fc4}
+  .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .legal{padding:20px 0 18px}
+}
+@media (max-width:400px){
+  .tiles{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="jn-360-bar">@media (max-width:365px){.bar{gap:4px}}</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="جنة القرءان — الصفحة الرئيسية">
+      <img src="/logo-janna-96.webp" width="44" height="44" alt="">
+      <span><b>جنة القرءان</b><i>موسوعة إسلامية عالمية</i></span>
+    </a>
+    <nav class="mainnav" aria-label="أقسام الموقع">
+      <a class="on" href="/" aria-current="page">الرئيسية</a>
+      <a href="/quran/">القرآن الكريم</a>
+      <a href="/tafsir/">التفسير وعلومه</a>
+      <a href="/hadith/">الحديث الشريف</a>
+      <a href="/seera/">السيرة النبوية</a>
+      <a href="/fatawa/">الفقه وأحكامه</a>
+      <a href="/cards/">المزيد</a>
+    </nav>
+    <div class="bar-icons">
+      <a class="ico" href="/langs/" aria-label="اللغة" title="اللغة"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.5 12h17M12 3.4c2.2 2.4 3.4 5.4 3.4 8.6S14.2 18.2 12 20.6C9.8 18.2 8.6 15.2 8.6 12S9.8 5.8 12 3.4z"/></svg></a>
+      <a class="ico" href="/apps.html" aria-label="تثبيت التطبيق" title="تثبيت التطبيق"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6"/><path d="M10.6 5.4h2.8M12 10v5.2M9.6 12.8 12 15.2l2.4-2.4"/></svg></a>
+      <button class="ico" type="button" id="sh" aria-label="مشاركة الموقع" title="مشاركة"><svg viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8a3 3 0 1 0-3-3c0 .2 0 .5.1.7L8 9.8A3 3 0 1 0 8 14.2l7.1 4.2c-.1.2-.1.4-.1.6a3 3 0 1 0 3-2.9z"/></svg></button>
+      <button class="ico burger" type="button" id="bg" aria-label="القائمة" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="أقسام الموقع (هاتف)">
+    <a href="/">الرئيسية</a>
+    <a href="/quran/">القرآن الكريم</a>
+    <a href="/tafsir/">التفسير وعلومه</a>
+    <a href="/hadith/">الحديث الشريف</a>
+    <a href="/seera/">السيرة النبوية</a>
+    <a href="/fatawa/">الفقه وأحكامه</a>
+    <a href="/cards/">المزيد</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-label="جنة القرءان">
+    <div class="hero-bg" role="img" aria-label="مسجد بأقواس ومآذن ومصحف مفتوح على حامل"></div>
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <h1>جنة القرءان</h1>
+        <p class="sub">موسوعة إسلامية عالمية</p>
+        <p class="lead">كل ما يخص المسلمين في كل مكان بالعالم</p>
+      </div>
+      <form class="search" action="/search.html" method="get" role="search">
+        <svg class="mag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.6"/><path d="m15.6 15.6 4.4 4.4"/></svg>
+        <label class="sr" for="q">ابحث في الموسوعة</label>
+        <input id="q" name="q" type="search" placeholder="ابحث في موسوعة جنة القرءان …" autocomplete="off">
+        <button type="submit">بحث</button>
+      </form>
+    </div>
+  </section>
+
+  <nav class="wrap pills" aria-label="أقسام الموقع">
+    <a class="pill p1" href="/quran/"><svg viewBox="0 0 24 24"><path d="M4 5.5c0-.8.7-1.5 1.5-1.5H11v15H5.5C4.7 19 4 18.3 4 17.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>القرآن الكريم</a>
+    <a class="pill p2" href="/tafsir/"><svg viewBox="0 0 24 24"><path d="M3.5 5.5h5A3.5 3.5 0 0 1 12 9v10a3 3 0 0 0-3-3H3.5zM20.5 5.5h-5A3.5 3.5 0 0 0 12 9v10a3 3 0 0 1 3-3h5.5z"/></svg>التفسير وعلومه</a>
+    <a class="pill p3" href="/hadith/"><svg viewBox="0 0 24 24"><path d="M12 3.6c2 2.2 3.2 4.4 3.2 6.6 0 2.4-1.5 4.1-3.2 4.1s-3.2-1.7-3.2-4.1c0-2.2 1.2-4.4 3.2-6.6z"/><path d="M4.6 14.4c1.9 2 4.4 3.1 7.4 3.1s5.5-1.1 7.4-3.1"/><path d="M3.4 19.6h17.2"/></svg>الحديث الشريف</a>
+    <a class="pill p4" href="/seera/"><svg viewBox="0 0 24 24"><path d="M5 20V9.4l7-4.8 7 4.8V20"/><path d="M5 20h14M10.2 20v-4.4a1.8 1.8 0 0 1 3.6 0V20"/></svg>السيرة النبوية</a>
+    <a class="pill p5" href="/fatawa/"><svg viewBox="0 0 24 24"><path d="M12 3.5v17M6.4 20.5h11.2"/><path d="M12 7.4 5.4 10v2.4h13.2V10z"/><circle cx="12" cy="5.2" r="1.6"/></svg>الفقه وأحكامه</a>
+    <a class="pill p6" href="/cards/"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18" cy="12" r="1.9"/></svg>المزيد</a>
+  </nav>
+
+  <section class="wrap tiles" aria-label="أقسام وأدوات">
+    <a class="tile t1" href="/langs/">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.5 12h17M12 3.4c2.2 2.4 3.4 5.4 3.4 8.6S14.2 18.2 12 20.6C9.8 18.2 8.6 15.2 8.6 12S9.8 5.8 12 3.4z"/></svg>
+      <b>محتوى عالمي</b><span>بجميع اللغات</span>
+    </a>
+    <a class="tile t2" href="/learn/">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M10.2 8.4 16 12l-5.8 3.6z" fill="#fff" stroke="none"/></svg>
+      <b>مكتبة مرئية</b><span>محاضرات ودروس</span>
+    </a>
+    <a class="tile t3" href="/radio/">
+      <svg viewBox="0 0 24 24"><path d="M4.6 14.2v-2a7.4 7.4 0 0 1 14.8 0v2"/><rect x="2.8" y="13.4" width="4" height="6.2" rx="2"/><rect x="17.2" y="13.4" width="4" height="6.2" rx="2"/></svg>
+      <b>إذاعة القرءان</b><span>تلاوات مميزة</span>
+    </a>
+    <a class="tile t4" href="/manasik/">
+      <img src="/kaaba_hajj_px.jpg" alt="" width="400" height="300">
+      <svg viewBox="0 0 24 24"><path d="M4 9.6 12 5l8 4.6v9.8H4z"/><path d="M9.4 19.4v-6h5.2v6"/></svg>
+      <b>مناسك الحج</b><span>والعمرة</span>
+    </a>
+    <a class="tile t5" href="/prayer-times/">
+      <svg viewBox="0 0 24 24"><path d="M6 20v-6.4c0-1.4 1.1-2.5 2.5-2.5h7c1.4 0 2.5 1.1 2.5 2.5V20"/><path d="M12 8.2V4.6M4 20h16"/><path d="M9.6 4.6h4.8"/></svg>
+      <b>أوقات الصلاة</b><span>وتحديد القبلة</span>
+    </a>
+    <a class="tile t6" href="/zakat/">
+      <svg viewBox="0 0 24 24"><rect x="4.6" y="3.4" width="14.8" height="17.2" rx="2.4"/><path d="M7.8 7.4h8.4M8 11.4h.01M12 11.4h.01M16 11.4h.01M8 15.4h.01M12 15.4h.01M16 15.4h.01"/></svg>
+      <b>حاسبات إسلامية</b><span>الزكاة والمواريث</span>
+    </a>
+  </section>
+
+  <section class="wrap cols" aria-label="آخر الأخبار وآية اليوم والأذكار">
+
+    <article class="card">
+      <div class="chead">
+        <h2>أخبار إسلامية</h2>
+        <a class="more" href="/lib.html">المزيد ←</a>
+      </div>
+      <a class="nitem" href="/tafsir/">
+        <span class="nx"><span class="tag">تدبر</span><b>تنمية القرآن في حياتنا</b></span>
+        <img src="/img/news/news-quran.jpg" alt="" width="66" height="66" loading="lazy">
+      </a>
+      <a class="nitem" href="/fatawa/">
+        <span class="nx"><span class="tag">فتاوى</span><b>خير العمل إلى الله ؟</b></span>
+        <img src="/img/news/news-nabi.webp" alt="" width="66" height="66" loading="lazy">
+      </a>
+      <a class="nitem" href="/ramadan/">
+        <span class="nx"><span class="tag">رمضان</span><b>رمضان .. شهر الخير</b></span>
+        <img src="/img/news/news-ramadan.webp" alt="" width="66" height="66" loading="lazy">
+      </a>
+    </article>
+
+    <article class="card ayah">
+      <div class="ahead">
+        <svg class="orn" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 4c3 3.4 5.6 5 9 5.4-1.6 3-1.6 6.4 0 9.4-3.4.4-6 2-9 5.4-3-3.4-5.6-5-9-5.4 1.6-3 1.6-6.4 0-9.4 3.4-.4 6-2 9-5.4z"/></svg>
+        <h2>آية اليوم</h2>
+        <svg class="orn" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 4c3 3.4 5.6 5 9 5.4-1.6 3-1.6 6.4 0 9.4-3.4.4-6 2-9 5.4-3-3.4-5.6-5-9-5.4 1.6-3 1.6-6.4 0-9.4 3.4-.4 6-2 9-5.4z"/></svg>
+      </div>
+      <p class="v">﴿ يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ ﴾</p>
+      <p class="ref">(البقرة: ١٥٣)</p>
+      <p class="go"><a href="/surah/2.html#a153">اقرأها في المصحف ←</a></p>
+    </article>
+
+    <article class="card">
+      <div class="chead">
+        <h2>أدعية وأذكار</h2>
+        <a class="more" href="/adhkar/">المزيد ←</a>
+      </div>
+      <a class="aitem" href="/adhkar/#bab-1">
+        <b>دعاء الصباح</b>
+        <span class="ai"><svg viewBox="0 0 24 24"><path d="M12 4.2c2.4 1.6 3.6 3.6 3.6 5.6 0 2.6-1.8 4.4-3.6 6-1.8-1.6-3.6-3.4-3.6-6 0-2 1.2-4 3.6-5.6z"/><path d="M12 15.8V20M7.6 20h8.8"/></svg></span>
+      </a>
+      <a class="aitem" href="/adhkar/#bab-1">
+        <b>دعاء المساء</b>
+        <span class="ai"><svg viewBox="0 0 24 24"><path d="M15.8 3.6a8.4 8.4 0 1 0 4.6 13.6A9.6 9.6 0 0 1 15.8 3.6z"/></svg></span>
+      </a>
+      <a class="aitem" href="/adhkar/">
+        <b>أذكار المسلم</b>
+        <span class="ai"><svg viewBox="0 0 24 24"><circle cx="7.4" cy="12" r="3.1"/><circle cx="16.6" cy="12" r="3.1"/><path d="M10.4 10.4 13.6 10.4M9.6 14.8l4.8-5.6"/></svg></span>
+      </a>
+    </article>
+
+  </section>
+
+  <section class="wrap" aria-label="لماذا جنة القرءان">
+    <div class="strip">
+      <div class="sitem">
+        <svg viewBox="0 0 24 24"><path d="M12 3.4 4.6 9v11.4h14.8V9z"/><path d="M9.6 20.4v-5.2h4.8v5.2"/><circle cx="12" cy="9.4" r="1.6"/></svg>
+        <b>مجتمع موثوق ومفضّل</b>
+      </div>
+      <div class="sitem">
+        <svg viewBox="0 0 24 24"><rect x="2.8" y="5" width="13" height="9.4" rx="1.6"/><rect x="16.4" y="9.6" width="4.8" height="9.8" rx="1.6"/><path d="M6 17.8h6"/></svg>
+        <b>تصميم عصري وتجربة مستخدم مميزة</b>
+      </div>
+      <div class="sitem">
+        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.6 15.6 4.4 4.4"/></svg>
+        <b>سهولة التصفح في جميع الأجهزة</b>
+      </div>
+      <div class="sitem">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="9.4" r="3.2"/><circle cx="16.4" cy="10.6" r="2.6"/><path d="M3.4 19.4c0-3.2 2.5-5.2 5.6-5.2s5.6 2 5.6 5.2"/><path d="M16.4 14.2c2.3 0 4.2 1.4 4.2 4.2"/></svg>
+        <b>محتوى شيق وعالمي للتعلم والتواصل</b>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="legal">
+  <div class="wrap">
+    <nav class="flinks" aria-label="روابط الموقع">
+      <a href="/">الرئيسية</a>
+      <a href="/about/">حول المشروع</a>
+      <a href="/privacy.html">سياسة الخصوصية</a>
+      <a href="/terms.html">الشروط والأحكام</a>
+      <a href="/contact.html">اتصل بنا</a>
+      <a href="/copyright.html">حقوق الملكية</a>
+    </nav>
+    <div><span class="ded">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</span></div>
+    <div class="counts" id="sami-counter">زوار الموقع <b>—</b> · اليوم <b>—</b> · تحميلات التطبيق <b>—</b></div>
+    <div class="copy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</div>
+    <div class="myLinks"><a href="https://rawabti.pages.dev">كل روابطي</a></div>
+  </div>
+</footer>
+
+<div class="navbtns" role="group" aria-label="أزرار التنقل">
+  <button type="button" data-k="up" aria-label="أعلى الصفحة" title="أعلى الصفحة"><svg viewBox="0 0 24 24"><path d="M12 5.5 4.5 13l1.7 1.7L11 9.9V19h2V9.9l4.8 4.8L19.5 13z"/></svg></button>
+  <button type="button" data-k="back" aria-label="رجوع" title="رجوع"><svg viewBox="0 0 24 24"><path d="M8.5 4.5 16 12l-7.5 7.5-1.7-1.7L12.6 12 6.8 6.2z"/></svg></button>
+  <button type="button" data-k="fwd" aria-label="تقدم" title="تقدم"><svg viewBox="0 0 24 24"><path d="M15.5 4.5 8 12l7.5 7.5 1.7-1.7L11.4 12l5.8-5.8z"/></svg></button>
+  <button type="button" data-k="down" aria-label="أسفل الصفحة" title="أسفل الصفحة"><svg viewBox="0 0 24 24"><path d="M12 18.5 19.5 11l-1.7-1.7L13 14.1V5h-2v9.1L6.2 9.3 4.5 11z"/></svg></button>
+</div>
+
+<nav class="tabbar" aria-label="تنقل سريع">
+  <a class="on" href="/"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>الرئيسية</a>
+  <a href="/quran/"><svg viewBox="0 0 24 24"><path d="M4 5.5c0-.8.7-1.5 1.5-1.5H11v15H5.5C4.7 19 4 18.3 4 17.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>القرآن</a>
+  <a href="/adhkar/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4v4.8l3.2 2"/></svg>الأذكار</a>
+  <a href="/cards/"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></svg>المزيد</a>
+</nav>
+
+<script>
+(function(){
+  var bg=document.getElementById('bg'), body=document.body;
+  if(bg){bg.addEventListener('click',function(){
+    var open=body.classList.toggle('navopen');
+    bg.setAttribute('aria-expanded', open?'true':'false');
+  });}
+  var cnt=document.getElementById('sami-counter');
+  if(cnt){setTimeout(function(){
+    var b=cnt.querySelectorAll('b'), ok=false;
+    for(var i=0;i<b.length;i++){ if(/[0-9\u0660-\u0669]/.test(b[i].textContent)) ok=true; }
+    if(!ok) cnt.style.display='none';
+  },2500);}
+  var sh=document.getElementById('sh');
+  if(sh){sh.addEventListener('click',function(){
+    var u=location.origin+'/', d={title:document.title,text:'جنة القرءان — موسوعة إسلامية عالمية',url:u};
+    if(navigator.share){navigator.share(d).catch(function(){});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){sh.title='تم نسخ الرابط';});}
+  });}
+  var nb=document.querySelector('.navbtns'), fwd=false;
+  if(nb){
+    nb.addEventListener('click',function(e){
+      var k=e.target.closest('button'); if(!k) return;
+      var key=k.getAttribute('data-k');
+      if(key==='up') window.scrollTo({top:0,behavior:'smooth'});
+      if(key==='down') window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});
+      if(key==='back'){fwd=true;history.back();}
+      if(key==='fwd'){history.forward();}
+    });
+    var b=nb.querySelector('[data-k=back]'), f=nb.querySelector('[data-k=fwd]');
+    function sync(){ if(b) b.disabled=!(history.length>1); if(f) f.disabled=!fwd; }
+    window.addEventListener('popstate',sync); sync();
+  }
+})();
+</script>
+<!-- عدّاد الزوار والتحميلات: لا يعمل محليًا حتى لا تُحسب زيارات التجربة -->
+<script>
+(function(){
+  if(!/^https?:/.test(location.protocol)) return;
+  if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  var s=document.createElement('script');
+  s.src='https://sami-stats.samisaleh875.workers.dev/c.js?site=jannat';
+  s.async=true; (document.head||document.documentElement).appendChild(s);
+})();
+</script>
+</body>
+</html>
