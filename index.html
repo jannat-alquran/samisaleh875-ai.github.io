@@ -836,7 +836,7 @@ body.light .sami-counts{color:#4d6a8a}
 (function(){
   "use strict";
   var CAIRO = {lat: 30.0444, lng: 31.2357};
-  var FALLBACK = {Fajr: "05:14", Sunrise: "06:47", Dhuhr: "11:53", Asr: "14:41", Maghrib: "16:59", Isha: "18:23"};
+  var FALLBACK = {Fajr: "٠٥:١٤", Sunrise: "٠٦:٤٧", Dhuhr: "١١:٥٣", Asr: "١٤:٤١", Maghrib: "١٦:٥٩", Isha: "١٨:٢٣"};
   var ORDER = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
   var PRAYERS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
   var AR = {Fajr: "الفجر", Sunrise: "الشروق", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء"};
@@ -884,7 +884,8 @@ body.light .sami-counts{color:#4d6a8a}
   function saveLoc(){ try { localStorage.setItem("jq_prayer_loc", JSON.stringify(loc)); } catch (e) {} }
   var times = null;
 
-  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function arDig(s){ return String(s).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function pad(n){ return arDig((n < 10 ? "0" : "") + n); }
 
   /* أرقام عربية-هندية في كل ما يراه الزائر */
   function ar(v){ return String(v).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
@@ -900,7 +901,7 @@ body.light .sami-counts{color:#4d6a8a}
     var h = parseInt(p[0], 10), m = p[1];
     var suffix = h >= 12 ? "م" : "ص";
     var h12 = h % 12; if (h12 === 0) h12 = 12;
-    return ar(pad(h12) + ":" + m + " " + suffix);
+    return ar(pad(h12) + ":" + arDig(m) + " " + suffix);
   }
 
   /* الصلاة الجاية: الشروق مش صلاة، فمش بيدخل في الترتيب */
