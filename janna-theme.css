@@ -153,3 +153,15 @@ html[data-jn-dark="1"] body .fapp a, html[data-jn-theme="dark"] body .fapp a{
   background:#C9A24E !important; background-image:none !important;
   color:#0B1524 !important; border-color:#E4C778 !important;
 }
+
+/* عناوين وأزرار لسه باللون القديم */
+html[data-jn-dark="1"] body h2, html[data-jn-theme="dark"] body h2,
+html[data-jn-dark="1"] body h3, html[data-jn-theme="dark"] body h3,
+html[data-jn-dark="1"] body h4, html[data-jn-theme="dark"] body h4,
+html[data-jn-dark="1"] body .card h2, html[data-jn-theme="dark"] body .card h2{
+  color:#E8F0F8 !important;
+}
+html[data-jn-dark="1"] body button:not(.b):not(.on):not(.ttsb),
+html[data-jn-theme="dark"] body button:not(.b):not(.on):not(.ttsb){
+  background:#16202C !important; color:#E8F0F8 !important; border-color:#26333F !important;
+}
