@@ -97,6 +97,8 @@
 
   function build() {
     if (document.querySelector('.sami-headbar')) return;
+    /* شريط واحد بس: لو الصفحة عندها شريط جَنَّة الأصلي (ستيج) أو jn-bar متبنيش تاني */
+    if (document.querySelector('.stage .nav') || document.getElementById('jnBar') || document.querySelector('.jnav-bar')) return;
     var st = document.createElement('style');
     st.id = 'sami-head-css';
     st.textContent = CSS + ((me && me.getAttribute('data-css')) || '');
