@@ -74,4 +74,4 @@ html[data-jn-dark="1"] .jn-tile.t-gold small, html[data-jn-dark="1"] .jn-tile.t-
   color:#B9C8DA !important; opacity:1 !important;
 }
 /* نص أبيض على خلفية ذهبية = 2.4 — يبقى كحلي */
-html[data-jn-dark="1"] span.emw, html[data-jn-theme="dark"] span.emw{ color:#0B1524 !important; }
+html[data-jn-dark="1"] span.emw, html[data-jn-theme="dark"] span.emw{ color:#0B1524 !important; -webkit-text-fill-color:#0B1524 !important; }
