@@ -1,0 +1,78 @@
+/* janna-theme.css — طبقة تجاوز واحدة لبالِت جَنَّة.
+   بتتحمّل آخر حاجة في كل صفحة، وبتغطي البالِتات القديمة (تيل/أزرق #0e7490 · #0b5f7a · أخضر #0C3A2E · #0b4a3e · كريمي #f6f2e8).
+   القاعدة: كحلي #0B1524/#16202C · نص #E8F0F8 · ذهبي #C9A24E/#E4C778/#FFD777 · سطور #26333F. */
+
+html[data-jn-theme="dark"], html[data-jn-dark="1"]{
+  --navy:#16202C; --navy-d:#111F33; --blue:#C9A24E; --teal:#16202C;
+  --t-accent:#C9A24E; --t-accent2:#E4C778; --t-h1:#E8F0F8; --t-h2:#FFD777;
+  --brand:#C9A24E; --brand2:#E4C778; --link:#E4C778;
+  --jq-green:#C9A24E; --jq-green-d:#8A6A2A; --jq-gold:#E4C778;
+  --t-ink:#E8F0F8; --t-bg1:#0B1524; --t-bg2:#111F33; --t-card:#16202C;
+  --t-line:#26333F; --t-muted:#9FB0C4; --t-soft:#111F33;
+  --bg:#0B1524; --card:#16202C; --ink:#E8F0F8; --muted:#9FB0C4; --line:#26333F;
+  --jq-paper:#0B1524; --jq-card:#16202C; --jq-ink:#E8F0F8; --jq-muted:#9FB0C4; --jq-line:#26333F;
+  background-color:#0B1524; color:#E8F0F8;
+}
+
+html[data-jn-theme="dark"] body, html[data-jn-dark="1"] body{
+  background-color:#0B1524 !important; color:#E8F0F8 !important;
+}
+
+/* الهيدر/الأشرطة: من تيل/أخضر إلى كحلي */
+html[data-jn-theme="dark"] header, html[data-jn-dark="1"] header,
+html[data-jn-theme="dark"] .bar, html[data-jn-dark="1"] .bar,
+html[data-jn-theme="dark"] .phead, html[data-jn-dark="1"] .phead,
+html[data-jn-theme="dark"] .drawer-h, html[data-jn-dark="1"] .drawer-h,
+html[data-jn-theme="dark"] .sami-sbar, html[data-jn-dark="1"] .sami-sbar,
+html[data-jn-theme="dark"] .jnav-bar, html[data-jn-dark="1"] .jnav-bar,
+html[data-jn-theme="dark"] .topbar, html[data-jn-dark="1"] .topbar{
+  background:#16202C !important; background-image:none !important;
+  color:#E8F0F8 !important; border-color:#26333F !important;
+}
+
+/* الفوتر */
+html[data-jn-theme="dark"] footer, html[data-jn-dark="1"] footer,
+html[data-jn-theme="dark"] .foot, html[data-jn-dark="1"] .foot,
+html[data-jn-theme="dark"] .jfoot, html[data-jn-dark="1"] .jfoot{
+  background:#111F33 !important; background-image:none !important; color:#C8D6E4 !important;
+}
+html[data-jn-theme="dark"] footer a, html[data-jn-dark="1"] footer a,
+html[data-jn-theme="dark"] .foot a, html[data-jn-dark="1"] .foot a,
+html[data-jn-theme="dark"] .jfoot .fdl, html[data-jn-dark="1"] .jfoot .fdl{ color:#C8D6E4 !important; }
+
+/* الكروت والأسطح */
+html[data-jn-theme="dark"] .card, html[data-jn-dark="1"] .card,
+html[data-jn-theme="dark"] section > .card, html[data-jn-dark="1"] section > .card,
+html[data-jn-theme="dark"] .box, html[data-jn-dark="1"] .box,
+html[data-jn-theme="dark"] .panel, html[data-jn-dark="1"] .panel{
+  background:#16202C !important; border-color:#26333F !important; color:#E8F0F8 !important;
+}
+
+/* النصوص والعناوين واللينكات */
+html[data-jn-theme="dark"] h1, html[data-jn-dark="1"] h1,
+html[data-jn-theme="dark"] h2, html[data-jn-dark="1"] h2,
+html[data-jn-theme="dark"] h3, html[data-jn-dark="1"] h3,
+html[data-jn-theme="dark"] .card h2, html[data-jn-dark="1"] .card h2,
+html[data-jn-theme="dark"] .card h3, html[data-jn-dark="1"] .card h3{ color:#E8F0F8 !important; }
+html[data-jn-theme="dark"] .nav a, html[data-jn-dark="1"] .nav a{ color:#C8D6E4 !important; }
+html[data-jn-theme="dark"] a:not(.b):not(.btn), html[data-jn-dark="1"] a:not(.b):not(.btn){ color:#E4C778; }
+
+/* الأزرار */
+html[data-jn-theme="dark"] .b, html[data-jn-dark="1"] .b,
+html[data-jn-theme="dark"] .btn, html[data-jn-dark="1"] .btn,
+html[data-jn-theme="dark"] button.b, html[data-jn-dark="1"] button.b,
+html[data-jn-theme="dark"] a.b, html[data-jn-dark="1"] a.b,
+html[data-jn-theme="dark"] .back, html[data-jn-dark="1"] .back{
+  background:#C9A24E !important; color:#0B1524 !important; border-color:#E4C778 !important;
+}
+
+/* الحقول */
+html[data-jn-theme="dark"] input, html[data-jn-dark="1"] input,
+html[data-jn-theme="dark"] select, html[data-jn-dark="1"] select,
+html[data-jn-theme="dark"] textarea, html[data-jn-dark="1"] textarea{
+  background:#0F1B2C !important; color:#E8F0F8 !important; border-color:#26333F !important;
+}
+
+/* الجداول */
+html[data-jn-theme="dark"] th, html[data-jn-dark="1"] th{ background:#16202C !important; color:#E8F0F8 !important; border-color:#26333F !important; }
+html[data-jn-theme="dark"] td, html[data-jn-dark="1"] td{ border-color:#26333F !important; }

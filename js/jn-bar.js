@@ -82,3 +82,22 @@ var darkCss=''
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
   apply(getTheme());
 })();
+
+/* توحيد بالِت جَنَّة: إعادة تعريف متغيّرات الصفحات القديمة (كحلي/أزرق/أخضر) على الكحلي/الذهبي/الفاتح */
+(function () {
+  function put() {
+    if (document.getElementById("jn-pal-vars")) return;
+    var s = document.createElement("style");
+    s.id = "jn-pal-vars";
+    s.textContent = 'html[data-jn-theme="dark"],html[data-jn-dark="1"]{'
+      + '--navy:#16202C!important;--navy-d:#111F33!important;--blue:#C9A24E!important;'
+      + '--t-accent:#C9A24E!important;--t-accent2:#E4C778!important;--t-h1:#E8F0F8!important;--t-h2:#E8F0F8!important;'
+      + '--brand:#C9A24E!important;--jq-green:#C9A24E!important;--jq-green-d:#8A6A2A!important;'
+      + '--t-ink:#E8F0F8!important;--t-bg1:#0B1524!important;--t-bg2:#111F33!important;--t-card:#16202C!important;'
+      + '--t-line:#26333F!important;--t-muted:#9FB0C4!important}'
+      + 'html[data-jn-theme="dark"] .bar,html[data-jn-dark="1"] .bar,html[data-jn-theme="dark"] .phead,html[data-jn-dark="1"] .phead,html[data-jn-theme="dark"] .drawer-h,html[data-jn-dark="1"] .drawer-h{background:#16202C!important;color:#E8F0F8!important}';
+    (document.head || document.documentElement).appendChild(s);
+  }
+  put();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", put); else put();
+})();
