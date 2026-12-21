@@ -206,3 +206,15 @@ html[data-jn-dark="1"] body .owner-line, html[data-jn-theme="dark"] body .owner-
 html[data-jn-dark="1"] body a, html[data-jn-theme="dark"] body a{ color:#E4C778 !important; }
 html[data-jn-dark="1"] body a.b, html[data-jn-theme="dark"] body a.b,
 html[data-jn-dark="1"] body a.btn, html[data-jn-theme="dark"] body a.btn{ color:#0B1524 !important; }
+
+html[data-jn-dark="1"] body #aHero, html[data-jn-theme="dark"] body #aHero{
+  background-image:linear-gradient(160deg,#16202C,#0F1B2C) !important;
+  background-color:#16202C !important; border-color:#26333F !important;
+}
+html[data-jn-dark="1"] body #aHero *, html[data-jn-theme="dark"] body #aHero *{
+  color:#E8F0F8 !important; opacity:1 !important; text-shadow:none !important;
+}
+html[data-jn-dark="1"] body #aHero .aHeroLbl, html[data-jn-theme="dark"] body #aHero .aHeroLbl{ color:#E4C778 !important; }
+html[data-jn-dark="1"] body .tm, html[data-jn-theme="dark"] body .tm{
+  unicode-bidi:isolate !important; direction:ltr !important;
+}
