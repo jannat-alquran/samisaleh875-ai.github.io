@@ -5,7 +5,9 @@
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/alam/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="جنة القرءان"><meta property="og:locale" content="ar_AR">
-<script>try{if(localStorage.getItem('sami.bigmode')==='1')document.documentElement.classList.add('bm')}catch(e){}</script>
+<script>function arN(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]});}</script>
+<script>
+try{if(localStorage.getItem('sami.bigmode')==='1')document.documentElement.classList.add('bm')}catch(e){}</script>
 <style>
 :root{--paper:#dff0f8;--card:#fffdf8;--ink:#16303a;--muted:#4a6570;--line:#cfe3ec;--brand:#0e7490;--brand-d:#0a5b73}
 html,body{background:var(--paper);color:var(--ink)}
@@ -93,7 +95,7 @@ footer.jfoot a{color:var(--brand)}
     if(n<1000000){ var th=Math.floor(n/1000), rr=n%1000; var tw = th===1? 'ألف' : (th===2? 'ألفين' : words(th)+' آلاف'); return rr? (tw+' و'+words(rr)) : tw; }
     return String(n);
   }
-  function refName(ref){ var p=ref.split(':'); return NAMES[+p[0]]+' — آية '+p[1]; }
+  function refName(ref){ var p=ref.split(':'); return NAMES[+p[0]]+' — آية '+arN(p[1]); }
 
   var CH=[['الكل','all'],['أعلام (أشخاص)','name'],['أماكن وأقوام','place']];
   CH.forEach(function(c,i){
@@ -112,7 +114,7 @@ footer.jfoot a{color:var(--brand)}
     box.innerHTML='<div class="tfsrc">جارٍ تحميل التفسير…</div>';
     fetch('/tafsir/s/'+sura+'.json').then(function(r){return r.json()}).then(function(d){
       var t=d[String(+p[1])]||'';
-      var html = t ? ('<div>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div><div class="tfsrc">المصدر: تفسير السعدي — سورة '+NAMES[+p[0]]+'، آية '+p[1]+'</div>')
+      var html = t ? ('<div>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div><div class="tfsrc">المصدر: تفسير السعدي — سورة '+NAMES[+p[0]]+'، آية '+arN(p[1])+'</div>')
                    : '<div class="tfsrc">التفسير مش متاح للآية دي دلوقتي.</div>';
       TC[ref]=html; box.innerHTML=html;
     }).catch(function(){ box.innerHTML='<div class="tfsrc">مش قادر أحمّل التفسير. جرّب تاني.</div>'; });

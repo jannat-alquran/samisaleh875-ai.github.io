@@ -5,7 +5,9 @@
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/m3jam/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="جنة القرءان"><meta property="og:locale" content="ar_AR">
-<script>try{if(localStorage.getItem('sami.bigmode')==='1')document.documentElement.classList.add('bm')}catch(e){}</script>
+<script>function arN(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]});}</script>
+<script>
+try{if(localStorage.getItem('sami.bigmode')==='1')document.documentElement.classList.add('bm')}catch(e){}</script>
 <style>
 :root{--paper:#dff0f8;--card:#fffdf8;--ink:#16303a;--muted:#4a6570;--line:#cfe3ec;--brand:#0e7490;--brand-d:#0a5b73}
 html,body{background:var(--paper);color:var(--ink)}
@@ -138,7 +140,7 @@ footer.jfoot a{color:var(--brand)}
 
   function ref2name(ref){
     var p=ref.split(':');
-    return SURA[+p[0]]+' — آية '+p[1];
+    return SURA[+p[0]]+' — آية '+arN(p[1]);
   }
   var SURA={};
   var NAMES=['','الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
@@ -160,7 +162,7 @@ footer.jfoot a{color:var(--brand)}
     box.innerHTML='<div class="tfsrc">جارٍ تحميل التفسير…</div>';
     fetch('/tafsir/s/'+sura+'.json').then(function(r){return r.json()}).then(function(d){
       var t=d[String(+p[1])]||'';
-      var html = t ? ('<div>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div><div class="tfsrc">المصدر: تفسير السعدي — سورة '+SURA[+p[0]]+'، آية '+p[1]+'</div>')
+      var html = t ? ('<div>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div><div class="tfsrc">المصدر: تفسير السعدي — سورة '+SURA[+p[0]]+'، آية '+arN(p[1])+'</div>')
                    : '<div class="tfsrc">التفسير مش متاح للآية دي دلوقتي.</div>';
       tcache[ref]=html; box.innerHTML=html;
     }).catch(function(){ box.innerHTML='<div class="tfsrc">مش قادر أحمّل التفسير. جرّب تاني.</div>'; });
@@ -169,7 +171,7 @@ footer.jfoot a{color:var(--brand)}
   function rootCard(r){
     var v=roots[r];
     var el=document.createElement('div'); el.className='rootcard';
-    var head='<div class="roothead"><div class="rootword">'+r+'</div><div class="rootmeta">'+v.n+' آية فيها مشتقات الجذر ده</div></div>';
+    var head='<div class="roothead"><div class="rootword">'+r+'</div><div class="rootmeta">'+arN(v.n)+' آية فيها مشتقات الجذر ده</div></div>';
     var forms='';
     if(v.f && v.f.length){ forms='<div class="forms">'+v.f.map(function(f){return '<span class="form">'+f+'</span>'}).join('')+'</div>'; }
     el.innerHTML=head+forms+'<div class="aybox"></div>';

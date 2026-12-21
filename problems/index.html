@@ -5,7 +5,9 @@
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/problems/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="جنة القرءان"><meta property="og:locale" content="ar_AR">
-<script>try{if(localStorage.getItem('sami.bigmode')==='1')document.documentElement.classList.add('bm')}catch(e){}</script>
+<script>function arN(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]});}</script>
+<script>
+try{if(localStorage.getItem('sami.bigmode')==='1')document.documentElement.classList.add('bm')}catch(e){}</script>
 <style>
 :root{--paper:#dff0f8;--card:#fffdf8;--ink:#16303a;--muted:#4a6570;--line:#cfe3ec;--brand:#0e7490;--brand-d:#0a5b73}
 html,body{background:var(--paper);color:var(--ink)}
@@ -125,7 +127,7 @@ footer.jfoot a{color:var(--brand)}
   function card(d){
     var el=document.createElement('div'); el.className='pcard';
     el.innerHTML='<h3>'+d.title+'</h3><p>'+d.answer+'</p>'+
-      '<div class="ayah">'+d.text+'<div class="ref">سورة '+d.surah+' — الآية '+d.num+'</div></div>'+
+      '<div class="ayah">'+d.text+'<div class="ref">سورة '+d.surah+' — الآية '+arN(d.num)+'</div></div>'+
       '<a class="golink" href="'+d.link+'">روح لقسم '+d.label+'</a>';
     return el;
   }

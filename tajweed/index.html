@@ -179,7 +179,9 @@ footer{text-align:center;font-size:13px;color:#5b7784;padding:18px 12px 26px}
 النص بالرسم العثماني كما في المصحف · جنة القرءان
 <div class="samisites" style="font-size:12px;opacity:.78;line-height:2;margin-top:10px;text-align:center"><a href="https://rawabti.pages.dev">كل روابطي</a></div>
 </footer>
+<script>function arN(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]});}</script>
 <script>
+
 (function(){
 var Q=[
  ["ما حكم النون الساكنة في «مِن رَّبِّهِمْ»؟",["إظهار","إدغام بغنة","إقلاب","إخفاء"],1,"بعدها راء، وهي من حروف الإدغام بغنة: ي ر م ل و ن."],
@@ -197,7 +199,7 @@ var i=0,score=0,lock=false;
 var elQ=document.getElementById('qzQ'),elA=document.getElementById('qzA'),elF=document.getElementById('qzFb'),elS=document.getElementById('qzSc');
 function draw(){
   if(i>=Q.length){elQ.textContent='انتهى الاختبار';elA.innerHTML='';elF.textContent='';elS.textContent='نتيجتك: '+score+' من '+Q.length;var b=document.createElement('button');b.textContent='أعِد الاختبار';b.onclick=function(){i=0;score=0;draw();};elA.appendChild(b);return;}
-  lock=false;var q=Q[i];elQ.textContent=(i+1)+' · '+q[0];elA.innerHTML='';elF.textContent='';elS.textContent='';
+  lock=false;var q=Q[i];elQ.textContent=arN(i+1)+' · '+q[0];elA.innerHTML='';elF.textContent='';elS.textContent='';
   q[1].forEach(function(txt,k){var b=document.createElement('button');b.type='button';b.textContent=txt;b.onclick=function(){if(lock)return;lock=true;var ok=(k===q[2]);if(ok)score++;b.className=ok?'ok':'no';Array.prototype.forEach.call(elA.children,function(c,n){if(n===q[2])c.className='ok';});elF.textContent=(ok?'صح. ':'الصح هو «'+q[1][q[2]]+'». ')+q[3];var nx=document.createElement('button');nx.type='button';nx.textContent=(i+1<Q.length?'السؤال التالي':'النتيجة');nx.onclick=function(){i++;draw();};elA.appendChild(nx);};elA.appendChild(b);});
 }
 draw();
