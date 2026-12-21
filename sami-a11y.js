@@ -216,6 +216,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     if (mount) {
       host.style.position = 'relative';
       host.style.inset = 'auto';
+      host.style.setProperty('display', 'inline-block', 'important');
       host.setAttribute('data-mounted', '');
       mount.append(host);
     } else document.body.append(host);
