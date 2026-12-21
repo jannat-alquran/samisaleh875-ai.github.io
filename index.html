@@ -800,7 +800,7 @@ body.light .sami-counts{color:#4d6a8a}
         <div class="pt-now"><span class="k" id="pName">العشاء</span><span class="v" id="pTime">٠٧:١٩ م</span></div>
         <div class="pt-div"></div>
         <div class="pt-rem"><svg><use href="#i-clock"/></svg><span>متبقى على <b id="pName2">الفجر</b></span></div>
-        <div class="pt-count" id="pCount">08:17:26</div>
+        <div class="pt-count" id="pCount">٨:١٧:٢٦</div>
          <div class="pt-now"><span class="k">الساعة الآن</span><span class="v" id="pClock">—</span></div>
         <div class="pt-row" id="pRow"></div>
         <div class="pt-done" id="pDone"></div>
@@ -1025,7 +1025,7 @@ body.light .sami-counts{color:#4d6a8a}
     var ms = Math.max(0, (p.secs == null ? (p.at.getTime() - Date.now())/1000 : p.secs)) * 1000;
     var s = Math.floor(ms / 1000);
     var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
-    document.getElementById("pCount").textContent = ar(pad(h) + ":" + pad(m) + ":" + pad(sec));
+    document.getElementById("pCount").textContent = ar(String(h) + ":" + pad(m) + ":" + pad(sec));
     if (ms <= 1000) render();
   }
 
