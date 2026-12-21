@@ -145,3 +145,11 @@ html[data-jn-dark="1"] body .shelf-row > div,
 html[data-jn-theme="dark"] body .shelf-row > div{
   background:#16202C !important; background-image:none !important; border-color:#26333F !important; color:#E8F0F8 !important;
 }
+
+/* زرار تحميل APK في الفوتر كان أخضر #124939 */
+html[data-jn-dark="1"] body .jfoot .fdl, html[data-jn-theme="dark"] body .jfoot .fdl,
+html[data-jn-dark="1"] body a.fdl, html[data-jn-theme="dark"] body a.fdl,
+html[data-jn-dark="1"] body .fapp a, html[data-jn-theme="dark"] body .fapp a{
+  background:#C9A24E !important; background-image:none !important;
+  color:#0B1524 !important; border-color:#E4C778 !important;
+}
