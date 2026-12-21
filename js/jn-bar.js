@@ -19,7 +19,7 @@
   var moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
   var sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></svg>';
   var css = ''
-    + '.jn-bar{position:fixed;top:0;right:0;left:0;z-index:9998;height:56px;display:flex;align-items:center;gap:10px;'
+    + '.jn-bar{position:fixed;top:0;right:0;left:0;z-index:2147483001;height:56px;display:flex;align-items:center;gap:10px;'
     + 'padding:0 12px;box-sizing:border-box;background:linear-gradient(180deg,#061225,#0a1c33);'
     + 'border-bottom:1.5px solid rgba(226,193,118,.55);box-shadow:0 6px 18px rgba(0,0,0,.45);'
     + "font-family:'CairoJQ','Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;direction:rtl}"
