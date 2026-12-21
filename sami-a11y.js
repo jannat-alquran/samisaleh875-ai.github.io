@@ -219,7 +219,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       host.style.setProperty('display', 'inline-block', 'important');
       host.setAttribute('data-mounted', '');
       mount.append(host);
-    } else document.body.append(host);
+    } else {
+      document.body.append(host);
+      /* الزر العائم: لازم display صريح، :host في الظل بيبدأ display:none */
+      host.style.setProperty('display', 'block', 'important');
+    }
     // v2.4: keep the floating button clear of any other fixed/sticky UI (site header, install button…)
     // by pushing it down in 12px steps until nothing overlaps it.
     function avoidOverlap() {
