@@ -69,6 +69,15 @@ jobs:
             sleep 1
           done
           python3 .github/scripts/check_pages_rendered.py --base http://127.0.0.1:8080 --out render-artifacts
+      - name: اختبار المسارات الحقيقية (نقر بكسلي — الزائر بيوصل؟)
+        run: |
+          set -euo pipefail
+          (cd _site && python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &)
+          for i in $(seq 1 30); do
+            if curl -sf -o /dev/null http://127.0.0.1:8080/; then break; fi
+            sleep 1
+          done
+          python3 .github/scripts/smoke_journeys.py --base http://127.0.0.1:8080 --widths 390,1366
       - name: رفع اللقطات مع أي فشل
         if: failure()
         uses: actions/upload-artifact@v4
