@@ -61,7 +61,9 @@ section.jn-ayah .jn-ayah-more,.jn-ayah .jn-ayah-more{background:#f6e7bd!importan
 
 /* ١٢) نص الكروت الملونة — أبيض على الغامق، وداكن على الذهبي */
 .jn-tile b,.jn-tile small,.jn-tile .jn-ic{color:#fff!important;opacity:1!important}
-.jn-tile.t-gold b,.jn-tile.t-gold small,.jn-tile.t-gold .jn-ic{color:#241b08!important}
+.jn-tile.t-gold b,.jn-tile.t-gold .jn-ic{color:#241b08!important}
+/* small على كارت كحلي: اللون الغامق كان بيبقى غير مرئي (1.08) */
+html[data-jn-dark="1"] .jn-tile small,html[data-jn-theme="dark"] .jn-tile small{color:#B9C8DA!important}
 .jn-tile.t-gold .jn-ic{background:rgba(255,255,255,.35)!important}
 /* ١٣) لافتات الهيرو فوق الصورة */
 #jqHero .k,#jqHero #jqHeroS,#jqHero #jqHeroS *{background:#0b2436!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;opacity:1!important;padding:2px 10px!important;border-radius:999px!important;display:inline-block!important}
