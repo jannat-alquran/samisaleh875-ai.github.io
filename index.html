@@ -3,10 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <title>جنة القرءان — الموسوعة الإسلامية الشاملة</title>
 <meta name="description" content="جنة القرءان: موسوعة إسلامية رقمية شاملة للقرآن الكريم وعلومه والتفسير والحديث والعلوم الشرعية والمعرفة الإسلامية في مكان واحد.">
 <meta name="theme-color" content="#061225">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="جنة القرءان">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="جنة القرءان — الموسوعة الإسلامية الشاملة">
+<meta property="og:description" content="موسوعة إسلامية رقمية شاملة: القرآن الكريم وعلومه، التفسير، الحديث، الأذكار، مواقيت الصلاة، وعلوم شرعية في مكان واحد.">
+<meta property="og:url" content="https://samisaleh875-ai.github.io/">
+<meta property="og:image" content="https://samisaleh875-ai.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="جنة القرءان — الموسوعة الإسلامية الشاملة">
+<meta name="twitter:description" content="موسوعة إسلامية رقمية شاملة: القرآن الكريم وعلومه، التفسير، الحديث، الأذكار، مواقيت الصلاة، وعلوم شرعية في مكان واحد.">
+<meta name="twitter:image" content="https://samisaleh875-ai.github.io/og.png">
 <link rel="icon" href="/brand/jannat-v1/icon-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" as="image" href="/brand/jannat-live/scene-wide.jpg">
@@ -830,22 +843,32 @@ body.light .sami-counts{color:#4d6a8a}
     return {name: "Fajr", at: toDate(times.Fajr, tomorrow)};
   }
 
-  /* اللي فات: كل صلاة قبل الجاية، ومعاها الشروق — «انتهى» بس لو فعلاً عدّى */
+  /* اللي فات: على الكمبيوتر آخر صلاة فاتت بس (من غير الشروق ومن غير نقط)،
+     وعلى الموبايل كل اللي فات ومعاه الشروق. «انتهى» بس لو فعلاً عدّى. */
   function paintDone(p){
-    var now = new Date(), el = document.getElementById("pDone"), any = false;
-    el.textContent = "";
-    for (var i = 0; i < ORDER.length; i++){
-      var n = ORDER[i];
+    var now = new Date(), el = document.getElementById("pDone");
+    var wide = false;
+    try { wide = window.matchMedia("(min-width:761px)").matches; } catch (e) { wide = window.innerWidth >= 761; }
+    var items = [], i, n, d, isPrayer;
+    for (i = 0; i < ORDER.length; i++){
+      n = ORDER[i];
       if (!times[n]) continue;
-      var d = toDate(times[n], now);
+      d = toDate(times[n], now);
       if (d.getTime() >= p.at.getTime()) continue;
-      if (any) el.appendChild(document.createTextNode(" "));
-      var sp = document.createElement("span");
-      sp.textContent = AR[n] + " " + to12(times[n]) + (d.getTime() <= now.getTime() ? " — انتهى" : "");
-      el.appendChild(sp);
-      any = true;
+      isPrayer = (n !== "Sunrise");
+      if (wide && !(isPrayer && d.getTime() <= now.getTime())) continue;
+      items.push({n: n, passed: d.getTime() <= now.getTime()});
     }
-    el.style.display = any ? "" : "none";
+    if (wide && items.length > 1) items = items.slice(items.length - 1);
+    el.textContent = "";
+    if (!items.length){ el.style.display = "none"; return; }
+    el.style.display = "";
+    for (i = 0; i < items.length; i++){
+      if (i) el.appendChild(document.createTextNode(" "));
+      var sp = document.createElement("span");
+      sp.textContent = AR[items[i].n] + " " + to12(times[items[i].n]) + (items[i].passed ? " — انتهى" : "");
+      el.appendChild(sp);
+    }
   }
 
   function paint(p){
