@@ -250,7 +250,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               var hOverlap = b.right > r.left - 6 && b.left < r.right + 6;
               var vOverlap = b.bottom > r.top - 6 && b.top < r.bottom + 6;
               /* سقف للرفع: الزرار يفضل في النص التاني من الشاشة، مش فوق خالص */
-              if (hOverlap && vOverlap && b.bottom >= r.bottom - 4) lift = Math.max(lift, Math.min(innerHeight - b.top + 12, innerHeight / 2));
+              if (hOverlap && vOverlap && b.bottom >= r.bottom - 4) lift = Math.max(lift, Math.max(0, Math.min(innerHeight - b.top + 12, innerHeight / 2)));
             }
           } catch (err) {
             _iterator3.e(err);
