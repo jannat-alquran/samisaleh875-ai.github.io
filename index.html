@@ -8,6 +8,7 @@
 <meta name="description" content="جنة القرءان: موسوعة إسلامية رقمية شاملة للقرآن الكريم وعلومه والتفسير والحديث والعلوم الشرعية والمعرفة الإسلامية في مكان واحد.">
 <meta name="theme-color" content="#061225">
 <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" as="image" href="/brand/jannat-live/scene-wide.jpg">
 <style>
 /* ===== خطوط ===== */
@@ -81,9 +82,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tools{display:flex;align-items:center;gap:0;justify-content:flex-end;justify-self:end;padding:5px;border-radius:999px;border:1px solid rgba(226,193,118,.45);background:rgba(6,20,38,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .tools>*+*{border-inline-start:1px solid rgba(226,193,118,.28)}
 .tools a,.tools button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:0;color:var(--gold-1);background:none}
-.tools #btnTheme{width:auto;padding:0 8px;border:0;border-radius:50%;background:none;box-shadow:none}
-.tools #btnTheme .ci{display:block;width:30px;height:30px;border-radius:50%;box-shadow:0 0 10px rgba(226,193,118,.45)}
-.tools #btnTheme .ci{width:30px;height:30px}
+.tools #btnPalette{width:auto;padding:0 8px;border:0;border-radius:50%;background:none;box-shadow:none}
+.tools #btnPalette .ci{display:block;width:30px;height:30px;border-radius:50%;box-shadow:0 0 10px rgba(226,193,118,.45)}
+.tools #btnPalette .ci{width:30px;height:30px}
 .tools a:hover,.tools button:hover{background:rgba(226,193,118,.14);border-color:var(--line-2)}
 .tools svg{width:20px;height:20px}
 .tools .aa{width:auto;padding:0 10px;gap:2px;white-space:nowrap;font-size:15px;font-weight:800;letter-spacing:.5px}
@@ -105,10 +106,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero-text{order:1;padding-top:14px;position:relative;text-align:center}
 .hero-text:before{content:"";position:absolute;inset:-24px -18px -18px -30px;background:radial-gradient(120% 90% at 78% 40%,rgba(3,10,22,.72) 0%,rgba(3,10,22,.42) 52%,rgba(3,10,22,0) 78%);z-index:-1;pointer-events:none}
 .hello{margin:0 0 2px;font-size:19px;font-weight:700;color:var(--gold-2);letter-spacing:.5px}
-.hero-title{margin:0;font-family:'AmiriJQ','CairoJQ',serif;font-size:108px;line-height:1.06;font-weight:700;letter-spacing:0;filter:drop-shadow(0 6px 20px rgba(197,142,61,.35));background:linear-gradient(180deg,#fdf0c8 4%,#e8c983 42%,#c79f49 78%,#a8802f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero-title{margin:0;font-family:'AmiriJQ','CairoJQ',serif;font-size:108px;line-height:1.06;font-weight:700;letter-spacing:0;filter:drop-shadow(0 6px 20px rgba(197,142,61,.35));background:linear-gradient(180deg,var(--gold-1) 4%,var(--gold-2) 42%,var(--gold-3) 78%,var(--gold-4) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .orn{display:flex;align-items:center;gap:7px;max-width:240px;margin:12px auto 4px}
-.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(226,193,118,.85))}
-.orn i.l{background:linear-gradient(270deg,transparent,rgba(226,193,118,.85))}
+.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line-2))}
+.orn i.l{background:linear-gradient(270deg,transparent,var(--line-2))}
 .orn span{width:7px;height:7px;flex:none;transform:rotate(45deg);background:linear-gradient(180deg,#f9ecc4,#c9a24d);box-shadow:0 0 8px rgba(226,193,118,.6)}
 .lead{margin:12px auto 0;max-width:46ch;font-size:19px;line-height:1.95;color:#e6eefa;font-weight:400;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 26px;border-radius:999px;background:linear-gradient(180deg,#17385f 0%,#0e2442 48%,#0a1c33 100%);color:#f6e4b0;font-size:20px;font-weight:800;border:2px solid #d9b466;box-shadow:0 0 0 1px rgba(51,34,10,.85),0 0 22px rgba(226,193,118,.28),0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 20px rgba(226,193,118,.10)}
@@ -176,7 +177,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .stats .it+.it{border-right:0}
 }
 @media (max-width:760px){
-  .bar{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"sp brand tools" "nav nav nav";row-gap:6px;column-gap:6px;min-height:0;padding:8px 0 6px}
+  .bar{grid-template-columns:1fr;grid-template-areas:"brand" "tools" "nav";row-gap:7px;column-gap:0;min-height:0;padding:10px 0 8px;justify-items:center}
   .nav{grid-area:nav;order:3;overflow:visible;flex-wrap:nowrap;justify-content:center;justify-self:center;gap:0;padding:4px 5px}
   .nav::-webkit-scrollbar{display:none}
   .nav{gap:2px;min-width:0}
@@ -188,8 +189,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .brand .mark svg{width:19px;height:19px}
   .brand .sub{font-size:10px;gap:4px;white-space:nowrap}
   .brand .sub i{width:12px}
-  .tools{grid-area:tools;order:1;justify-self:end}
-  .tools a,.tools button{width:36px;height:36px}
+  .tools{grid-area:tools;order:1;justify-self:center}
+  .tools a,.tools button{width:30px;height:30px}
+  .tools svg{width:17px;height:17px}
+  .tools{gap:0;padding:3px}
   .hero{padding:18px 0 12px}
 
   .deco{width:30px;opacity:.42}
@@ -229,17 +232,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .tools{gap:0;padding:3px}
   .tools a,.tools button{width:30px;height:30px}
   .tools #btnShare{display:inline-flex}
-  .tools #btnTheme{width:auto;padding:0 3px}
-  .tools #btnTheme .ci{width:24px;height:24px}
+  .tools #btnPalette{width:auto;padding:0 3px}
+  .tools #btnPalette .ci{width:24px;height:24px}
   .tools .aa{padding:0 6px;font-size:13.5px}
   .brand{justify-self:center;padding:0 2px;min-width:0}
   .brand h1{font-size:19px;white-space:nowrap}
 }
 @media (max-width:400px){
   .tools{padding:2px}
-  .tools a,.tools button{width:28px;height:28px}
-  .tools #btnTheme{padding:0 2px}
-  .tools #btnTheme .ci{width:22px;height:22px}
+  .tools a,.tools button{width:26px;height:26px}
+  .tools svg{width:15px;height:15px}
+  .tools #btnPalette{padding:0 2px}
+  .tools #btnPalette .ci{width:20px;height:20px}
   .tools .aa{padding:0 4px;font-size:12px}
   .tools svg{width:18px;height:18px}
   .nav{gap:3px}
@@ -257,7 +261,17 @@ body.light{background:#eef4fb;color:#152238}
 body.light .bg{opacity:.22}
 body.light .bg:after{background:linear-gradient(180deg,rgba(238,244,251,.9),rgba(238,244,251,.96))}
 body.light .topbar{background:linear-gradient(180deg,#f7fbff,#e7eff9);border-bottom-color:#c9d8ea}
-body.light .brand h1{color:#0d2745}
+body.light .brand h1{background:linear-gradient(180deg,#123a63 4%,#1d5183 46%,#2a6aa3 80%,#123a63 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:none}
+body.light .brand .sub{color:#7a5f22}
+body.light .brand .sub i{background:#7a5f22}
+body.light .brand .sub i.r{background:linear-gradient(270deg,transparent,#7a5f22)}
+body.light .brand .mark svg{color:#8a6a2a;filter:drop-shadow(0 2px 4px rgba(18,40,70,.18))}
+body.light .nav{background:rgba(255,255,255,.86);border-color:#cfdcec}
+body.light .nav a{color:#28405c}
+body.light .nav a:hover{color:#0d2745;background:rgba(201,162,77,.12)}
+body.light .nav a+a:before{background:rgba(120,150,185,.35)}
+body.light .mhero .hello{color:#f6e2b4}
+body.light .mhero .lead{color:#f2f7ff;text-shadow:0 2px 10px rgba(0,0,0,.55)}
 body.light .nav a{color:#28405c}
 body.light .nav a.on{color:#2a1d05}
 body.light .tools a,body.light .tools button{color:#8a6a2a;border-color:#d6e2f0;background:#fff}
@@ -277,7 +291,132 @@ body.light .stats .t{color:#3f5876}
 body.light .foot{background:#f7fbff}
 body.light .foot .copy,body.light .foot .sadaqa{color:#48607e}
 
-/* ===== المشهد: تصميم سامي نفسه كخلفية ===== */
+@media (max-width:760px){
+  .bar{grid-template-columns:1fr;grid-template-areas:"brand" "tools" "nav";row-gap:7px;column-gap:0;min-height:0;padding:10px 0 8px;justify-items:center}
+  .nav{grid-area:nav;order:3;overflow:visible;flex-wrap:nowrap;justify-content:center;justify-self:center;gap:0;padding:4px 5px}
+  .nav::-webkit-scrollbar{display:none}
+  .nav{gap:2px;min-width:0}
+  .nav a{font-size:13px;padding:7px 10px;gap:0;flex:0 1 auto}
+  .nav a svg{display:none}
+  .brand{grid-area:brand;order:2;padding:0 4px;min-width:0;justify-self:center}
+  .brand .arch{display:none}
+  .brand h1{font-size:19px}
+  .brand .mark svg{width:19px;height:19px}
+  .brand .sub{font-size:10px;gap:4px;white-space:nowrap}
+  .brand .sub i{width:12px}
+  .tools{grid-area:tools;order:1;justify-self:center}
+  .tools a,.tools button{width:30px;height:30px}
+  .tools svg{width:17px;height:17px}
+  .tools{gap:0;padding:3px}
+  .hero{padding:18px 0 12px}
+
+  .deco{width:30px;opacity:.42}
+  .hero-in{grid-template-columns:1fr}
+  .hero-text{order:1;padding-top:0;text-align:center}
+  .hero-text:before{inset:0}
+  .lead{margin-left:auto;margin-right:auto;font-size:17px;max-width:34ch}
+  .hello{font-size:17px}
+  .hero-title{font-size:54px}
+  .cta{font-size:18px;padding:12px 20px;margin-top:14px}
+  .pt{order:2;max-width:420px;margin:8px auto 0;width:100%;padding:11px 13px 13px;border-radius:14px}
+  .pt-city{font-size:14.5px}
+  .pt-city svg,.pt-head svg,.pt-rem svg{width:13px;height:13px}
+  .pt-head{font-size:11.5px;margin-top:0}
+  .pt-now{margin-top:6px}
+  .pt-now .k{font-size:15px}
+  .pt-now .v{font-size:22px}
+  .pt-div{margin:7px 0}
+  .pt-rem{font-size:12px}
+  .pt-link{font-size:11.5px;margin-top:5px;line-height:1.6;padding-bottom:2px}
+  .pt-count{font-size:20px;letter-spacing:1.5px;text-align:center}
+  .pt-now{justify-content:center}
+  .tiles{grid-template-columns:repeat(2,1fr);gap:10px}
+  .tile{min-height:112px;padding:13px 6px 10px}
+  .tile .lb{font-size:15px}
+  .stats{border-radius:20px;padding:6px 12px}
+  .stats .it{flex:1 1 100%;border-right:0;justify-content:flex-start;padding:8px 4px}
+  .stats .it+.it{border-top:1px solid var(--line)}
+}
+@media (max-width:520px){
+  .prop-l{width:104px}.prop-r{width:66px}
+  .foot{padding-bottom:104px}
+  .gate{height:440px}
+  .gate .a0{stroke-width:26px}.gate .a1{stroke-width:22px}.gate .a2{stroke-width:20px}.gate .a3{stroke-width:12px}.gate .a4{stroke-width:7px}.gate .a5{stroke-width:2.5px}.gate .a6{stroke-width:4px;stroke-dasharray:4px 14px}
+  .gate .boss{width:13px;height:13px;margin:-6.5px 0 0 -6.5px}
+  .gate .cap{width:6px;height:6px;margin-top:-3px}
+  .tools{gap:0;padding:3px}
+  .tools a,.tools button{width:30px;height:30px}
+  .tools #btnShare{display:inline-flex}
+  .tools #btnPalette{width:auto;padding:0 3px}
+  .tools #btnPalette .ci{width:24px;height:24px}
+  .tools .aa{padding:0 6px;font-size:13.5px}
+  .brand{justify-self:center;padding:0 2px;min-width:0}
+  .brand h1{font-size:19px;white-space:nowrap}
+}
+@media (max-width:400px){
+  .tools{padding:2px}
+  .tools a,.tools button{width:26px;height:26px}
+  .tools svg{width:15px;height:15px}
+  .tools #btnPalette{padding:0 2px}
+  .tools #btnPalette .ci{width:20px;height:20px}
+  .tools .aa{padding:0 4px;font-size:12px}
+  .tools svg{width:18px;height:18px}
+  .nav{gap:3px}
+  .nav a{font-size:12px;padding:6px 7px}
+  .brand .sub{display:none}
+  .brand h1{font-size:18px}
+  .hero-title{font-size:48px}
+  .lead{font-size:16px}
+  .tile .lb{font-size:14px}
+  .stats .n{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* الوضع الفاتح */
+body.light{background:#eef4fb;color:#152238}
+body.light .bg{opacity:.22}
+body.light .bg:after{background:linear-gradient(180deg,rgba(238,244,251,.9),rgba(238,244,251,.96))}
+body.light .topbar{background:linear-gradient(180deg,#f7fbff,#e7eff9);border-bottom-color:#c9d8ea}
+body.light .brand h1{background:linear-gradient(180deg,#123a63 4%,#1d5183 46%,#2a6aa3 80%,#123a63 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:none}
+body.light .brand .sub{color:#7a5f22}
+body.light .brand .sub i{background:#7a5f22}
+body.light .brand .sub i.r{background:linear-gradient(270deg,transparent,#7a5f22)}
+body.light .brand .mark svg{color:#8a6a2a;filter:drop-shadow(0 2px 4px rgba(18,40,70,.18))}
+body.light .nav{background:rgba(255,255,255,.86);border-color:#cfdcec}
+body.light .nav a{color:#28405c}
+body.light .nav a:hover{color:#0d2745;background:rgba(201,162,77,.12)}
+body.light .nav a+a:before{background:rgba(120,150,185,.35)}
+body.light .mhero .hello{color:#f6e2b4}
+body.light .mhero .lead{color:#f2f7ff;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+body.light .nav a{color:#28405c}
+body.light .nav a.on{color:#2a1d05}
+body.light .tools a,body.light .tools button{color:#8a6a2a;border-color:#d6e2f0;background:#fff}
+body.light .tile{background-image:linear-gradient(#fff,#fff),linear-gradient(155deg,#e9dcbe,#c9a24d 60%,#e9dcbe);box-shadow:0 8px 20px rgba(18,40,70,.08)}
+body.light .tile .lb{color:#152238}
+body.light .tile .ic{color:#9a7630}
+body.light .tile.hot{background-image:linear-gradient(#fffdf4,#fffdf4),linear-gradient(155deg,#f6e4b0,#c9a24d 55%,#f6e4b0);box-shadow:0 0 0 1px rgba(201,162,77,.35),0 0 22px rgba(201,162,77,.28)}
+body.light .pt{background:rgba(255,255,255,.94);border-color:#d9e4f2}
+body.light .pt-city,body.light .pt-now .k,body.light .pt-count{color:#0d2745}
+body.light .pt-now .v{color:#8a6a2a}
+body.light .pt-head,body.light .pt-rem{color:#3f5876}
+body.light .lead{color:#1d3352;text-shadow:none}
+body.light .hello{color:#8a6a2a}
+body.light .stats{background-image:linear-gradient(#fff,#fff),linear-gradient(155deg,#e9dcbe,#c9a24d 60%,#e9dcbe)}
+body.light .stats .n{color:#0d2745}
+body.light .stats .t{color:#3f5876}
+body.light .foot{background:#f7fbff}
+body.light .foot .copy,body.light .foot .sadaqa{color:#48607e}
+
+@media (min-width:761px) and (max-width:1180px){
+  .stage .brand{display:none}
+  .stage .nav a{font-size:14px;padding:7px 9px;gap:5px}
+  .stage .nav a svg{width:15px;height:15px}
+  .stage .tools a,.stage .tools button{width:30px;height:30px}
+  .stage .tools svg{width:16px;height:16px}
+  .stage .bar{grid-template-columns:1fr auto}
+  .stage .nav{grid-column:1}
+  .stage .tools{grid-column:2}
+}
+/* ===== ديسكتوب: تصميم سامي نفسه هو الخلفية (زي الحي بالحرف)، وعناصر HTML حقيقية فوقه ===== */
 @media (min-width:761px){
   .stage{position:relative;--u:calc(100vw / 1536);background:#061225;line-height:0}
   .stage-bg{display:block;width:100%;height:auto}
@@ -304,10 +443,11 @@ body.light .foot .copy,body.light .foot .sadaqa{color:#48607e}
   .stage .stats .t{font-size:calc(16*var(--u))}
   .stage .stats svg{width:calc(32*var(--u));height:calc(32*var(--u))}
   .stage .tools{position:absolute;left:3.3%;top:3.3%;width:19.2%;height:6.7%;margin:0;padding:calc(3*var(--u));border-radius:calc(26*var(--u));display:flex;align-items:center;justify-content:space-between;background:rgba(2,20,42,.94);border:1px solid rgba(226,193,118,.45);box-shadow:0 6px 18px rgba(0,0,0,.35);line-height:1.8;z-index:6;box-sizing:border-box}
-  .stage .tools a,.stage .tools button{width:calc(42*var(--u));height:calc(42*var(--u))}
-  .stage .tools svg{width:calc(22*var(--u));height:calc(22*var(--u))}
+  .stage .tools{gap:calc(2*var(--u));padding:calc(2*var(--u))}
+  .stage .tools a,.stage .tools button{width:calc(33*var(--u));height:calc(33*var(--u))}
+  .stage .tools svg{width:calc(18*var(--u));height:calc(18*var(--u))}
   .stage .tools .aa{font-size:calc(16*var(--u));padding:0 calc(5*var(--u))}
-  .stage .tools #btnTheme .ci{width:calc(28*var(--u));height:calc(28*var(--u))}
+  .stage .tools #btnPalette .ci{width:calc(24*var(--u));height:calc(24*var(--u))}
   .stage .pt{position:absolute;left:5.6%;top:15.2%;width:16.7%;height:25.6%;margin:0;max-width:none;padding:calc(16*var(--u)) calc(10*var(--u)) calc(12*var(--u));border-radius:calc(24*var(--u));border-width:calc(3*var(--u));z-index:4;line-height:1.8;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box}
   .stage .pt-lamp{display:none}
   .stage .pt-city{font-size:calc(21*var(--u));gap:calc(7*var(--u));line-height:1.25}
@@ -324,9 +464,13 @@ body.light .foot .copy,body.light .foot .sadaqa{color:#48607e}
   .cta-hit{position:absolute;left:calc(1076*var(--u));top:calc(390*var(--u));width:calc(364*var(--u));height:calc(62*var(--u));border-radius:calc(31*var(--u));display:block;z-index:5}
   .cta-hit:hover{box-shadow:0 0 0 calc(2*var(--u)) rgba(255,240,190,.55),0 0 calc(24*var(--u)) rgba(255,220,140,.45)}
 }
+
 @media (max-width:760px){
   .stage{display:flex;flex-direction:column;position:relative}
-  .stage-bg{display:block;order:2;width:100%;height:auto;max-width:none;position:static;margin:0}
+  .stage-bg{display:none}
+  .mhero{order:2;position:relative;padding:26px 18px 30px;text-align:center;background:#061225 url('/brand/jannat-live/scene-wide.jpg') center 22%/cover no-repeat;overflow:hidden}
+  .mhero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,12,26,.62) 0%,rgba(4,12,26,.34) 38%,rgba(5,15,31,.72) 74%,rgba(5,15,31,.98) 100%);pointer-events:none}
+  .mhero>*{position:relative;z-index:2}
   .mbg{display:none}
   .stage .topbar{position:static;order:1;width:100%;height:auto;z-index:auto;background:none;border:0;padding:10px 0 6px}
   .mhero{display:block;order:3;position:relative;padding:16px 18px 10px;text-align:center}
@@ -343,6 +487,36 @@ body.light .foot .copy,body.light .foot .sadaqa{color:#48607e}
 }
 @media (max-width:370px){.mhero .hero-title{font-size:38px}.mhero .lead{font-size:15.5px}}
 
+
+/* ===== شريط الأدوات: سبع أيقونات صغيرة ===== */
+.tools{gap:0}
+.tools #btnMode .ic-sun{display:none}
+body.light .tools #btnMode .ic-sun{display:block}
+body.light .tools #btnMode .ic-moon{display:none}
+/* ===== لوحة الألوان ===== */
+#palSheet{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(3,10,22,.72);backdrop-filter:blur(3px);padding:16px}
+#palSheet.on{display:flex}
+#palBox{width:min(460px,100%);max-height:86vh;overflow:auto;background:linear-gradient(180deg,#0a1c33,#071426);border:1px solid var(--line-2);border-radius:20px;padding:16px 16px 18px;box-shadow:0 24px 60px rgba(0,0,0,.6);color:var(--ink)}
+body.light #palBox{background:linear-gradient(180deg,#ffffff,#eef4fb);border-color:#c9d8ea;color:#152238}
+#palBox h3{margin:2px 0 4px;font-size:19px;color:var(--gold-2)}
+#palBox p{margin:0 0 12px;font-size:13.5px;color:var(--ink-3)}
+body.light #palBox p{color:#4d6a8a}
+#palGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.palOpt{display:flex;align-items:center;gap:8px;padding:8px 9px;border:1px solid var(--line);border-radius:12px;background:rgba(9,26,48,.55);font-size:13.5px;color:inherit}
+body.light .palOpt{background:#fff;border-color:#d6e2f0}
+.palOpt[aria-pressed="true"]{border-color:var(--gold-2);box-shadow:0 0 0 1px var(--gold-3) inset}
+.palOpt .dot{width:20px;height:20px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset}
+.palOpt .nm{flex:1 1 auto;text-align:start}
+#palX{position:absolute;top:14px;inset-inline-end:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);font-size:16px;line-height:1}
+#palWrap{position:relative;width:min(460px,100%)}
+/* ===== تنبيه صغير ===== */
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:95;max-width:min(420px,92vw);padding:11px 15px;border-radius:14px;background:rgba(7,20,38,.96);border:1px solid var(--line-2);color:var(--ink);font-size:14px;line-height:1.8;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.sami-counts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1px 4px;margin:12px 0 2px;font-size:12.5px;line-height:1.65;color:var(--ink-3)}
+body.light .sami-counts{color:#4d6a8a}
+.sami-counts b{font-weight:700;color:var(--gold-2);font-size:14px}
+.sami-counts .sep{opacity:.55;margin:0 3px}
+.sami-counts .sami-upd{font-size:12.5px;opacity:.8}
 </style>
 </head>
 <body>
@@ -503,6 +677,9 @@ body.light .foot .copy,body.light .foot .sadaqa{color:#48607e}
 </g></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.2c4-4.4 6-7.4 6-10a6 6 0 1 0-12 0c0 2.6 2 5.6 6 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10.6" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.4V12l3.4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3.6v11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m7.4 10.6 4.6 4.6 4.6-4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.4 18.4h15.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><rect x="6" y="2.8" width="12" height="18.4" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.2v6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="m9.4 12 2.6 2.6L14.6 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="18.2" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.9"/><g stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></g></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="M14.4 5.6 8 12l6.4 6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-inf" viewBox="0 0 24 24"><path d="M8.4 8.6c2 0 3.6 1.6 3.6 3.4s-1.6 3.4-3.6 3.4-3.6-1.6-3.6-3.4 1.6-3.4 3.6-3.4zm7.2 0c2 0 3.6 1.6 3.6 3.4s-1.6 3.4-3.6 3.4-3.6-1.6-3.6-3.4 1.6-3.4 3.6-3.4z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="i-pages" viewBox="0 0 24 24"><path d="M7 3.4h7.6L20 8.8v11.8H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.4 3.4v5.6H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 6.4v14.2h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
@@ -523,10 +700,13 @@ body.light .foot .copy,body.light .foot .sadaqa{color:#48607e}
       <div class="sub"><i></i>الموسوعة الإسلامية الشاملة<i class="r"></i></div>
     </div>
     <div class="tools">
+      <a href="/search" aria-label="بحث في الموسوعة" title="بحث"><svg><use href="#i-search"/></svg></a>
+      <a href="https://samisaleh875-ai.github.io/app/quran-qibla-1.3.33-notif.apk" download aria-label="تحميل تطبيق الأندرويد" title="تحميل التطبيق"><svg><use href="#i-dl"/></svg></a>
+      <button type="button" id="btnInstall" aria-label="تثبيت الموقع كتطبيق" title="تثبيت التطبيق"><svg><use href="#i-install"/></svg></button>
+      <button type="button" id="btnPalette" aria-label="لون الموقع" title="لون الموقع"><img class="ci" src="/brand/jannat-live/colors-jannat-256.png" alt="" width="30" height="30"></button>
+      <button type="button" id="btnMode" aria-label="الوضع الليلي والنهاري" title="الوضع الليلي والنهاري"><svg class="ic-moon"><use href="#i-moon"/></svg><svg class="ic-sun"><use href="#i-sun"/></svg></button>
       <button type="button" class="aa" id="btnFont" aria-label="حجم الخط" title="حجم الخط"><b>A<i class="up"></i>A</b></button>
-      <button type="button" id="btnTheme" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل الوضع"><img class="ci" src="/brand/jannat-live/colors-jannat-256.png" alt="" width="30" height="30"></button>
       <button type="button" id="btnShare" aria-label="مشاركة الصفحة" title="مشاركة"><svg><use href="#i-share"/></svg></button>
-      <a href="/search.html" aria-label="بحث في الموسوعة" title="بحث"><svg><use href="#i-search"/></svg></a>
     </div>
   </div>
 </header>
@@ -562,8 +742,8 @@ body.light .foot .copy,body.light .foot .sadaqa{color:#48607e}
     <a class="tile" href="/sections/"><span class="ic"><svg><use href="#i-grid"/></svg></span><span class="lb">مزيد<br>من الأقسام</span></a>
   </nav>
 <section class="stats" aria-label="أرقام الموسوعة">
-    <div class="it"><svg><use href="#i-quran"/></svg><div><div class="n">114</div><div class="t">سورة قرآنية</div></div></div>
-    <div class="it"><svg><use href="#i-scroll"/></svg><div><div class="n">6,236</div><div class="t">آية كريمة</div></div></div>
+    <div class="it"><svg><use href="#i-quran"/></svg><div><div class="n">١١٤</div><div class="t">سورة قرآنية</div></div></div>
+    <div class="it"><svg><use href="#i-scroll"/></svg><div><div class="n">٦٢٣٦</div><div class="t">آية كريمة</div></div></div>
     <div class="it"><svg><use href="#i-books"/></svg><div><div class="n">مئات</div><div class="t">من الكتب والمراجع</div></div></div>
     <div class="it"><svg><use href="#i-inf"/></svg><div><div class="n">موسوعة</div><div class="t">متجددة ومتطورة باستمرار</div></div></div>
   </section>
@@ -583,10 +763,22 @@ body.light .foot .copy,body.light .foot .sadaqa{color:#48607e}
       <a href="/terms">الشروط</a>
     </div>
     <p class="all"><a href="https://rawabti.pages.dev" target="_blank" rel="noopener">كل روابطي</a></p>
+    <div id="sami-counter" class="sami-counts" role="status" aria-label="إحصاءات الموقع">زوار الموقع <b>—</b><span class="sep">·</span> اليوم <b>—</b><span class="sep">·</span> تحميلات التطبيق <b>—</b><span class="sep sami-upd" dir="rtl">· آخر تحديث —</span></div>
     <!-- خلفية المشهد (brand/jannat-live/scene-wide.jpg): مقصوصة من صورة تصميم سامي نفسه (1000070028-c0b3c085-2f008149.jpg) بعرض كامل، مع إزالة عناصر الواجهة المطبوعة فوقها (الكارت والعنوان والزر) وتمديد الأرضية لأسفل — محلية، لا تحتاج ترخيصًا خارجيًا. -->
   </div>
 </footer>
 
+<div id="palSheet" aria-hidden="true">
+  <div id="palWrap">
+    <div id="palBox" role="dialog" aria-modal="true" aria-label="لون الموقع">
+      <button id="palX" type="button" aria-label="إغلاق">✕</button>
+      <h3>لون الموقع</h3>
+      <p>اختار اللي يريّح عينك. الاختيار بيتحفظ على جهازك.</p>
+      <div id="palGrid"></div>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
 <script>
 (function(){
   "use strict";
@@ -597,6 +789,9 @@ body.light .foot .copy,body.light .foot .sadaqa{color:#48607e}
   var times = null;
 
   function pad(n){ return (n < 10 ? "0" : "") + n; }
+
+  /* أرقام عربية-هندية في كل ما يراه الزائر */
+  function ar(v){ return String(v).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
 
   function toDate(hhmm, base){
     var p = hhmm.split(":");
@@ -609,7 +804,7 @@ body.light .foot .copy,body.light .foot .sadaqa{color:#48607e}
     var h = parseInt(p[0], 10), m = p[1];
     var suffix = h >= 12 ? "م" : "ص";
     var h12 = h % 12; if (h12 === 0) h12 = 12;
-    return pad(h12) + ":" + m + " " + suffix;
+    return ar(pad(h12) + ":" + m + " " + suffix);
   }
 
   function nextPrayer(){
@@ -657,7 +852,7 @@ body.light .foot .copy,body.light .foot .sadaqa{color:#48607e}
     if (ms < 0) ms = 0;
     var s = Math.floor(ms / 1000);
     var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
-    document.getElementById("pCount").textContent = pad(h) + ":" + pad(m) + ":" + pad(sec);
+    document.getElementById("pCount").textContent = ar(pad(h) + ":" + pad(m) + ":" + pad(sec));
     if (ms <= 1000) render();
   }
 
@@ -679,19 +874,95 @@ body.light .foot .copy,body.light .foot .sadaqa{color:#48607e}
     } catch (e) { fallback(); }
   }
 
-  // الوضع الليلي/النهاري
-  var btnTheme = document.getElementById("btnTheme");
-  function applyTheme(mode){
-    if (mode === "light"){ document.body.className = "light"; }
-    else { document.body.className = ""; }
-    try { localStorage.setItem("jq_portal_theme", mode); } catch (e) {}
+  // ===== الألوان: ١٣ لون، الاختيار محفوظ على جهاز الزائر =====
+  var PALS = {
+    gold:['ذهبي','#F7E3B0','#E2C176','#C9A24E','#8E6A2A'],
+    emerald:['زمردي','#BFE8D6','#6FC7A4','#2E9E76','#14654B'],
+    bronze:['برونزي','#F0D7B4','#D9AE78','#B5813F','#7E5626'],
+    sky:['سماوي','#CFE9F7','#86C5E4','#3E96C4','#1F6389'],
+    sand:['رملي','#F6E9CC','#E3CD9C','#C0A362','#8A7238'],
+    olive:['زيتوني','#E9EEC2','#C3CE84','#8E9C46','#5D6A25'],
+    rose:['وردي','#FBDDE4','#F0A9BA','#CE6B85','#96405A'],
+    amber:['كهرماني','#FCE4B8','#F3C46E','#D7952E','#9C6714'],
+    turquoise:['فيروزي','#C9F0EA','#79D3C7','#2AA79B','#0F6F6A'],
+    navy:['كحلي','#CFE0F5','#8FB6DE','#4E7FB5','#2C5581'],
+    violet:['بنفسجي','#E4DAF7','#B9A2E6','#8464C6','#573F8F'],
+    charcoal:['فحمي','#D8DEE4','#A8B4BF','#7A8792','#4E5861'],
+    night:['أسود','#E6DCC4','#C2A877','#8F7A4E','#5F5334']
+  };
+  function hexA(h,a){var n=parseInt(h.slice(1),16);return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")"}
+  function paintStops(sel, ramp){
+    var st=document.querySelectorAll(sel);
+    for (var i=0;i<st.length;i++){ st[i].setAttribute("stop-color", ramp[Math.min(i, ramp.length-1)]); }
   }
+  function applyPalette(k){
+    if (!PALS[k]) k = "gold";
+    var c = PALS[k], r = document.documentElement.style;
+    r.setProperty("--gold-1", c[1]); r.setProperty("--gold-2", c[2]);
+    r.setProperty("--gold-3", c[3]); r.setProperty("--gold-4", c[4]);
+    r.setProperty("--line", hexA(c[3], .34)); r.setProperty("--line-2", hexA(c[3], .55));
+    var ramp=[c[1],c[2],c[3],c[4]];
+    paintStops("#gGold stop", ramp); paintStops("#gGold2 stop", [c[1],c[2],c[3]]); paintStops("#goldR stop", [c[4],c[1],c[3],c[4]]);
+    document.documentElement.setAttribute("data-jqt", k);
+    try { localStorage.setItem("jq_palette", k); } catch (e) {}
+    var opts = document.querySelectorAll(".palOpt");
+    for (var i=0;i<opts.length;i++){ opts[i].setAttribute("aria-pressed", opts[i].getAttribute("data-k")===k ? "true":"false"); }
+  }
+  (function buildSheet(){
+    var grid = document.getElementById("palGrid"); if (!grid) return;
+    var html = "";
+    for (var k in PALS){ if (!PALS.hasOwnProperty(k)) continue;
+      html += '<button class="palOpt" type="button" data-k="'+k+'" aria-pressed="false"><span class="dot" style="background:linear-gradient(140deg,'+PALS[k][2]+','+PALS[k][4]+')"></span><span class="nm">'+PALS[k][0]+'</span></button>';
+    }
+    grid.innerHTML = html;
+    var sheet = document.getElementById("palSheet");
+    grid.onclick = function(e){
+      var b = e.target.closest ? e.target.closest(".palOpt") : null; if (!b) return;
+      applyPalette(b.getAttribute("data-k"));
+      setTimeout(function(){ sheet.classList.remove("on"); sheet.setAttribute("aria-hidden","true"); }, 160);
+    };
+    var close = function(){ sheet.classList.remove("on"); sheet.setAttribute("aria-hidden","true"); };
+    document.getElementById("palX").onclick = close;
+    sheet.addEventListener("click", function(e){ if (e.target === sheet) close(); });
+    document.addEventListener("keydown", function(e){ if ((e.key === "Escape" || e.key === "Esc") && sheet.classList.contains("on")) close(); });
+    document.getElementById("btnPalette").onclick = function(){
+      sheet.classList.add("on"); sheet.setAttribute("aria-hidden","false");
+    };
+  })();
+
+  // ===== الوضع الليلي / النهاري (منفصل عن الألوان، ومحفوظ) =====
+  function setMode(m){
+    document.body.classList.toggle("light", m === "light");
+    try { localStorage.setItem("jq_portal_theme", m); } catch (e) {}
+  }
+  var savedMode = "dark";
+  try { savedMode = localStorage.getItem("jq_portal_theme") === "light" ? "light" : "dark"; } catch (e) {}
+  setMode(savedMode);
+  document.getElementById("btnMode").onclick = function(){
+    setMode(document.body.classList.contains("light") ? "dark" : "light");
+  };
   try {
-    var saved = localStorage.getItem("jq_portal_theme");
-    if (saved === "light") applyTheme("light");
-  } catch (e) {}
-  btnTheme.onclick = function(){
-    applyTheme(document.body.className === "light" ? "dark" : "light");
+    var savedPal = localStorage.getItem("jq_palette");
+    if (savedPal) applyPalette(savedPal); else applyPalette("gold");
+  } catch (e) { applyPalette("gold"); }
+
+  // ===== تنبيه صغير =====
+  var toastEl = document.getElementById("toast"), toastT = null;
+  function toast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg; toastEl.classList.add("on");
+    clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.classList.remove("on"); }, 4200);
+  }
+
+  // ===== تثبيت الموقع كتطبيق =====
+  var deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; });
+  document.getElementById("btnInstall").onclick = function(){
+    if (deferredPrompt){ try { deferredPrompt.prompt(); } catch (e) {} deferredPrompt = null; return; }
+    var standalone = false;
+    try { standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) {}
+    if (standalone) { toast("الموقع مثبّت على جهازك خلاص."); return; }
+    toast("للتثبيت: من قائمة المتصفح اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».");
   };
 
   // حجم الخط
@@ -741,5 +1012,26 @@ if('serviceWorker' in navigator){
   });
 }
 </script>
+<script>/* عداد الزوار: الأرقام الحقيقية من sami-stats مباشرة (no-store) + وقت آخر تحديث */
+(function(){var V=null,T=null,D=null,UPD=null,EL=null;
+function stamp(){var d=new Date();return (('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x]})}
+function find(){return document.getElementById('sami-counter')||document.querySelector('.sami-counts')}
+function A(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+function apply(){var el=find();if(!el)return;
+ if(el!==EL){EL=el;try{new MutationObserver(apply).observe(el,{childList:true,subtree:true,characterData:true})}catch(e){}}
+ if(V===null&&T===null&&D===null)return;
+ var bs=el.querySelectorAll('b');
+ if(bs[0]&&V!==null&&bs[0].textContent!==A(V))bs[0].textContent=A(V);
+ if(bs[1]&&T!==null&&bs[1].textContent!==A(T))bs[1].textContent=A(T);
+ if(bs[2]&&D!==null&&bs[2].textContent!==A(D))bs[2].textContent=A(D);
+ var tx='· آخر تحديث '+UPD,s=el.querySelector('.sami-upd');
+ if(!s){s=document.createElement('span');s.className='sep sami-upd';s.setAttribute('dir','rtl');s.textContent=tx;el.appendChild(s)}
+ else if(s.textContent!==tx)s.textContent=tx}
+function wait(n){if(find()){apply();return}if(n>0)setTimeout(function(){wait(n-1)},300)}
+try{fetch('https://sami-stats.samisaleh875.workers.dev/n?site=jannat',{cache:'no-store',mode:'cors'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||d.ok===false)return;if(typeof d.total==='number')V=d.total;if(typeof d.today==='number')T=d.today;if(typeof d.dl==='number')D=d.dl;UPD=stamp();apply()}).catch(function(){})}catch(e){}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){wait(120)});else wait(120);
+window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(apply,5000)});
+})();</script>
+<!-- c.js مش مستخدم: بيستولي على عنصر .sami-counts ويخفيه لما شكل الرد مختلف، والأرقام بتتجاب من /n مباشرة فوق -->
 </body>
 </html>
