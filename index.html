@@ -906,15 +906,28 @@ body.light .sami-counts{color:#4d6a8a}
   }
 
   /* الصلاة الجاية: الشروق مش صلاة، فمش بيدخل في الترتيب */
+  /* ثواني اليوم بتوقيت المدينة المختارة — مش توقيت جهاز الزائر */
+  function citySecs(){
+    try{
+      var tz = window.__prayerTz || "";
+      var f = new Intl.DateTimeFormat('en-GB',{timeZone: tz || undefined, hour12:false, hour:'2-digit', minute:'2-digit', second:'2-digit'});
+      var q = f.format(new Date()).split(':');
+      return (+q[0]) * 3600 + (+q[1]) * 60 + (+q[2]);
+    }catch(e){ var d = new Date(); return d.getHours()*3600 + d.getMinutes()*60 + d.getSeconds(); }
+  }
+  function hhmmSecs(v){
+    var q = String(v == null ? "00:00" : v).replace(/[^0-9:]/g, "").split(":");
+    return (parseInt(q[0],10)||0) * 3600 + (parseInt(q[1],10)||0) * 60;
+  }
   function nextPrayer(){
     if (!times) return null;
-    var now = new Date(), i, d;
+    var nowS = citySecs(), i, t, base = new Date();
     for (i = 0; i < PRAYERS.length; i++){
-      d = toDate(times[PRAYERS[i]], now);
-      if (d.getTime() > now.getTime()) return {name: PRAYERS[i], at: d};
+      t = hhmmSecs(times[PRAYERS[i]]);
+      if (t > nowS) return {name: PRAYERS[i], at: toDate(times[PRAYERS[i]], base), secs: t - nowS};
     }
-    var tomorrow = new Date(now.getTime() + 86400000);
-    return {name: "Fajr", at: toDate(times.Fajr, tomorrow)};
+    var tomorrow = new Date(base.getTime() + 86400000);
+    return {name: "Fajr", at: toDate(times.Fajr, tomorrow), secs: 86400 - nowS + hhmmSecs(times.Fajr)};
   }
 
   /* اللي فات: على الكمبيوتر آخر صلاة فاتت بس (من غير الشروق ومن غير نقط)،
@@ -945,8 +958,7 @@ body.light .sami-counts{color:#4d6a8a}
     var p = nextPrayer();
     if (!p) return;
     if (shown !== p.name + p.at.getTime()){ shown = p.name + p.at.getTime(); paint(p); }
-    var ms = p.at.getTime() - (new Date()).getTime();
-    if (ms < 0) ms = 0;
+    var ms = Math.max(0, (p.secs == null ? (p.at.getTime() - Date.now())/1000 : p.secs)) * 1000;
     var s = Math.floor(ms / 1000);
     var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
     document.getElementById("pCount").textContent = ar(pad(h) + ":" + pad(m) + ":" + pad(sec));

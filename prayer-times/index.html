@@ -329,6 +329,7 @@ html[data-jn-theme="dark"] .qib .deg{color:#E4C778!important}
     var sm=document.createElement('small');
     sm.textContent='باقي على صلاة '+pick.n;
     cd.appendChild(sm);
+    tickClock();
     for(i=0;i<NAMES.length;i++){
       var e=document.getElementById('p_'+NAMES[i][0]);
       if(e){e.className='p'+(NAMES[i][1]===pick.n?' on':'');}
@@ -422,14 +423,14 @@ html[data-jn-theme="dark"] .qib .deg{color:#E4C778!important}
 (function(){
   function pad(n){return n<10?"0"+n:""+n}
   function ar(x){return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
-  function tick(){
+  function tickClock(){
     var el=document.getElementById("pClock"); if(!el) return;
     var d=new Date(), txt;
     try{ txt=new Intl.DateTimeFormat("ar-EG",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true,timeZone:(window.__prayerTz||undefined)}).format(d); }
     catch(e){ txt=ar(pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())); }
     el.textContent=txt;
   }
-  tick(); setInterval(tick,1000);
+  tickClock(); setInterval(tickClock,1000);
 })();
 </script>
 </body>
