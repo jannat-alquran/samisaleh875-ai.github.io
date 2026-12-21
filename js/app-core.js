@@ -1785,7 +1785,7 @@ function lkHide() {
   OV.indexOf("lksheet") > -1 ? ovBack("lksheet") : $("lksheet").style.display = "none";
 }
 document.querySelectorAll("section").forEach(function (a) {
-  a.id != "home" && a.insertAdjacentHTML("afterbegin", "<div class=\"bk\"><button onclick=\"goBack()\"><span data-i=\"back\">\u2190 \u0631\u062C\u0648\u0639</span></button><button onclick=\"history.forward()\" aria-label=\"\u062A\u0642\u062F\u0645\"><span>\u2192 \u062A\u0642\u062F\u0645</span></button><button data-i=\"nav_home\" onclick=\"show('home')\" aria-label=\"home\">\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629</button><button class=\"ttsb\" data-i=\"ttsBtn\" onclick=\"ttsT(this)\">\u0627\u0633\u062A\u0645\u0639 \u0644\u0644\u0635\u0641\u062D\u0629</button><button data-i=\"dlBtn\" onclick=\"secDownload()\" title=\"\u062A\u0646\u0632\u064A\u0644 \u0646\u0635 \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062D\u0629\">\u062A\u0646\u0632\u064A\u0644 \u0627\u0644\u0635\u0641\u062D\u0629</button></div>");
+  a.id != "home" && a.insertAdjacentHTML("afterbegin", "<div class=\"bk\"><button class=\"ttsb\" data-i=\"ttsBtn\" onclick=\"ttsT(this)\">\u0627\u0633\u062A\u0645\u0639 \u0644\u0644\u0635\u0641\u062D\u0629</button><button data-i=\"dlBtn\" onclick=\"secDownload()\" title=\"\u062A\u0646\u0632\u064A\u0644 \u0646\u0635 \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062D\u0629\">\u062A\u0646\u0632\u064A\u0644 \u0627\u0644\u0635\u0641\u062D\u0629</button></div>");
 }), setLang(LG);
 function toast(a) {
   var t = $("toast");
