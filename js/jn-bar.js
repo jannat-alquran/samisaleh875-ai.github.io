@@ -36,6 +36,8 @@
     + '.jn-bar .jn-back span{font-size:15px}'
     + 'body{padding-top:56px!important}'
     + 'body>header,body>div>header,header.sticky{top:56px!important}'
+    + 'body>header[data-jn-off],body>div>header[data-jn-off]{display:none!important}'
+    + '@media(max-width:520px){.jn-bar .sami-headbar-apk{display:none!important}}'
     + '@media(max-width:420px){body>header,body>div>header,header.sticky{top:52px!important}}'
     + '@media(max-width:420px){.jn-bar{height:52px;padding:0 8px}body{padding-top:52px!important}.jn-bar .jn-brand{font-size:17px}.jn-bar a,.jn-bar button{min-height:38px;padding:0 9px;font-size:15px}}'
     + 'html[data-jn-theme="light"] .jn-bar{background:linear-gradient(180deg,#fffdf7,#f7edd6);border-bottom-color:#c9a24e}'
@@ -81,17 +83,30 @@ var darkCss=''
         var hd = oldHd[oi];
         if (!hd) continue;
         /* ننقل عناصر الهيدر الوظيفية للشريط (نقل مش نسخ: نفس المستمعين) */
-        var ctrls = hd.querySelectorAll("a, button, input, select");
+        /* لو الهيدر فيه روابط تنقّل حقيقية: منلمسوش خالص (التنقّل لسه في الدرج) */
+        var navLinks = 0;
+        var asAll = hd.querySelectorAll("a");
+        for (var qi = 0; qi < asAll.length; qi++) {
+          if (/sami-headbar-/.test(asAll[qi].className || "")) continue;
+          var qh = asAll[qi].getAttribute("href") || "";
+          if (!/^(\.\/|\/)?$/.test(qh)) navLinks++;
+        }
+        if (navLinks > 0) continue;
+        var ctrls = hd.querySelectorAll("button, input, select");
         var movedAny = false;
         for (var k = ctrls.length - 1; k >= 0; k--) {
           var el2 = ctrls[k];
           var href = el2.getAttribute && el2.getAttribute("href");
           var isBrand = el2.tagName === "A" && href && /^(\.\/|\/)?$/.test(href);
           if (isBrand) continue;
+          /* زرار لغة واحد بس في الشريط */
+          if (el2.tagName === "BUTTON" && /(^|\s)(lb|sami-headbar-lang)(\s|$)/.test((el2.id || "") + " " + (el2.className || "")) &&
+              bar.querySelector("button#lb, button.sami-headbar-lang")) continue;
           try { bar.insertBefore(el2, bar.firstChild); movedAny = true; } catch (e) {}
         }
-        if (movedAny || hd.querySelectorAll("a, button, input, select").length === 0) {
-          hd.style.display = "none";
+        {
+          hd.setAttribute("data-jn-off", "1");
+          hd.style.setProperty("display", "none", "important");
         }
       }
       var jnav = document.querySelector(".jnav-bar");
