@@ -48,13 +48,22 @@
       else { root.removeAttribute(a); if (bd) bd.removeAttribute(a); }
     });
     try { if (id) localStorage.setItem(KEY, id); else localStorage.removeItem(KEY); } catch (e) {}
+    /* توافق جَنَّة: نفس مفاتيح الوضع والباليتة القديمة */
+    var isNight = (id === 'night' || id === 'navy' || id === 'charcoal');
+    try {
+      var cls = (root.className || '').replace(/\bjn-theme-[a-z]+\b/g, '').replace(/\s+/g, ' ').trim();
+      root.className = (cls + (id ? ' jn-theme-' + id : '')).replace(/\s+/g, ' ').trim();
+      root.setAttribute('data-jn-theme', isNight ? 'dark' : 'light');
+      if (isNight) root.setAttribute('data-jn-dark', '1'); else root.removeAttribute('data-jn-dark');
+      if (id) { localStorage.setItem('jq_theme', id); localStorage.setItem('jq_palette', id); localStorage.setItem('jq_portal_theme', isNight ? 'dark' : 'light'); }
+    } catch (e) {}
   }
   var FS = [1, 1.15, 1.3], fsi = 0;
   try { var f0 = parseInt(localStorage.getItem('sami.font'), 10); if (f0 >= 0 && f0 < 3) fsi = f0; } catch (e) {}
   function applyFont() {
     var z = FS[fsi];
     if (z === 1) document.body.style.zoom = ''; else document.body.style.zoom = String(z);
-    try { localStorage.setItem('sami.font', String(fsi)); } catch (e) {}
+    try { localStorage.setItem('sami.font', String(fsi)); localStorage.setItem('jq_portal_fs', String(fsi)); } catch (e) {}
   }
   applyFont();
   var saved = null;
