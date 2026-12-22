@@ -14,6 +14,7 @@
   var LANG = at('data-lang');
   var INSTALL = at('data-install');
   var HIDE = at('data-hide');
+  var MOUNT = at('data-mount');
   var INFO = { install: '', lang: '', colors: '', header: '' };
 
   var CSS = ''
@@ -101,6 +102,9 @@
     tools.className = 'sh-tools';
 
     // ١) الألوان
+    var existing = null;
+    try { if (MOUNT) existing = document.querySelector(MOUNT); } catch (e) { existing = null; }
+    if (!existing) {
     var cbtn = document.createElement('button');
     cbtn.type = 'button'; cbtn.setAttribute('data-sami-colors', '1');
     cbtn.setAttribute('aria-label', 'لون الموقع والوضع الليلي'); cbtn.title = 'الألوان';
@@ -111,6 +115,12 @@
     });
     INFO.colors = window.SamiColors ? 'ok' : 'no-colors-js';
     tools.appendChild(cbtn);
+    } else {
+      existing.setAttribute('aria-label', 'لون الموقع والوضع الليلي');
+      existing.title = 'الألوان';
+      tools.appendChild(existing);
+      INFO.colors = 'mounted';
+    }
 
     // ٢) اللغات
     if (LANG) {
