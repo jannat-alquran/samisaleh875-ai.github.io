@@ -2,7 +2,7 @@
  {
   "t": "يوم القيامة",
   "q": "ما هي أعمار أهل الجنة؟",
-  "a": "أبناء ثلاث وثلاثين سنة، ولا يزيدون على ذلك",
+  "a": "أبناء ثلاثين أو ثلاث وثلاثين سنة",
   "qe": "How old will the people of Paradise be?",
   "ae": "Thirty-three years old, and no more.",
   "s": "جامع الترمذي 2545 (صحّحه الألباني)",
@@ -82,7 +82,7 @@
  {
   "t": "الصحابة",
   "q": "من هو الملقب بسيد القراء؟",
-  "a": "أبي بن كعب، ووصفه النبي صلى الله عليه وسلم بأنه أقرأ الأمة",
+  "a": "قال النبي صلى الله عليه وسلم: «أقرؤهم لكتاب الله» أُبَيّ بن كعب",
   "qe": "Who is described as the best reciter of this Ummah?",
   "ae": "Ubayy ibn Ka'b, whom the Prophet (peace be upon him) described as the best reciter of the Ummah.",
   "s": "جامع الترمذي 3791 (وصفه النبي ﷺ بأنه أقرأ الأمة)",
@@ -92,7 +92,7 @@
  {
   "t": "يوم القيامة",
   "q": "ما هي أعلى درجات الجنة؟",
-  "a": "الوسيلة، ولا ينالها إلا رجل واحد",
+  "a": "الوسيلة، لا تنبغي إلا لعبد من عباد الله",
   "qe": "What is the highest degree of Paradise?",
   "ae": "Al-Wasila, and only one man attains it.",
   "s": "صحيح مسلم 384",
@@ -251,7 +251,7 @@
  },
  {
   "t": "يوم القيامة",
-  "q": "من هن سيدات أهل الجنة؟",
+  "q": "من هن النساء اللواتي قال فيهن النبي صلى الله عليه وسلم: «حسبك من نساء العالمين»؟",
   "a": "مريم ابنة عمران، وخديجة بنت خويلد، وفاطمة بنت محمد صلى الله عليه وسلم، وآسية امرأة فرعون",
   "qe": "Who are the mistresses of the people of Paradise?",
   "ae": "Maryam bint Imran, Khadija bint Khuwaylid, Fatima bint Muhammad (peace be upon him), and Asiya the wife of Pharaoh.",
@@ -362,7 +362,7 @@
  {
   "t": "الصوم",
   "q": "ما حكم صيام يوم عاشوراء؟",
-  "a": "أمر النبي صلى الله عليه وسلم بصيامه، وقال يوم عاشوراء: «من شاء صام».",
+  "a": "أمر النبي صلى الله عليه وسلم بصيامه، وقال يوم عاشوراء: «إن شاء صام».",
   "qe": "What is the ruling on fasting the day of Ashura?",
   "ae": "The Prophet commanded fasting it and said on Ashura: whoever wishes may fast.",
   "s": "صحيح البخاري 2000، باب صيام يوم عاشوراء",
@@ -702,7 +702,7 @@
  {
   "t": "الأسرة",
   "q": "بماذا أوصى النبي صلى الله عليه وسلم في النساء؟",
-  "a": "«مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلَا يُؤْذِ جَارَهُ، وَاسْتَوْصُوا بِالنِّسَاءِ خَيْرًا».",
+  "a": "«مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلَا يُؤْذِي جَارَهُ، وَاسْتَوْصُوا بِالنِّسَاءِ خَيْرًا».",
   "qe": "What did the Prophet advise about women?",
   "ae": "\"Whoever believes in Allah and the Last Day should not harm his neighbour; and I advise you to treat women well.\"",
   "s": "صحيح البخاري 5185، 5186",
@@ -732,7 +732,7 @@
  {
   "t": "الصلاة",
   "q": "كم صلاة مفروضة على المسلم في اليوم والليلة؟",
-  "a": "خمس صلوات؛ قال النبي صلى الله عليه وسلم للبدوي الذي سأله عن شرائع الإسلام: «وَزَعَمَ رَسُولُكَ أَنَّ عَلَيْنَا خَمْسَ صَلَوَاتٍ فِي يَوْمِنَا وَلَيْلَتِنَا» قال: «صَدَقَ».",
+  "a": "خمس صلوات؛ قال البدوي للنبي صلى الله عليه وسلم: «وَزَعَمَ رَسُولُكَ أَنَّ عَلَيْنَا خَمْسَ صَلَوَاتٍ فِي يَوْمِنَا وَلَيْلَتِنَا»، قال: «صَدَقَ».",
   "qe": "How many prayers are obligatory on a Muslim each day and night?",
   "ae": "Five. The Prophet confirmed to the bedouin who asked about the pillars of Islam that five prayers were made obligatory in the day and the night.",
   "s": "صحيح مسلم 12",
@@ -892,7 +892,7 @@
  {
   "t": "الحج والمناسك",
   "q": "ما الذي أمر الله به في الحج والعمرة، وما الفدية إذا أُحصِر الحاج؟",
-  "a": "قال الله تعالى: «وَأَتِمُّوا۟ ٱلْحَجَّ وَٱلْعُمْرَةَ لِلَّهِ ۚ فَإِنْ أُحْصِرْتُمْ فَمَا ٱسْتَيْسَرَ مِنَ ٱلْهَدْىِ ۖ وَلَا تَحْلِقُوا۟ رُءُوسَكُمْ حَتَّىٰ يَبْلُغَ ٱلْهَدْىُ مَحِلَّهُۥ ۚ فَمَن كَانَ مِنكُم مَّرِيضًا أَوْ بِهِۦٓ أَذًۭى مِّن رَّأْسِهِۦ فَفِدْيَةٌۭ مِّن صِيَامٍ أَوْ صَدَقَةٍ أَوْ نُسُكٍۢ ۚ فَإِذَآ أَمِنتُمْ فَمَن تَمَتَّعَ بِٱلْعُمْرَةِ إِلَى ٱلْحَجِّ فَمَا ٱسْتَيْسَرَ مِنَ ٱلْهَدْىِ ۚ فَمَن لَّمْ يَجِدْ فَصِيَامُ ثَلَٰثَةِ أَيَّامٍۢ فِى ٱلْحَجِّ وَسَبْعَةٍ إِذَا رَجَعْتُمْ ۗ تِلْكَ عَشَرَةٌۭ كَامِلَةٌۭ ۗ ذَٰلِكَ لِمَن لَّمْ يَكُنْ أَهْلُهُۥ حَاضِرِى ٱلْمَسْجِدِ ٱلْحَرَامِ ۚ وَٱتَّقُوا۟ ٱللَّهَ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ شَدِيدُ ٱلْعِقَابِ» أمر الله بإتمام الحج والعمرة له، وبيّن ما يلزم من أحصره مانع: فما استيسر من الهدي، فمن لم يجد فصيام ثلاثة أيام في الحج وسبعة إذا رجع.",
+  "a": "أمر الله بإتمام الحج والعمرة له. فمن أُحصِر بمانع فعليه ما استيسر من الهدي، ولا يحلق رأسه حتى يبلغ الهدي محله. ومن كان مريضًا أو به أذى من رأسه ففدية من صيام أو صدقة أو نسك. ومن تمتّع بالعمرة إلى الحج فعليه ما استيسر من الهدي، فمن لم يجد فصيام ثلاثة أيام في الحج وسبعة إذا رجع.",
   "qe": "What did Allah command regarding completing Hajj and Umrah, and what is due if a pilgrim is prevented?",
   "ae": "Allah says: \"And complete the Hajj and 'umrah for Allah. But if you are prevented, then [offer] what can be obtained with ease of sacrificial animals. And do not shave your heads until the sacrificial animal has reached its place of slaughter. And whoever among you is ill or has an ailment of the head [making shaving necessary must offer] a ransom of fasting [three days] or charity or sacrifice. And when you are secure, then whoever performs 'umrah [during the Hajj months] followed by Hajj [offers] what can be obtained with ease of sacrificial animals. And whoever cannot find [or afford such an animal] - then a fast of three days during Hajj and of seven when you have returned [home]. Those are ten complete [days]. This is for those whose family is not in the area of al-Masjid al-Haram. And fear Allah and know that Allah is severe in penalty.\" Allah commands completing Hajj and Umrah for Him, and states what is due from one who is prevented: whatever offering is feasible; and whoever cannot find one fasts three days during Hajj and seven when he returns.",
   "s": "سورة البقرة، الآية 196",
@@ -1247,7 +1247,7 @@
   "ae": "Allah says: \"Nor does he speak from [his own] inclination.\" \"It is not but a revelation revealed,\" Allah makes clear that the Prophet does not speak from desire, and that what he says is a revelation revealed.",
   "s": "سورة النجم، الآيتان 3 و4",
   "se": "Surah An-Najm, ayahs 3 and 4 (Sahih International)",
-  "u": "https://quran.com/53/3"
+  "u": "https://quran.com/53/3-4"
  },
  {
   "t": "العقيدة",
@@ -1312,7 +1312,7 @@
  {
   "t": "الملائكة",
   "q": "بماذا وصف الله الملائكة في أول سورة فاطر؟",
-  "a": "قال الله تعالى: «بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱلْحَمْدُ لِلَّهِ فَاطِرِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ جَاعِلِ ٱلْمَلَٰٓئِكَةِ رُسُلًا أُو۟لِىٓ أَجْنِحَةٍۢ مَّثْنَىٰ وَثُلَٰثَ وَرُبَٰعَ ۚ يَزِيدُ فِى ٱلْخَلْقِ مَا يَشَآءُ ۚ إِنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ» فوصفهم بأنهم رسل، أولو أجنحة.",
+  "a": "قال الله تعالى: بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ «ٱلْحَمْدُ لِلَّهِ فَاطِرِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ جَاعِلِ ٱلْمَلَٰٓئِكَةِ رُسُلًا أُو۟لِىٓ أَجْنِحَةٍۢ مَّثْنَىٰ وَثُلَٰثَ وَرُبَٰعَ ۚ يَزِيدُ فِى ٱلْخَلْقِ مَا يَشَآءُ ۚ إِنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ» فوصفهم بأنهم رسل، أولو أجنحة.",
   "qe": "How did Allah describe the angels at the start of Surah Fatir?",
   "ae": "Allah says: \"[All] praise is [due] to Allah, Creator of the heavens and the earth, [who] made the angels messengers having wings, two or three or four. He increases in creation what He wills. Indeed, Allah is over all things competent.\" He described them as messengers, possessors of wings.",
   "s": "سورة فاطر، الآية 1",
@@ -1492,7 +1492,7 @@
  {
   "t": "الأسرة",
   "q": "بماذا بدأ الله سورة النساء في شأن الأسرة والأرحام؟",
-  "a": "قال الله تعالى: «بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ يَٰٓأَيُّهَا ٱلنَّاسُ ٱتَّقُوا۟ رَبَّكُمُ ٱلَّذِى خَلَقَكُم مِّن نَّفْسٍۢ وَٰحِدَةٍۢ وَخَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالًۭا كَثِيرًۭا وَنِسَآءًۭ ۚ وَٱتَّقُوا۟ ٱللَّهَ ٱلَّذِى تَسَآءَلُونَ بِهِۦ وَٱلْأَرْحَامَ ۚ إِنَّ ٱللَّهَ كَانَ عَلَيْكُمْ رَقِيبًۭا» فأمر بتقوى الله الذي خلق الناس من نفس واحدة، وبصلة الأرحام.",
+  "a": "قال الله تعالى: بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ «يَٰٓأَيُّهَا ٱلنَّاسُ ٱتَّقُوا۟ رَبَّكُمُ ٱلَّذِى خَلَقَكُم مِّن نَّفْسٍۢ وَٰحِدَةٍۢ وَخَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالًۭا كَثِيرًۭا وَنِسَآءًۭ ۚ وَٱتَّقُوا۟ ٱللَّهَ ٱلَّذِى تَسَآءَلُونَ بِهِۦ وَٱلْأَرْحَامَ ۚ إِنَّ ٱللَّهَ كَانَ عَلَيْكُمْ رَقِيبًۭا» فأمر بتقوى الله الذي خلق الناس من نفس واحدة، وبصلة الأرحام.",
   "qe": "How did Allah open Surah An-Nisa regarding family and kinship?",
   "ae": "Allah says: \"O mankind, fear your Lord, who created you from one soul and created from it its mate and dispersed from both of them many men and women. And fear Allah, through whom you ask one another, and the wombs. Indeed Allah is ever, over you, an Observer.\" He commanded fear of Allah who created people from one soul, and commanded maintaining kinship ties.",
   "s": "سورة النساء، الآية 1",
