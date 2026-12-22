@@ -10,6 +10,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 /* © سامي صالح. Shared accessibility control, v2.2. No network requests. */
 (function () {
   'use strict';
+  /* The homepage uses its own compact header controls; do not mount the legacy floating widget there. */
+  if (location.pathname === '/' || location.pathname === '/index.html') return;
 
   var script = document.currentScript;
   var boot = function boot() {

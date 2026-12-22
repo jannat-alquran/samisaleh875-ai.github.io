@@ -592,8 +592,77 @@ body.light .sami-counts{color:#4d6a8a}
   .tile .lb{overflow:visible!important;overflow-wrap:anywhere;word-break:normal;line-height:1.42}
 }
 </style>
-<link rel="stylesheet" href="/janna-theme.css?v=20261221a"></head>
-<body>
+<link rel="stylesheet" href="/janna-theme.css?v=20261221a"><style id="jannat-home-compact-header">
+body[data-home-compact="1"] .topbar.compact-home{
+  background:linear-gradient(115deg,#071a31 0%,#0b2b4d 58%,#123d61 100%)!important;
+  color:#fff!important;border-bottom:1px solid rgba(205,169,91,.62)!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.2)!important
+}
+body[data-home-compact="1"] .topbar.compact-home .bar{
+  display:flex!important;grid-template-columns:none!important;grid-template-areas:none!important;
+  flex-direction:row!important;flex-wrap:nowrap!important;justify-content:space-between!important;
+  align-items:center!important;gap:10px!important;min-height:60px!important;padding:8px 12px!important;
+  direction:rtl!important
+}
+body[data-home-compact="1"] .topbar.compact-home .brand{
+  display:flex!important;flex:1 1 auto!important;min-width:0!important;max-width:none!important;
+  flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+  gap:10px!important;margin:0!important;padding:0!important;background:none!important;
+  color:#fff!important;text-decoration:none!important;text-align:right!important
+}
+body[data-home-compact="1"] .topbar.compact-home .brand .brand-icon{
+  display:block!important;width:40px!important;height:40px!important;min-width:40px!important;
+  max-width:40px!important;object-fit:contain!important;flex:0 0 40px!important;border-radius:8px!important
+}
+body[data-home-compact="1"] .topbar.compact-home .brand .brand-name{
+  display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  white-space:nowrap!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:none!important;font-size:18px!important;font-weight:800!important;line-height:1.35!important
+}
+body[data-home-compact="1"] .topbar.compact-home .nav{display:none!important}
+body[data-home-compact="1"] .topbar.compact-home .tools{
+  display:flex!important;flex:0 0 auto!important;flex-direction:row!important;direction:ltr!important;
+  align-items:center!important;justify-content:flex-start!important;gap:7px!important;
+  width:auto!important;margin:0!important;padding:0!important;background:none!important;
+  border:0!important;box-shadow:none!important
+}
+body[data-home-compact="1"] .topbar.compact-home .tools>a,
+body[data-home-compact="1"] .topbar.compact-home .tools>button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;width:40px!important;height:40px!important;min-width:40px!important;
+  min-height:40px!important;max-width:40px!important;padding:0!important;margin:0!important;
+  border:1px solid rgba(255,255,255,.34)!important;border-radius:11px!important;
+  background:rgba(255,255,255,.12)!important;color:#fff!important;box-shadow:none!important;
+  text-decoration:none!important;cursor:pointer!important;flex:0 0 40px!important
+}
+body[data-home-compact="1"] .topbar.compact-home .tools>a:hover,
+body[data-home-compact="1"] .topbar.compact-home .tools>button:hover{
+  background:rgba(255,255,255,.24)!important
+}
+body[data-home-compact="1"] .topbar.compact-home .tools svg{
+  display:block!important;width:20px!important;height:20px!important;fill:none!important;
+  stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important
+}
+body[data-home-compact="1"] .topbar.compact-home .tools #btnPalette circle{fill:none!important;stroke:currentColor!important}
+body[data-home-compact="1"] .install-hint{
+  max-width:1120px;margin:8px auto;padding:9px 14px;border:1px solid #d4b66d;
+  border-radius:10px;background:#fff8e7;color:#27384a;font-size:15px;line-height:1.7
+}
+body[data-home-compact="1"] .install-hint[hidden]{display:none!important}
+body[data-home-compact="1"] sami-a11y,
+body[data-home-compact="1"] #sami-a11y,
+body[data-home-compact="1"] [data-sami-a11y],
+body[data-home-compact="1"] #jqtBtn,
+body[data-home-compact="1"] #sami_colors{display:none!important;visibility:hidden!important}
+@media(max-width:420px){
+  body[data-home-compact="1"] .topbar.compact-home .bar{padding:7px 9px!important;gap:7px!important}
+  body[data-home-compact="1"] .topbar.compact-home .brand{gap:8px!important}
+  body[data-home-compact="1"] .topbar.compact-home .brand .brand-name{font-size:16px!important}
+  body[data-home-compact="1"] .topbar.compact-home .tools{gap:5px!important}
+}
+</style>
+</head>
+<body data-home-compact="1">
 <div class="stage">
 <img class="stage-bg" src="/brand/jannat-live/design.jpg" width="1536" height="1024" alt="جنة القرءان" loading="eager" decoding="async" fetchpriority="high">
 <div class="mbg" aria-hidden="true"></div>
@@ -761,28 +830,31 @@ body.light .sami-counts{color:#4d6a8a}
   </defs>
 </svg>
 
-<header class="topbar">
+<header class="topbar compact-home">
   <div class="wrap bar">
-    <nav class="nav" aria-label="القائمة الرئيسية">
-      <a class="on" href="/"><svg><use href="#i-home"/></svg>الرئيسية</a>
-      <a href="/sections/"><svg><use href="#i-sections"/></svg>الأقسام</a>
-      <a href="/favorites/"><svg><use href="#i-star"/></svg>المفضلة</a>
-      <a href="/about/"><svg><use href="#i-info"/></svg>عن الموقع</a>
-    </nav>
-    <div class="brand"><svg class="arch" viewBox="0 0 300 78" aria-hidden="true" preserveAspectRatio="none"><path d="M10 74V40C10 20 66 8 150 8s140 12 140 32v34" fill="none" stroke="url(#gGold2)" stroke-width="1.6" opacity=".85"/><path d="M18 74V41c0-16 50-27 132-27s132 11 132 27v33" fill="none" stroke="#7a5c22" stroke-width=".8" opacity=".5"/><path d="M150 3.2l4.6 4.8-4.6 4.8-4.6-4.8z" fill="url(#gGold)" stroke="#7a5c22" stroke-width=".9"/><circle cx="10" cy="40" r="2.6" fill="url(#gGold)" stroke="#7a5c22" stroke-width=".9"/><circle cx="290" cy="40" r="2.6" fill="url(#gGold)" stroke="#7a5c22" stroke-width=".9"/></svg>
-      <div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-quran"/></svg><h1>جنة القرءان</h1></div>
-      <div class="sub"><i></i>الموسوعة الإسلامية الشاملة<i class="r"></i></div>
-    </div>
-    <div class="tools">
-      <a href="/search" aria-label="بحث في الموسوعة" title="بحث"><svg><use href="#i-search"/></svg></a>
-      <a href="https://samisaleh875-ai.github.io/app/quran-qibla-1.3.33-notif.apk" download aria-label="تحميل تطبيق الأندرويد" title="تحميل التطبيق"><svg><use href="#i-dl"/></svg></a>
-      <button type="button" id="btnPalette" aria-label="لون الموقع" title="لون الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><circle cx="12" cy="12" r="9.1"/><path d="M12 2.9a9.1 9.1 0 0 1 0 18.2z" fill="currentColor" stroke="none"/></svg></button>
-      <button type="button" id="btnMode" aria-label="الوضع الليلي والنهاري" title="الوضع الليلي والنهاري"><svg class="ic-moon"><use href="#i-moon"/></svg><svg class="ic-sun"><use href="#i-sun"/></svg></button>
-      <button type="button" class="aa" id="btnFont" aria-label="حجم الخط" title="حجم الخط"><b>A<i class="up"></i>A</b></button>
-      <button type="button" id="btnShare" aria-label="مشاركة الصفحة" title="مشاركة"><svg><use href="#i-share"/></svg></button>
+    <a class="brand" href="/" aria-label="جنة القرءان — الرئيسية">
+      <img class="brand-icon" src="/brand/jannat-v1/icon-192.png" alt="" width="40" height="40">
+      <span class="brand-name">جنة القرءان</span>
+    </a>
+    <div class="tools" aria-label="أدوات الموقع">
+      <button type="button" id="btnPalette" aria-label="ألوان الموقع" title="ألوان الموقع">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.1c-4.9 0-8.9 3.2-8.9 7.3 0 3.5 2.8 5.8 6.4 5.8h1.1c.8 0 1.4.6 1.4 1.4 0 .8-.6 1.2-.6 2 0 1 .8 1.7 1.8 1.7 4.5 0 7.7-3.6 7.7-8.2 0-5.7-4-10-8.9-10Z"/><circle cx="8" cy="9.3" r="1.2"/><circle cx="12" cy="7.3" r="1.2"/><circle cx="16" cy="9.3" r="1.2"/><circle cx="8" cy="13.4" r="1.2"/></svg>
+      </button>
+      <a id="btnLang" href="/langs/" aria-label="اللغات والترجمات" title="اللغات والترجمات">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 2.4 15.5 0 18M12 3c-2.4 2.5-2.4 15.5 0 18"/></svg>
+      </a>
+      <button type="button" id="btnInstall" aria-label="تثبيت التطبيق" title="تثبيت التطبيق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 18v3h16v-3"/></svg>
+      </button>
     </div>
   </div>
 </header>
+<div id="installHint" class="install-hint" role="status" aria-live="polite" hidden></div>
+<div id="legacy-header-controls" hidden aria-hidden="true" style="display:none!important">
+  <button type="button" id="btnMode" aria-label="الوضع الليلي والنهاري"><svg class="ic-moon"><use href="#i-moon"/></svg><svg class="ic-sun"><use href="#i-sun"/></svg></button>
+  <button type="button" class="aa" id="btnFont" aria-label="حجم الخط"><b>A<i class="up"></i>A</b></button>
+  <button type="button" id="btnShare" aria-label="مشاركة الصفحة"><svg><use href="#i-share"/></svg></button>
+</div>
 <section class="mhero" aria-labelledby="heroTitle">
   <p class="hello">مرحبًا بك في</p>
   <h2 class="hero-title" id="heroTitle">جنة القرءان</h2>
@@ -1324,5 +1396,48 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(apply,5000)});
 })();</script>
 <!-- c.js مش مستخدم: بيستولي على عنصر .sami-counts ويخفيه لما شكل الرد مختلف، والأرقام بتتجاب من /n مباشرة فوق -->
-<script src="/js/palette.js?v=20261221warm" defer></script><link rel="stylesheet" href="/sami-colors.css?v=h2"></body>
+<script src="/js/palette.js?v=20261222-header" defer></script><link rel="stylesheet" href="/sami-colors.css?v=h2"><script>
+(function(){
+  var deferredPrompt=null;
+  var btn=document.getElementById('btnInstall');
+  var hint=document.getElementById('installHint');
+  function say(message){if(hint){hint.textContent=message;hint.hidden=false;}}
+  window.addEventListener('beforeinstallprompt',function(event){
+    event.preventDefault();deferredPrompt=event;
+  });
+  window.addEventListener('appinstalled',function(){
+    deferredPrompt=null;say('تم تثبيت جنة القرءان على جهازك.');
+  });
+  if(btn)btn.addEventListener('click',function(){
+    if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches){
+      say('جنة القرءان مثبت بالفعل على هذا الجهاز.');return;
+    }
+    if(deferredPrompt){
+      var promptEvent=deferredPrompt;deferredPrompt=null;
+      promptEvent.prompt();
+      if(promptEvent.userChoice&&promptEvent.userChoice.then){
+        promptEvent.userChoice.then(function(result){
+          if(result&&result.outcome==='accepted')say('تم قبول طلب تثبيت التطبيق.');
+          else say('يمكنك تثبيت التطبيق لاحقًا من قائمة المتصفح.');
+        });
+      }
+      return;
+    }
+    var ua=navigator.userAgent||'';
+    if(/iPhone|iPad|iPod/i.test(ua))say('للتثبيت على iPhone أو iPad: افتح قائمة المشاركة ثم اختر «إضافة إلى الشاشة الرئيسية».');
+    else say('للتثبيت: افتح قائمة المتصفح ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');
+  });
+  function removeLegacyA11y(){
+    var nodes=document.querySelectorAll('sami-a11y,#sami-a11y,[data-sami-a11y]');
+    for(var i=0;i<nodes.length;i++)if(nodes[i]&&nodes[i].parentNode)nodes[i].parentNode.removeChild(nodes[i]);
+  }
+  removeLegacyA11y();
+  if(window.MutationObserver){
+    var observer=new MutationObserver(removeLegacyA11y);
+    observer.observe(document.documentElement,{childList:true,subtree:true});
+    window.setTimeout(function(){observer.disconnect();},5000);
+  }
+})();
+</script>
+</body>
 </html>
