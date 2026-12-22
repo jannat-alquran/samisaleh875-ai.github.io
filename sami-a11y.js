@@ -3,7 +3,7 @@
   var style=document.createElement('style');
   style.textContent='sami-a11y,#sami-a11y,[data-sami-a11y],#btnFont,.aa{display:none!important;visibility:hidden!important}';
   (document.head||document.documentElement).appendChild(style);
-  function removeWidget(){var nodes=document.querySelectorAll('sami-a11y,#sami-a11y,[data-sami-a11y]');for(var i=0;i<nodes.length;i++){var n=nodes[i];if(n&&n.parentNode)n.parentNode.removeChild(n);}}
+  function removeWidget(){var nodes=document.querySelectorAll('sami-a11y,sami-a11y-panel,#sami-a11y,[data-sami-a11y],[data-sami-a11y-panel]');for(var i=0;i<nodes.length;i++){var n=nodes[i];if(n&&n.parentNode)n.parentNode.removeChild(n);}}
   removeWidget();
   if(window.MutationObserver&&document.documentElement){var o=new MutationObserver(removeWidget);o.observe(document.documentElement,{childList:true,subtree:true});}
 })();
@@ -19,8 +19,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 /* © سامي صالح. Shared accessibility control, v2.2. No network requests. */
 (function () {
   'use strict';
-  /* The homepage uses its own compact header controls; do not mount the legacy floating widget there. */
-  if (location.pathname === '/' || location.pathname === '/index.html') return;
+  /* Retired site-wide: no floating Sami accessibility launcher or Aa control on any page. */
+  return;
 
   var script = document.currentScript;
   var boot = function boot() {
