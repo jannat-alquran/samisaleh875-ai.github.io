@@ -278,6 +278,16 @@ svg{display:block}
   .srow .sm b{font-size:16px}
   .srow .sm small{font-size:11px}
 }
+
+/* QURAN-INDEX-MOBILE-FIT */
+html,body{max-width:100%;overflow-x:clip}
+.sgrid{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;width:100%}
+.srow{min-width:0;max-width:100%;gap:7px;padding:9px 8px;overflow:hidden}
+.srow .sn{flex:0 0 28px;width:28px;height:30px;font-size:13px}
+.srow .sm{min-width:0;overflow-wrap:anywhere;word-break:normal}
+.srow .sm b{font-size:clamp(14px,3.7vw,17px);overflow-wrap:anywhere}
+.srow .sm small{font-size:12px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:360px){.wrap{padding-inline:8px}.sgrid{gap:6px}.srow{gap:5px;padding:8px 6px}.srow .sn{flex-basis:25px;width:25px}}
 </style>
 <style id="jn-identity-2026">
 :root{--t-bg1:#fff7e5;--t-bg2:#fbeccd;--t-card:#fffdf8;--t-ink:#12241f;--t-muted:#4d635b;--t-line:#e3d7ba;--t-accent:#0b4a3e;--t-accent2:#b98f3e;--t-h1:#0b4a3e;--t-h2:#0b4a3e;--t-soft:#f8f0dd;

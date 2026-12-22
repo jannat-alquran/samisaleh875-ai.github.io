@@ -42,6 +42,18 @@ h3.sub{font-size:21px;margin:16px 0 8px;color:var(--brand);border-inline-start:5
 .hide{display:none!important}
 .nores{text-align:center;color:var(--muted);font-size:19px;padding:10px}
 @media(min-width:520px){.card,details.bab{padding:16px 22px}.zt{font-size:24px}}
+
+/* LIGHT-MODE-CONTRAST: explicit readable foregrounds on light surfaces. */
+html:not([data-jn-dark="1"]):not([data-jn-theme="dark"]) body{color:#182638!important}
+html:not([data-jn-dark="1"]):not([data-jn-theme="dark"]) body p,
+html:not([data-jn-dark="1"]):not([data-jn-theme="dark"]) body .src,
+html:not([data-jn-dark="1"]):not([data-jn-theme="dark"]) body .note,
+html:not([data-jn-dark="1"]):not([data-jn-theme="dark"]) body .meta,
+html:not([data-jn-dark="1"]):not([data-jn-theme="dark"]) body small{color:#344256!important}
+html:not([data-jn-dark="1"]):not([data-jn-theme="dark"]) body a:not(.b):not(.btn):not(.bprimary){color:#075b83!important}
+html:not([data-jn-dark="1"]):not([data-jn-theme="dark"]) body input,
+html:not([data-jn-dark="1"]):not([data-jn-theme="dark"]) body select,
+html:not([data-jn-dark="1"]):not([data-jn-theme="dark"]) body textarea{color:#182638!important;background:#fff!important;border-color:#8297aa!important}
 </style>
 <style>
 html[data-jn-dark="1"] .zk{background:#16202C!important;border-color:#26333F!important}
