@@ -69,7 +69,7 @@
               addStar();
               setTimeout(orderRound, 1600);
             } else {
-              msg.textContent = 'الترتيب مش مظبوط. شوف الآية تاني وحاول من جديد.';
+              msg.textContent = 'الترتيب غير صحيح. انظر إلى الآية مرة أخرى وحاول من جديد.';
               setTimeout(function () {
                 picked = [];
                 line.textContent = '';
@@ -106,7 +106,7 @@
           setTimeout(wordRound, 1300);
         } else {
           b.classList.add('no');
-          msg.textContent = 'مش دي. جرّب كلمة تبدأ بحرف «' + WORDS[ans][0] + '».';
+          msg.textContent = 'ليست هذه. جرّب كلمة تبدأ بحرف «' + WORDS[ans][0] + '».';
         }
       };
     });

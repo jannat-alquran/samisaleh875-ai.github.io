@@ -2438,7 +2438,7 @@ function _tafLoad() {
             _context12.n = 10;
             break;
           }
-          $("tbody").textContent = navigator.onLine ? "لا يوجد نص لهذه الآية في هذا التفسير." : "محتاج نت للجزء ده — افتح النت مرة واحدة عشان التفسير يتخزن على جهازك.";
+          $("tbody").textContent = navigator.onLine ? "لا يوجد نص لهذه الآية في هذا التفسير." : "تحتاج اتصالًا بالإنترنت لهذا الجزء — اتصل مرة واحدة ليُخزَّن التفسير على جهازك.";
           return _context12.a(2);
         case 10:
           $("ttl").textContent = "تفسير " + TED[tEd][1].replace("*", "") + (s != e ? " (التفسير مذكور مع الآية " + s + ")" : ""), tFull = i;

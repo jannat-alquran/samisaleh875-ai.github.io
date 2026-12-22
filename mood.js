@@ -79,7 +79,7 @@
     showPlayer();
     var sur = curMood.s[idx];
     var m = window.MQ && window.MQ[curMood.r];
-    if (!m) { status('القارئ مش متاح دلوقتي.'); return; }
+    if (!m) { status('القارئ غير متاح الآن.'); return; }
     var src = m.u + pad(sur) + '.mp3';
     playing = true;
     au.src = src;

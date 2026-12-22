@@ -107,11 +107,11 @@
         if (+b.getAttribute('data-o') === answer) {
           b.classList.add('ok');
           addStar(1);
-          msg.textContent = 'أحسنت! ده حرف ' + L[answer][1] + ' ⭐';
+          msg.textContent = 'أحسنت! هذا حرف ' + L[answer][1] + ' ⭐';
           setTimeout(startGame, 1200);
         } else {
           b.classList.add('no');
-          msg.textContent = 'مش ده. جرّب تاني، أو اضغط «اسمع تاني».';
+          msg.textContent = 'ليس هذا. حاول مرة أخرى، أو اضغط «اسمع مرة أخرى».';
         }
       };
     });

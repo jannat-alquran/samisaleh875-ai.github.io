@@ -35,7 +35,7 @@
       return '<button class="jqtOpt" type="button" data-k="'+k+'"><span class="dot" style="background:'+DOTS[k]+'"></span><span>'+NAMES[k]+'</span><span class="ck"></span></button>';
     }).join('');
     s.innerHTML='<div id="jqtBox" role="dialog" aria-modal="true" aria-label="لون الموقع"><button id="jqtX" type="button" aria-label="إغلاق">✕</button><h3>لون الموقع</h3>'+
-      '<p>اختار اللي يريّح عينك. الاختيار بيتحفظ على جهازك.</p>'+opts+
+      '<p>اختر ما يريح عينك. يُحفظ اختيارك على جهازك.</p>'+opts+
       '<button id="jqtClose" type="button">إغلاق</button></div>';
     document.body.appendChild(s);
     s.addEventListener('click',function(e){if(e.target===s)s.classList.remove('on')});

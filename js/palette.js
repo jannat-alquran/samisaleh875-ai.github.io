@@ -80,7 +80,7 @@
     s = document.createElement('div'); s.id = 'jnPalSheet';
     var opts = '', k;
     for (k in P) if (P.hasOwnProperty(k)) opts += '<button class="jnPalB" type="button" data-k="' + k + '" aria-pressed="false"><i style="background:' + P[k][4] + '"></i><span>' + NAMES[k] + '</span></button>';
-    s.innerHTML = '<div id="jnPalBox" role="dialog" aria-modal="true" aria-label="لون الموقع"><h3>لون الموقع</h3><p>اختار اللي يريّح عينك. الاختيار بيتحفظ على جهازك.</p><div id="jnPalGrid">' + opts + '</div><button id="jnPalX" type="button">إغلاق</button></div>';
+    s.innerHTML = '<div id="jnPalBox" role="dialog" aria-modal="true" aria-label="لون الموقع"><h3>لون الموقع</h3><p>اختر ما يريح عينك. يُحفظ اختيارك على جهازك.</p><div id="jnPalGrid">' + opts + '</div><button id="jnPalX" type="button">إغلاق</button></div>';
     document.body.appendChild(s);
     s.addEventListener('click', function(e){ if (e.target === s) s.classList.remove('on'); });
     document.getElementById('jnPalX').onclick = function(){ s.classList.remove('on'); };

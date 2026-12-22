@@ -91,7 +91,7 @@
     if (heading == null) {
       if (denied) body = '<p class="qwarn">' + L('الجهاز رفض إذن المستشعر. من إعدادات المتصفح اسمح بالحركة والاتجاه، وبعدها اضغط «تشغيل البوصلة».',
         'Motion access was refused. Allow motion & orientation in browser settings, then tap start.') + '</p>';
-      else if (stalled) body = '<p class="qwarn">' + L('الجهاز مبعتش قراءة من المستشعر. لو البوصلة مش شغالة عندك، استخدم الزاوية المكتوبة فوق مع أي بوصلة، أو جرّب تاني.',
+      else if (stalled) body = '<p class="qwarn">' + L('لم يرسل الجهاز قراءة من المستشعر. إذا كانت البوصلة لا تعمل لديك، فاستخدم الزاوية المكتوبة أعلاه مع أي بوصلة، أو حاول مرة أخرى.',
         'The device sent no sensor reading. Use the angle above with any compass, or try again.') + '</p>' +
         '<button type="button" class="qbtn primary" id="qStart">' + L('إعادة المحاولة', 'Try again') + '</button>';
       else if (supported === false) body = '<p class="qwarn">' + L('لا يوجد في هذا الجهاز مستشعر اتجاه، فلن تعمل البوصلة الحية. والزاوية أعلاه كافية: خذ الشمال من بوصلة أخرى وأدر الهاتف بالزاوية نفسها.',

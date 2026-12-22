@@ -43,7 +43,7 @@
     var b = el('off_all');
     if (b && sz(k)) b.textContent = 'نزّل القارئ كله (' + mb(sz(k).bytes) + ' ميجا)';
     var s2 = el('off_rsz');
-    if (s2 && sz(k)) s2.textContent = 'حجم المصحف كامل للقارئ ده: ' + mb(sz(k).bytes) + ' ميجا.';
+    if (s2 && sz(k)) s2.textContent = 'حجم المصحف كاملًا لهذا القارئ: ' + mb(sz(k).bytes) + ' ميجا.';
   }
 
   function syncOne() {
@@ -76,7 +76,7 @@
       var q = e.quota || 0, u = e.usage || 0;
       if (!q || q < 52428800) { box.style.display = 'none'; return; }
       var free = Math.max(0, Math.round((q - u) / 1048576));
-      box.textContent = 'المساحة المتاحة للتنزيل في المتصفح: ' + free + ' ميجا. (ده حد المتصفح، وممكن يزيد لو مسحت بيانات مواقع تانية.)';
+      box.textContent = 'المساحة المتاحة للتنزيل في المتصفح: ' + free + ' ميجا. (هذا حد المتصفح، وقد يزيد إذا مسحت بيانات مواقع أخرى.)';
     }, function () { box.style.display = 'none'; });
   }
 
@@ -105,13 +105,13 @@
   function offerRetry(k, list, label) {
     retryList = list.slice(); retryKey = k; retryLabel = label;
     var b = el('off_retry');
-    if (b) { b.textContent = 'إعادة محاولة اللي ناقص (' + list.length + ' سورة)'; b.style.display = 'block'; }
+    if (b) { b.textContent = 'إعادة محاولة ما لم يكتمل (' + list.length + ' سورة)'; b.style.display = 'block'; }
   }
 
   function run(k, list, label) {
-    if (busy) { say('فيه تنزيل شغال دلوقتي. استنى أو اضغط «إيقاف التنزيل».'); return; }
-    if (!sz(k)) { say('مفيش مقاسات للقارئ ده.'); return; }
-    if (!list.length) { say('مفيش سور ناقصة.'); clearRetry(); return; }
+    if (busy) { say('هناك تنزيل جارٍ الآن. انتظر أو اضغط «إيقاف التنزيل».'); return; }
+    if (!sz(k)) { say('لا توجد مقاسات لهذا القارئ.'); return; }
+    if (!list.length) { say('لا توجد سور ناقصة.'); clearRetry(); return; }
     var bytes = 0;
     list.forEach(function (s) { bytes += (sz(k).sizes[s] || 0); });
     busy = true; stopFlag = false; total = list.length;
@@ -131,12 +131,12 @@
         }
         if (kind === 'done') {
           say('التنزيل خلص ناقص: نزل ' + okCount + ' من ' + list.length + ' سورة (' + mb(doneBytes) + ' ميجا). ' +
-              'اللي ما نزلش (' + failed.length + '): ' + failedNames(failed) + '. دوس «إعادة محاولة اللي ناقص».');
+              'ما لم يُنزَّل (' + failed.length + '): ' + failedNames(failed) + '. دوس «إعادة محاولة ما لم يكتمل».');
           offerRetry(k, failed, label);
           return;
         }
         say('اتوقف التنزيل بطلبك: نزل ' + okCount + ' من ' + list.length + ' سورة (' + mb(doneBytes) + ' ميجا). ' +
-            (missing.length ? 'الباقي ' + missing.length + ' سورة، وتقدر تكمّلها بـ«إعادة محاولة اللي ناقص».' : ''));
+            (missing.length ? 'الباقي ' + missing.length + ' سورة، وتقدر تكمّلها بـ«إعادة محاولة ما لم يكتمل».' : ''));
         if (missing.length) offerRetry(k, missing, label); else clearRetry();
       }
       var doneSet = {};
@@ -184,7 +184,7 @@
       '<div class="row2"><label class="src" style="font-size:16px">سورة واحدة</label><select id="off_sur"></select>' +
       '<button type="button" class="b" id="off_one">نزّل السورة</button></div>' +
       '</div>' +
-      '<button type="button" class="b" id="off_stop" style="display:none;background:#9a3412!important">إيقاف التنزيل</button><button type="button" class="b" id="off_retry" style="display:none">إعادة محاولة اللي ناقص</button>' +
+      '<button type="button" class="b" id="off_stop" style="display:none;background:#9a3412!important">إيقاف التنزيل</button><button type="button" class="b" id="off_retry" style="display:none">إعادة محاولة ما لم يكتمل</button>' +
       '<p class="src" id="off_p" style="text-align:right;font-size:16px;line-height:1.7;min-height:24px"></p>' +
       '<p class="src" id="off_space" style="text-align:right;font-size:15px;line-height:1.7"></p>' +
       '<div class="src" style="font-size:15px;line-height:1.8">الملفات بتتحفظ في متصفح جهازك أنت، ومش بتترفع لأي مكان. المصدر: mp3quran.net.</div>';
@@ -207,7 +207,7 @@
     space();
     fetch('sizes.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
       sizes = d; fillSizes();
-    }).catch(function () { say('مش قدرت أقرأ ملف المقاسات، جرّب تحديث الصفحة.'); });
+    }).catch(function () { say('لم أتمكن من قراءة ملف المقاسات، حدّث الصفحة وحاول مرة أخرى.'); });
   };
 
   var tries = 0;

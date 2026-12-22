@@ -129,7 +129,7 @@
     el('hifz_pick').onclick = function () {
       picking = true;
       el('hifz_pick').classList.add('on');
-      el('hifz_hint').textContent = 'اضغط على الآية اللي عايز تحفظها في الصفحة فوق.';
+      el('hifz_hint').textContent = 'اضغط على الآية التي تريد حفظها في الصفحة أعلاه.';
       try { el('pgt').scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
     };
 
@@ -192,7 +192,7 @@
       return;
     }
     box.className = 'res bad';
-    box.innerHTML = 'لسه محتاج مراجعة — طابقت ' + r.matched + ' من ' + r.total + ' كلمة (' + r.pct + '%).<br>راجع الكلمات دي: <span class="miss">' + r.missing.join(' · ') + '</span><br>اضغط «إظهار الآية» تقراها تاني.';
+    box.innerHTML = 'ما زال يحتاج مراجعة — طابقت ' + r.matched + ' من ' + r.total + ' كلمة (' + r.pct + '%).<br>راجع الكلمات دي: <span class="miss">' + r.missing.join(' · ') + '</span><br>اضغط «إظهار الآية» تقراها تاني.';
   }
 
   function paintAyah() {
@@ -221,7 +221,7 @@
   function startPlay() {
     if (!sel) return;
     if (playing) return;
-    if (!window.mqSeg || !window.MQ) { el('hifz_st').textContent = 'الصوت مش جاهز دلوقتي، جرّب بعد لحظة.'; return; }
+    if (!window.mqSeg || !window.MQ) { el('hifz_st').textContent = 'الصوت غير جاهز الآن، حاول بعد لحظة.'; return; }
     if (!au) au = new Audio();
     playing = true; repN = 0;
     el('hifz_txt').style.visibility = 'visible';
@@ -360,7 +360,7 @@
 
     el('tdb_exp').onclick = function () {
       var list = loadT();
-      if (!list.length) { el('tdb_st').textContent = 'مفيش تدبرات محفوظة بعد.'; return; }
+      if (!list.length) { el('tdb_st').textContent = 'لا توجد تدبرات محفوظة بعد.'; return; }
       try {
         var blob = new Blob([JSON.stringify({ app: 'jannat', kind: 'tadabbur', v: 1, items: list }, null, 1)], { type: 'application/json' });
         var u = URL.createObjectURL(blob);
@@ -392,7 +392,7 @@
           saveT(list);
           renderT();
           el('tdb_st').textContent = 'تم استيراد ' + added + ' تدبر جديد.';
-        } catch (e) { el('tdb_st').textContent = 'الملف مش صالح.'; }
+        } catch (e) { el('tdb_st').textContent = 'الملف غير صالح.'; }
       };
       fr.readAsText(f);
     };

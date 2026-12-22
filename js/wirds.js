@@ -58,7 +58,7 @@
         var tm=card.querySelector(".wtime");if(tm)tm.value=it.time||"";
         var on=card.querySelector(".won");
         if(on){setT(on,it.on?"المنبه شغال":"تشغيل المنبه");on.style.background=it.on?"#0e7490":"#8a99a3"}
-        setT(card.querySelector(".wst"),(it.done?"خلصت ورد النهاردة · ":"")+(it.streak?"سلسلة "+ar(it.streak)+" يوم":"لسه ما بدأتش السلسلة"));
+        setT(card.querySelector(".wst"),(it.done?"خلصت ورد النهاردة · ":"")+(it.streak?"سلسلة "+ar(it.streak)+" يوم":"لم تبدأ السلسلة بعد"));
       }catch(e){}
     });
     setT(document.getElementById("wSum"),"النهاردة: "+ar(doneN)+" من "+ar(DEF.length)+" أوراد خلصت");

@@ -45,7 +45,7 @@ function save(){
 
 function exportAll(){
  var a=read();
- if(!a.length){var m=document.getElementById('tdl_msg');if(m)m.textContent='مفيش حاجة تتنزّل.';return}
+ if(!a.length){var m=document.getElementById('tdl_msg');if(m)m.textContent='لا يوجد ما يمكن تنزيله.';return}
  var out='يوميات تدبر — جنة القرءان\n\n';
  a.forEach(function(e){out+=(e.ref?('['+e.ref+']\n'):'')+e.txt+'\n('+dt(e.ts)+')\n\n---\n\n'});
  var b=new Blob([out],{type:'text/plain;charset=utf-8'});

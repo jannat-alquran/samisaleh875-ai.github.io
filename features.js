@@ -118,7 +118,7 @@
     var s=loadA(), el=$('jqAdhSt'); if(!el)return;
     if(!s||!s.on){el.textContent='التذكير متوقف.';return}
     var perm=(typeof Notification!=='undefined')?Notification.permission:'unsupported';
-    el.textContent='التذكير شغال: الصباح '+s.m+' والمساء '+s.e+' — '+(perm==='granted'?'هيوصلك تنبيه على الجهاز.':'التنبيه هيظهر جوه الصفحة لما تكون مفتوحة (إذن التنبيهات مش متاح).');
+    el.textContent='التذكير شغال: الصباح '+s.m+' والمساء '+s.e+' — '+(perm==='granted'?'هيوصلك تنبيه على الجهاز.':'سيظهر التنبيه داخل الصفحة عندما تكون مفتوحة (إذن التنبيهات غير متاح).');
   }
   function fire(kind){
     var s=loadA(); if(!s||!s.on)return;
