@@ -1157,20 +1157,29 @@ body.light .sami-counts{color:#4d6a8a}
   var deferredPrompt = null;
   window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; });
 
-  // حجم الخط
-  var sizes = [17, 19, 21];
+  // حجم الخط — بيكبّر النص الفعلي (zoom) لأن أغلب العناصر عندها font-size ثابت بالـpx
+  var FS_LEVELS = [1, 1.15, 1.3];
+  var FS_LABELS = ["عادي", "كبير", "أكبر"];
   var si = 0;
   try {
     var fs = parseInt(localStorage.getItem("jq_portal_fs"), 10);
-    if (fs >= 0 && fs < sizes.length) si = fs;
+    if (fs >= 0 && fs < FS_LEVELS.length) si = fs;
   } catch (e) {}
   function applyFont(){
-    document.body.style.fontSize = sizes[si] + "px";
+    var z = FS_LEVELS[si];
+    if (z === 1) { document.body.style.zoom = ""; }
+    else { document.body.style.zoom = String(z); }
+    var b = document.getElementById("btnFont");
+    if (b) {
+      b.setAttribute("data-fs", String(si));
+      b.setAttribute("aria-label", "حجم الخط: " + FS_LABELS[si]);
+      b.title = "حجم الخط: " + FS_LABELS[si];
+    }
     try { localStorage.setItem("jq_portal_fs", String(si)); } catch (e) {}
   }
   applyFont();
   document.getElementById("btnFont").onclick = function(){
-    si = (si + 1) % sizes.length;
+    si = (si + 1) % FS_LEVELS.length;
     applyFont();
   };
 
