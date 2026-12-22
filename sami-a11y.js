@@ -1,3 +1,6 @@
+
+/* حارس: وقّف أي عمل دوري لما التاب يبقى مخفي — ٢٢ ديسمبر */
+(function(){try{document.addEventListener('visibilitychange',function(){document.documentElement.setAttribute('data-sami-hidden',document.hidden?'1':'0');});}catch(e){}})();
 function _createForOfIteratorHelper(e, t) { var _n = "undefined" != typeof Symbol && e[Symbol.iterator] || e["@@iterator"]; if (!_n) { if (Array.isArray(e) || (_n = _unsupportedIterableToArray(e)) || t && e && "number" == typeof e.length) { _n && (e = _n); var o = 0, F = function F() {}; return { s: F, n: function n() { return o >= e.length ? { done: !0 } : { done: !1, value: e[o++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var a, i, u = !0; return { s: function s() { _n = _n.call(e); }, n: function n() { u = !0; var r = _n.next(); return r.done ? { done: !0 } : { value: r.value, done: u = !1 }; }, e: function e(r) { a = !0, i = r; }, f: function f() { try { if (!u) { var r = _n.return; if (null != r && (r = r.call(_n), Object(r) !== r)) throw TypeError("iterator result is not an object"); } } finally { if (a) throw i; } } }; }
 function _slicedToArray(e, i) { return _iterableToArrayLimit(e, i) || _unsupportedIterableToArray(e, i) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -18,7 +21,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     var english = !/^ar(?:-|$)/i.test(document.documentElement.lang || 'ar');
     var msg = english ? ['Text, contrast and colours', 'Smaller text', 'Larger text', 'High contrast', 'Reset', 'Close', 'Site colour', 'Dark mode', 'Light mode'] : ['حجم الخط والتباين والألوان', 'تصغير الخط', 'تكبير الخط', 'تباين عالٍ', 'استعادة الإعدادات الأصلية', 'إغلاق', 'لون الموقع', 'الوضع الليلي', 'الوضع النهاري'];
     var PALETTES = [['bronze','برونزي'],['gold','ذهبي'],['emerald','زمردي'],['sky','سماوي'],['sand','رملي'],['olive','زيتوني'],['rose','وردي'],['amber','كهرماني'],['turquoise','فيروزي'],['navy','كحلي'],['violet','بنفسجي'],['charcoal','فحمي'],['night','أسود']];
-    var SWATCH = {bronze:['#f6f0e4','#8a5a30'],gold:['#f7f2e6','#7d5430'],emerald:['#f2f6f2','#0b5a46'],sky:['#e9f4fb','#17607e'],sand:['#f7f0e2','#8b6b34'],olive:['#f5f6ec','#5f6b2a'],rose:['#fdf1f3','#9d3b52'],amber:['#fdf6e8','#a8681a'],turquoise:['#eefaf8','#0f6f6a'],navy:['#101a2b','#3a6ea5'],violet:['#f4f1fb','#5b3f9e'],charcoal:['#1b1d20','#6b7a86'],night:['#0f1620','#2f6f8f']};
+    var SWATCH = {bronze:['#f6f0e4','#8a5a30'],gold:['#f7f2e6','#C9A227'],emerald:['#f2f6f2','#0b5a46'],sky:['#e9f4fb','#17607e'],sand:['#f7f0e2','#886933'],olive:['#f5f6ec','#5f6b2a'],rose:['#fdf1f3','#9d3b52'],amber:['#fdf6e8','#9b6018'],turquoise:['#eefaf8','#0f6f6a'],navy:['#101a2b','#3a6ea5'],violet:['#f4f1fb','#5b3f9e'],charcoal:['#1b1d20','#62707b'],night:['#0f1620','#D8C39A']};
     var PDEF = 'bronze';
     var root = document.documentElement;
     var index = 1,
@@ -107,15 +110,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       return caps.attr ? root.getAttribute('data-theme') === 'dark' : document.body.classList.contains('dark');
     };
     function appearanceApply() {
-      /* ٢٠ ديسمبر: لو الموقع عنده مبدّل ألوان خاص (theme.js في جَنَّة) ننادي دالته
-         عشان الاختيار يتحفظ ويتزامن مع لوحة الموقع — وإلا نحطّ السمة مباشرة. */
-      if (palette) {
-        var domPal = root.getAttribute('data-jqt');
-        if (domPal && domPal !== palette && domPal !== window.__jqaLast) { palette = domPal; persist(); }
-        window.__jqaLast = palette;
-        if (typeof window.jqSetTheme === 'function') { try { window.jqSetTheme(palette); } catch (e) {} }
-        else if (root.getAttribute('data-jqt') !== palette) root.setAttribute('data-jqt', palette);
-      }
+      if (caps.palettes && palette && root.getAttribute('data-jqt') !== palette) root.setAttribute('data-jqt', palette);
       if (appearance === null) return;
       if (caps.attr && root.getAttribute('data-theme') !== appearance) root.setAttribute('data-theme', appearance);
       if (caps.body && document.body.classList.contains('dark') !== (appearance === 'dark')) document.body.classList.toggle('dark', appearance === 'dark');
@@ -151,79 +146,20 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     var shadow = host.attachShadow({
       mode: 'open'
     });
-    shadow.innerHTML = "<style>\n      :host{all:initial;display:none;position:fixed;bottom:var(--sami-a11y-bottom,max(12px,env(safe-area-inset-bottom)));top:auto;right:var(--sami-a11y-edge,12px);left:auto;inset:auto;inset-block:auto;inset-inline:auto;z-index:2147483000;color:var(--si-ink,#121212);color-scheme:light;font:16px/1.4 system-ui,sans-serif;direction:".concat(english ? 'ltr' : 'rtl', "}\n      :host([data-side=\"start\"]){inset-inline-start:var(--sami-a11y-edge,12px);inset-inline-end:auto}:host([data-side=\"start\"]) section{inset-inline-start:0;inset-inline-end:auto}:host([data-mounted]) section{inset-block-start:calc(100% + 6px)!important;inset-block-end:auto!important}\n      button{font:inherit;box-sizing:border-box;min-inline-size:44px;min-block-size:44px;padding:7px 11px;color:var(--si-card,#fff);background:var(--si-hd1,#123a34);border:2px solid var(--si-line,#fff);border-radius:9px;cursor:pointer}#toggle{font:900 17px/1 system-ui,Tahoma,sans-serif!important;color:var(--si-ink,#123a34)!important;background:var(--si-card,#fff)!important;border:2px solid var(--si-hd1,#123a34)!important;min-inline-size:44px;min-block-size:44px;border-radius:12px}button:focus-visible{outline:3px solid #0759c4;outline-offset:2px}button:disabled{opacity:.65;cursor:default}\n      #toggle{font-weight:800;font-size:23px;box-shadow:0 1px 5px #0005;padding:3px!important;background:#0a0714!important;border-color:#0a0714!important;overflow:hidden}section{box-sizing:border-box;position:absolute;right:0;left:auto;bottom:calc(100% + 6px);top:auto;inset-inline-end:0;inset-block-end:calc(100% + 6px);inset-block-start:auto;inline-size:min(280px,calc(100vw - 28px));max-block-size:calc(100dvh - 82px);overflow:auto;padding:12px;background:var(--si-card,#fff);color:var(--si-ink,#121212);border:2px solid var(--si-hd1,#123a34);border-radius:10px;box-shadow:0 3px 14px #0005}section[hidden]{display:none}section button{margin-block:3px}output{display:inline-block;min-inline-size:64px;text-align:center;font-weight:bold}\n      #high,#reset,#close,#dark{display:block;inline-size:100%}#high[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#ffed59}\n      .grp{margin-block-start:10px;padding-block-start:8px;border-block-start:1px solid var(--si-line,#d7d7d7)}.grp[hidden]{display:none}.grp>strong{display:block;margin-block-end:6px}\n      #pals{display:grid;grid-template-columns:1fr 1fr;gap:6px}#pals button{display:flex!important;align-items:center;justify-content:center;gap:7px}#pals .sw{inline-size:18px;block-size:18px;border-radius:50%;flex:0 0 auto;border:1px solid rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.25)}#pals button{margin:0;min-block-size:42px;font-size:14px}\n      #pals button[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#000}\n      #dark[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#000}\n    </style><button type=\"button\" id=\"toggle\" aria-label=\"").concat(msg[0], "\" aria-expanded=\"false\" aria-controls=\"tools\"><img src='/brand/jannat-v1/colors-jannat-256.png' alt='' width='34' height='34' style='display:block;width:34px;height:34px;border-radius:9px;object-fit:cover'></button><section id=\"tools\" hidden aria-label=\"").concat(msg[0], "\"><strong>").concat(msg[0], "</strong><div><button type=\"button\" id=\"plus\" aria-label=\"").concat(msg[2], "\">+</button><output aria-live=\"polite\"></output><button type=\"button\" id=\"minus\" aria-label=\"").concat(msg[1], "\">\u2212</button></div><button type=\"button\" id=\"high\" aria-pressed=\"false\">").concat(msg[3], "</button><div class=\"grp\" id=\"palwrap\" hidden><strong>").concat(msg[6], "</strong><div id=\"pals\"></div></div><div class=\"grp\" id=\"darkwrap\" hidden><button type=\"button\" id=\"dark\" aria-pressed=\"false\">").concat(msg[7], "</button></div><button type=\"button\" id=\"reset\">").concat(msg[4], "</button><button type=\"button\" id=\"close\">").concat(msg[5], "</button></section>");
-    var panelHost = null, panelShadow = null;
+    shadow.innerHTML = "<style>\n      :host{all:initial;display:block;position:fixed;inset-block-end:var(--sami-a11y-bottom,max(12px,env(safe-area-inset-bottom)));inset-block-start:auto;inset-inline-end:var(--sami-a11y-edge,12px);z-index:2147483000;color:var(--si-ink,#121212);color-scheme:light;font:16px/1.4 system-ui,sans-serif;direction:".concat(english ? 'ltr' : 'rtl', "}\n      :host([data-side=\"start\"]){inset-inline-start:var(--sami-a11y-edge,12px);inset-inline-end:auto}:host([data-side=\"start\"]) section{inset-inline-start:0;inset-inline-end:auto}:host([data-mounted]) section{inset-block-start:calc(100% + 6px)!important;inset-block-end:auto!important}\n      button{font:inherit;box-sizing:border-box;min-inline-size:44px;min-block-size:44px;padding:7px 11px;color:var(--si-card,#fff);background:var(--si-hd1,#123a34);border:2px solid var(--si-line,#fff);border-radius:9px;cursor:pointer}#toggle{font:900 17px/1 system-ui,Tahoma,sans-serif!important;color:var(--si-ink,#123a34)!important;background:var(--si-card,#fff)!important;border:2px solid var(--si-hd1,#123a34)!important;min-inline-size:44px;min-block-size:44px;border-radius:12px}button:focus-visible{outline:3px solid #0759c4;outline-offset:2px}button:disabled{opacity:.65;cursor:default}\n      #toggle{padding:0!important;inline-size:46px;block-size:46px;border-radius:50%!important;overflow:hidden;background:transparent!important;border:2px solid var(--si-hd1,#123a34)!important;box-shadow:0 2px 8px #0006}#toggle .jqi{display:block;inline-size:100%;block-size:100%;object-fit:cover}:host([data-mounted]){display:inline-flex;align-items:center;margin:0}:host([data-mounted]) #toggle{inline-size:46px;block-size:46px;border-radius:12px!important;border:1.5px solid rgba(255,255,255,.55)!important;background:transparent!important;box-shadow:none!important;margin:0 3px}section{box-sizing:border-box;position:absolute;inset-inline-end:0;inset-block-end:calc(100% + 6px);inset-block-start:auto;inline-size:min(280px,calc(100vw - 28px));max-block-size:calc(100dvh - 82px);overflow:auto;padding:12px;background:var(--si-card,#fff);color:var(--si-ink,#121212);border:2px solid var(--si-hd1,#123a34);border-radius:10px;box-shadow:0 3px 14px #0005}section[hidden]{display:none}section button{margin-block:3px}output{display:inline-block;min-inline-size:64px;text-align:center;font-weight:bold}\n      #high,#reset,#close,#dark{display:block;inline-size:100%}#high[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#ffed59}\n      .grp{margin-block-start:10px;padding-block-start:8px;border-block-start:1px solid var(--si-line,#d7d7d7)}.grp[hidden]{display:none}.grp>strong{display:block;margin-block-end:6px}\n      #pals{display:grid;grid-template-columns:1fr 1fr;gap:6px}#pals button{display:flex!important;align-items:center;justify-content:center;gap:7px}#pals .sw{inline-size:18px;block-size:18px;border-radius:50%;flex:0 0 auto;border:1px solid rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.25)}#pals button{margin:0;min-block-size:42px;font-size:14px}\n      #pals button[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#000}\n      #dark[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#000}\n    </style><button type=\"button\" id=\"toggle\" aria-label=\"").concat(msg[0], "\" aria-expanded=\"false\" aria-controls=\"tools\"><span class=\"jqi\" aria-hidden=\"true\" style=\"font:900 17px/1 system-ui,Tahoma,sans-serif;letter-spacing:.2px\">Aa</span></button><section id=\"tools\" hidden aria-label=\"").concat(msg[0], "\"><strong>").concat(msg[0], "</strong><div><button type=\"button\" id=\"plus\" aria-label=\"").concat(msg[2], "\">+</button><output aria-live=\"polite\"></output><button type=\"button\" id=\"minus\" aria-label=\"").concat(msg[1], "\">\u2212</button></div><button type=\"button\" id=\"high\" aria-pressed=\"false\">").concat(msg[3], "</button><div class=\"grp\" id=\"palwrap\" hidden><strong>").concat(msg[6], "</strong><div id=\"pals\"></div></div><div class=\"grp\" id=\"darkwrap\" hidden><button type=\"button\" id=\"dark\" aria-pressed=\"false\">").concat(msg[7], "</button></div><button type=\"button\" id=\"reset\">").concat(msg[4], "</button><button type=\"button\" id=\"close\">").concat(msg[5], "</button></section>");
     var q = function q(s) {
-      return (panelShadow && panelShadow.querySelector(s)) || shadow.querySelector(s);
+      return shadow.querySelector(s);
     };
-    var qa = function qa(s) {
-      var inPanel = panelShadow && panelShadow.querySelectorAll(s).length;
-      return (inPanel ? panelShadow : shadow).querySelectorAll(s);
-    };
-    /* 20 Dec (v2.7): اللوحة تتنقل لـdocument.body قبل الفتح — أي أب عليه backdrop-filter/transform
-       بيبقى هو المرجع لـposition:fixed، فاللوحة كانت بتتحسب بالنسبة للهيدر وتطلع بره الشاشة. */
-    function ensurePanel() {
-      try {
-        var sec = shadow.querySelector('section');
-        if (!sec) return;
-        if (!panelHost || !panelHost.isConnected) {
-          panelHost = document.createElement('sami-a11y-panel');
-          panelHost.setAttribute('data-sami-a11y-panel', '');
-          panelHost.dir = host.dir || 'rtl';
-          panelShadow = panelHost.attachShadow({ mode: 'open' });
-          var st = shadow.querySelector('style');
-          if (st) panelShadow.appendChild(st.cloneNode(true));
-          var extra = document.createElement('style');
-          extra.textContent = ':host{all:initial;display:block;position:fixed;inset:0;width:0;height:0;z-index:2147483001;pointer-events:none;direction:' + (english ? 'ltr' : 'rtl') + '}section{pointer-events:auto}';
-          /* ٢٠ ديسمبر: عنوان الپانل كان مقصوص من فوق، وصف التكبير كان متداخل (الرقم فوق الزرارين). */
-          extra.textContent += '\n#tools>strong{display:block;padding-block:6px 8px;line-height:1.7;overflow:visible;white-space:normal}' +
-            '\n#tools>div:not(.grp){display:flex;align-items:center;gap:8px;flex-wrap:nowrap}' +
-            '\n#tools>div:not(.grp)>button{flex:0 0 44px;min-inline-size:44px;min-block-size:44px;padding:0;font-size:20px;line-height:1}' +
-            '\n#tools>div:not(.grp)>output{flex:1 1 auto;min-inline-size:0;text-align:center;white-space:nowrap;letter-spacing:0;unicode-bidi:isolate}' +
-            '\n#tools{padding-block-start:14px}' +
-            '\n#pals button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
-          panelShadow.appendChild(extra);
-          panelShadow.addEventListener('keydown', onKeydown);
-          document.body.appendChild(panelHost);
-        }
-        if (sec.parentNode !== panelShadow) panelShadow.appendChild(sec);
-        /* ٢٠ ديسمبر: الهوست كان بيفضل display:none على بعض المواقع (جَنَّة) فالپانل بيفتح جواه ومش بيبان.
-           بنفرض الظهور inline — الـinline بيكسب أي قاعدة في صفحة الموقع. */
-        panelHost.style.setProperty('display', 'block', 'important');
-        panelHost.style.setProperty('position', 'fixed', 'important');
-        panelHost.style.setProperty('width', '0', 'important');
-        panelHost.style.setProperty('height', '0', 'important');
-        panelHost.style.setProperty('z-index', '2147483001', 'important');
-        panelHost.style.setProperty('pointer-events', 'none', 'important');
-        if (panelHost.style.inset === '') panelHost.style.setProperty('inset', '0', 'important');
-      } catch (e) {}
-    }
     var theme = document.createElement('style');
     theme.textContent = "html[data-sami-contrast],html[data-sami-contrast] body{background:#000!important;color:#fff!important}\n    html[data-sami-contrast] body :where(:not(sami-a11y,svg,svg *,img,picture,video,canvas,iframe)){color:#fff!important;background-image:none!important;border-color:#fff!important;text-shadow:none!important;box-shadow:none!important}\n    html[data-sami-contrast] body :where(div,section,article,aside,main,header,footer,nav,figure,figcaption,fieldset,form,dialog,details,summary,blockquote,pre,p,h1,h2,h3,h4,h5,h6,ul,ol,li,dl,dt,dd,table,thead,tbody,tfoot,caption,tr,th,td,button,input,select,textarea,[role=\"button\"]:not(a,span,strong,em,b,i,small,mark,code)){background-color:#000!important}\n    html[data-sami-contrast] body :where(span,a,strong,em,b,i,small,mark,code,abbr,cite,del,dfn,kbd,label,q,s,samp,sub,sup,time,u,var){background-color:transparent!important}\n    html[data-sami-contrast] body :is(a,a *){color:#ffed59!important;text-decoration:underline!important}\n    html[data-sami-contrast] body :where(button,input,select,textarea,[role=\"button\"]){outline:1px solid #fff;outline-offset:-1px}\n    html[data-sami-contrast] body :focus-visible{outline:3px solid #ffed59!important;outline-offset:2px!important}\n    html[data-sami-contrast] body :where([aria-pressed=\"true\"],[aria-current=\"page\"],:checked){outline:2px solid #ffed59!important}";
     document.head.append(theme);
-    /* ٢٠ ديسمبر: حقن الپاليتات (١٣ لون × ٥ متغيّرات) — كل پاليت متحقَّقة التباين.
-       نسخة محسوبة: تلوين الحدود والأزرار واللينكات فقط. التلوين الكامل للخلفيات
-       اتجرّب وطلع بيكسر قراية النص فوق كروت الموقع الغامقة (شوف VERIFY.md). */
-    var palStyle = document.createElement('style');
-    palStyle.id = 'sami-palette';
-    var PAL_CSS = 'html[data-jqt="bronze"]{--t-bg1:#f7f1e6;--t-bg2:#fffdf8;--t-accent:#8a5a30;--t-accent2:#6b4423;--t-ink:#2a1f16;--sami-bg1:#f7f1e6;--sami-bg2:#fffdf8;--sami-accent:#8a5a30;--sami-accent2:#6b4423;--sami-ink:#2a1f16}html[data-jqt="gold"]{--t-bg1:#faf6e8;--t-bg2:#fffdf5;--t-accent:#917124;--t-accent2:#8a6d12;--t-ink:#2b2408;--sami-bg1:#faf6e8;--sami-bg2:#fffdf5;--sami-accent:#917124;--sami-accent2:#8a6d12;--sami-ink:#2b2408}html[data-jqt="emerald"]{--t-bg1:#eef5f0;--t-bg2:#ffffff;--t-accent:#0b5a46;--t-accent2:#08422f;--t-ink:#10221c;--sami-bg1:#eef5f0;--sami-bg2:#ffffff;--sami-accent:#0b5a46;--sami-accent2:#08422f;--sami-ink:#10221c}html[data-jqt="sky"]{--t-bg1:#eaf3fa;--t-bg2:#ffffff;--t-accent:#17607e;--t-accent2:#124a61;--t-ink:#0d2530;--sami-bg1:#eaf3fa;--sami-bg2:#ffffff;--sami-accent:#17607e;--sami-accent2:#124a61;--sami-ink:#0d2530}html[data-jqt="sand"]{--t-bg1:#f7f0e2;--t-bg2:#fffdf8;--t-accent:#886933;--t-accent2:#6b5226;--t-ink:#2a2118;--sami-bg1:#f7f0e2;--sami-bg2:#fffdf8;--sami-accent:#886933;--sami-accent2:#6b5226;--sami-ink:#2a2118}html[data-jqt="olive"]{--t-bg1:#f3f5e9;--t-bg2:#ffffff;--t-accent:#5f6b2a;--t-accent2:#4a541f;--t-ink:#22250f;--sami-bg1:#f3f5e9;--sami-bg2:#ffffff;--sami-accent:#5f6b2a;--sami-accent2:#4a541f;--sami-ink:#22250f}html[data-jqt="rose"]{--t-bg1:#fdf0f2;--t-bg2:#ffffff;--t-accent:#9d3b52;--t-accent2:#7d2c3f;--t-ink:#2e1218;--sami-bg1:#fdf0f2;--sami-bg2:#ffffff;--sami-accent:#9d3b52;--sami-accent2:#7d2c3f;--sami-ink:#2e1218}html[data-jqt="amber"]{--t-bg1:#fdf4e6;--t-bg2:#ffffff;--t-accent:#9b6018;--t-accent2:#7a4a10;--t-ink:#2b1c07;--sami-bg1:#fdf4e6;--sami-bg2:#ffffff;--sami-accent:#9b6018;--sami-accent2:#7a4a10;--sami-ink:#2b1c07}html[data-jqt="turquoise"]{--t-bg1:#e9f7f4;--t-bg2:#ffffff;--t-accent:#0f6f6a;--t-accent2:#0a544f;--t-ink:#082625;--sami-bg1:#e9f7f4;--sami-bg2:#ffffff;--sami-accent:#0f6f6a;--sami-accent2:#0a544f;--sami-ink:#082625}html[data-jqt="navy"]{--t-bg1:#101a2b;--t-bg2:#16233a;--t-accent:#3a6ea5;--t-accent2:#5b8fc4;--t-ink:#eaf1fa;--sami-bg1:#101a2b;--sami-bg2:#16233a;--sami-accent:#3a6ea5;--sami-accent2:#5b8fc4;--sami-ink:#eaf1fa}html[data-jqt="violet"]{--t-bg1:#f3f0fb;--t-bg2:#ffffff;--t-accent:#5b3f9e;--t-accent2:#472f7d;--t-ink:#1e1430;--sami-bg1:#f3f0fb;--sami-bg2:#ffffff;--sami-accent:#5b3f9e;--sami-accent2:#472f7d;--sami-ink:#1e1430}html[data-jqt="charcoal"]{--t-bg1:#17191c;--t-bg2:#1f2226;--t-accent:#62707b;--t-accent2:#8a97a2;--t-ink:#e9edf1;--sami-bg1:#17191c;--sami-bg2:#1f2226;--sami-accent:#62707b;--sami-accent2:#8a97a2;--sami-ink:#e9edf1}html[data-jqt="night"]{--t-bg1:#0d1014;--t-bg2:#14181e;--t-accent:#7e735a;--t-accent2:#c2a877;--t-ink:#f2ede3;--sami-bg1:#0d1014;--sami-bg2:#14181e;--sami-accent:#7e735a;--sami-accent2:#c2a877;--sami-ink:#f2ede3}';
-    PAL_CSS += 'html[data-jqt] :is(.btn,.button,button[type="submit"],.jv-cta):not(sami-a11y *):not(sami-a11y-panel *){background-color:var(--sami-accent)!important;color:#fff!important;border-color:var(--sami-accent)!important}';
-    PAL_CSS += 'html[data-jqt] :is(.card,.jv-world-card,.jv-widget,article,section)[class]:not(sami-a11y *):not(sami-a11y-panel *){border-color:var(--sami-accent)!important}';
-    palStyle.textContent = PAL_CSS;
-    document.head.append(palStyle);
-
     var mount = script && script.dataset.mount && document.getElementById(script.dataset.mount);
     if (mount) {
       host.style.position = 'relative';
       host.style.inset = 'auto';
-      host.style.setProperty('display', 'inline-block', 'important');
       host.setAttribute('data-mounted', '');
       mount.append(host);
-    } else {
-      document.body.append(host);
-      /* الزر العائم: لازم display صريح، :host في الظل بيبدأ display:none */
-      host.style.setProperty('display', 'block', 'important');
-    }
+    } else document.body.append(host);
     // v2.4: keep the floating button clear of any other fixed/sticky UI (site header, install button…)
     // by pushing it down in 12px steps until nothing overlaps it.
     function avoidOverlap() {
@@ -244,13 +180,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               if (cs.display === 'none' || cs.visibility === 'hidden' || cs.pointerEvents === 'none') continue;
               var b = el.getBoundingClientRect();
               if (b.width < 8 || b.height < 8 || b.height > 260) continue;
-              /* الشريط العلوي مش عائق: أي عنصر فوق ٩٠px من أعلى الشاشة يتجاهل */
-              if (b.top < 120) continue;
-              if (el.closest && el.closest('.jn-bar, .jn-drawer')) continue;
               var hOverlap = b.right > r.left - 6 && b.left < r.right + 6;
               var vOverlap = b.bottom > r.top - 6 && b.top < r.bottom + 6;
-              /* سقف للرفع: الزرار يفضل في النص التاني من الشاشة، مش فوق خالص */
-              if (hOverlap && vOverlap && b.bottom >= r.bottom - 4) lift = Math.max(lift, Math.max(0, Math.min(innerHeight - b.top + 12, innerHeight / 2)));
+              if (hOverlap && vOverlap && b.bottom >= r.bottom - 4) lift = Math.max(lift, innerHeight - b.top + 12);
             }
           } catch (err) {
             _iterator3.e(err);
@@ -374,7 +306,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         dbtn.setAttribute('aria-pressed', String(dark));
         dbtn.textContent = dark ? msg[8] : msg[7];
       }
-      var _iterator6 = _createForOfIteratorHelper(qa('#pals button')),
+      var _iterator6 = _createForOfIteratorHelper(shadow.querySelectorAll('#pals button')),
         _step6;
       try {
         for (_iterator6.s(); !(_step6 = _iterator6.n()).done;) {
@@ -394,7 +326,6 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     }
     function show(open) {
       var focus = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
-      if (open) ensurePanel();
       /* 20 Dec: panel must stay on screen - if the toggle sits in the top half, open downward */
       try {
         var hostEl = shadow.host;
@@ -407,34 +338,28 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         if (useDown) hostEl.setAttribute('data-mounted', '');
         else if (hostEl.hasAttribute('data-mounted')) hostEl.removeAttribute('data-mounted');
         /* anchor the panel to the viewport so it is never clipped */
+        var spaceAbove = tr.top - 12;
+        var spaceBelow = vh - (tr.top + tr.height) - 12;
+        var goDown = spaceBelow >= 240 && spaceBelow > spaceAbove;
         sec.style.setProperty('position', 'fixed', 'important');
         sec.style.setProperty('inset-inline-end', '12px', 'important');
         sec.style.setProperty('inset-inline-start', 'auto', 'important');
-        sec.style.setProperty('inset-block-start', 'auto', 'important');
-        sec.style.setProperty('inset-block-end', '12px', 'important');
-        sec.style.setProperty('max-block-size', Math.max(180, vh - 24) + 'px', 'important');
-        sec.style.setProperty('max-height', Math.max(180, vh - 24) + 'px', 'important');
+        if (goDown) {
+          sec.style.setProperty('inset-block-start', Math.round(tr.bottom + 8) + 'px', 'important');
+          sec.style.setProperty('inset-block-end', 'auto', 'important');
+          sec.style.setProperty('max-block-size', Math.max(200, spaceBelow - 8) + 'px', 'important');
+          sec.style.setProperty('max-height', Math.max(200, spaceBelow - 8) + 'px', 'important');
+        } else {
+          sec.style.setProperty('inset-block-start', 'auto', 'important');
+          sec.style.setProperty('inset-block-end', Math.round(vh - tr.top + 8) + 'px', 'important');
+          sec.style.setProperty('max-block-size', Math.max(200, spaceAbove - 8) + 'px', 'important');
+          sec.style.setProperty('max-height', Math.max(200, spaceAbove - 8) + 'px', 'important');
+        }
         sec.style.setProperty('overflow', 'auto', 'important');
         sec.style.setProperty('z-index', '2147483001', 'important');
-        /* v2.8: لو فيه هيدر ثابت/لاصق فوق، اللوحة تبدأ تحته — عشان متغطيش أي زرار شغّال */
-        var lim = 0, p = host.parentElement;
-        while (p && p !== document.body) {
-          var pcs = getComputedStyle(p);
-          if (p.tagName === 'HEADER' || pcs.position === 'sticky' || pcs.position === 'fixed') {
-            var pr = p.getBoundingClientRect();
-            if (pr.top < vh * 0.6 && pr.bottom > 0) lim = Math.max(lim, pr.bottom);
-          }
-          p = p.parentElement;
-        }
-        if (lim > 0) {
-          var avail = vh - lim - 20;
-          if (avail > 220) {
-            sec.style.setProperty('max-block-size', avail + 'px', 'important');
-            sec.style.setProperty('max-height', avail + 'px', 'important');
-          }
-        }
       } catch (e) {}
       q('section').hidden = !open;
+      if (open) { try { sec.scrollTop = sec.scrollHeight; } catch (e) {} }
       q('#toggle').setAttribute('aria-expanded', String(open));
       if (focus) (open ? q('#minus').disabled ? q('#plus') : q('#minus') : q('#toggle')).focus();
     }
@@ -484,8 +409,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
             dot.className = 'sw';
             dot.setAttribute('aria-hidden', 'true');
             var sw = SWATCH[k] || ['#888888', '#444444'];
-            dot.style.setProperty('background', sw[1], 'important');
-            dot.style.setProperty('box-shadow', 'inset 0 0 0 3px ' + sw[0], 'important');
+            dot.style.setProperty('background', sw[0], 'important');
+            dot.style.setProperty('box-shadow', 'inset 0 0 0 3px ' + sw[1], 'important');
             var lbl = document.createElement('span');
             lbl.textContent = label;
             b.appendChild(dot);
@@ -531,7 +456,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       read(false);
       refreshAppearance();
     });
-    var __appQueued = false; function __scheduleAppearance() { if (__appQueued) return; __appQueued = true; (window.requestAnimationFrame || function (f) { setTimeout(f, 16); })(function () { __appQueued = false; appearanceApply(); }); } var watchAppearance = new MutationObserver(__scheduleAppearance);
+    var watchAppearance = new MutationObserver(appearanceApply);
     watchAppearance.observe(root, {
       attributes: true,
       attributeFilter: ['data-theme', 'data-jqt', 'data-jqdark']
@@ -540,17 +465,14 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       attributes: true,
       attributeFilter: ['class']
     });
-    function onKeydown(e) {
+    shadow.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !q('section').hidden) {
         e.stopPropagation();
         show(false);
       }
-    }
-    shadow.addEventListener('keydown', onKeydown);
+    });
     document.addEventListener('pointerdown', function (e) {
-      var path = e.composedPath ? e.composedPath() : [];
-      var inHost = path.indexOf(host) > -1 || (panelHost && path.indexOf(panelHost) > -1);
-      if (!q('section').hidden && !inHost) show(false, false);
+      if (!q('section').hidden && !e.composedPath().includes(host)) show(false, false);
     });
     window.addEventListener('storage', function (e) {
       if (e.key === key || e.key === null) {
