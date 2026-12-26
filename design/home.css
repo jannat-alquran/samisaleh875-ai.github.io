@@ -1529,7 +1529,7 @@ html[data-jn-ds] .jn-arena-art{
 }
 html[dir="rtl"][data-jn-ds] .jn-arena-art{transform:perspective(1100px) rotateY(5deg) rotateX(2deg)}
 html[data-jn-ds] .jn-arena-art img{
-  width:100%;height:100%;object-fit:cover;object-position:center;
+  width:100%;height:100%;object-fit:contain;object-position:center;
   filter:saturate(.82) contrast(1.04);opacity:.88;
 }
 html[data-jn-ds] .jn-arena-art:before{
