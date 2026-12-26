@@ -13,7 +13,7 @@
     if(!best)return null;
     return bd<=70?best[0]:(best[0]+" (أقرب مدينة)");
   };
-  /* مدينة من المنطقة الزمنية للجهاز — لما مفيش موقع محفوظ ومفيش إذن تحديد موقع */
+  /* تُستخرج المدينة من المنطقة الزمنية للجهاز عند عدم وجود موقع محفوظ أو إذن لتحديد الموقع */
   var TZ={
     'Africa/Cairo':['القاهرة','Cairo',30.0444,31.2357,'EG'],
     'Africa/Alexandria':['الإسكندرية','Alexandria',31.2001,29.9187,'EG'],
@@ -57,7 +57,7 @@
       try{localStorage.setItem("pl",JSON.stringify({c:c,k:k,m:(method===undefined||method===null)?(pm?pm.value:""):method,s:ps?ps.value:"0",l:pl?pl.value:"",lat:lat,lng:lng,city:city||""}))}catch(e){}
       renderP(d);
     }).catch(function(){
-      if(el("pmsg"))el("pmsg").textContent="تعذّر جلب المواقيت دلوقتي. اضغط «عرض المواقيت» تاني بعد لحظات.";
+      if(el("pmsg"))el("pmsg").textContent="تعذّر تحميل مواقيت الصلاة حاليًا. يُرجى الضغط على «عرض المواقيت» مرة أخرى بعد قليل.";
     });
   };
   /* تغيير أي إعداد = إعادة الحساب على نفس المكان فورًا */

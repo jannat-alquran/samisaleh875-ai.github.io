@@ -1909,3 +1909,218 @@ html[data-jn-ds] .jn-card-title{
   html[data-jn-ds] .brand h1{font-size:clamp(20px,5.2vw,26px)!important;line-height:1.5!important}
   html[data-jn-ds] .jn-card-title{font-size:clamp(30px,8vw,46px)!important;line-height:1.55!important}
 }
+
+/* ٢٧ ديسمبر — ضبط لوحة الترحيب: منع قص عنوان «جنة القرءان» وتقليل أبعاد اللوحة */
+html[data-jn-ds] .jn-card{
+  width:min(calc(100% - 36px),1160px)!important;
+  min-height:clamp(280px,29vw,390px)!important;
+  overflow:hidden!important;
+  align-items:stretch!important;
+}
+html[data-jn-ds] .jn-card-art{
+  width:48%!important;
+  background-size:100% 100%,contain!important;
+  background-position:left center,center center!important;
+}
+html[data-jn-ds] .jn-card-body{
+  width:56%!important;
+  flex:0 0 56%!important;
+  min-width:0!important;
+  padding:clamp(18px,2.2vw,30px) clamp(14px,2vw,26px)!important;
+  gap:clamp(8px,1.2vw,16px)!important;
+  overflow:visible!important;
+}
+html[data-jn-ds] .jn-card-title{
+  width:100%!important;
+  max-width:100%!important;
+  padding:.18em .12em .3em!important;
+  font-size:clamp(32px,3.7vw,58px)!important;
+  line-height:1.35!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+html[data-jn-ds] .jn-card-sub{
+  max-width:38ch!important;
+  font-size:clamp(13px,1.15vw,17px)!important;
+  line-height:1.65!important;
+}
+html[data-jn-ds] .jn-card-nav{
+  max-width:480px!important;
+  gap:clamp(4px,.55vw,8px)!important;
+}
+html[data-jn-ds] .jn-card-nav a{
+  min-width:0!important;
+  min-height:48px!important;
+  padding:8px 3px!important;
+  font-size:clamp(11px,.9vw,14px)!important;
+}
+html[data-jn-ds] .jn-card-nav svg{
+  width:22px!important;height:22px!important;
+}
+@media(max-width:760px){
+  html[data-jn-ds] .jn-card{
+    width:calc(100% - 24px)!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  html[data-jn-ds] .jn-card-body{
+    width:auto!important;flex:none!important;min-width:0!important;
+    padding:20px 14px 22px!important;
+  }
+  html[data-jn-ds] .jn-card-title{
+    font-size:clamp(30px,7.5vw,44px)!important;
+    line-height:1.4!important;
+  }
+  html[data-jn-ds] .jn-card-nav{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    max-width:none!important;
+  }
+}
+
+
+/* ٢٧ ديسمبر — توازن لوحة الترحيب على الشاشات المكتبية والهواتف.
+   السبب: عرض الصورة 48% وعرض النص 56%، ومجموعهما يتجاوز عرض البطاقة،
+   كما أن الحشوات كانت تُضاف إلى عرض النص بسبب content-box. */
+html[data-jn-ds] .jn-card,
+html[data-jn-ds] .jn-card > *,
+html[data-jn-ds] .jn-card-body,
+html[data-jn-ds] .jn-card-art,
+html[data-jn-ds] .jn-card-title,
+html[data-jn-ds] .jn-card-sub,
+html[data-jn-ds] .jn-card-nav,
+html[data-jn-ds] .jn-card-nav a {
+  box-sizing:border-box!important;
+}
+@media (min-width:761px) {
+  html[data-jn-ds] .jn-card {
+    width:min(calc(100% - 48px),1120px)!important;
+    min-height:clamp(300px,27vw,390px)!important;
+    max-width:1120px!important;
+    overflow:hidden!important;
+    display:flex!important;
+    align-items:stretch!important;
+  }
+  html[data-jn-ds] .jn-card-art {
+    right:0!important;
+    left:auto!important;
+    width:44%!important;
+    max-width:44%!important;
+    height:100%!important;
+    background-size:100% 100%,contain!important;
+    background-position:center,center!important;
+  }
+  html[data-jn-ds] .jn-card-body {
+    position:relative!important;
+    z-index:2!important;
+    width:56%!important;
+    max-width:56%!important;
+    flex:0 0 56%!important;
+    min-width:0!important;
+    padding:clamp(20px,2vw,30px) clamp(18px,2.2vw,30px)!important;
+    gap:clamp(8px,1vw,14px)!important;
+    overflow:visible!important;
+  }
+  html[data-jn-ds] .jn-card-title {
+    font-size:clamp(34px,3.2vw,52px)!important;
+    line-height:1.45!important;
+    max-width:100%!important;
+    padding:.18em .12em .28em!important;
+    white-space:normal!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+  }
+  html[data-jn-ds] .jn-card-sub {
+    max-width:34ch!important;
+    font-size:clamp(14px,1.05vw,17px)!important;
+    line-height:1.7!important;
+  }
+  html[data-jn-ds] .jn-card-nav {
+    width:100%!important;
+    max-width:460px!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:8px!important;
+  }
+  html[data-jn-ds] .jn-card-nav a {
+    min-width:0!important;
+    min-height:52px!important;
+    padding:8px 5px!important;
+    font-size:clamp(12px,.9vw,14px)!important;
+    white-space:normal!important;
+    text-align:center!important;
+  }
+}
+@media (max-width:760px) {
+  html[data-jn-ds] .jn-card {
+    width:calc(100% - 24px)!important;
+    max-width:none!important;
+    min-height:0!important;
+  }
+  html[data-jn-ds] .jn-card-body {
+    width:100%!important;
+    max-width:100%!important;
+    flex:1 1 auto!important;
+    padding:20px 14px 22px!important;
+  }
+}
+
+
+/* ٢٧ ديسمبر — ترتيب الصفحة الرئيسية حسب التسلسل المعتمد:
+   بطاقات الأقسام ← أرقام الموسوعة ← الساعة والصلاة والتقويم والقبلة ← الصدقة الجارية.
+   يُطبّق الترتيب نفسه على سطح المكتب والهاتف. */
+html[data-jn-ds] .stage-main{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:0!important;
+}
+html[data-jn-ds] .stage-main>.pt{order:0!important}
+html[data-jn-ds] .stage-main>.tiles{order:1!important;width:100%!important}
+html[data-jn-ds] .stage-main>.stats{order:2!important;width:min(100% - 36px,1160px)!important;margin:clamp(22px,3vw,38px) auto!important}
+html[data-jn-ds] .stage-main>.jn-clock{order:3!important;width:min(100% - 36px,1160px)!important;margin:0 auto 16px!important}
+html[data-jn-ds] .stage-main>.jnd{order:4!important;width:min(100% - 36px,1160px)!important;margin:0 auto 22px!important}
+html[data-jn-ds] .stage-main>.sadaqa-end{
+  order:5!important;
+  width:min(100% - 36px,1160px)!important;
+  margin:8px auto 28px!important;
+  padding:18px 22px!important;
+  text-align:center!important;
+  color:var(--gold-1)!important;
+  font-size:clamp(17px,1.5vw,21px)!important;
+  font-weight:800!important;
+  line-height:1.8!important;
+  background:linear-gradient(135deg,rgba(8,28,50,.96),rgba(12,43,70,.94))!important;
+  border:1px solid rgba(226,193,118,.52)!important;
+  border-radius:18px!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+html[data-jn-ds] .stage-main>.tiles{
+  position:relative!important;
+  inset:auto!important;
+  height:auto!important;
+  max-width:1160px!important;
+  margin:clamp(18px,2.5vw,30px) auto 0!important;
+  padding:0 18px!important;
+  grid-template-columns:repeat(7,minmax(0,1fr))!important;
+}
+html[data-jn-ds] .stage-main>.tiles .tile{min-width:0!important}
+html[data-jn-ds] .stage-main>.tiles .tile .lb{overflow-wrap:anywhere!important}
+@media(max-width:760px){
+  html[data-jn-ds] .stage-main>.tiles{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:10px!important;
+    padding:0 12px!important;
+  }
+  html[data-jn-ds] .stage-main>.stats,
+  html[data-jn-ds] .stage-main>.jn-clock,
+  html[data-jn-ds] .stage-main>.jnd,
+  html[data-jn-ds] .stage-main>.sadaqa-end{width:calc(100% - 24px)!important}
+  html[data-jn-ds] .stage-main>.stats{margin:20px auto!important}
+  html[data-jn-ds] .stage-main>.jn-clock{margin:0 auto 12px!important}
+  html[data-jn-ds] .stage-main>.jnd{margin:0 auto 16px!important}
+  html[data-jn-ds] .stage-main>.sadaqa-end{margin:8px auto 20px!important;padding:14px!important}
+}
+@media(min-width:761px) and (max-width:1100px){
+  html[data-jn-ds] .stage-main>.tiles{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}

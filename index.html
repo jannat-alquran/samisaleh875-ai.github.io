@@ -7,7 +7,7 @@
 <link rel="preload" as="font" type="font/woff2" href="design/fonts/plex-arabic-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="design/fonts/plex-arabic-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/amiri/amiri-arabic-700.woff2" crossorigin>
-<link rel="stylesheet" href="design/home.css?v=20261226k">
+<link rel="stylesheet" href="design/home.css?v=20261227-layout1">
 <title>جنة القرءان — الموسوعة الإسلامية الشاملة</title>
 <meta name="description" content="جنة القرءان: موسوعة إسلامية رقمية شاملة للقرآن الكريم وعلومه والتفسير والحديث والعلوم الشرعية والمعرفة الإسلامية في مكان واحد.">
 <meta name="theme-color" content="#061225">
@@ -225,7 +225,7 @@ body.light .foot .copy{color:#39485a}
 .foot .copy{margin:5px 0 0;font-size:13.5px;color:#e2e9f3}
 .foot .all{margin:6px 0 0;font-size:13.5px}
 .foot .all a{color:var(--gold-1);font-weight:700;border-bottom:1px solid var(--line-2);padding-bottom:1px}
-/* ٢٣ ديسمبر: الرئيسية — «كل روابطي» وأرقام الإحصائيات ونص «متبقى على» */
+/* ٢٣ ديسمبر: الرئيسية — «كل روابطي» وأرقام الإحصائيات ونص «الوقت المتبقي حتى» */
 body.light .foot .all a{color:#8a6a2a}
 body.light .pt-rem,body.light .pt-rem b{color:#0d2745}
 .foot .credit{margin:8px 0 0;font-size:11px;color:rgba(169,188,212,.65)}
@@ -1360,7 +1360,7 @@ html .nav a,html .stage .nav a{flex:0 0 auto}
         <div class="pt-head"><svg><use href="#i-mosque"/></svg>مواقيت الصلاة اليوم</div>
         <div class="pt-now"><span class="k" id="pName"></span><span class="v" id="pTime"></span></div>
         <div class="pt-div"></div>
-        <div class="pt-rem"><svg><use href="#i-clock"/></svg><span>متبقى على <b id="pName2"></b></span></div>
+        <div class="pt-rem"><svg><use href="#i-clock"/></svg><span>الوقت المتبقي حتى <b id="pName2"></b></span></div>
         <div class="pt-count" id="pCount">المواقيت بتوقيت القاهرة — حدّث الصفحة</div>
          
         <div class="pt-row" id="pRow"></div>
@@ -1606,8 +1606,8 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
     return ar(pad(h12) + ":" + arDig(m) + " " + suffix);
   }
 
-  /* الصلاة الجاية: الشروق مش صلاة، فمش بيدخل في الترتيب */
-  /* ثواني اليوم بتوقيت المدينة المختارة — مش توقيت جهاز الزائر */
+  /* الصلاة التالية: الشروق ليس صلاة، لذلك لا يدخل ضمن ترتيب الصلوات */
+  /* ثواني اليوم وفق توقيت المدينة المختارة، وليس توقيت جهاز الزائر */
   function citySecs(){
     try{
       var tz = window.__prayerTz || "";
@@ -1634,7 +1634,7 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
   /* اللي فات: على الكمبيوتر آخر صلاة فاتت بس (من غير الشروق ومن غير نقط)،
      وعلى الموبايل كل اللي فات ومعاه الشروق. «انتهى» بس لو فعلاً عدّى. */
   function paintDone(p){
-    /* الصلوات اللي فاتت مش بتتعرض خالص — الكارت بيوري الصلاة القادمة بس */
+    /* لا تُعرض الصلوات المنقضية؛ تعرض البطاقة الصلاة القادمة فقط */
     var el = document.getElementById("pDone");
     if (el){ el.textContent = ""; el.style.display = "none"; }
   }
@@ -1724,7 +1724,7 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
     var host = timesBox(); if (!host) return;
     var d = document.createElement("div");
     d.className = "jn-times-err"; d.id = "jnTimesErr"; d.setAttribute("role", "status");
-    d.innerHTML = '<b>تعذّر تحميل المواقيت</b> — اضغط للتحديث' +
+    d.innerHTML = '<b>تعذّر تحميل مواقيت الصلاة</b> — اضغط لإعادة المحاولة' +
       '<div><button type="button" class="jn-times-retry" id="jnTimesRetry">إعادة المحاولة</button></div>';
     host.insertBefore(d, host.firstChild);
     var b = document.getElementById("jnTimesRetry");
@@ -1990,7 +1990,7 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
     var geo = document.getElementById("pGeo");
     if (geo) geo.addEventListener("click", function(){
       var m = document.getElementById("pMsg");
-      if (!navigator.geolocation){ if (m) m.textContent = "جهازك مش بيدعم تحديد الموقع — اختار مدينتك من القائمة."; return; }
+      if (!navigator.geolocation){ if (m) m.textContent = "لا يدعم جهازك تحديد الموقع؛ يُرجى اختيار المدينة من القائمة."; return; }
       if (m) m.textContent = "بنجيب موقعك...";
       geo.disabled = true;
       navigator.geolocation.getCurrentPosition(function(pos){
@@ -2003,7 +2003,7 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
         reload();
       }, function(){
         geo.disabled = false;
-        if (m) m.textContent = "مفيش إذن للموقع — اختار مدينتك من القائمة.";
+        if (m) m.textContent = "لم يُمنح إذن الوصول إلى الموقع؛ يُرجى اختيار المدينة من القائمة.";
       }, {timeout: 10000, maximumAge: 600000});
     });
   }
@@ -2347,8 +2347,8 @@ window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(appl
 <script type="application/json" id="jnBake7">null</script>
 <script>
 /* ===== ساعة وتاريخ مستقلين — ٢٦ ديسمبر ٢٠٢٦ =====
-   بلوك منفصل عن بلوك المواقيت: لو أي بلوك تاني وقع، الساعة والتاريخ بيفضلوا شغالين.
-   ومفيش اعتماد إجباري على Intl: لو المتصفح ما بيدعمش التقويم الهجري، الحساب من جدول الهجري اللي في الصفحة. */
+   كتلة مستقلة عن مواقيت الصلاة؛ فإذا تعطلت أي كتلة أخرى، تظل الساعة والتاريخ قيد التشغيل.
+   ولا يوجد اعتماد إلزامي على Intl؛ فإذا لم يدعم المتصفح التقويم الهجري، يُستخرج التاريخ من جدول التقويم الهجري المضمّن في الصفحة. */
 (function(){
   var elC=document.getElementById("pClock"); if(!elC) return;
   var elH=document.getElementById("jnHij"), elG=document.getElementById("jnGreg");

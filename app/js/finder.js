@@ -86,7 +86,7 @@
       return String(d.charCodeAt(0) - 0x0660);
     }).replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
     var n = parseInt(raw.replace(/[^\d]/g, ''), 10);
-    if (!n || n < 1 || n > TOTAL) { toast(L('اكتب رقم صفحة من ١ إلى ٦٠٤','Type a page number from 1 to 604')); return; }
+    if (!n || n < 1 || n > TOTAL) { toast(L('يُرجى إدخال رقم صفحة من ١ إلى ٦٠٤','Type a page number from 1 to 604')); return; }
     closeAll();
     if (Q() && Q().goPage) Q().goPage(n);
   }
@@ -160,7 +160,7 @@
     var el = document.getElementById('lsQ'), box = document.getElementById('lsRes');
     if (!el || !box || !IDX) return;
     var q = nz(el.value.trim());
-    if (q.length < 2) { box.innerHTML = '<p class="note">' + L('اكتب حرفين على الأقل.','Type at least two letters.') + '</p>'; return; }
+    if (q.length < 2) { box.innerHTML = '<p class="note">' + L('يُرجى إدخال حرفين على الأقل.','Type at least two letters.') + '</p>'; return; }
     var out = [], CAP = 6, q_ = Q();
 
     firstHits(IDX.quran, q, CAP).forEach(function (h) {
@@ -234,7 +234,7 @@
     var sh = document.getElementById('lsSheet'); if (!sh) return;
     sh.hidden = false;
     var box = document.getElementById('lsRes');
-    if (box && !box.innerHTML.trim()) box.innerHTML = '<p class="note">اكتب كلمة: «صبر»، «مطر»، «الكعبة»، «البخاري»…</p>';
+    if (box && !box.innerHTML.trim()) box.innerHTML = '<p class="note">أدخل كلمة للبحث، مثل: «الصبر» أو «المطر» أو «الكعبة» أو «البخاري».</p>';
     ensureIdx();
     var el = document.getElementById('lsQ'); if (el) setTimeout(function () { try { el.focus(); } catch (e) {} }, 150);
   }
@@ -268,7 +268,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
   else wire();
-  /* بعد كل بحث: لو مصدر فشل، تظهر ملاحظة واضحة مع زرار إعادة محاولة */
+  /* بعد كل عملية بحث: إذا تعذّر تحميل أحد المصادر، تظهر رسالة توضيحية وزر لإعادة المحاولة. */
   var _rs = runSearch;
   runSearch = function () { _rs.apply(null, arguments); setTimeout(paintFails, 40); };
 

@@ -184,7 +184,7 @@ document.documentElement.setAttribute("data-night",n?"1":"0");})();</script>
   <div class="hguide" id="hGuide">
     <div class="hglbl">ابدأ من هنا</div>
     <ol class="hgl">
-      <li>القراءة: افتح المصحف، وقلّب الصفحات بزرار «السابقة» و«التالية» تحت.</li>
+      <li>القراءة: افتح المصحف، وتنقّل بين الصفحات باستخدام زري «السابقة» و«التالية» أسفل الصفحة.</li>
       <li>الحفظ: من «خطة الحفظ» اختر ٣ أو ٥ آيات في اليوم، ويتذكّر التطبيق موضعك.</li>
       <li>المواقيت والقبلة: من البطاقات أعلاه، ويُحدَّث الموعد تلقائيًا كل ثانية.</li>
     </ol>
@@ -380,7 +380,7 @@ document.documentElement.setAttribute("data-night",n?"1":"0");})();</script>
   <div class="panel">
     <div class="phead"><h2 data-i18n="searchTitle">بحث في المصحف</h2><button class="x" data-close><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button></div>
     <div class="jump">
-      <input id="q" data-i18n="searchPh" data-i18n-ph="1" placeholder="اكتب كلمة أو جزء من آية (بدون تشكيل)">
+      <input id="q" data-i18n="searchPh" data-i18n-ph="1" placeholder="أدخل كلمة أو جزءًا من آية (من دون تشكيل)">
       <button id="qGo" data-i18n="searchBtn">بحث</button>
     </div>
     <p class="note" id="qInfo"></p>
@@ -480,7 +480,7 @@ document.documentElement.setAttribute("data-night",n?"1":"0");})();</script>
 <div class="sheet" id="qadaSheet" hidden>
   <div class="panel">
     <div class="phead"><h2 data-i18n="qadaTitle">قضاء الصلوات</h2><button class="x" data-close><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button></div>
-    <p class="note" data-i18n="qadaNote">اكتب ما فاتك دون حسابات معقدة: السنة ٣٥٤ يومًا والشهر ٣٠ يومًا. الحساب تقريبي، فاضبطه على ما تتأكد منه.</p>
+    <p class="note" data-i18n="qadaNote">أدخل ما فاتك من دون حسابات معقدة. السنة ٣٥٤ يومًا والشهر ٣٠ يومًا. الحساب تقريبي؛ فراجعه وفق ما تتحقق منه.</p>
     <div class="qgrid">
       <label><span data-i18n="qadaYears">سنين</span><input id="qdY" type="number" inputmode="numeric" min="0" max="80" value="0"></label>
       <label><span data-i18n="qadaMonths">شهور</span><input id="qdM" type="number" inputmode="numeric" min="0" max="11" value="0"></label>
@@ -504,7 +504,7 @@ document.documentElement.setAttribute("data-night",n?"1":"0");})();</script>
       </div>
     </div>
     <p class="asnotice" data-i18n="asmaNotice">لم يَسْرُد الحديثُ الصحيحُ الأسماءَ واحدًا واحدًا. والقائمةُ الآتيةُ من روايةِ الترمذي (٣٥٠٧)، وقد اختلف أهلُ العلم في ثبوتِ سردِ الأسماءِ فيها.</p>
-    <p class="note" data-i18n="asmaNote">اضغط على أي اسم للبحث عنه في المصحف.</p>
+    <p class="note" data-i18n="asmaNote">اضغط على أي اسم للبحث عنه في المصحف الشريف.</p>
     <ul class="asmalist" id="asmaList"></ul>
     <p class="shnote" data-i18n="shnote">الموقع لا يُفتي، يُرجى الرجوع إلى أهل العلم.</p>
   </div>
@@ -690,7 +690,7 @@ document.documentElement.setAttribute("data-night",n?"1":"0");})();</script>
       </label>
       <button id="qzStart" class="primary" style="flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-size:15px;font-weight:700;line-height:1;font-family:inherit;cursor:pointer">ابدأ اختبار</button>
     </div>
-    <div id="qzBody" class="qzbody"><p class="hznone">اختر المصدر واضغط «ابدأ الاختبار» — ستة أسئلة مما حفظته.</p></div>
+    <div id="qzBody" class="qzbody"><p class="hznone">اختر المصدر، ثم اضغط «ابدأ الاختبار» للإجابة عن ستة أسئلة مما حفظته.</p></div>
     <p class="hzprog" id="qzProg"></p>
     <p class="note">تُولَّد الأسئلة من نص المصحف على جهازك: أكمل الآية، الآية التالية، في أي سورة، الكلمة الناقصة، وترتيب الآيات. وتُسجَّل الأخطاء وتظهر في «خريطة المحفوظ».</p>
   </div>
@@ -840,7 +840,7 @@ document.documentElement.setAttribute("data-night",n?"1":"0");})();</script>
   <div class="panel">
     <div class="phead"><h2>بحث شامل</h2><button class="x" data-close onclick="this.closest('.sheet').hidden=true">✕</button></div>
     <div class="jump">
-      <input id="lsQ" type="text" placeholder="اكتب كلمة: صبر، مطر، الكعبة…">
+      <input id="lsQ" type="text" placeholder="أدخل كلمة للبحث، مثل: الصبر أو المطر أو الكعبة…">
     </div>
     <div class="lsres" id="lsRes"></div>
     <p class="note">يبحث في: القرآن · الصحيحين والسنن · الأدعية · الأنبياء · السيرة · الموسوعة · أسماء الله · الأذكار. كل نتيجة مكتوب تحت مصدرها.</p>

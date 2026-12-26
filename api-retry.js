@@ -13,7 +13,7 @@
     if (!el) return;
     var wrap = document.createElement('div');
     wrap.style.cssText = 'background:#fff8e6;border:1px solid #e6cf94;border-radius:12px;padding:10px 12px;margin-top:8px;text-align:right;font-size:17px;color:#6b5312';
-    wrap.textContent = msg || 'تعذر التحميل. اتأكد من الاتصال وجرّب تاني.';
+    wrap.textContent = msg || 'تعذّر التحميل. تحقّق من اتصالك بالإنترنت، ثم حاول مرة أخرى.';
     if (typeof retry === 'function') {
       var b = document.createElement('button');
       b.type = 'button';
@@ -95,7 +95,7 @@
       var note = document.createElement('div');
       note.className = 'jq-note';
       note.style.cssText = 'background:#fff8e6;border:1px solid #e6cf94;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:17px;color:#6b5312;text-align:right';
-      note.textContent = 'التحميل واقف. اتأكد من الاتصال وجرّب تاني.';
+      note.textContent = 'توقف التحميل. تحقّق من اتصالك بالإنترنت، ثم حاول مرة أخرى.';
       note.appendChild(b);
       el.parentNode && el.parentNode.insertBefore(note, el.nextSibling);
     }
