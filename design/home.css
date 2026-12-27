@@ -2353,3 +2353,54 @@ html[data-jn-ds] .stage-main>.tiles>a.tile.card[href="tadabbur/"]>svg.card-art{
 @media(max-width:390px){
  html[data-jn-ds] .stage-main>.tiles>a.tile.card[href="fatawa/"]>.lb{font-size:12px!important}
 }
+
+
+/* 27 Dec 2026 — final homepage card-label contract: every category card has a visible title.
+   Earlier rules hid labels globally and only re-enabled four cards, leaving most cards image-only. */
+html[data-jn-ds] .stage-main>.tiles>.tile.card>.lb{
+  display:flex!important;
+  position:absolute!important;
+  inset:auto 8px 8px 8px!important;
+  z-index:5!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  min-height:38px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:6px 9px!important;
+  border:1px solid rgba(226,193,118,.78)!important;
+  border-radius:10px!important;
+  background:linear-gradient(180deg,rgba(4,17,32,.84),rgba(4,17,32,.96))!important;
+  color:#fff1cb!important;
+  font-family:inherit!important;
+  font-size:clamp(13px,1.15vw,16px)!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+  text-align:center!important;
+  white-space:normal!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.72)!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.24)!important;
+  transform:none!important;
+}
+html[data-jn-ds] .stage-main>.tiles>.tile.card>svg.card-art~.lb{
+  display:flex!important;
+}
+@media(max-width:760px){
+  html[data-jn-ds] .stage-main>.tiles>.tile.card>.lb{
+    inset:auto 6px 6px 6px!important;
+    min-height:34px!important;
+    padding:5px 6px!important;
+    font-size:13px!important;
+  }
+}
+@media(max-width:390px){
+  html[data-jn-ds] .stage-main>.tiles>.tile.card>.lb{
+    inset:auto 5px 5px 5px!important;
+    min-height:32px!important;
+    padding:4px 5px!important;
+    font-size:12px!important;
+  }
+}
