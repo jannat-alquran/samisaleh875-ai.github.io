@@ -1587,6 +1587,10 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
     return String(t||"").replace(/[\u064B-\u0652\u0670]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();
   }
   function saveLoc(){ try { localStorage.setItem("jq_prayer_loc", JSON.stringify(loc)); } catch (e) {} }
+  /* ٢٧ ديسمبر ٢٠٢٦: وحدة jn-time.js بتحدد مكان الزائر بعد تحميل الصفحة؛ الهوك ده بيخلي البلوك يتبعها */
+  try { window.__jnSetLoc = function(o){ if(!o||!isFinite(o.lat)||!isFinite(o.lng)) return;
+    loc = {label: o.label || loc.label, lat: +o.lat, lng: +o.lng, method: 5, gps: false};
+    saveLoc(); try { times = null; loadTimes(); } catch (e) {} try { fetchSunrise(); } catch (e) {} }; } catch (e) {}
   var times = null;
 
   function arDig(s){ return String(s).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
