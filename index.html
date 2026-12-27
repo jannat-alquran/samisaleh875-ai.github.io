@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-pal="gold">
-<head><meta name="build" content="20261227-221600-mobh"><script>try{var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");if(d&&d.get){Object.defineProperty(Navigator.prototype,"serviceWorker",{configurable:true,enumerable:d.enumerable,get:function(){return undefined}});}}catch(e){}</script><script>try{var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");if(d&&d.get){Object.defineProperty(Navigator.prototype,"serviceWorker",{configurable:true,enumerable:d.enumerable,get:function(){return undefined}});}}catch(e){}</script><script>/* جَنَّة — تنضيف أي service worker أو كاش قديم قبل أي حاجة */
+<head><meta name="build" content="20261227-223000-hero1"><script>try{var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");if(d&&d.get){Object.defineProperty(Navigator.prototype,"serviceWorker",{configurable:true,enumerable:d.enumerable,get:function(){return undefined}});}}catch(e){}</script><script>try{var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");if(d&&d.get){Object.defineProperty(Navigator.prototype,"serviceWorker",{configurable:true,enumerable:d.enumerable,get:function(){return undefined}});}}catch(e){}</script><script>/* جَنَّة — تنضيف أي service worker أو كاش قديم قبل أي حاجة */
 try{
   if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){
     navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})});
@@ -12,12 +12,12 @@ try{
 <meta charset="utf-8">
 <title>جَنَّةُ القُرءَانِ — الموسوعة الإسلامية الشاملة</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="جَنَّةُ القُرءَانِ: موسوعة إسلامية شاملة — المصحف والتفسير وعلوم القرآن والحديث والسيرة والأذكار والرقية والمكتبة والدروس، أربعة وعشرون بابًا في منظومة واحدة، مجانًا وبلا إعلانات.">
+<meta name="description" content="جَنَّةُ القُرءَانِ: موسوعة إسلامية شاملة — المصحف والتفسير وعلوم القرءان والحديث والسيرة والأذكار والرقية والمكتبة والدروس، أربعة وعشرون بابًا في منظومة واحدة، مجانًا وبلا إعلانات.">
 <meta name="theme-color" content="#04122b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="جَنَّةُ القُرءَانِ">
 <meta property="og:title" content="جَنَّةُ القُرءَانِ — الموسوعة الإسلامية الشاملة">
-<meta property="og:description" content="أربعة وعشرون بابًا من العلم الشرعي في منظومة واحدة: القرآن والتفسير والحديث والسيرة والأذكار والمكتبة.">
+<meta property="og:description" content="أربعة وعشرون بابًا من العلم الشرعي في منظومة واحدة: القرءان والتفسير والحديث والسيرة والأذكار والمكتبة.">
 <meta property="og:image" content="https://samisaleh875-ai.github.io/brand/design.webp">
 <meta property="og:url" content="https://samisaleh875-ai.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -326,7 +326,7 @@ html.js .rv.on{opacity:1;transform:none}
 </style>
 
 <style>
-/* خلفية الهيرو: مشهد جنة القرآن الذي أرسله سامي (مقصوص: بلا شريط البحث وبلا شبكة الأبواب) */
+/* خلفية الهيرو: مشهد جنة القرءان الذي أرسله سامي (مقصوص: بلا شريط البحث وبلا شبكة الأبواب) */
 .hero{position:relative;overflow:hidden;border-radius:22px;isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:0;opacity:1;transition:none;filter:none;background:none;opacity:1}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(7,17,33,.94) 0%,rgba(7,17,33,.82) 34%,rgba(7,17,33,.35) 62%,rgba(7,17,33,.12) 100%)}
@@ -390,13 +390,36 @@ html[data-theme="light"] .cd.g{opacity:.9}
 }
 </style>
 <style id="jn-hero-img">
-.hero-img{grid-column:2;grid-row:1;align-self:stretch;width:100%;min-width:0;height:100%;max-height:480px;object-fit:cover;object-position:left center;border-radius:20px;display:block;position:relative;z-index:1;opacity:1;filter:none;transition:none}
-.hero-copy{grid-column:1;grid-row:1;min-width:0}
-@media(max-width:900px){.hero-img{grid-column:1;grid-row:auto;width:100%;height:auto;max-height:none;min-height:0;border-radius:18px;margin:0 0 14px}.hero-copy{grid-column:1;grid-row:auto}}
-@media(max-width:760px){.hero-img{height:170px;min-height:170px;max-height:170px;object-fit:cover;object-position:left center}}
-@media(max-width:420px){.hero-img{height:140px;min-height:140px;max-height:140px}}
+.hero{display:block!important;margin:14px 0 0!important}
+.hero-img{width:100%!important;height:auto!important;max-height:none!important;object-fit:cover!important;object-position:center!important;border-radius:20px!important;display:block!important;margin:0!important}
+.hero-copy{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-start!important;gap:12px;margin:12px 0 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.hero-copy .kicker,.hero-copy .sub,.hero-copy .lead{display:none!important}
+.hero-copy h1{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero-copy .cta{margin:0!important}
+.hero-copy .tele{display:flex!important;gap:22px;margin:0!important;flex-wrap:wrap}
+@media(min-width:761px){.console .quick{grid-template-columns:1fr!important;gap:8px!important;align-content:start!important;align-self:stretch!important}.console .quick a{flex-direction:row!important;justify-content:flex-start!important;gap:10px!important;padding:11px 14px!important;min-width:0}}
+@media(max-width:760px){.console .quick{grid-template-columns:repeat(2,minmax(0,1fr))!important}.console .quick a{justify-content:center!important;gap:6px!important;min-width:0}}
+@media(max-width:760px){.hero-img{height:180px!important}.hero-copy{padding:14px!important}}
+@media(max-width:420px){.hero-img{height:150px!important}}
 </style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="color-scheme" content="light"><style>:root{color-scheme:light}</style><style id="jn-palette-fix">.zk,.bab,.card,.panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.zk .zt,.zk .zr,.bab>summary,.bab>summary small{color:inherit}</style></head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="color-scheme" content="light"><style>:root{color-scheme:light}</style><style id="jn-palette-fix">.zk,.bab,.card,.panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.zk .zt,.zk .zr,.bab>summary,.bab>summary small{color:inherit}</style><style id="jn-quick-strip">
+.quick-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 16px}
+.quick-strip a{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;padding:15px 10px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.05);color:var(--text);text-decoration:none;font-size:.95rem;line-height:1.1;min-width:0;white-space:nowrap}
+.quick-strip a:hover{background:rgba(233,196,111,.12);border-color:rgba(233,196,111,.5)}
+.quick-strip svg{flex:0 0 auto;color:var(--gold2)}
+html[data-theme="light"] .quick-strip a{background:#fff;border-color:rgba(120,86,30,.22);color:#26374d}
+section.console{width:auto;max-width:100%;margin:14px 0 16px}
+.console .cw{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:center}
+.console .cw>.lbl{grid-column:1/-1}
+.console .cw>.clock{grid-column:1;grid-row:2}
+.console .cw>.cd{grid-column:1;grid-row:3}
+.console .cw>.cd.g{grid-column:1;grid-row:4}
+.console .cw>.ptimes{grid-column:2;grid-row:2}
+.console .cw>.ptimes-city{grid-column:2;grid-row:3}
+.console .cw>.pcity{grid-column:2;grid-row:4}
+@media(max-width:760px){.quick-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quick-strip a{justify-content:flex-start;padding:12px 10px;font-size:.88rem}section.console{width:auto;margin:14px 0 16px}.console .cw{grid-template-columns:1fr}.console .cw>*{grid-column:1!important;grid-row:auto!important}}
+</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.7 12 4l8 6.7V19a1.6 1.6 0 0 1-1.6 1.6h-3.9v-5.9H9.5v5.9H5.6A1.6 1.6 0 0 1 4 19z"/></symbol>
@@ -471,7 +494,7 @@ html[data-theme="light"] .cd.g{opacity:.9}
  <div class="hero-copy glass rv">
   <span class="kicker"><i aria-hidden="true"></i> موسوعةٌ إسلاميةٌ شاملة</span>
   <h1><span class="g">جَنَّةُ القُرءَانِ</span><span class="sub">كلُّ أبوابِ العلمِ الشرعيِّ في منظومةٍ واحدة</span></h1>
-  <p class="lead">المصحفُ كاملًا، وتفسيرُه، وعلومُ القرآن، والحديثُ الشريف، والسيرةُ، والأذكارُ والرقية، والمكتبةُ والدروس: أربعةٌ وعشرون بابًا تُفتحُ من مكانٍ واحد، مجانًا وبلا إعلانات.</p>
+  <p class="lead">المصحفُ كاملًا، وتفسيرُه، وعلومُ القرءان، والحديثُ الشريف، والسيرةُ، والأذكارُ والرقية، والمكتبةُ والدروس: أربعةٌ وعشرون بابًا تُفتحُ من مكانٍ واحد، مجانًا وبلا إعلانات.</p>
   <div class="cta">
    <a class="btn p" href="https://samisaleh875-ai.github.io/quran/" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 6.2C9.8 4.6 7.2 4 4 4v14c3.2 0 5.8.6 8 2.2 2.2-1.6 4.8-2.2 8-2.2V4c-3.2 0-5.8.6-8 2.2z"/><path d="M12 6.2V20"/></svg>
@@ -479,21 +502,18 @@ html[data-theme="light"] .cd.g{opacity:.9}
    </a>
    <a class="btn g" href="#doors">تصفَّح الأبواب</a>
   </div>
-  <ul class="tele">
-   <li><b>١١٤</b><span>سورة</span></li>
-   <li><b>٦٢٣٦</b><span>آية</span></li>
-   <li><b>٢٤</b><span>بابًا</span></li>
-   <li><b>٢٤٦</b><span>قارئًا</span></li>
-  </ul>
+  
  </div>
- <figure class="holo glass rv" hidden>
-  <span class="ring" aria-hidden="true"></span>
-  <b class="brk tl" aria-hidden="true"></b><b class="brk tr" aria-hidden="true"></b>
-  <b class="brk bl" aria-hidden="true"></b><b class="brk br" aria-hidden="true"></b>
-  <img src="https://samisaleh875-ai.github.io/brand/hero.webp" width="1536" height="1024" alt="جامعٌ في ليلٍ هادئ، قناديلُه مضاءةٌ وانعكاسُه في الماء" fetchpriority="high">
- </figure>
+ 
 </section>
 
+<nav class="quick-strip" aria-label="أبواب سريعة">
+  <a href="https://samisaleh875-ai.github.io/quran/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 6.2C9.8 4.6 7.2 4 4 4v14c3.2 0 5.8.6 8 2.2 2.2-1.6 4.8-2.2 8-2.2V4c-3.2 0-5.8.6-8 2.2z"/><path d="M12 6.2V20"/></svg><span>المصحف</span></a>
+  <a href="https://samisaleh875-ai.github.io/prayer-times/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3 2"/></svg><span>المواقيت</span></a>
+  <a href="https://samisaleh875-ai.github.io/adhkar/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.4 5.4a6.6 6.6 0 1 0 5.2 0"/><circle cx="9.4" cy="3.6" r="1.6"/><circle cx="14.6" cy="3.6" r="1.6"/></svg><span>الأذكار</span></a>
+  <a href="https://samisaleh875-ai.github.io/radio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="1.7"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2"/></svg><span>الإذاعة</span></a>
+  <a href="https://samisaleh875-ai.github.io/maktaba/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4.6 19.4V6.4a1.8 1.8 0 0 1 1.8-1.8h2.4v14.8H6.4a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M10.6 19.4V4.6h3.6v14.8z"/><path d="M16 6.4l3.4 1-2.6 12.4-3.2-1z"/></svg><span>المكتبة</span></a>
+ </nav>
 <section class="console glass rv">
  <div class="cw">
   <span class="lbl">الوقت الآن</span>
@@ -515,13 +535,7 @@ html[data-theme="light"] .cd.g{opacity:.9}
    <button type="button" class="pgeo" id="pGeo">استخدم موقعي</button>
   </div>
  </div>
- <div class="quick">
-  <a href="https://samisaleh875-ai.github.io/quran/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 6.2C9.8 4.6 7.2 4 4 4v14c3.2 0 5.8.6 8 2.2 2.2-1.6 4.8-2.2 8-2.2V4c-3.2 0-5.8.6-8 2.2z"/><path d="M12 6.2V20"/></svg><span>المصحف</span></a>
-  <a href="https://samisaleh875-ai.github.io/prayer-times/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3 2"/></svg><span>المواقيت</span></a>
-  <a href="https://samisaleh875-ai.github.io/adhkar/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.4 5.4a6.6 6.6 0 1 0 5.2 0"/><circle cx="9.4" cy="3.6" r="1.6"/><circle cx="14.6" cy="3.6" r="1.6"/></svg><span>الأذكار</span></a>
-  <a href="https://samisaleh875-ai.github.io/radio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="1.7"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2"/></svg><span>الإذاعة</span></a>
-  <a href="https://samisaleh875-ai.github.io/maktaba/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4.6 19.4V6.4a1.8 1.8 0 0 1 1.8-1.8h2.4v14.8H6.4a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M10.6 19.4V4.6h3.6v14.8z"/><path d="M16 6.4l3.4 1-2.6 12.4-3.2-1z"/></svg><span>المكتبة</span></a>
- </div>
+ 
 </section>
 
 <div class="beam" aria-hidden="true"></div>
@@ -540,17 +554,17 @@ html[data-theme="light"] .cd.g{opacity:.9}
   <button class="tab" type="button" data-g="mawsu" aria-pressed="false">الموسوعة والأدوات</button>
  </div>
  <div class="grid" id="grid">
-  <a class="card feat" data-g="wahi" data-name="القرآن الكريم" href="https://samisaleh875-ai.github.io/quran/" target="_blank" rel="noopener">
-   <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/quran.webp" alt="القرآن الكريم — المصحفُ كاملًا بالرسم العثماني" width="480" height="208" loading="lazy" decoding="async"></span>
-   <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 6.2C9.8 4.6 7.2 4 4 4v14c3.2 0 5.8.6 8 2.2 2.2-1.6 4.8-2.2 8-2.2V4c-3.2 0-5.8.6-8 2.2z"/><path d="M12 6.2V20"/></svg></span><span class="tx"><b>القرآن الكريم</b><span class="dsc">المصحف كاملًا بروايات متعددة</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
+  <a class="card feat" data-g="wahi" data-name="القرءان الكريم" href="https://samisaleh875-ai.github.io/quran/" target="_blank" rel="noopener">
+   <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/quran.webp" alt="القرءان الكريم — المصحفُ كاملًا بالرسم العثماني" width="480" height="208" loading="lazy" decoding="async"></span>
+   <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 6.2C9.8 4.6 7.2 4 4 4v14c3.2 0 5.8.6 8 2.2 2.2-1.6 4.8-2.2 8-2.2V4c-3.2 0-5.8.6-8 2.2z"/><path d="M12 6.2V20"/></svg></span><span class="tx"><b>القرءان الكريم</b><span class="dsc">المصحف كاملًا بروايات متعددة</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
   </a>
   <a class="card" data-g="wahi" data-name="التفسير" href="https://samisaleh875-ai.github.io/tafsir.html" target="_blank" rel="noopener">
    <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/tafsir.webp" alt="التفسير — تفسيرُ الآيات من كتبٍ معتمدة" width="480" height="208" loading="lazy" decoding="async"></span>
    <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h6M10 16h4"/></svg></span><span class="tx"><b>التفسير</b><span class="dsc">أشهر التفاسير الموثقة</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
   </a>
-  <a class="card" data-g="wahi" data-name="علوم القرآن" href="https://samisaleh875-ai.github.io/ulum/" target="_blank" rel="noopener">
-   <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/ulum.webp" alt="علوم القرآن — المكيُّ والمدنيُّ وأسبابُ النزول" width="480" height="208" loading="lazy" decoding="async"></span>
-   <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3.2l1.9 4.6 4.6 1.9-4.6 1.9L12 16.2l-1.9-4.6L5.5 9.7l4.6-1.9z"/><path d="M17.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="tx"><b>علوم القرآن</b><span class="dsc">التجويد والقراءات وعلومه</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
+  <a class="card" data-g="wahi" data-name="علوم القرءان" href="https://samisaleh875-ai.github.io/ulum/" target="_blank" rel="noopener">
+   <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/ulum.webp" alt="علوم القرءان — المكيُّ والمدنيُّ وأسبابُ النزول" width="480" height="208" loading="lazy" decoding="async"></span>
+   <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3.2l1.9 4.6 4.6 1.9-4.6 1.9L12 16.2l-1.9-4.6L5.5 9.7l4.6-1.9z"/><path d="M17.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="tx"><b>علوم القرءان</b><span class="dsc">التجويد والقراءات وعلومه</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
   </a>
   <a class="card" data-g="wahi" data-name="الحديث الشريف" href="https://samisaleh875-ai.github.io/hadith" target="_blank" rel="noopener">
    <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/hadith.webp" alt="الحديث الشريف — أحاديثُ من مصادرَ معتمدة" width="480" height="208" loading="lazy" decoding="async"></span>
@@ -574,15 +588,15 @@ html[data-theme="light"] .cd.g{opacity:.9}
   </a>
   <a class="card" data-g="ibada" data-name="الرقية الشرعية" href="https://samisaleh875-ai.github.io/ruqya.html" target="_blank" rel="noopener">
    <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/ruqya.webp" alt="الرقية الشرعية — آياتٌ وأدعيةٌ للرقية" width="480" height="208" loading="lazy" decoding="async"></span>
-   <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3.2l7.6 2.9v5.8c0 4.7-3.2 7.9-7.6 8.6-4.4-.7-7.6-3.9-7.6-8.6V6.1z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span><span class="tx"><b>الرقية الشرعية</b><span class="dsc">رقية بالقرآن والسنة</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
+   <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3.2l7.6 2.9v5.8c0 4.7-3.2 7.9-7.6 8.6-4.4-.7-7.6-3.9-7.6-8.6V6.1z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span><span class="tx"><b>الرقية الشرعية</b><span class="dsc">رقية بالقرءان والسنة</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
   </a>
-  <a class="card" data-g="ibada" data-name="إذاعات القرآن" href="https://samisaleh875-ai.github.io/radio/" target="_blank" rel="noopener">
-   <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/radioquran.webp" alt="إذاعات القرآن — بثٌّ مباشرٌ على مدار الساعة" width="480" height="208" loading="lazy" decoding="async"></span>
-   <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="1.7"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2"/></svg></span><span class="tx"><b>إذاعات القرآن</b><span class="dsc">بث مباشر لأشهر الإذاعات</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
+  <a class="card" data-g="ibada" data-name="إذاعات القرءان" href="https://samisaleh875-ai.github.io/radio/" target="_blank" rel="noopener">
+   <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/radioquran.webp" alt="إذاعات القرءان — بثٌّ مباشرٌ على مدار الساعة" width="480" height="208" loading="lazy" decoding="async"></span>
+   <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="1.7"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2"/></svg></span><span class="tx"><b>إذاعات القرءان</b><span class="dsc">بث مباشر لأشهر الإذاعات</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
   </a>
   <a class="card" data-g="ibada" data-name="التسميع" href="https://samisaleh875-ai.github.io/muraja3a/" target="_blank" rel="noopener">
    <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/tasmi3.webp" alt="التسميع — مراجعةُ ما حفظتَه بالتسميع" width="480" height="208" loading="lazy" decoding="async"></span>
-   <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3.8a3 3 0 0 1 3 3v5.2a3 3 0 0 1-6 0V6.8a3 3 0 0 1 3-3z"/><path d="M6.2 11.4a5.8 5.8 0 0 0 11.6 0"/><path d="M12 17.2v3.4M9 20.6h6"/></svg></span><span class="tx"><b>التسميع</b><span class="dsc">استمع للقرآن بصوت كبار القراء</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
+   <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3.8a3 3 0 0 1 3 3v5.2a3 3 0 0 1-6 0V6.8a3 3 0 0 1 3-3z"/><path d="M6.2 11.4a5.8 5.8 0 0 0 11.6 0"/><path d="M12 17.2v3.4M9 20.6h6"/></svg></span><span class="tx"><b>التسميع</b><span class="dsc">استمع للقرءان بصوت كبار القراء</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
   </a>
   <a class="card" data-g="fiqh" data-name="الفقه الإسلامي" href="https://samisaleh875-ai.github.io/fatawa/" target="_blank" rel="noopener">
    <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/fiqh.webp" alt="الفقه الإسلامي — فتاوى وأحكامٌ موثَّقة" width="480" height="208" loading="lazy" decoding="async"></span>
@@ -613,8 +627,8 @@ html[data-theme="light"] .cd.g{opacity:.9}
    <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 20.4S5.2 16 5.2 11.2a3.7 3.7 0 0 1 6.8-2 3.7 3.7 0 0 1 6.8 2c0 4.8-6.8 9.2-6.8 9.2z"/></svg></span><span class="tx"><b>الأسرة والمجتمع</b><span class="dsc">التربية والأخلاق والحياة</span></span><span class="sp"></span><span class="tag">قريبًا</span></span>
   </div>
   <a class="card" data-g="mujtama" data-name="ركن الأطفال" href="https://samisaleh875-ai.github.io/kids/" target="_blank" rel="noopener">
-   <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/kids.webp" alt="ركن الأطفال — تعليمُ القرآنِ للأطفال" width="480" height="208" loading="lazy" decoding="async"></span>
-   <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3.2l3.6 4.6L12 12.4 8.4 7.8z"/><path d="M12 12.4v5.8"/><path d="M9.2 18.2h5.6"/><path d="M12 3.2v-.1"/></svg></span><span class="tx"><b>ركن الأطفال</b><span class="dsc">تعليم القرآن والقيم الإسلامية</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
+   <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/kids.webp" alt="ركن الأطفال — تعليمُ القرءانِ للأطفال" width="480" height="208" loading="lazy" decoding="async"></span>
+   <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3.2l3.6 4.6L12 12.4 8.4 7.8z"/><path d="M12 12.4v5.8"/><path d="M9.2 18.2h5.6"/><path d="M12 3.2v-.1"/></svg></span><span class="tx"><b>ركن الأطفال</b><span class="dsc">تعليم القرءان والقيم الإسلامية</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
   </a>
   <a class="card" data-g="mawsu" data-name="الموسوعة الإسلامية" href="https://samisaleh875-ai.github.io/mawsu/" target="_blank" rel="noopener">
    <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/encyclopedia.webp" alt="الموسوعة الإسلامية — أبوابٌ في العقيدةِ والفقه" width="480" height="208" loading="lazy" decoding="async"></span>
@@ -629,8 +643,8 @@ html[data-theme="light"] .cd.g{opacity:.9}
    <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="10" r="2.2"/><path d="M8.4 5.6L6 9.2M15.6 5.6L18 9.2"/><path d="M4.6 10.4l1.8 2.8M19.4 10.4l-1.8 2.8"/><path d="M12 12.2v8.2M9 20.4h6"/></svg></span><span class="tx"><b>الراديو الإسلامي</b><span class="dsc">بث مباشر لإذاعات ومحاضرات متنوعة</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
   </a>
   <a class="card" data-g="mawsu" data-name="معالم إسلامية" href="https://samisaleh875-ai.github.io/alam/" target="_blank" rel="noopener">
-   <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/landmarks.webp" alt="معالم إسلامية — أعلامٌ وأماكنُ من القرآن" width="480" height="208" loading="lazy" decoding="async"></span>
-   <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 20.6h16"/><path d="M6 20.6v-8.8h12v8.8"/><path d="M9.2 11.8V9.2a2.8 2.8 0 0 1 5.6 0v2.6"/><path d="M12 3.4v2.6"/><path d="M10.8 20.6v-4h2.4v4"/></svg></span><span class="tx"><b>معالم إسلامية</b><span class="dsc">أعلام وأماكن من القرآن والسيرة</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
+   <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/landmarks.webp" alt="معالم إسلامية — أعلامٌ وأماكنُ من القرءان" width="480" height="208" loading="lazy" decoding="async"></span>
+   <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 20.6h16"/><path d="M6 20.6v-8.8h12v8.8"/><path d="M9.2 11.8V9.2a2.8 2.8 0 0 1 5.6 0v2.6"/><path d="M12 3.4v2.6"/><path d="M10.8 20.6v-4h2.4v4"/></svg></span><span class="tx"><b>معالم إسلامية</b><span class="dsc">أعلام وأماكن من القرءان والسيرة</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
   </a>
   <a class="card" data-g="mawsu" data-name="التطبيق الرسمي" href="https://samisaleh875-ai.github.io/apps" target="_blank" rel="noopener">
    <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/app.webp" alt="التطبيق الرسمي — التطبيقُ على هاتفك" width="480" height="208" loading="lazy" decoding="async"></span>
