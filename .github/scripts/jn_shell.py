@@ -15,8 +15,14 @@ HOME = 'preview/20261227/index.html'
 KEEP_ROOT = ('/brand/', '/fonts/', '//', 'http://', 'https://', '#', 'mailto:', 'tel:', 'data:')
 
 
+ASSET_EXT = ('.css', '.js', '.json', '.png', '.webp', '.jpg', '.jpeg', '.svg', '.ico',
+             '.woff2', '.woff', '.ttf', '.mp3', '.pdf', '.xml', '.txt')
+
+
 def _pre_url(u):
     if u.startswith(KEEP_ROOT):
+        return u
+    if u.split('?')[0].lower().endswith(ASSET_EXT):
         return u
     if u.startswith(PRE):
         return u
@@ -25,10 +31,18 @@ def _pre_url(u):
     return u
 
 
+ASSET_RE = re.compile(r'(\s(?:href|src|action)=)"((?!/|#|[a-zA-Z][a-zA-Z0-9+.-]*:|//)[^"]*\.(?:css|js|json|png|webp|jpg|jpeg|svg|ico|woff2?|mp3|pdf)(?:\?[^"]*)?)"', re.I)
+
+
 def _rewrite(s):
     s = re.sub(r'(\s(?:href|src|action)=)"(/[^"]*)"', lambda m: m.group(1) + '"' + _pre_url(m.group(2)) + '"', s)
     s = re.sub(r"(\s(?:href|src|action)=)'(/[^']*)'", lambda m: m.group(1) + "'" + _pre_url(m.group(2)) + "'", s)
     s = s.replace("url('cards/", "url('" + PRE + "cards/")
+    # الملفات المرفقة النسبية (css/js/صور) تتحول لمسار من جذر الموقع، لأنها مش متكررة جوه المعاينة
+    def _abs(m):
+        val = m.group(2).lstrip('./')
+        return m.group(1) + '"/' + val + '"'
+    s = ASSET_RE.sub(_abs, s)
     return s
 
 
