@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-pal="gold">
-<head><meta name="build" content="20261227-223000-hero1"><script>try{var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");if(d&&d.get){Object.defineProperty(Navigator.prototype,"serviceWorker",{configurable:true,enumerable:d.enumerable,get:function(){return undefined}});}}catch(e){}</script><script>try{var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");if(d&&d.get){Object.defineProperty(Navigator.prototype,"serviceWorker",{configurable:true,enumerable:d.enumerable,get:function(){return undefined}});}}catch(e){}</script><script>/* جَنَّة — تنضيف أي service worker أو كاش قديم قبل أي حاجة */
+<head><meta name="build" content="20261227-223200-fixcw"><script>try{var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");if(d&&d.get){Object.defineProperty(Navigator.prototype,"serviceWorker",{configurable:true,enumerable:d.enumerable,get:function(){return undefined}});}}catch(e){}</script><script>try{var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");if(d&&d.get){Object.defineProperty(Navigator.prototype,"serviceWorker",{configurable:true,enumerable:d.enumerable,get:function(){return undefined}});}}catch(e){}</script><script>/* جَنَّة — تنضيف أي service worker أو كاش قديم قبل أي حاجة */
 try{
   if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){
     navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})});
@@ -409,15 +409,8 @@ html[data-theme="light"] .cd.g{opacity:.9}
 .quick-strip svg{flex:0 0 auto;color:var(--gold2)}
 html[data-theme="light"] .quick-strip a{background:#fff;border-color:rgba(120,86,30,.22);color:#26374d}
 section.console{width:auto;max-width:100%;margin:14px 0 16px}
-.console .cw{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:center}
-.console .cw>.lbl{grid-column:1/-1}
-.console .cw>.clock{grid-column:1;grid-row:2}
-.console .cw>.cd{grid-column:1;grid-row:3}
-.console .cw>.cd.g{grid-column:1;grid-row:4}
-.console .cw>.ptimes{grid-column:2;grid-row:2}
-.console .cw>.ptimes-city{grid-column:2;grid-row:3}
-.console .cw>.pcity{grid-column:2;grid-row:4}
-@media(max-width:760px){.quick-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quick-strip a{justify-content:flex-start;padding:12px 10px;font-size:.88rem}section.console{width:auto;margin:14px 0 16px}.console .cw{grid-template-columns:1fr}.console .cw>*{grid-column:1!important;grid-row:auto!important}}
+
+@media(max-width:760px){.quick-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quick-strip a{justify-content:flex-start;padding:12px 10px;font-size:.88rem}section.console{width:auto;margin:14px 0 16px}}
 </style>
 </head>
 <body>
