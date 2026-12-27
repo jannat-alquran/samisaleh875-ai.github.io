@@ -105,12 +105,12 @@ html.dim body{filter:brightness(.82) saturate(.95)}
 .nums span{font-size:clamp(6px,1.3vw,20px);color:#eaf0f8}
 @media(max-width:600px){
   .hero{aspect-ratio:auto;padding-top:150px;background-size:auto 150px;background-position:top center;background-repeat:no-repeat}
-  .hero-in{position:static;padding:10px 12px 14px;display:flex;flex-direction:column;align-items:center}
-  .hero h1{position:static;transform:none;font-size:clamp(22px,7vw,30px);margin:0 0 3px}
+  .hero-in{position:absolute;inset:auto 0 0 0;padding:30px 12px 12px;display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,rgba(5,20,38,0) 30%,rgba(5,20,38,.58) 58%,rgba(5,20,38,.9) 100%)}
+  .hero h1{position:static;transform:none;font-size:clamp(24px,7.4vw,32px);margin:0 0 2px}
   .hero .sub{position:static;transform:none;font-size:clamp(11px,3.1vw,13px)}
   .hero .line{position:static;transform:none;font-size:clamp(9px,2.6vw,11px);margin:2px 0 11px}
   .nums{position:static;transform:none;gap:10px;margin:0}
-  .nums li{width:88px;height:48px;border-radius:9px}
+  .nums li{width:82px;height:46px;border-radius:9px}
   .nums svg{width:16px;height:16px}
   .nums b{font-size:16px}
   .nums span{font-size:10px}
@@ -270,7 +270,7 @@ html.dim body{filter:brightness(.82) saturate(.95)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 @media(max-width:600px){
-  .hero{padding-top:20.6vw;background-image:url('cards/hero2.webp');background-size:100% auto;background-position:center top;background-repeat:no-repeat}
+  .hero{height:244px;padding-top:0;background-image:url('cards/hero2.webp');background-size:cover;background-position:4% center;background-repeat:no-repeat}
   .top-in{gap:6px;padding:7px 8px}
   .search{display:none}
   #searchIc{display:grid !important}
