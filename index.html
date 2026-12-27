@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-pal="gold">
-<head>
+<head><script>/* جَنَّة — تنضيف أي service worker أو كاش قديم قبل أي حاجة */
+try{
+  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){
+    navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})});
+  }
+  if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){try{caches.delete(k)}catch(e){}})});}
+}catch(e){}
+</script>
+
 <meta charset="utf-8">
 <title>جَنَّةُ القُرءَانِ — الموسوعة الإسلامية الشاملة</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1000,7 +1008,7 @@ var CITIES = [
 })();
 </script>
 <script type="application/json" id="jnBake7">{}</script>
-<script src="https://samisaleh875-ai.github.io/jn-time.js?v=20261227b"></script>
+<script src="https://samisaleh875-ai.github.io/jn-time.js?v=20261227c"></script>
 
 <style>
 html[data-theme="light"]{color-scheme:light;
