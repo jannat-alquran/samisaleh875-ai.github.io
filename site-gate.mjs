@@ -185,6 +185,12 @@ const NUM_CHECK = '(' + numbersCheck.toString() + ')()';
 
 const PAGE_CHECKS = `(() => {
   const vw = window.innerWidth, vh = window.innerHeight;
+  // ٢٧ ديسمبر ٢٠٢٦ — قرار سامي: طبقات الزينة مسموحة. البوابة تمنع العطل الحقيقي مش التصميم.
+  // زينة = canvas · pointer-events:none · كلاسات (veil/pat/dust/glow/gradient/...) · الترويسة الثابتة.
+  // مرفوض = عنصر تفاعلي ثابت فوق عنصر تفاعلي تاني، أو طبقة زينة بـ pointer-events:auto بتغطي زرار/نص.
+  const DECO = /(veil|pat\b|pattern|dust|grain|noise|glow|gradient|shader|star|particle|confetti|scrim|overlay|backdrop|ambient|decor|bg-|hero-bg)/i;
+  const INTERACTIVE = 'a[href],button,input,select,textarea,label,[role="button"],[onclick],[tabindex]:not([tabindex="-1"])';
+  const sig = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className ? '.' + el.className.toString().split(' ')[0] : '');
   const fixed = [];
   for (const el of document.querySelectorAll('body *')) {
     const cs = getComputedStyle(el);
@@ -193,14 +199,54 @@ const PAGE_CHECKS = `(() => {
     const r = el.getBoundingClientRect();
     if (r.width < 4 || r.height < 4) continue;
     if (r.bottom < 0 || r.top > vh) continue;
-    fixed.push({ tag: el.tagName.toLowerCase(), id: el.id || '', cls: (el.className || '').toString().slice(0, 40), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), z: cs.zIndex });
+    const tag = el.tagName.toLowerCase();
+    const deco = tag === 'canvas' || cs.pointerEvents === 'none' ||
+                 DECO.test(el.id + ' ' + (el.className || '')) ||
+                 el.matches('header.top, header[class*="top"], body > header');
+    const interactive = el.matches(INTERACTIVE) || !!el.querySelector(INTERACTIVE);
+    fixed.push({ el, tag, id: el.id || '', cls: (el.className || '').toString().slice(0, 40),
+                 x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height),
+                 z: cs.zIndex, pe: cs.pointerEvents, deco, interactive, name: sig(el) });
   }
   const overlaps = [];
   for (let i = 0; i < fixed.length; i++) for (let j = i + 1; j < fixed.length; j++) {
     const a = fixed[i], b = fixed[j];
     const ix = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
     const iy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
-    if (ix > 2 && iy > 2 && ix * iy > 200) overlaps.push({ a: a.tag + (a.id ? '#' + a.id : '') + (a.cls ? '.' + a.cls.split(' ')[0] : ''), b: b.tag + (b.id ? '#' + b.id : '') + (b.cls ? '.' + b.cls.split(' ')[0] : ''), px: ix + 'x' + iy });
+    if (!(ix > 2 && iy > 2 && ix * iy > 200)) continue;
+    // زينة شفافة للكليك: مسموحة دايمًا
+    if (a.pe === 'none' || b.pe === 'none') continue;
+    // زينة فوق زينة: مسموح
+    if (a.deco && b.deco) continue;
+    // زينة فوق عنصر مش تفاعلي: مسموح
+    if (a.deco && !b.interactive) continue;
+    if (b.deco && !a.interactive) continue;
+    overlaps.push({ a: a.name, b: b.name, px: ix + 'x' + iy,
+                    why: (a.deco || b.deco) ? 'طبقة زينة بـpointer-events:auto فوق عنصر تفاعلي' : 'عنصرين تفاعليين متراكبين' });
+  }
+  // هل طبقة ثابتة بتغطي نص؟ (نخفيها لحظة ونسأل المتصفح إيه اللي تحتها)
+  const coversText = [];
+  for (const f of fixed) {
+    if (f.deco || f.pe === 'none' || f.interactive) continue;
+    const prev = f.el.style.visibility;
+    f.el.style.visibility = 'hidden';
+    const pts = [[f.x + f.w / 2, f.y + f.h / 2], [f.x + 8, f.y + 8], [f.x + f.w - 8, f.y + f.h - 8]];
+    for (const [px, py] of pts) {
+      if (px < 0 || py < 0 || px > vw || py > vh) continue;
+      const under = document.elementFromPoint(px, py);
+      if (!under || under === f.el || f.el.contains(under)) continue;
+      const hasText = (e) => {
+        for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) return true;
+        return false;
+      };
+      if (under.matches('p,h1,h2,h3,h4,h5,h6,li,td,th,button,a[href],input,textarea,select') ||
+          under.closest('p,h1,h2,h3,h4,h5,h6,button,a[href]') ||
+          hasText(under)) {
+        coversText.push({ el: f.name, over: sig(under) });
+        break;
+      }
+    }
+    f.el.style.visibility = prev;
   }
   const offscreen = [];
   for (const el of document.querySelectorAll('main *, body > *')) {
@@ -219,6 +265,7 @@ const PAGE_CHECKS = `(() => {
     innerWidth: vw,
     fixedCount: fixed.length,
     overlaps,
+    coversText,
     offscreen,
     swController: !!(navigator.serviceWorker && navigator.serviceWorker.controller)
   });
@@ -257,6 +304,7 @@ for (const site of targets) {
       if (d.loads > 1) rec.fails.push(`الصفحة عملت reload لنفسها ${d.loads} مرات`);
       if (d.redirectCount > 3) rec.fails.push(`تحويلات كتير: ${d.redirectCount}`);
       if (d.overlaps.length) rec.fails.push('عناصر ثابتة متراكبة: ' + JSON.stringify(d.overlaps.slice(0, 3)));
+      if (d.coversText && d.coversText.length) rec.fails.push('طبقة ثابتة بتغطي نص/زرار: ' + JSON.stringify(d.coversText.slice(0, 3)));
       if (d.scrollWidth > d.innerWidth + 2) rec.fails.push(`سحب أفقي: ${d.scrollWidth} > ${d.innerWidth}`);
       if (d.offscreen.length) rec.warns.push('عناصر طالعة برّه: ' + d.offscreen.slice(0, 3).join(' | '));
       const sw = await S('Runtime.evaluate', { expression: SW_CHECK, awaitPromise: true, returnByValue: true });
