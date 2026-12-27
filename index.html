@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-pal="gold">
-<head><script>/* جَنَّة — تنضيف أي service worker أو كاش قديم قبل أي حاجة */
+<head><meta name="build" content="20261227-221600-mobh"><script>try{var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");if(d&&d.get){Object.defineProperty(Navigator.prototype,"serviceWorker",{configurable:true,enumerable:d.enumerable,get:function(){return undefined}});}}catch(e){}</script><script>try{var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");if(d&&d.get){Object.defineProperty(Navigator.prototype,"serviceWorker",{configurable:true,enumerable:d.enumerable,get:function(){return undefined}});}}catch(e){}</script><script>/* جَنَّة — تنضيف أي service worker أو كاش قديم قبل أي حاجة */
 try{
   if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){
     navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})});
@@ -392,9 +392,11 @@ html[data-theme="light"] .cd.g{opacity:.9}
 <style id="jn-hero-img">
 .hero-img{grid-column:2;grid-row:1;align-self:stretch;width:100%;min-width:0;height:100%;max-height:480px;object-fit:cover;object-position:left center;border-radius:20px;display:block;position:relative;z-index:1;opacity:1;filter:none;transition:none}
 .hero-copy{grid-column:1;grid-row:1;min-width:0}
-@media(max-width:900px){.hero-img{grid-column:1;grid-row:auto;height:auto;max-height:none;min-height:0;border-radius:18px;margin:0 0 12px}.hero-copy{grid-column:1;grid-row:auto}}
+@media(max-width:900px){.hero-img{grid-column:1;grid-row:auto;width:100%;height:auto;max-height:none;min-height:0;border-radius:18px;margin:0 0 14px}.hero-copy{grid-column:1;grid-row:auto}}
+@media(max-width:760px){.hero-img{height:170px;min-height:170px;max-height:170px;object-fit:cover;object-position:left center}}
+@media(max-width:420px){.hero-img{height:140px;min-height:140px;max-height:140px}}
 </style>
-</head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="color-scheme" content="light"><style>:root{color-scheme:light}</style><style id="jn-palette-fix">.zk,.bab,.card,.panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.zk .zt,.zk .zr,.bab>summary,.bab>summary small{color:inherit}</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.7 12 4l8 6.7V19a1.6 1.6 0 0 1-1.6 1.6h-3.9v-5.9H9.5v5.9H5.6A1.6 1.6 0 0 1 4 19z"/></symbol>
@@ -499,12 +501,12 @@ html[data-theme="light"] .cd.g{opacity:.9}
   <div class="cd" id="hdate">—</div>
   <div class="cd g" id="gdate">—</div>
   <div class="ptimes" id="jndTimes" aria-label="مواقيت الصلاة">
-   <div class="jnd-t" data-k="Fajr"><div class="n">الفجر</div><div class="h">—</div><div class="p"></div></div>
-   <div class="jnd-t" data-k="Sunrise"><div class="n">الشروق</div><div class="h">—</div><div class="p"></div></div>
-   <div class="jnd-t" data-k="Dhuhr"><div class="n">الظهر</div><div class="h">—</div><div class="p"></div></div>
-   <div class="jnd-t" data-k="Asr"><div class="n">العصر</div><div class="h">—</div><div class="p"></div></div>
-   <div class="jnd-t" data-k="Maghrib"><div class="n">المغرب</div><div class="h">—</div><div class="p"></div></div>
-   <div class="jnd-t" data-k="Isha"><div class="n">العشاء</div><div class="h">—</div><div class="p"></div></div>
+   <div class="jnd-t" data-k="Fajr"><div class="n">الفجر</div><div class="h">٥:٢٠</div><div class="p">ص</div></div>
+   <div class="jnd-t" data-k="Sunrise"><div class="n">الشروق</div><div class="h">٦:٥٤</div><div class="p">ص</div></div>
+   <div class="jnd-t" data-k="Dhuhr"><div class="n">الظهر</div><div class="h">١١:٥٨</div><div class="p">ص</div></div>
+   <div class="jnd-t" data-k="Asr"><div class="n">العصر</div><div class="h">٢:٤٤</div><div class="p">م</div></div>
+   <div class="jnd-t" data-k="Maghrib"><div class="n">المغرب</div><div class="h">٥:٠٣</div><div class="p">م</div></div>
+   <div class="jnd-t" data-k="Isha"><div class="n">العشاء</div><div class="h">٦:٢٧</div><div class="p">م</div></div>
   </div>
   <div class="ptimes-city">بتوقيت <b id="jndCity">القاهرة</b> · <a href="https://samisaleh875-ai.github.io/prayer-times/">عرض الكل</a></div>
   <div class="pcity">
@@ -1012,7 +1014,7 @@ var CITIES = [
 })();
 })();
 </script>
-<script type="application/json" id="jnBake7">{}</script>
+<script type="application/json" id="jnBake7">{"2026-12-27":{"Fajr":"05:20","Sunrise":"06:54","Dhuhr":"11:58","Asr":"14:44","Maghrib":"17:03","Isha":"18:27","tz":"Africa/Cairo","hijri":"١٨ رجب ١٤٤٨ هـ","weekday":"الاحد","greg":"٢٧ ديسمبر ٢٠٢٦","key":"2026-12-27"},"2026-12-28":{"Fajr":"05:21","Sunrise":"06:55","Dhuhr":"11:59","Asr":"14:45","Maghrib":"17:03","Isha":"18:27","tz":"Africa/Cairo","hijri":"١٩ رجب ١٤٤٨ هـ","weekday":"الاثنين","greg":"٢٨ ديسمبر ٢٠٢٦","key":"2026-12-28"},"2026-12-29":{"Fajr":"05:21","Sunrise":"06:55","Dhuhr":"11:59","Asr":"14:45","Maghrib":"17:04","Isha":"18:28","tz":"Africa/Cairo","hijri":"٢٠ رجب ١٤٤٨ هـ","weekday":"الثلاثاء","greg":"٢٩ ديسمبر ٢٠٢٦","key":"2026-12-29"},"2026-12-30":{"Fajr":"05:22","Sunrise":"06:55","Dhuhr":"12:00","Asr":"14:46","Maghrib":"17:05","Isha":"18:28","tz":"Africa/Cairo","hijri":"٢١ رجب ١٤٤٨ هـ","weekday":"الاربعاء","greg":"٣٠ ديسمبر ٢٠٢٦","key":"2026-12-30"},"2026-12-31":{"Fajr":"05:22","Sunrise":"06:56","Dhuhr":"12:00","Asr":"14:46","Maghrib":"17:05","Isha":"18:29","tz":"Africa/Cairo","hijri":"٢٢ رجب ١٤٤٨ هـ","weekday":"الخميس","greg":"٣١ ديسمبر ٢٠٢٦","key":"2026-12-31"},"2027-1-1":{"Fajr":"05:22","Sunrise":"06:56","Dhuhr":"12:01","Asr":"14:47","Maghrib":"17:06","Isha":"18:30","tz":"Africa/Cairo","hijri":"٢٣ رجب ١٤٤٨ هـ","weekday":"الجمعة","greg":"٠١ يناير ٢٠٢٧","key":"2027-1-1"},"2027-1-2":{"Fajr":"05:23","Sunrise":"06:56","Dhuhr":"12:01","Asr":"14:48","Maghrib":"17:07","Isha":"18:30","tz":"Africa/Cairo","hijri":"٢٤ رجب ١٤٤٨ هـ","weekday":"السبت","greg":"٠٢ يناير ٢٠٢٧","key":"2027-1-2"}}</script>
 <script src="https://samisaleh875-ai.github.io/jn-time.js?v=20261227c"></script>
 
 <style>
@@ -1035,5 +1037,5 @@ else{r.removeAttribute('data-theme');b.setAttribute('aria-pressed','false');b.se
 try{var saved=localStorage.getItem(K);apply(saved==='light'?'light':'dark');}catch(e){}
 b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='light'?'dark':'light';apply(t);try{localStorage.setItem(K,t);}catch(e){}});})();
 </script>
-</body>
+<script src="fresh-check.js" defer></script></body>
 </html>
