@@ -2111,3 +2111,6 @@ html[data-jn-ds] .stage-main>.tiles .tile .lb{overflow-wrap:anywhere!important}
 @media(min-width:761px) and (max-width:1100px){
   html[data-jn-ds] .stage-main>.tiles{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 }
+
+/* ٢٧ ديسمبر ٢٠٢٦ — طلب سامي: شيل الكارت الإضافي اللي فوق كروت الأقسام. */
+html[data-jn-ds] .stage-main:not(.no-img) .tiles>.tile.card>.lb{display:none!important}
