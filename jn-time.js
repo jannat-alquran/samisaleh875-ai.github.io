@@ -147,13 +147,38 @@
       })['catch'](function () { });
     } catch (e) { }
   }
+  function near(a, b) { var d = Math.abs(hm2s(a) - hm2s(b)); return d < 180 || d > 86220; }
   function times(c) {
     if (T) return T;
-    var t = baked(c); if (t) { T = t; Tfrom = 'bake'; return T; }
-    t = cached(c); if (t) { T = t; Tfrom = 'cache'; return T; }
-    T = solarTimes(c); Tfrom = 'solar';
+    var sol = solarTimes(c), cand = [baked(c), cached(c)], i, t;
+    for (i = 0; i < cand.length; i++) {
+      t = cand[i];
+      if (t && t.Fajr && t.Maghrib && near(t.Fajr, sol.Fajr) && near(t.Maghrib, sol.Maghrib)) { T = t; Tfrom = i ? 'cache' : 'bake'; fetchNet(); return T; }
+    }
+    T = sol; Tfrom = 'solar';
     fetchNet();
     return T;
+  }
+  /* تصحيح أرقام الشريط لو المواقيت المخبوزة لمدينة تانية (٢٧ ديسمبر ٢٠٢٦) */
+  function rowUnit() {
+    try {
+      var c = cairo(), t = times(c), i, k, v, tv, cells, strip, hEl, pEl;
+      cells = document.querySelectorAll('#pRow .pt-cell');
+      for (i = 0; i < cells.length && i < ORD.length; i++) {
+        v = t[ORD[i]]; if (!v) continue;
+        tv = hh12(v);
+        var te = cells[i].querySelector('.t');
+        if (te) te.innerHTML = '<bdi dir="ltr">' + tv.h + ':' + tv.m + '</bdi> ' + tv.p;
+      }
+      strip = document.querySelectorAll('.jnd-t[data-k]');
+      for (i = 0; i < strip.length; i++) {
+        k = strip[i].getAttribute('data-k'); if (!t[k]) continue;
+        tv = hh12(t[k]);
+        hEl = strip[i].querySelector('.h'); pEl = strip[i].querySelector('.p');
+        if (hEl) hEl.textContent = tv.h + ':' + tv.m;
+        if (pEl) pEl.textContent = tv.p;
+      }
+    } catch (e) { }
   }
   function hm2s(v) { var q = String(v || '00:00').replace(/[^0-9:]/g, '').split(':'); return (parseInt(q[0], 10) || 0) * 3600 + (parseInt(q[1], 10) || 0) * 60; }
   function hh12(v) { var p = String(v || '00:00').split(':'), h = parseInt(p[0], 10) || 0; return { h: ar(h % 12 || 12), m: ar(p[1] || '00'), p: h >= 12 ? 'م' : 'ص' }; }
@@ -205,10 +230,11 @@
   }
 
   function boot() {
-    clockUnit(); datesUnit(); countUnit();
+    clockUnit(); datesUnit(); countUnit(); rowUnit();
     setInterval(clockUnit, 1000);
     setInterval(countUnit, 1000);
     setInterval(datesUnit, 30000);
+    setInterval(rowUnit, 20000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { clockUnit(); datesUnit(); countUnit(); } });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
