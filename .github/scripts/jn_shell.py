@@ -113,11 +113,11 @@ def build(root):
     hm = re.search(r'<header class="top">.*?</header>', home, re.S)
     fm = re.search(r'<footer class="foot">.*?</footer>', home, re.S)
     bm = re.search(r'<nav class="bar".*?</nav>', home, re.S)
-    if not (styles and hm and fm and bm):
+    if not (styles and hm and bm):
         print('jn-shell: أجزاء الواجهة ناقصة في الرئيسية — تخطي')
         return
-    styles, header, footer, bar = (_rewrite(styles), _rewrite(hm.group(0)),
-                                   _rewrite(fm.group(0)), _rewrite(bm.group(0)))
+    styles, header, bar = _rewrite(styles), _rewrite(hm.group(0)), _rewrite(bm.group(0))
+    footer = _rewrite(fm.group(0)) if fm else ''
     styles = styles + '\n\n/* توحيد ألوان الشرائط الغامقة القديمة: خلفيتها ثابتة غامقة، فلازم نصها يبقى فاتح */\nheader.topbar,.topbar,.phead-dark{background:var(--t-card,#FAF4E4)!important;color:var(--t-ink,#1F2E27)!important;border-color:var(--t-line,#E5D8BC)!important}\nheader.topbar a,header.topbar span,.topbar a,.topbar span,.phead-dark a,.phead-dark span{color:inherit!important}\nheader.topbar .bar,header.topbar .wrap{color:inherit}\n.bar-items a,.bar-items span,.bar-items b,.bar-items i{color:var(--t-on-dark,#E8EEF4)!important}.bar-items svg{stroke:currentColor;fill:none}\n.fnav a,.fnav a span,.foot .fnav a{color:#E8EEF4!important}\n.ameta,.ameta span,.ameta b{color:var(--t-ink,#1F2E27)!important}\n@media(min-width:601px) and (max-width:1000px){.top-in{flex-wrap:wrap}.top-in .search{order:4;flex:1 1 100%!important;max-width:none!important;margin:2px 0 0!important;box-sizing:border-box}}\n@media(max-width:600px){.top-in{box-sizing:border-box}.top-in .search{flex:0 0 auto!important;width:calc(100% - 20px)!important;max-width:calc(100% - 20px)!important;margin:2px 10px 0!important;box-sizing:border-box}.top-in .search input{min-width:0}}\n'
     # أي ملفات jn_extra*.css جانب السكربت بتتضاف للواجهة (تحديثات بدون لمس الملف ده)
     try:
