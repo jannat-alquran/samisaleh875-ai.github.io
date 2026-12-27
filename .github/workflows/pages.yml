@@ -132,7 +132,7 @@ jobs:
           except Exception:
               TZ = datetime.timezone(datetime.timedelta(hours=2))
 
-          LAT, LNG, METHOD, DAYS = 30.0444, 31.2357, 5, 7
+          LAT, LNG, METHOD, DAYS = 31.13259, 30.64784, 5, 7
           AR = "٠١٢٣٤٥٦٧٨٩"
           def ad(x):
               return "".join(AR[int(c)] if c.isdigit() else c for c in str(x))
@@ -224,6 +224,23 @@ jobs:
                       print("WARN: pTime/pName anchors missing", n1, n2)
               except Exception as e:
                   print("WARN: pTime bake skipped:", e)
+
+              # ٦) بدائل ثابتة بأرقام حقيقية لو الجافاسكريبت ما اشتغلش (٢٧ ديسمبر ٢٠٢٦)
+              try:
+                  nh, nsfx = hh12(d0[nxt[0]])
+                  items = [('<div class="pt-count" id="pCount">', '</div>', "الأذان " + nh + " " + nsfx),
+                           ('<b id="pName2">', '</b>', nxt[1]),
+                           ('<b id="jndChipName">', '</b>', "أذان " + nxt[1]),
+                           ('<span id="jnHij">', '</span>', d0["hijri"]),
+                           ('<span id="jnGreg">', '</span>', d0["greg"])]
+                  for a, b, val in items:
+                      pat = re.compile(r'(' + re.escape(a) + r')[^<]*(' + re.escape(b) + ')')
+                      s, n = pat.subn(lambda m: m.group(1) + val + m.group(2), s, count=1)
+                      hits += n
+                      if not n:
+                          print("WARN: static anchor missing", a[:44])
+              except Exception as e:
+                  print("WARN: static fallback skipped:", e)
 
               io.open(path, "w", encoding="utf-8").write(s)
               print("baked %d anchors — %s .. %s (%d days)" % (hits, days[0]["key"], days[-1]["key"], len(days)))
@@ -404,7 +421,7 @@ jobs:
           except Exception:
               TZ = datetime.timezone(datetime.timedelta(hours=2))
 
-          LAT, LNG, METHOD, DAYS = 30.0444, 31.2357, 5, 7
+          LAT, LNG, METHOD, DAYS = 31.13259, 30.64784, 5, 7
           AR = "٠١٢٣٤٥٦٧٨٩"
           def ad(x):
               return "".join(AR[int(c)] if c.isdigit() else c for c in str(x))
@@ -496,6 +513,23 @@ jobs:
                       print("WARN: pTime/pName anchors missing", n1, n2)
               except Exception as e:
                   print("WARN: pTime bake skipped:", e)
+
+              # ٦) بدائل ثابتة بأرقام حقيقية لو الجافاسكريبت ما اشتغلش (٢٧ ديسمبر ٢٠٢٦)
+              try:
+                  nh, nsfx = hh12(d0[nxt[0]])
+                  items = [('<div class="pt-count" id="pCount">', '</div>', "الأذان " + nh + " " + nsfx),
+                           ('<b id="pName2">', '</b>', nxt[1]),
+                           ('<b id="jndChipName">', '</b>', "أذان " + nxt[1]),
+                           ('<span id="jnHij">', '</span>', d0["hijri"]),
+                           ('<span id="jnGreg">', '</span>', d0["greg"])]
+                  for a, b, val in items:
+                      pat = re.compile(r'(' + re.escape(a) + r')[^<]*(' + re.escape(b) + ')')
+                      s, n = pat.subn(lambda m: m.group(1) + val + m.group(2), s, count=1)
+                      hits += n
+                      if not n:
+                          print("WARN: static anchor missing", a[:44])
+              except Exception as e:
+                  print("WARN: static fallback skipped:", e)
 
               io.open(path, "w", encoding="utf-8").write(s)
               print("baked %d anchors — %s .. %s (%d days)" % (hits, days[0]["key"], days[-1]["key"], len(days)))
