@@ -2404,3 +2404,152 @@ html[data-jn-ds] .stage-main>.tiles>.tile.card>svg.card-art~.lb{
     font-size:12px!important;
   }
 }
+
+
+/* JANNAT HOMEPAGE — unified visual pass 27 Dec 2026.
+   One hero, one category grid; remove the two legacy duplicate intro panels.
+   Scoped to the homepage only. Quran text/data and all destinations remain untouched. */
+html[data-jn-ds] body:has(.stage-main) .jn-mosque,
+html[data-jn-ds] body:has(.stage-main) #siteCard{
+  display:none!important;
+}
+html[data-jn-ds] body:has(.stage-main) .jn-arena{
+  width:min(1160px,calc(100% - 36px))!important;
+  min-height:clamp(310px,34vw,430px)!important;
+  margin:clamp(18px,2.4vw,30px) auto 0!important;
+  padding:clamp(22px,3.4vw,44px)!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(260px,.92fr)!important;
+  gap:clamp(18px,3vw,38px)!important;
+  border:1px solid rgba(226,193,118,.48)!important;
+  border-radius:26px!important;
+  box-shadow:0 22px 58px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+html[dir="rtl"][data-jn-ds] body:has(.stage-main) .jn-arena-art{
+  transform:perspective(1000px) rotateY(3deg)!important;
+}
+html[data-jn-ds] body:has(.stage-main) .jn-arena-art img{
+  object-position:center 42%!important;
+}
+html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles{
+  width:min(1160px,100%)!important;
+  max-width:1160px!important;
+  margin:26px auto 0!important;
+  padding:0 18px!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:16px!important;
+  align-items:stretch!important;
+}
+html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles:before{
+  content:"أبواب الموسوعة";
+  grid-column:1/-1;
+  display:block;
+  margin:0 0 2px;
+  padding:0 2px 10px;
+  color:#f0d69a;
+  font-family:'AmiriJQ','CairoJQ',serif;
+  font-size:clamp(24px,2.5vw,32px);
+  font-weight:700;
+  line-height:1.4;
+  border-bottom:1px solid rgba(226,193,118,.25);
+}
+html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>.tile.card{
+  aspect-ratio:1.52/1!important;
+  min-height:0!important;
+  border:1px solid rgba(226,193,118,.62)!important;
+  border-radius:17px!important;
+  background:#071b31!important;
+  box-shadow:0 9px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.09)!important;
+}
+html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>.tile.card>img.ic,
+html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>.tile.card>svg.card-art{
+  object-fit:cover!important;
+  object-position:center!important;
+  transition:transform .35s ease,filter .35s ease!important;
+}
+html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>.tile.card:after{
+  background:linear-gradient(180deg,rgba(4,15,28,0) 52%,rgba(4,15,28,.18) 100%)!important;
+}
+html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>.tile.card:hover{
+  transform:translateY(-4px)!important;
+  border-color:#f4dda8!important;
+  box-shadow:0 0 0 1px rgba(226,193,118,.30),0 16px 34px rgba(0,0,0,.34)!important;
+}
+html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>.tile.card:focus-visible{
+  outline:3px solid #f0d494!important;
+  outline-offset:3px!important;
+}
+html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>a.tile.card[href="shuyukh/"]>.lb,
+html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>a.tile.card[href="ulum/"]>.lb,
+html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>a.tile.card[href="fatawa/"]>.lb,
+html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>a.tile.card[href="tadabbur/"]>.lb{
+  inset:auto 8px 8px 8px!important;
+  min-height:42px!important;
+  padding:6px 9px!important;
+  border-radius:10px!important;
+  background:rgba(4,17,32,.93)!important;
+  font-size:clamp(13px,1.15vw,16px)!important;
+}
+@media(min-width:761px) and (max-width:1100px){
+  html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:760px){
+  html[data-jn-ds] body:has(.stage-main) .jn-arena{
+    width:calc(100% - 24px)!important;
+    min-height:0!important;
+    margin:14px auto 0!important;
+    padding:20px!important;
+    grid-template-columns:1fr!important;
+    gap:16px!important;
+    border-radius:20px!important;
+  }
+  html[data-jn-ds] body:has(.stage-main) .jn-arena-title{
+    max-width:none!important;
+    font-size:clamp(32px,8.5vw,43px)!important;
+    line-height:1.35!important;
+  }
+  html[data-jn-ds] body:has(.stage-main) .jn-arena-lead{
+    font-size:16px!important;
+    line-height:1.85!important;
+  }
+  html[data-jn-ds] body:has(.stage-main) .jn-arena-art{
+    aspect-ratio:1.7/1!important;
+    max-height:250px!important;
+    transform:none!important;
+  }
+  html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles{
+    width:100%!important;
+    margin:20px auto 0!important;
+    padding:0 12px!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:11px!important;
+  }
+  html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles:before{
+    font-size:25px;
+    padding-bottom:8px;
+  }
+  html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>.tile.card{
+    aspect-ratio:1.38/1!important;
+    border-radius:14px!important;
+  }
+  html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>a.tile.card[href="shuyukh/"]>.lb,
+  html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>a.tile.card[href="ulum/"]>.lb,
+  html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>a.tile.card[href="fatawa/"]>.lb,
+  html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>a.tile.card[href="tadabbur/"]>.lb{
+    inset:auto 5px 5px 5px!important;
+    min-height:36px!important;
+    padding:5px!important;
+    font-size:13px!important;
+  }
+}
+@media(max-width:360px){
+  html[data-jn-ds] body:has(.stage-main) .jn-arena{padding:16px!important}
+  html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles{gap:8px!important;padding-inline:9px!important}
+  html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>.tile.card{aspect-ratio:1.25/1!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>.tile.card,
+  html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>.tile.card>img.ic,
+  html[data-jn-ds] body:has(.stage-main) .stage-main>.tiles>.tile.card>svg.card-art{transition:none!important}
+}
