@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-jn-dark="0" data-jn-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تفسير الآية | جنة القرءان</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/tafsir/">
+<style>
+body{margin:0;background:#F6EFDF;color:#1F2E27;font-family:"Noto Naskh Arabic","Amiri",Tahoma,sans-serif;font-size:20px;text-align:center;padding:0 16px 44px;line-height:1.9}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:860px;margin:0 auto;padding:14px 4px;border-bottom:1px solid #D9C79B;text-align:right}
+header .brand{font-weight:800;font-size:20px;color:#12314F;text-decoration:none}
+header a{font-size:16px;font-weight:700;color:#8A6420;text-decoration:none}
+main{max-width:720px;margin:0 auto;padding-top:34px}
+p{margin:0 0 18px}
+.go{display:inline-block;font-size:19px;font-weight:700;padding:13px 22px;border:2px solid #8A6420;border-radius:14px;color:#8A6420;text-decoration:none;background:#FFFCF4}
+small{display:block;margin-top:18px;font-size:15px;color:#6E6152}
+</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none'">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">جنة القرءان</a>
+  <a href="/tafsir/">التفسير</a>
+</header>
+<main>
+  <p>تفسير الآية بقى جوه قسم التفسير.</p>
+  <a class="go" id="go" href="/tafsir/">افتح التفسير ←</a>
+  <small>إذا لم تُفتح الصفحة تلقائيًا، فاضغط على الرابط أعلاه.</small>
+</main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search||'');
+  var s=parseInt(q.get('s')||q.get('surah')||'0',10);
+  var a=parseInt(q.get('a')||q.get('ayah')||'0',10);
+  var t=(s>0&&s<115)?('/tafsir/#/'+s+'/'+((a>0)?a:1)):'/tafsir/';
+  var el=document.getElementById('go');
+  if(el){el.href=t;}
+  try{location.replace(t);}catch(e){}
+})();
+</script>
+</body></html>
