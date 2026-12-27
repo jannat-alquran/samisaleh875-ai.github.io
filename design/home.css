@@ -2203,3 +2203,117 @@ html[data-jn-ds] .stage-main>.tiles>.tile.card>svg.card-art + .sr + .lb{
 }
 
 svg.card-art ~ .lb{display:none!important}
+
+
+/* Jannat Digital Interface v1 — inspired by the chess Digital Arena system.
+   Scoped to the homepage section grid; no Quran data, routes, sitemap or canonical edits. */
+html[data-jn-ds] .stage-main>.tiles{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:clamp(12px,1.25vw,18px)!important;
+}
+html[data-jn-ds] .stage-main>.tiles>.tile.card{
+  position:relative!important;
+  display:block!important;
+  min-width:0!important;
+  min-height:0!important;
+  aspect-ratio:1.55/1!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  border:1px solid rgba(201,162,78,.68)!important;
+  border-radius:16px!important;
+  background:#071b31!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.08)!important;
+  transform:translateZ(0);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important;
+}
+html[data-jn-ds] .stage-main>.tiles>.tile.card>img.ic{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center bottom!important;
+  border-radius:inherit!important;
+}
+html[data-jn-ds] .stage-main>.tiles>.tile.card>svg.card-art{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  border-radius:inherit!important;
+  background:#071b31!important;
+}
+/* Photo-only Al-Azhar card: its title is not baked into the photograph. */
+html[data-jn-ds] .stage-main>.tiles>a.tile.card[href="shuyukh/"]>.lb{
+  position:absolute!important;
+  inset:auto 7px 7px 7px!important;
+  z-index:3!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:34px!important;
+  width:auto!important;
+  max-width:none!important;
+  padding:6px 9px!important;
+  border:1px solid rgba(226,193,118,.72)!important;
+  border-radius:10px!important;
+  background:rgba(4,18,34,.9)!important;
+  color:#fff0c8!important;
+  font-size:clamp(12px,1.1vw,15px)!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+  text-align:center!important;
+  text-shadow:none!important;
+  transform:none!important;
+}
+/* SVG category cards already contain their own title artwork: keep the artwork visible
+   and suppress only the duplicate accessible visual label. */
+html[data-jn-ds] .stage-main>.tiles>.tile.card>svg.card-art~.lb{display:none!important}
+html[data-jn-ds] .stage-main>.tiles>.tile.card>svg.card-art{visibility:visible!important;opacity:1!important}
+html[data-jn-ds] .stage-main>.tiles>.tile.card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(135deg,rgba(83,196,230,.10),transparent 38%,rgba(201,162,78,.08));
+  opacity:.72;
+}
+@media(hover:hover){
+  html[data-jn-ds] .stage-main>.tiles>.tile.card:hover{
+    transform:translateY(-4px)!important;
+    border-color:#f0d494!important;
+    box-shadow:0 0 0 1px rgba(226,193,118,.24),0 16px 32px rgba(0,0,0,.34),0 0 22px rgba(83,196,230,.08)!important;
+  }
+}
+html[data-jn-ds] .stage-main>.tiles>.tile.card:focus-visible{
+  outline:3px solid #f0d494!important;
+  outline-offset:3px!important;
+}
+@media(min-width:761px) and (max-width:1100px){
+  html[data-jn-ds] .stage-main>.tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+  html[data-jn-ds] .stage-main>.tiles{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:10px!important;
+    padding-inline:12px!important;
+  }
+  html[data-jn-ds] .stage-main>.tiles>.tile.card{border-radius:13px!important}
+}
+@media(max-width:390px){
+  html[data-jn-ds] .stage-main>.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-jn-ds] .stage-main>.tiles>.tile.card{transition:none!important}
+}
