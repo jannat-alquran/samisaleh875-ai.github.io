@@ -2121,3 +2121,15 @@ html[data-jn-ds] .stage-main:not(.no-img) .tiles>.tile.card>.lb{display:none!imp
    نعرض الجزء اللي تحت من الصورة (فيه الاسم) بدل ما يتقص في النص. */
 html[data-jn-ds] .stage-main .tiles>.tile.card>img.ic{object-position:center bottom!important}
 html[data-jn-ds] .stage-main .tiles>.tile.card>svg.card-art{background:#071b31!important}
+
+/* ٢٧ ديسمبر — كروت الأقسام الأربعة اللي رسمها SVG (مش صورة): الرسم صغير ومش مقروء،
+   فنعرض اسم القسم نفسه في نص الكارت بدل الرسم. */
+html[data-jn-ds] .stage-main .tiles>.tile.card>svg.card-art{display:none!important}
+html[data-jn-ds] .stage-main .tiles>.tile.card>svg.card-art + .sr + .lb{
+  position:absolute!important;inset:0!important;transform:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;max-width:none!important;min-width:0!important;min-height:0!important;
+  padding:10px!important;border:0!important;background:transparent!important;
+  color:#f5e5bd!important;font-size:17px!important;font-weight:800!important;
+  line-height:1.45!important;text-align:center!important;border-radius:inherit!important;
+}
