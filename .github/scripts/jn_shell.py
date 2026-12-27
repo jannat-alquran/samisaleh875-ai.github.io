@@ -87,12 +87,15 @@ SEC_CSS = """
 
 
 PRE_DARK = """
-body{background:#04121f!important;color:#eaf0f8!important}
-.wrap{background:transparent!important}
+html,body{background:#04121f!important;color:#eaf0f8!important}
+.wrap,main,.page,.container,.shell{background:transparent!important}
+header.top{background:linear-gradient(180deg,#081f36,#04101f)!important;border-bottom:1px solid rgba(201,162,74,.35)!important;position:relative!important;z-index:60!important}
+header.top .top-in{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;max-width:1360px!important;margin:0 auto!important;padding:9px 16px!important;box-sizing:border-box!important;height:65px!important;min-height:65px!important}
+header.top .top-in>*{flex:0 0 auto!important}
+header.top .srch,header.top .search,header.top form{flex:1 1 auto!important;min-width:0!important}
 .sec-hero{background:linear-gradient(180deg,#0a2340 0%,#071a2e 100%)!important;border:1px solid rgba(201,162,74,.55)!important;color:#f3e2b6!important;margin:14px 0 16px!important;position:relative;z-index:3}
 .sec-hero h1{color:#f7e3b0!important}
 .sec-hero p{color:#d8c9a4!important;opacity:1!important}
-a{color:inherit}
 """
 
 FOOT2_CSS = """
@@ -151,7 +154,7 @@ def build(root):
     except Exception as _e:
         print('jn-shell: extra css skipped (%s)' % _e)
 
-    styles = styles + '\n' + SEC_CSS + '\n' + FOOT2_CSS + '\n' + PRE_DARK
+    styles = styles + '\n' + SEC_CSS + '\n' + FOOT2_CSS
     meta = '<meta name="color-scheme" content="light">'
     done = 0
     skipped = 0
@@ -179,7 +182,7 @@ def build(root):
             s = s[:m.end()] + header + '\n<div class="wrap">' + bar + '</div>\n' + s[m.end():]
             head_add = ('' if meta in s else meta) + '<style id="jn-shell">' + styles + '</style>'
             s = s.replace('</head>', head_add + '</head>', 1)
-            s = s.replace('</body>', FOOT2 + '</body>', 1)
+            s = s.replace('</body>', FOOT2 + '<style id="jn-dark">' + PRE_DARK + '</style></body>', 1)
             sec = SEC.get(rel) or SEC.get(rel.rsplit('/',1)[0] + '/')
             if sec:
                 img, title = sec
