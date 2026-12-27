@@ -348,7 +348,7 @@ html.dim body{filter:brightness(.82) saturate(.95)}
 .foot2 .f2-cnt b{color:#f3e2b6;font-weight:700}
 @media(max-width:600px){.foot2{padding:16px 10px}.foot2 .f2-nav{gap:6px}.foot2 .f2-nav a{padding:7px 11px;font-size:12px}.foot2 .f2-sad{font-size:13.5px}}
 </style>
-</head>
+<style id="hero-guard">.hero,.hero-img,#heroImg{opacity:1!important;visibility:visible!important;animation:none!important;transform:none!important;content-visibility:visible!important}.hero-img{display:block!important;width:100%!important;height:auto!important}</style></head>
 <body>
 
 <header class="top">
@@ -412,9 +412,9 @@ html.dim body{filter:brightness(.82) saturate(.95)}
   </div>
 </header>
 
-<section class="xp-reveal hero">
+<section class="hero" id="hero">
   
-  <img class="hero-img" src="/cards/hv4.webp" alt="جنة القرءان — الموسوعة الإسلامية الشاملة" width="1536" height="290" fetchpriority="high" decoding="async">
+  <img class="hero-img" id="heroImg" src="/cards/hv4.webp" alt="جنة القرءان — الموسوعة الإسلامية الشاملة" width="1536" height="290" fetchpriority="high" decoding="async">
   <div class="hero-in">
     <h1>جنة القرءان</h1>
     <p class="sub">الموسوعة الإسلامية الشاملة</p>
@@ -630,5 +630,5 @@ html.dim body{filter:brightness(.82) saturate(.95)}
 
 
 <script src="xp/xp.js" defer></script>
-</body>
+<script id="hero-retry">(function(){try{var h=document.getElementById('heroImg');if(!h)return;h.addEventListener('error',function(){if(h.getAttribute('data-r'))return;h.setAttribute('data-r','1');h.src='/cards/hv4.webp?r='+Date.now();});}catch(e){}})();</script></body>
 </html>
