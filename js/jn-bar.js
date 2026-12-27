@@ -99,7 +99,8 @@
     + '@media(max-width:420px){body>header,body>div>header,header.sticky{top:52px!important}}'
     + '@media(max-width:420px){.jn-bar{height:52px;padding:0 8px}body{padding-top:52px!important}.jn-bar .jn-brand{font-size:17px}.jn-bar a,.jn-bar button{min-height:38px;padding:0 9px;font-size:15px}}'
     + 'html[data-jn-theme="light"] .jn-bar{background:linear-gradient(180deg,#fffdf7,#f7edd6);border-bottom-color:#c9a24e}'
-    + 'html[data-jn-theme="light"] .jn-bar .jn-brand{color:#F4ECD6}'
+    + 'html[data-jn-theme="light"] .jn-bar .jn-brand{color:#102744}'
+    + 'html[data-jn-theme="light"] .jn-bar .jn-brand svg{color:#8a6a2a}'
     + 'html[data-jn-theme="light"] .jn-bar a,html[data-jn-theme="light"] .jn-bar button{background:#fffdf7;color:#8a6420;border-color:#c9a24e}'
     + 'html[data-jn-theme="light"] .jn-bar a,html[data-jn-theme="light"] .jn-bar a span,html[data-jn-theme="light"] .jn-bar a b,html[data-jn-theme="light"] .jn-bar button,html[data-jn-theme="light"] .jn-bar button span{color:#7a5a1c!important}'
     + 'html[data-jn-theme="light"] .jn-bar a:hover,html[data-jn-theme="light"] .jn-bar a:hover span{color:#5f4514!important}';
