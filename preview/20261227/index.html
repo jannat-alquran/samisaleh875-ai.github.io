@@ -105,7 +105,7 @@ html.dim body{filter:brightness(.82) saturate(.95)}
 .nums span{font-size:clamp(6px,1.3vw,20px);color:#eaf0f8}
 @media(max-width:600px){
   .hero{aspect-ratio:auto;padding-top:150px;background-size:auto 150px;background-position:top center;background-repeat:no-repeat}
-  .hero-in{position:static;padding:14px 12px 18px;display:flex;flex-direction:column;align-items:center}
+  .hero-in{position:static;padding:10px 12px 14px;display:flex;flex-direction:column;align-items:center}
   .hero h1{position:static;transform:none;font-size:clamp(22px,7vw,30px);margin:0 0 3px}
   .hero .sub{position:static;transform:none;font-size:clamp(11px,3.1vw,13px)}
   .hero .line{position:static;transform:none;font-size:clamp(9px,2.6vw,11px);margin:2px 0 11px}
@@ -268,6 +268,20 @@ html.dim body{filter:brightness(.82) saturate(.95)}
   .ibtn:nth-child(n+4){display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media(max-width:600px){
+  .hero{padding-top:20.6vw;background-image:url('cards/hero2.webp');background-size:100% auto;background-position:center top;background-repeat:no-repeat}
+  .top-in{gap:6px;padding:7px 8px}
+  .search{display:none}
+  #searchIc{display:grid !important}
+  .icorow .ibtn{display:none}
+  .icorow #playBtn{display:grid}
+  .pill{padding:6px 8px;gap:4px}
+  .pill span{display:none}
+  .bar-in{flex-direction:column}
+  .bar-items{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .clock{border-inline-start:0;border-top:1px solid var(--line-2);justify-content:center;padding:9px 10px;gap:14px}
+}
 </style>
 </head>
 <body>
