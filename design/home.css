@@ -2196,3 +2196,8 @@ html[data-jn-ds] .stage-main>.tiles>.tile.card:focus-visible{
 @media(max-width:390px){
  html[data-jn-ds] .stage-main>.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+/* Keep SVG-embedded category titles readable without a duplicate overlay label. */
+html[data-jn-ds] .stage-main>.tiles>.tile.card>svg.card-art + .sr + .lb{
+  display:none!important;
+}
