@@ -75,3 +75,37 @@ for base, _dirs, files in os.walk(ROOT):
         except Exception:
             continue
 print("inject-csp: %d صفحة اتحقنت، %d كانت عندها CSP" % (changed, skipped))
+
+
+# بناء شجرة المعاينة (الواجهة الجديدة على كل الصفحات) — فشلها ما يوقفش النشر.
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import jn_shell
+    jn_shell.build(ROOT)
+except Exception as e:
+    print('::warning::بناء المعاينة ما اشتغلش (%s) — النشر يكمل' % e)
+
+# تأكيد color-scheme: أي صفحة لسه ناقصاها الميتا تتصلّح هنا، والعدد يتسجل.
+fixed = 0
+missing = []
+for base, _dirs, files in os.walk(ROOT):
+    for name in files:
+        if not name.endswith('.html'):
+            continue
+        path = os.path.join(base, name)
+        try:
+            src = open(path, encoding='utf-8').read()
+        except Exception:
+            continue
+        if 'name="color-scheme"' in src:
+            continue
+        close = src.lower().find('</head>')
+        if close < 0:
+            missing.append(path)
+            continue
+        try:
+            open(path, 'w', encoding='utf-8').write(src[:close] + COLOR_SCHEME_TAG + src[close:])
+            fixed += 1
+        except Exception:
+            missing.append(path)
+print('color-scheme: %d صفحة كانت ناقصة واتصلحت، %d لسه ناقصة' % (fixed, len(missing)))
