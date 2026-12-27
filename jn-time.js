@@ -13,7 +13,9 @@
   var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   var NM = { Fajr: 'الفجر', Sunrise: 'الشروق', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء' };
   var ORD = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-  var CITY = { ar: 'دسوق', lat: 31.13259, lng: 30.64784, method: 5, fajr: 19.5, isha: 17.5 };
+  var DEFAULT = { label: 'دسوق', lat: 31.13259, lng: 30.64784, tz: 'Africa/Cairo', method: 5, fajr: 19.5, isha: 17.5 };
+  var place = { label: DEFAULT.label, lat: DEFAULT.lat, lng: DEFAULT.lng, tz: DEFAULT.tz, method: 5, src: 'default' };
+  var PLACE_KEY = 'jn_place_v1';
   var CACHE = 'jn_prayer_cache_v1';
 
   function el(id) { return document.getElementById(id); }
@@ -40,7 +42,24 @@
     } catch (e) { }
     return null;
   }
-  function offset(ms) { var v = offIntl(ms); return v === null ? offArith(ms) : v; }
+  function offTz(tz, ms) {
+    try {
+      var f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      var p = f.formatToParts(new Date(ms)), o = {}, i;
+      for (i = 0; i < p.length; i++) o[p[i].type] = p[i].value;
+      var t = Date.UTC(+o.year, +o.month - 1, +o.day, (+o.hour) % 24, +o.minute, +o.second);
+      var d = Math.round((t - ms) / 60000);
+      if (d > -840 && d < 840) return d;
+    } catch (e) { }
+    return null;
+  }
+  function offset(ms) {
+    var v = place.tz ? offTz(place.tz, ms) : null;
+    if (v === null) v = -new Date(ms).getTimezoneOffset();
+    if (v === null || !isFinite(v)) v = offIntl(ms);
+    if (v === null) v = offArith(ms);
+    return v;
+  }
   function cairo(ms) {
     var t = new Date((ms === undefined ? Date.now() : ms) + offset(ms === undefined ? Date.now() : ms) * 60000);
     return { y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate(), h: t.getUTCHours(), mi: t.getUTCMinutes(), s: t.getUTCSeconds(), wd: t.getUTCDay(), day: Math.floor(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()) / 86400000) };
@@ -107,20 +126,22 @@
     return midDay(jd, lng, tz) + hourAngle(alt, s, lat);
   }
   function hm(x) { if (!isFinite(x)) return null; var h = Math.floor(x), m = Math.round((x - h) * 60); if (m === 60) { m = 0; h++; } return pad((h + 24) % 24) + ':' + pad(m); }
-  function solarTimes(c) {
+  function solarTimes(c, p) {
+    p = p || place;
     var tz = offset(Date.UTC(c.y, c.m, c.d, 12)) / 60, jd = 2451545.0 + (Date.UTC(c.y, c.m, c.d, 12) - Date.UTC(2000, 0, 1, 12)) / 86400000;
     return {
-      Fajr: hm(angleTime(-CITY.fajr, jd, CITY.lat, CITY.lng, tz, true)),
-      Sunrise: hm(angleTime(-0.833, jd, CITY.lat, CITY.lng, tz, true)),
-      Dhuhr: hm(midDay(jd, CITY.lng, tz) + 1 / 60),
-      Asr: hm(asrTime(jd, CITY.lat, CITY.lng, tz)),
-      Maghrib: hm(angleTime(-0.833, jd, CITY.lat, CITY.lng, tz, false)),
-      Isha: hm(angleTime(-CITY.isha, jd, CITY.lat, CITY.lng, tz, false))
+      Fajr: hm(angleTime(-p.fajr, jd, p.lat, p.lng, tz, true)),
+      Sunrise: hm(angleTime(-0.833, jd, p.lat, p.lng, tz, true)),
+      Dhuhr: hm(midDay(jd, p.lng, tz) + 1 / 60),
+      Asr: hm(asrTime(jd, p.lat, p.lng, tz)),
+      Maghrib: hm(angleTime(-0.833, jd, p.lat, p.lng, tz, false)),
+      Isha: hm(angleTime(-p.isha, jd, p.lat, p.lng, tz, false))
     };
   }
 
   /* ================= مصدر المواقيت ================= */
   var T = null, Tfrom = '', netTried = 0, netOk = false;
+  function resetTimes() { T = null; Tfrom = ''; netTried = 0; netOk = false; }
   function baked(c) {
     try {
       var e = el('jnBake7'); if (!e) return null;
@@ -129,21 +150,25 @@
     } catch (e) { }
     return null;
   }
+  function samePlace(o) { return o && Math.abs(+o.lat - place.lat) < 0.05 && Math.abs(+o.lng - place.lng) < 0.05; }
   function cached(c) {
-    try { var o = JSON.parse(localStorage.getItem(CACHE) || 'null'); if (o && o.t && o.t.Fajr && o.t.Isha && o.d === dayKey(c)) return o.t; } catch (e) { }
+    try { var o = JSON.parse(localStorage.getItem(CACHE) || 'null'); if (o && o.t && o.t.Fajr && o.t.Isha && o.d === dayKey(c) && samePlace(o)) return o.t; } catch (e) { }
     return null;
   }
-  function saveCache(c, t) { try { localStorage.setItem(CACHE, JSON.stringify({ t: t, d: dayKey(c), tz: 'Africa/Cairo' })); } catch (e) { } }
+  function saveCache(c, t) { try { localStorage.setItem(CACHE, JSON.stringify({ t: t, d: dayKey(c), tz: 'Africa/Cairo', lat: place.lat, lng: place.lng })); } catch (e) { } }
   function fetchNet() {
     if (netOk || Date.now() - netTried < 60000) return; netTried = Date.now();
-    var url = 'https://api.aladhan.com/v1/timings/' + Math.floor(Date.now() / 1000) + '?latitude=' + CITY.lat + '&longitude=' + CITY.lng + '&method=' + CITY.method;
+    var url = 'https://api.aladhan.com/v1/timings/' + Math.floor(Date.now() / 1000) + '?latitude=' + place.lat + '&longitude=' + place.lng + '&method=' + (place.method || 5);
     try {
       fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
         var tm = j && j.data && j.data.timings; if (!tm || !tm.Fajr || !tm.Isha) return;
         netOk = true;
         var t = {}; ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].forEach(function (k) { t[k] = String(tm[k] || '').slice(0, 5); });
         T = t; Tfrom = 'net'; saveCache(cairo(), t);
-        if (j.data.meta && j.data.meta.timezone) window.__prayerTz = j.data.meta.timezone;
+        if (j.data.meta && j.data.meta.timezone) {
+          window.__prayerTz = j.data.meta.timezone;
+          if (place.src !== 'pick' || !place.tz) { place.tz = j.data.meta.timezone; }
+        }
       })['catch'](function () { });
     } catch (e) { }
   }
@@ -181,7 +206,7 @@
     } catch (e) { }
   }
   function hm2s(v) { var q = String(v || '00:00').replace(/[^0-9:]/g, '').split(':'); return (parseInt(q[0], 10) || 0) * 3600 + (parseInt(q[1], 10) || 0) * 60; }
-  function hh12(v) { var p = String(v || '00:00').split(':'), h = parseInt(p[0], 10) || 0; return { h: ar(h % 12 || 12), m: ar(p[1] || '00'), p: h >= 12 ? 'م' : 'ص' }; }
+  function hh12(v) { var p = String(v || '00:00').split(':'), h = parseInt(p[0], 10) || 0; return { h: ar(pad(h % 12 || 12)), m: ar(p[1] || '00'), p: h >= 12 ? 'م' : 'ص' }; }
   function next(c, t) {
     var s = c.h * 3600 + c.mi * 60 + c.s, i, k, v;
     for (i = 0; i < ORD.length; i++) { k = ORD[i]; v = hm2s(t[k]); if (v > s) return { k: k, s: v }; }
@@ -215,22 +240,107 @@
       var hh = Math.floor(d / 3600), mm = Math.floor((d % 3600) / 60), ss = d % 60;
       var shown = ar(hh + ':' + pad(mm) + ':' + pad(ss));
       txt('pCount', shown);
-      if (empty('pName2')) txt('pName2', NM[n.k]);
-      if (empty('pName')) txt('pName', NM[n.k]);
+      txt('pName2', NM[n.k]);
+      txt('pName', NM[n.k]);
       var tv = t[n.k] ? hh12(t[n.k]) : null;
-      if (tv && empty('pTime')) txt('pTime', tv.h + ':' + tv.m + ' ' + tv.p);
+      if (tv) txt('pTime', tv.h + ':' + tv.m + ' ' + tv.p);
       var chip = el('jndChipName');
-      if (chip && /—|-/.test(chip.textContent)) txt('jndChipName', 'أذان ' + NM[n.k]);
-      if (tv && empty('jndChipTime')) html('jndChipTime', '<bdi dir="ltr">' + tv.h + ':' + tv.m + '</bdi> ' + tv.p);
-      if (tv && empty('jndEnd')) html('jndEnd', '<bdi dir="ltr">' + tv.h + ':' + tv.m + '</bdi> ' + tv.p);
-      if (empty('jndName')) txt('jndName', NM[n.k]);
+      if (chip) txt('jndChipName', 'أذان ' + NM[n.k]);
+      if (tv) html('jndChipTime', '<bdi dir="ltr">' + tv.h + ':' + tv.m + '</bdi> ' + tv.p);
+      if (tv) html('jndEnd', '<bdi dir="ltr">' + tv.h + ':' + tv.m + '</bdi> ' + tv.p);
+      txt('jndName', NM[n.k]);
       var jc = el('jndCount');
-      if (jc && !/[٠-٩0-9]/.test(jc.textContent || '')) txt('jndCount', ar(pad(hh) + ':' + pad(mm)));
+      if (jc) txt('jndCount', ar(pad(hh) + ':' + pad(mm)));
     } catch (e) { }
+  }
+
+  /* ================= مكان الزائر (٢٧ ديسمبر ٢٠٢٦) ================= */
+  function nearestCityName(lat, lng) { var r = nearestCity(lat, lng); return r ? r.n : ''; }
+  function nearestCity(lat, lng) {
+    try {
+      var L = window.CITIES || [], best = '', cc = '', bd = 1e9, i, d;
+      for (i = 0; i < L.length; i++) {
+        if (!isFinite(+L[i][2]) || !isFinite(+L[i][3])) continue;
+        d = Math.abs(+L[i][2] - lat) + Math.abs(+L[i][3] - lng);
+        if (d < bd) { bd = d; best = L[i][0]; cc = L[i][5] || ''; }
+      }
+      if (best && bd < 1.2) return { n: best, cc: cc };
+    } catch (e) { }
+    return '';
+  }
+  function readPick() {
+    try { var a = JSON.parse(localStorage.getItem('jq_prayer_loc') || 'null'); if (a && isFinite(a.lat) && isFinite(a.lng) && (!a.src || a.src === 'pick')) return { label: a.label, lat: +a.lat, lng: +a.lng }; } catch (e) { }
+    return null;
+  }
+  function readPlace() {
+    try { var b = JSON.parse(localStorage.getItem(PLACE_KEY) || 'null'); if (b && isFinite(b.lat) && isFinite(b.lng)) return b; } catch (e) { }
+    return null;
+  }
+  function setPlace(o, why) {
+    if (!o || !isFinite(o.lat) || !isFinite(o.lng)) return;
+    var near = nearestCity(o.lat, o.lng);
+    var nm = (why !== 'pick' && near && near.n) ? near.n : (o.label || (near && near.n) || 'موقعك');
+    var tz = o.tz || '';
+    if (!tz && near && near.cc === 'EG') tz = 'Africa/Cairo';
+    place = { label: nm, lat: +o.lat, lng: +o.lng, tz: tz, method: 5, fajr: 19.5, isha: 17.5, src: why };
+    if (why !== 'pick') { try { localStorage.setItem(PLACE_KEY, JSON.stringify({ label: nm, lat: place.lat, lng: place.lng, tz: place.tz, t: Date.now() })); } catch (e) { } }
+    try { localStorage.setItem('jq_prayer_loc', JSON.stringify({ label: place.label, lat: place.lat, lng: place.lng, method: 5, gps: why === 'geo', src: why })); } catch (e) { }
+    resetTimes();
+    txt('pCityLbl', place.label);
+    txt('jndCity', place.label);
+    try { countUnit(); rowUnit(); datesUnit(); } catch (e) { }
+  }
+  function geo(cb) {
+    try {
+      if (!navigator.geolocation) return cb(null);
+      navigator.geolocation.getCurrentPosition(function (p) {
+        cb({ lat: p.coords.latitude, lng: p.coords.longitude });
+      }, function () { cb(null); }, { timeout: 7000, maximumAge: 600000 });
+    } catch (e) { cb(null); }
+  }
+  function ipLookup(cb) {
+    try {
+      fetch('https://ipwho.is/', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || j.success === false || !isFinite(j.latitude) || !isFinite(j.longitude)) return cb(null);
+        cb({ lat: +j.latitude, lng: +j.longitude, label: j.city || '' });
+      })['catch'](function () { cb(null); });
+    } catch (e) { cb(null); }
+  }
+  function ensureCities(cb) {
+    var fired = false;
+    function go() { if (fired) return; fired = true; cb(); }
+    if (window.CITIES && window.CITIES.length) return go();
+    try {
+      var sc = document.createElement('script');
+      sc.src = '/cities.js?v=1'; sc.onload = go; sc.onerror = go;
+      document.head.appendChild(sc);
+      setTimeout(go, 3000);
+    } catch (e) { go(); }
+  }
+  function locate() {
+    var pick = readPick(); if (pick) { setPlace(pick, 'pick'); return; }
+    var st = readPlace();
+    if (st && st.t && Date.now() - st.t < 43200000) { setPlace(st, 'stored'); return; }
+    var done = false;
+    function finish(o, w) { if (done) return; done = true; if (o) setPlace(o, w); }
+    try {
+      navigator.permissions.query({ name: 'geolocation' }).then(function (r) {
+        if (r.state === 'granted') geo(function (o) { finish(o, 'geo'); });
+        else ipLookup(function (o) { finish(o, 'ip'); });
+      })['catch'](function () { ipLookup(function (o) { finish(o, 'ip'); }); });
+    } catch (e) { ipLookup(function (o) { finish(o, 'ip'); }); }
+    setTimeout(function () { if (!done) ipLookup(function (o) { finish(o, 'ip'); }); }, 9000);
   }
 
   function boot() {
     clockUnit(); datesUnit(); countUnit(); rowUnit();
+    try { ensureCities(function () { locate(); }); } catch (e) { }
+    try {
+      var sel = el('pCitySel');
+      if (sel) sel.addEventListener('change', function () { setTimeout(function () { var p = readPick(); if (p) setPlace(p, 'pick'); }, 1400); });
+      var gb = el('pGeo');
+      if (gb) gb.addEventListener('click', function () { setTimeout(function () { var p = readPick(); if (p) setPlace(p, 'pick'); }, 4500); });
+    } catch (e) { }
     setInterval(clockUnit, 1000);
     setInterval(countUnit, 1000);
     setInterval(datesUnit, 30000);
@@ -238,5 +348,5 @@
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { clockUnit(); datesUnit(); countUnit(); } });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  window.__jnTime = { cairo: cairo, hijriOf: hijriOf, solarTimes: solarTimes, times: times, next: next, offset: offset, ar: ar, source: function () { return Tfrom; } };
+  window.__jnTime = { place: function () { return place; }, setPlace: setPlace, locate: locate, cairo: cairo, hijriOf: hijriOf, solarTimes: solarTimes, times: times, next: next, offset: offset, ar: ar, source: function () { return Tfrom; } };
 })();
