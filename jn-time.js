@@ -13,7 +13,7 @@
   var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   var NM = { Fajr: 'الفجر', Sunrise: 'الشروق', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء' };
   var ORD = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-  var DEFAULT = { label: 'دسوق', lat: 31.13259, lng: 30.64784, tz: 'Africa/Cairo', method: 5, fajr: 19.5, isha: 17.5 };
+  var DEFAULT = { label: 'مكانك', lat: 31.13259, lng: 30.64784, tz: 'Africa/Cairo', method: 5, fajr: 19.5, isha: 17.5 };
   var place = { label: DEFAULT.label, lat: DEFAULT.lat, lng: DEFAULT.lng, tz: DEFAULT.tz, method: 5, src: 'default' };
   var PLACE_KEY = 'jn_place_v1';
   var CACHE = 'jn_prayer_cache_v1';
@@ -292,7 +292,7 @@
   function setPlace(o, why) {
     if (!o || !isFinite(o.lat) || !isFinite(o.lng)) return;
     var near = nearestCity(o.lat, o.lng);
-    var nm = (why !== 'pick' && near && near.n) ? near.n : (o.label || (near && near.n) || 'موقعك');
+    var nm = (why !== 'pick' && near && near.n) ? near.n : (o.label || (near && near.n) || (why === 'default' ? 'مكانك' : 'مكانك'));
     var tz = o.tz || '';
     if (!tz && near && near.cc === 'EG') tz = 'Africa/Cairo';
     place = { label: nm, lat: +o.lat, lng: +o.lng, tz: tz, method: 5, fajr: 19.5, isha: 17.5, src: why };
