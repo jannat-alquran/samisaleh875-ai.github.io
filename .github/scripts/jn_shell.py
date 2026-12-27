@@ -38,6 +38,39 @@ OLD_DOMAINS = ('withaq-ez4', 'sanad-c19', 'mashro3ak', 'eshtaghal-min-elbait',
 LINK_RE = re.compile(r'<a\b[^>]*>.*?</a>', re.S | re.I)
 
 
+
+# شرائح الأقسام: صورة الكارت المقصوصة من تصميم سامي + عنوان القسم
+SEC = {
+ 'quran/': ('r0c0', 'القرآن الكريم'),
+ 'tafsir/': ('r0c1', 'التفسير'),
+ 'prayer-times/': ('r0c2', 'مواقيت الصلاة والقبلة'),
+ 'shuyukh/': ('r0c3', 'موسوعة الشيوخ'),
+ 'ulum/': ('r0c4', 'علوم القرآن'),
+ 'fatawa/': ('r0c5', 'الفتاوى والإرشادات'),
+ 'adhkar/': ('r0c6', 'الأذكار والرقية'),
+ 'tadabbur/': ('r1c0', 'مقالات وخواطر'),
+ 'maktaba/': ('r1c1', 'المكتبة الإسلامية'),
+ 'kids/': ('r1c2', 'ركن الأطفال'),
+ 'muraja3a/': ('r1c3', 'التسميع الصوتي'),
+ 'radio.html': ('r1c4', 'إذاعة القرآن'),
+ 'seera/': ('r1c6', 'السيرة النبوية'),
+ 'ulama/': ('r2c1', 'موسوعة العلماء'),
+ 'heritage/': ('r2c2', 'التاريخ الإسلامي'),
+ 'learn/': ('r2c3', 'العقيدة والمنهج'),
+ 'zakat/': ('r2c4', 'الزكاة والعبادات'),
+ 'duaa/': ('r2c5', 'الدعاء والأدعية'),
+ 'qurra/': ('r2c6', 'التلاوات والقراء'),
+}
+
+SEC_CSS = """
+.sec-hero{display:flex;align-items:center;gap:14px;background:var(--t-card,#FAF4E4);border:1px solid var(--t-line,#E5D8BC);border-radius:16px;padding:12px;margin:12px 0 16px}
+.sec-hero img{width:104px;height:70px;object-fit:cover;border-radius:12px;flex:0 0 auto;display:block}
+.sec-hero .tx{min-width:0}
+.sec-hero h1{margin:0;font-size:20px;line-height:1.5;color:var(--t-ink,#1F2E27)}
+.sec-hero p{margin:2px 0 0;font-size:12.5px;color:var(--t-ink,#1F2E27);opacity:.75}
+@media(max-width:420px){.sec-hero img{width:88px;height:60px}.sec-hero h1{font-size:17px}}
+"""
+
 def build(root):
     home_path = os.path.join(root, HOME)
     if not os.path.isfile(home_path):
@@ -63,6 +96,7 @@ def build(root):
     except Exception as _e:
         print('jn-shell: extra css skipped (%s)' % _e)
 
+    styles = styles + '\n' + SEC_CSS
     meta = '<meta name="color-scheme" content="light">'
     done = 0
     skipped = 0
@@ -91,7 +125,16 @@ def build(root):
             head_add = ('' if meta in s else meta) + '<style id="jn-shell">' + styles + '</style>'
             s = s.replace('</head>', head_add + '</head>', 1)
             s = s.replace('</body>', footer + '</body>', 1)
+            sec = SEC.get(rel) or SEC.get(rel.rsplit('/',1)[0] + '/')
+            if sec:
+                img, title = sec
+                banner = ('<div class="sec-hero"><img src="/cards/d/%s%%20(3).webp" alt="%s" width="208" height="140" loading="lazy" decoding="async">'
+                          '<div class="tx"><h1>%s</h1><p>جنة القرءان — الموسوعة الإسلامية الشاملة</p></div></div>') % (img, title, title)
+                m2 = re.search(r'<nav class="bar".*?</nav>', s, re.S)
+                if m2:
+                    s = s[:m2.end()] + banner + s[m2.end():]
             s = _rewrite(s)
+            s = s.replace(PRE + 'cards/d/', '/cards/d/')
             out = os.path.join(root, 'preview', '20261227', rel)
             try:
                 os.makedirs(os.path.dirname(out), exist_ok=True)
