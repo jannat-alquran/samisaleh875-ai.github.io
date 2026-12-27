@@ -1,0 +1,16 @@
+/* تباين في البالِتات الغامقة لصفحات القرآن (ألوان ثابتة في CSS الصفحة) */
+[data-jqt="navy"] .a,[data-jqt="night"] .a,[data-jqt="charcoal"] .a,
+[data-jn-dark="1"] .a{color:var(--t-ink,#E8F0F8)!important}
+[data-jqt="navy"] .a b,[data-jqt="night"] .a b,[data-jqt="charcoal"] .a b,
+[data-jqt="navy"] h1,[data-jqt="night"] h1,[data-jqt="charcoal"] h1,
+[data-jqt="navy"] .bis,[data-jqt="night"] .bis,[data-jqt="charcoal"] .bis,
+[data-jn-dark="1"] .a b,[data-jn-dark="1"] h1,[data-jn-dark="1"] .bis{color:#8FD8EC!important}
+[data-jqt="navy"] nav a,[data-jqt="night"] nav a,[data-jqt="charcoal"] nav a,
+[data-jn-dark="1"] nav a{color:#A9CBE8!important}
+[data-jqt="navy"] .meta,[data-jqt="night"] .meta,[data-jqt="charcoal"] .meta,
+[data-jn-dark="1"] .meta{color:#C6D4E2!important}
+/* شبكة أمان: أي رابط لدومين قديم يتخفي لو فضل في صفحة */
+a[href*="rawabti.pages.dev"],a[href*="withaq-ez4"],a[href*="sanad-c19"],
+a[href*="mashro3ak"],a[href*="eshtaghal-min-elbait"],a[href*="bawsala-tools"],
+a[href*="mawso3at-alshatranj"],a[href*="miraj-7ng"],a[href*="rawafed-dio"],
+a[href*="apps.html"]{display:none!important}
