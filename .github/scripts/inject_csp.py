@@ -29,6 +29,11 @@ POLICY = (
 )
 TAG = '<meta http-equiv="Content-Security-Policy" content="%s">' % POLICY
 
+# متصفح الموبايل بيعمل Dark تلقائي بيقلب الخلفية ويسيب الكروت فاتحة → النص بيبقى باهت.
+# color-scheme=light بيمنع التحويل التلقائي ده في الصفحة.
+COLOR_SCHEME_TAG = ('<meta name="color-scheme" content="light">'
+                    '<style>:root{color-scheme:light}</style>')
+
 # سياسة المُحيل: تمنع تسريب المسار الكامل لأي موقع خارجي.
 REFERRER_TAG = '<meta name="referrer" content="strict-origin-when-cross-origin">'
 
@@ -53,6 +58,8 @@ for base, _dirs, files in os.walk(ROOT):
             tags += TAG
         if 'name="referrer"' not in src:
             tags += REFERRER_TAG
+        if 'name="color-scheme"' not in src:
+            tags += COLOR_SCHEME_TAG
         if not tags:
             continue
         # آخر <head> مش أوله: صفحات التحويل بتحط meta refresh في أول ١٥٠٠ حرف،
