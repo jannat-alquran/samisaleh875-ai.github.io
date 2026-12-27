@@ -1,0 +1,34 @@
+name: restore-known-good
+# استرجاع لمرة واحدة: يرجّع main على نسخة backup-known-good (الحالة المعروفة الشغالة).
+# بيشتغل تلقائيًا أول ما الملف ده يتضاف، أو يدويًا من Actions.
+on:
+  push:
+    paths:
+      - '.github/workflows/restore-known-good.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: restore-known-good
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: رجّع main على backup-known-good
+        run: |
+          set -euo pipefail
+          git config user.name "Instinct"
+          git config user.email "agent@instinct.local"
+          git fetch origin backup-known-good
+          TARGET=$(git rev-parse origin/backup-known-good)
+          echo "restoring main to $TARGET"
+          git push --force origin "$TARGET":refs/heads/main
+          echo "done"
