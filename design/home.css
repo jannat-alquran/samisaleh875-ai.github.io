@@ -2201,3 +2201,5 @@ html[data-jn-ds] .stage-main>.tiles>.tile.card:focus-visible{
 html[data-jn-ds] .stage-main>.tiles>.tile.card>svg.card-art + .sr + .lb{
   display:none!important;
 }
+
+svg.card-art ~ .lb{display:none!important}
