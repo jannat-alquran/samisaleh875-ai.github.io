@@ -62,6 +62,15 @@
     setNoMotion();
   }
 
+  /* فوق الطية يظهر فورًا — من غير انتظار ولا كلاس إخفاء */
+  (function aboveFold() {
+    var H = w.innerHeight || 800;
+    all('.xp-reveal').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < H && r.bottom > 0) { reveal(el); if (io) { try { io.unobserve(el); } catch (e) {} } }
+    });
+  })();
+
   /* شبكة أمان: لو الـIO ما اشتغلش لأي سبب، أي عنصر داخل الشاشة يظهر بعد 2.5 ثانية */
   setTimeout(function () {
     if (reduce || !('IntersectionObserver' in w)) return;
@@ -71,6 +80,12 @@
       if (r.top < H && r.bottom > 0) reveal(el);
     });
   }, 2500);
+
+  /* شبكة أمان نهائية: أي حاجة لسه مخفية بعد 4 ثواني تظهر غصب عن أي نظام */
+  setTimeout(function () {
+    if (reduce) return;
+    all('.xp-reveal:not(.is-in)').forEach(reveal);
+  }, 4000);
 
   /* ---------- 3) عدّاد الأرقام ---------- */
   function fmt(v, dec, locale) {
