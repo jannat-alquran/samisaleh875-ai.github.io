@@ -1,0 +1,37 @@
+name: ai-run
+
+# مهمة تُكتب في issue، تاخد ليبل ai-run، وGemini ينفّذها ويفتح PR.
+# حماية: الـissue لازم تكون من صاحب الحساب نفسه — أي حد تاني = مفيش تشغيل.
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  ai-run:
+    if: >-
+      github.event.label.name == 'ai-run' &&
+      github.event.issue.user.login == 'samisaleh875-ai'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: تنفيذ المهمة بـ Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: python3 .github/scripts/ai_run.py
