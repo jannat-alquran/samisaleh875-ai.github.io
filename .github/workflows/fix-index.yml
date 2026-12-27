@@ -1,0 +1,33 @@
+name: fix-index
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, 'normalize-index')"
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: rename duplicated index files
+        run: |
+          set -e
+          changed=0
+          while IFS= read -r f; do
+            d=$(dirname "$f")
+            cp "$f" "$d/index.html"
+            rm -f "$f"
+            echo "fixed: $f -> $d/index.html"
+            changed=1
+          done < <(find . -path ./.git -prune -o -type f -name 'index (*).html' -print)
+          if [ "$changed" = "1" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "normalize-index: index (N).html -> index.html"
+            git push
+          else
+            echo "nothing to fix"
+          fi
