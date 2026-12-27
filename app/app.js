@@ -1066,8 +1066,9 @@
     if (AY.length) return Promise.resolve(AY);
     if (!quranP) {
       quranP = loadJSON('data/quran.json').then(function (data) {
-        if (!data || !Array.isArray(data[0]) || !data[0].length) throw new Error('Quran payload is invalid');
-        AY = data[0];
+        if (!data || !Array.isArray(data) || !data.length) throw new Error('Quran payload is invalid');
+        AY = (Array.isArray(data[0]) && Array.isArray(data[0][0])) ? data[0] : data;
+        if (!Array.isArray(AY[0]) || AY[0].length < 3) throw new Error('Quran payload is invalid');
         window.AYTEXT = AY.map(function (x) { return x[2]; });
         buildJuz();
         renderWard();
