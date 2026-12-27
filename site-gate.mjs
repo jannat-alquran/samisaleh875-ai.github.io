@@ -129,21 +129,34 @@ function numbersCheck() {
     const out = { total: null, parts: [], sections: null, cards: 0, jsonTotal: null, problems: [] };
     const numEl = document.querySelector('.bc-num, [data-count="total"]');
     if (numEl) out.total = f(numEl.textContent);
-    const seen = {};
+    // ٢٧ ديسمبر ٢٠٢٦: الصفحة فيها بلوكين بوحدتين مختلفين —
+    // .bc-grid = «تقرأه دلوقتي» (لازم يساوي الرقم الكبير)، .statbar = سجلات المكتبة (لازم يساوي visible).
+    const sumBlock = (sel) => {
+      const vals = [];
+      document.querySelectorAll(sel).forEach((li) => {
+        const lab = li.textContent || '';
+        if (!/\u0628\u0627\u0644\u0639\u0631\u0628\u064a\u0629|\u0628\u0644\u063a\u0627\u062a|\u0644\u063a\u0627\u062a \u0623\u062e\u0631\u0649/.test(lab)) return;
+        const b = li.querySelector('b') || li;
+        const v = f(b.textContent);
+        if (v !== null) vals.push(v);
+      });
+      return vals.length >= 2 ? vals.reduce((a, b) => a + b, 0) : null;
+    };
+    out.parts = [];
+    const heroSum = sumBlock('.bc-grid li');
+    const footSum = sumBlock('.statbar li');
+    if (heroSum !== null) out.parts = [heroSum];
     document.querySelectorAll('.bc-grid li, .statbar li').forEach((li) => {
       const lab = li.textContent || '';
-      const b = li.querySelector('b') || li;
-      const v = f(b.textContent);
-      if (v === null) return;
-      if (/\u0628\u0627\u0644\u0639\u0631\u0628\u064a\u0629/.test(lab)) seen['ar'] = v;
-      else if (/\u0628\u0644\u063a\u0627\u062a|\u0644\u063a\u0627\u062a \u0623\u062e\u0631\u0649/.test(lab)) seen['other'] = v;
-      if (/\u0642\u0633\u0645/.test(lab)) out.sections = v;
+      if (/\u0642\u0633\u0645/.test(lab)) {
+        const b = li.querySelector('b') || li;
+        const v = f(b.textContent);
+        if (v !== null) out.sections = v;
+      }
     });
-    out.parts = ['ar', 'other'].filter((k) => typeof seen[k] === 'number').map((k) => seen[k]);
     out.cards = document.querySelectorAll('.catcard').length;
-    if (out.total !== null && out.parts.length >= 2) {
-      const sum = out.parts.reduce((a, b) => a + b, 0);
-      if (sum !== out.total) out.problems.push('\u0627\u0644\u062a\u0641\u0635\u064a\u0644 ' + out.parts.join('+') + ' = ' + sum + ' \u2260 \u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a ' + out.total + ' (\u0641\u0631\u0642 ' + (out.total - sum) + ')');
+    if (out.total !== null && heroSum !== null && heroSum !== out.total) {
+      out.problems.push('\u062a\u0641\u0635\u064a\u0644 \u00ab\u062a\u0642\u0631\u0623\u0647 \u062f\u0644\u0648\u0642\u062a\u064a\u00bb ' + heroSum + ' \u2260 \u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u0643\u0628\u064a\u0631 ' + out.total);
     }
     if (out.sections !== null && out.cards > 0 && out.sections !== out.cards) {
       out.problems.push('\u0639\u062f\u062f \u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0645\u0643\u062a\u0648\u0628 ' + out.sections + ' \u2260 \u0639\u062f\u062f \u0627\u0644\u0643\u0631\u0648\u062a ' + out.cards);
@@ -156,9 +169,12 @@ function numbersCheck() {
       const r = await fetch(m[1] + 'counts.json?v=' + Date.now(), { cache: 'no-store' });
       if (r.ok) {
         const c = await r.json();
-        out.jsonTotal = typeof c.visible === 'number' ? c.visible : null;
+        out.jsonTotal = typeof c.readable === 'number' ? c.readable : (typeof c.visible === 'number' ? c.visible : null);
         if (out.total !== null && out.jsonTotal !== null && out.jsonTotal !== out.total) {
           out.problems.push('\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0645\u0639\u0631\u0648\u0636 ' + out.total + ' \u2260 counts.json ' + out.jsonTotal);
+        }
+        if (footSum !== null && typeof c.visible === 'number' && footSum !== c.visible) {
+          out.problems.push('\u062a\u0641\u0635\u064a\u0644 \u0627\u0644\u0645\u0643\u062a\u0628\u0629 ' + footSum + ' \u2260 counts.json visible ' + c.visible);
         }
       }
     } catch (e) {}
