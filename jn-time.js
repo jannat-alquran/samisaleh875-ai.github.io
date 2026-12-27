@@ -184,33 +184,46 @@
     fetchNet();
     return T;
   }
-  /* تصحيح أرقام الشريط لو المواقيت المخبوزة لمدينة تانية (٢٧ ديسمبر ٢٠٢٦) */
-  function rowUnit() {
-    try {
-      var c = cairo(), t = times(c), i, k, v, tv, cells, strip, hEl, pEl;
-      cells = document.querySelectorAll('#pRow .pt-cell');
-      for (i = 0; i < cells.length && i < ORD.length; i++) {
-        v = t[ORD[i]]; if (!v) continue;
-        tv = hh12(v);
-        var te = cells[i].querySelector('.t');
-        if (te) te.innerHTML = '<bdi dir="ltr">' + tv.h + ':' + tv.m + '</bdi> ' + tv.p;
-      }
-      strip = document.querySelectorAll('.jnd-t[data-k]');
-      for (i = 0; i < strip.length; i++) {
-        k = strip[i].getAttribute('data-k'); if (!t[k]) continue;
-        tv = hh12(t[k]);
-        hEl = strip[i].querySelector('.h'); pEl = strip[i].querySelector('.p');
-        if (hEl) hEl.textContent = tv.h + ':' + tv.m;
-        if (pEl) pEl.textContent = tv.p;
-      }
-    } catch (e) { }
-  }
   function hm2s(v) { var q = String(v || '00:00').replace(/[^0-9:]/g, '').split(':'); return (parseInt(q[0], 10) || 0) * 3600 + (parseInt(q[1], 10) || 0) * 60; }
   function hh12(v) { var p = String(v || '00:00').split(':'), h = parseInt(p[0], 10) || 0; return { h: ar(pad(h % 12 || 12)), m: ar(p[1] || '00'), p: h >= 12 ? 'م' : 'ص' }; }
   function next(c, t) {
     var s = c.h * 3600 + c.mi * 60 + c.s, i, k, v;
     for (i = 0; i < ORD.length; i++) { k = ORD[i]; v = hm2s(t[k]); if (v > s) return { k: k, s: v }; }
     return { k: 'Fajr', s: 86400 + hm2s(t.Fajr) };
+  }
+  function near(a, b) { var d = Math.abs(hm2s(a) - hm2s(b)); return d < 180 || d > 86220; }
+
+  /* شريط المواقيت: الوحدة دي بتملكه (بعد ما نشيل data-k عشان بلوك المواقيت مايكتبش عليه) */
+  var STRIPK = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+  function ownStrip() {
+    var nodes = document.querySelectorAll('.jnd-t'), i, k;
+    for (i = 0; i < nodes.length; i++) {
+      k = nodes[i].getAttribute('data-k');
+      if (k) { nodes[i].removeAttribute('data-k'); nodes[i].setAttribute('data-jnk', k); }
+    }
+  }
+  function rowUnit() {
+    try {
+      ownStrip();
+      var c = cairo(), t = times(c), n = next(c, t), i, nodes = document.querySelectorAll('.jnd-t'), v, tv, hEl, pEl, kk;
+      for (i = 0; i < nodes.length; i++) {
+        kk = nodes[i].getAttribute('data-jnk') || STRIPK[i];
+        if (!kk) continue;
+        v = t[kk]; if (!v) continue;
+        tv = hh12(v);
+        hEl = nodes[i].querySelector('.h'); pEl = nodes[i].querySelector('.p');
+        if (hEl) hEl.textContent = (tv.h + ':' + tv.m).replace(/^٠(?=[٠-٩])/, '');
+        if (pEl) pEl.textContent = tv.p;
+        nodes[i].className = (kk === n.k) ? 'jnd-t now' : 'jnd-t';
+      }
+      var cells = document.querySelectorAll('#pRow .pt-cell');
+      for (i = 0; i < cells.length && i < ORD.length; i++) {
+        v = t[ORD[i]]; if (!v) continue;
+        tv = hh12(v);
+        var te = cells[i].querySelector('.t');
+        if (te) te.innerHTML = '<bdi dir="ltr">' + tv.h + ':' + tv.m + '</bdi> ' + tv.p;
+      }
+    } catch (e) { }
   }
 
   /* ================= ١) الساعة ================= */
@@ -285,6 +298,8 @@
     place = { label: nm, lat: +o.lat, lng: +o.lng, tz: tz, method: 5, fajr: 19.5, isha: 17.5, src: why };
     if (why !== 'pick') { try { localStorage.setItem(PLACE_KEY, JSON.stringify({ label: nm, lat: place.lat, lng: place.lng, tz: place.tz, t: Date.now() })); } catch (e) { } }
     try { localStorage.setItem('jq_prayer_loc', JSON.stringify({ label: place.label, lat: place.lat, lng: place.lng, method: 5, gps: why === 'geo', src: why })); } catch (e) { }
+    try { if (window.__jnSetLoc) window.__jnSetLoc({ label: place.label, lat: place.lat, lng: place.lng }); } catch (e) { }
+    try { localStorage.setItem('jq_prayer_loc', JSON.stringify({ label: place.label, lat: place.lat, lng: place.lng, method: 5, gps: why === 'geo', src: why })); } catch (e) { }
     resetTimes();
     txt('pCityLbl', place.label);
     txt('jndCity', place.label);
@@ -333,6 +348,7 @@
   }
 
   function boot() {
+    try { ownStrip(); } catch (e) { }
     clockUnit(); datesUnit(); countUnit(); rowUnit();
     try { ensureCities(function () { locate(); }); } catch (e) { }
     try {
@@ -344,7 +360,7 @@
     setInterval(clockUnit, 1000);
     setInterval(countUnit, 1000);
     setInterval(datesUnit, 30000);
-    setInterval(rowUnit, 20000);
+    setInterval(rowUnit, 1000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { clockUnit(); datesUnit(); countUnit(); } });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
