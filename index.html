@@ -157,7 +157,12 @@ h1 .sub{display:block;font-family:"Jannat Text",sans-serif;font-weight:600;font-
 .brk.br{bottom:8px;left:8px;border-right:0;border-top:0;border-radius:0 0 0 8px}
 
 /* ===== لوحة الوقت والأدوات ===== */
-.console{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,2.14fr);gap:0;margin:14px 0 0;padding:14px 16px;align-items:center}
+.console{display:grid;grid-template-columns:1fr;gap:0;margin:14px 0 0;padding:14px 16px;align-items:center}
+section.console .cw{display:flex;gap:22px;align-items:center;width:100%;padding:0;border:0}
+section.console .cwL,section.console .cwR{flex:1 1 0;min-width:0}
+section.console .cwL{text-align:center}
+section.console .cwR{display:flex;flex-direction:column;justify-content:center}
+@media(max-width:780px){section.console .cw{flex-direction:column;gap:14px}section.console .cwR{width:100%}section.console .ptimes{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}}
 .cw{padding-inline-end:16px;border-inline-end:1px solid var(--line)}
 .cw .lbl{font-size:.72rem;color:var(--muted);letter-spacing:.04em}
 .clock{font-size:clamp(1.6rem,4.4vw,2.5rem);font-weight:700;color:var(--gold2);line-height:1.15;font-variant-numeric:tabular-nums}
@@ -509,10 +514,13 @@ section.console{width:auto;max-width:100%;margin:14px 0 16px}
  </nav>
 <section class="console glass rv">
  <div class="cw">
+  <div class="cwL">
   <span class="lbl">الوقت الآن</span>
   <div class="clock" id="clock">—</div>
   <div class="cd" id="hdate">—</div>
   <div class="cd g" id="gdate">—</div>
+  </div>
+  <div class="cwR">
   <div class="ptimes" id="jndTimes" aria-label="مواقيت الصلاة">
    <div class="jnd-t" data-k="Fajr"><div class="n">الفجر</div><div class="h">٥:٢٠</div><div class="p">ص</div></div>
    <div class="jnd-t" data-k="Sunrise"><div class="n">الشروق</div><div class="h">٦:٥٤</div><div class="p">ص</div></div>
@@ -527,6 +535,7 @@ section.console{width:auto;max-width:100%;margin:14px 0 16px}
    <select id="pCitySel"></select>
    <button type="button" class="pgeo" id="pGeo">استخدم موقعي</button>
   </div>
+ </div>
  </div>
  
 </section>
