@@ -282,7 +282,7 @@
     return '';
   }
   function readPick() {
-    try { var a = JSON.parse(localStorage.getItem('jq_prayer_loc') || 'null'); if (a && isFinite(a.lat) && isFinite(a.lng) && (!a.src || a.src === 'pick')) return { label: a.label, lat: +a.lat, lng: +a.lng }; } catch (e) { }
+    try { var a = JSON.parse(localStorage.getItem('jq_prayer_loc') || 'null'); if (a && isFinite(a.lat) && isFinite(a.lng) && (!a.src || a.src === 'pick') && a.label !== 'مكانك') return { label: a.label, lat: +a.lat, lng: +a.lng }; } catch (e) { }
     return null;
   }
   function readPlace() {
@@ -303,6 +303,7 @@
     resetTimes();
     txt('pCityLbl', place.label);
     txt('jndCity', place.label);
+    try { arabicize(); } catch (e) { }
     try { countUnit(); rowUnit(); datesUnit(); } catch (e) { }
   }
   function geo(cb) {
@@ -332,10 +333,41 @@
       setTimeout(go, 3000);
     } catch (e) { go(); }
   }
+  var AR_RE = /[\u0600-\u06FF]/;
+  function arabicName(name, lat, lng, cb) {
+    if (!name || AR_RE.test(name)) return cb(name);
+    try {
+      fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language=ar&name=' + encodeURIComponent(name), { cache: 'force-cache' })
+        .then(function (r) { return r.json(); }).then(function (j) {
+          var r = (j && j.results) || [], i, best = null, bd = 1e9, d;
+          for (i = 0; i < r.length; i++) {
+            d = Math.abs(r[i].latitude - lat) + Math.abs(r[i].longitude - lng);
+            if (d < bd) { bd = d; best = r[i]; }
+          }
+          cb((best && bd < 0.8 && best.name && AR_RE.test(best.name)) ? best.name : name);
+        })['catch'](function () { cb(name); });
+    } catch (e) { cb(name); }
+  }
+  function arabicize() {
+    if (!place.label || AR_RE.test(place.label)) return;
+    var was = place.label;
+    arabicName(place.label, place.lat, place.lng, function (nm) {
+      if (!nm || nm === was || !AR_RE.test(nm)) return;
+      place.label = nm;
+      txt('pCityLbl', nm); txt('jndCity', nm);
+      try { if (window.__jnSetLoc) window.__jnSetLoc({ label: nm, lat: place.lat, lng: place.lng }); } catch (e) { }
+      try { localStorage.setItem(PLACE_KEY, JSON.stringify({ label: nm, lat: place.lat, lng: place.lng, tz: place.tz, t: Date.now() })); } catch (e) { }
+      try { localStorage.setItem('jq_prayer_loc', JSON.stringify({ label: nm, lat: place.lat, lng: place.lng, method: 5, gps: false, src: place.src })); } catch (e) { }
+    });
+  }
   function locate() {
     var pick = readPick(); if (pick) { setPlace(pick, 'pick'); return; }
     var st = readPlace();
     if (st && st.t && Date.now() - st.t < 43200000) { setPlace(st, 'stored'); return; }
+    try {
+      txt('pCityLbl', place.label); txt('jndCity', place.label);
+      if (window.__jnSetLoc) window.__jnSetLoc({ label: place.label, lat: place.lat, lng: place.lng });
+    } catch (e) { }
     var done = false;
     function finish(o, w) { if (done) return; done = true; if (o) setPlace(o, w); }
     try {
@@ -364,5 +396,5 @@
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { clockUnit(); datesUnit(); countUnit(); } });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  window.__jnTime = { place: function () { return place; }, setPlace: setPlace, locate: locate, cairo: cairo, hijriOf: hijriOf, solarTimes: solarTimes, times: times, next: next, offset: offset, ar: ar, source: function () { return Tfrom; } };
+  window.__jnTime = { place: function () { return place; }, arabicName: arabicName, setPlace: setPlace, locate: locate, cairo: cairo, hijriOf: hijriOf, solarTimes: solarTimes, times: times, next: next, offset: offset, ar: ar, source: function () { return Tfrom; } };
 })();
