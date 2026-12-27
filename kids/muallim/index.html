@@ -48,7 +48,7 @@ input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:999px
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;background:linear-gradient(180deg,#e9c46f,#c99a2e);border:2px solid #b98a26}
 input[type=range]::-moz-range-track{height:12px;border-radius:999px;background:var(--rd-line,#cfdeeb)}
 input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#c99a2e;border:2px solid #b98a26}
-.times{font-size:17px;color:var(--rd-ink,#0b2035);min-width:72px;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
+.times{display:inline-block;min-width:74px;padding:3px 8px;border-radius:12px;background:var(--rd-gold-soft,#f6ead0);border:1px solid var(--rd-line,#cfdeeb);font-family:'CairoJQ','Tajawal','Cairo',Tahoma,Arial,sans-serif;font-size:19px;font-weight:700;line-height:1.5;color:var(--rd-ink,#0b2035);text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.5px;direction:ltr;unicode-bidi:isolate}
 select{font:inherit;font-size:18px;padding:9px 12px;border-radius:14px;border:2px solid var(--rd-line,#cfdeeb);background:var(--rd-page,#fff);color:var(--rd-ink,#0b2035);min-height:50px}
 label.lbl{font-size:16px;color:var(--rd-muted,#46617a)}
 .modebox{display:flex;gap:8px;flex-wrap:wrap}
@@ -117,7 +117,7 @@ html[data-jn-dark="1"] .err,html[data-jn-theme="dark"] .err{background:#2a1618;b
   <div class="row seek">
     <span class="times" id="cur">٠:٠٠</span>
     <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="موضع التلاوة">
-    <span class="times" id="dur">٠:٠٠</span>
+    <span class="times" id="dur">—</span>
   </div>
   <details class="opts" id="opts">
     <summary>التكرار والسرعة والصوت والطريقة</summary>
@@ -330,7 +330,7 @@ function loadTrack(keepPos){
     st.loadedUrl = url;
   }
   if(!keepPos){ audio.currentTime = 0; }
-  seekEl.value = 0; curEl.textContent = '٠:٠٠'; durEl.textContent = '٠:٠٠';
+  seekEl.value = 0; curEl.textContent = '٠:٠٠'; durEl.textContent = '—';
   setMediaMeta();
   if(wasPlaying) playNow();
 }
