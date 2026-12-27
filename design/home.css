@@ -1179,7 +1179,7 @@ html[data-jn-ds] .jn-mosque{
   width:100%!important;max-width:100%!important;
   height:calc(100vh - 130px);min-height:460px;
   margin:0!important;padding:0!important;
-  background:#061225 url('../brand/jannat-live/scene.webp') center top/cover no-repeat!important;
+  background:url('../brand/jannat-live/scene.webp') center top/cover no-repeat, linear-gradient(180deg,rgba(6,18,37,.55) 0%,rgba(6,18,37,.72) 60%,#061225 100%) center top/cover no-repeat, #061225 url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABMNDhEODBMRDxEVFBMXHTAfHRoaHToqLCMwRT1JR0Q9Q0FMVm1dTFFoUkFDX4JgaHF1e3x7SlyGkIV3j214e3b/2wBDARQVFR0ZHTgfHzh2T0NPdnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnb/wAARCAAWACgDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAMEBQH/xAAhEAACAgICAgMBAAAAAAAAAAABAgARAyEEEhNBIjJRgf/EABcBAQEBAQAAAAAAAAAAAAAAAAQAAQX/xAAdEQACAgIDAQAAAAAAAAAAAAAAAQIxAxESIVFB/9oADAMBAAIRAxEAPwCXuvmyBQfXx/JLnwkqQVIF6PqP4objk9CrXoi9xmbOgtmD9a+vq4xZU9b9DPE1vXhmJxOwaxdfkU3Go6m5x8SZ+M5xaZwNH0JLk4ZxAKHsbvUx5YcmjVjlxTMfJj6E3CO5KEWCbIhJtOiqy3G6nMvfsR3INSrjvi8/UhytGwahCcyfQ+Izyo7nTKoHxA9anHfDa9hkJC3/AGEJGfDJzovW97MIQjo0DlZ//9k=') center top/cover no-repeat!important;
   overflow:hidden!important;line-height:0!important;
 }
 @media (max-width:760px){
