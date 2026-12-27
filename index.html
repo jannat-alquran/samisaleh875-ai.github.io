@@ -490,8 +490,8 @@ section.console{width:auto;max-width:100%;margin:14px 0 16px}
 
 
  <div class="hero-copy glass rv">
-  <span class="kicker"><i aria-hidden="true"></i> موسوعةٌ إسلاميةٌ شاملة</span>
-  <h1><span class="g">جَنَّةُ القُرءَانِ</span><span class="sub">كلُّ أبوابِ العلمِ الشرعيِّ في منظومةٍ واحدة</span></h1>
+  <span class="kicker"><i aria-hidden="true"></i> القرءان · التفسير · الحديث · العلوم · الفتاوى · المكتبة · وأكثر</span>
+  <h1><span class="g">جَنَّةُ القُرءَانِ</span><span class="sub">الموسوعة الإسلامية الشاملة</span></h1>
   <p class="lead">المصحفُ كاملًا، وتفسيرُه، وعلومُ القرءان، والحديثُ الشريف، والسيرةُ، والأذكارُ والرقية، والمكتبةُ والدروس: أربعةٌ وعشرون بابًا تُفتحُ من مكانٍ واحد، مجانًا وبلا إعلانات.</p>
   <div class="cta">
    <a class="btn p" href="https://samisaleh875-ai.github.io/quran/" target="_blank" rel="noopener">
@@ -1403,6 +1403,29 @@ footer .flinks a:hover{border-color:var(--j-edge-hot);background:rgba(216,181,10
 }
 @media(prefers-reduced-motion:reduce){
  .card,.card img,.quick-strip a,.btn,.tab{transition:none!important}
+}
+</style>
+<style id="jn-hero-fix">
+.hero{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"jnh"!important;position:relative!important;margin:14px 0 0!important;height:auto!important;min-height:0!important;overflow:hidden!important;background:#08182e!important;border-radius:22px!important;align-items:stretch!important}
+.hero-img{grid-area:jnh!important;position:static!important;inset:auto!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:22px!important;display:block!important;margin:0!important;filter:none!important;z-index:0!important}
+.hero:after{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;border-radius:22px!important;background:linear-gradient(0deg,rgba(6,16,34,.35) 0%,rgba(6,16,34,.16) 42%,rgba(6,16,34,0) 72%)!important}
+.hero:before{display:none!important}
+.hero-copy{grid-area:jnh!important;position:static!important;translate:none!important;transform:none!important;inset:auto!important;z-index:3!important;width:100%!important;max-width:none!important;height:100%!important;margin:0!important;padding:16px 18px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;text-align:center!important}
+.hero-copy h1{position:static!important;width:auto!important;max-width:none!important;height:auto!important;overflow:visible!important;clip:auto!important;white-space:normal!important;margin:0!important;order:1!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:.3em!important}
+.hero-copy h1 .g{display:block!important;white-space:nowrap!important;font-size:clamp(32px,5.4vw,74px)!important;line-height:1.16!important;font-weight:800!important;background:linear-gradient(180deg,#fff4cc 0%,#f4d98f 40%,#dcb055 70%,#b9872c 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))!important}
+.hero-copy h1 .sub{display:block!important;font-size:clamp(14px,1.65vw,22px)!important;font-weight:700!important;color:#f7ecd2!important;text-shadow:0 2px 7px rgba(0,0,0,.8)!important;letter-spacing:.01em}
+.hero-copy .kicker{order:2!important;display:block!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;font-size:clamp(12px,1.3vw,17px)!important;font-weight:700!important;color:#eddfb4!important;text-shadow:0 1px 6px rgba(0,0,0,.85)!important}
+.hero-copy .kicker i{display:none!important}
+.hero-copy .lead{display:none!important}
+.hero-copy .cta{order:3!important;display:flex!important;gap:12px!important;justify-content:center!important;flex-wrap:wrap!important;margin:8px 0 0!important}
+@media(max-width:760px){
+ .hero{grid-template-areas:"jnh-img" "jnh-copy"!important;border-radius:20px!important}
+ .hero-img{grid-area:jnh-img!important;border-radius:20px 20px 0 0!important}
+ .hero-copy{grid-area:jnh-copy!important;height:auto!important;padding:16px 14px 18px!important;background:linear-gradient(180deg,#0a1d33,#08182e)!important;gap:10px!important}
+ .hero:after{display:none!important}
+ .hero-copy h1 .g{font-size:clamp(28px,9vw,44px)!important}
+ .hero-copy h1 .sub{font-size:clamp(13px,3.7vw,18px)!important}
+ .hero-copy .kicker{font-size:clamp(11px,3.0vw,15px)!important}
 }
 </style>
 </body>
