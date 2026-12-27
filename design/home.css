@@ -2112,5 +2112,12 @@ html[data-jn-ds] .stage-main>.tiles .tile .lb{overflow-wrap:anywhere!important}
   html[data-jn-ds] .stage-main>.tiles{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 }
 
-/* ٢٧ ديسمبر ٢٠٢٦ — طلب سامي: شيل الكارت الإضافي اللي فوق كروت الأقسام. */
+/* ٢٧ ديسمبر ٢٠٢٦ — طلب سامي: شيل الكارت الإضافي اللي فوق كروت الأقسام.
+   الاسم مرسوم جوه صورة الكارت نفسها، فالبطاقة اللي كانت فوقها كانت تكرار.
+   في وضع «مفيش صورة» بنسيب الاسم ظاهر زي ما هو. */
 html[data-jn-ds] .stage-main:not(.no-img) .tiles>.tile.card>.lb{display:none!important}
+
+/* ٢٧ ديسمبر — بعد شيل الكارت الإضافي، الاسم المرسوم جوه صورة الكارت لازم يبان كامل:
+   نعرض الجزء اللي تحت من الصورة (فيه الاسم) بدل ما يتقص في النص. */
+html[data-jn-ds] .stage-main .tiles>.tile.card>img.ic{object-position:center bottom!important}
+html[data-jn-ds] .stage-main .tiles>.tile.card>svg.card-art{background:#071b31!important}
