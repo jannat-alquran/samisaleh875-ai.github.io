@@ -1,0 +1,98 @@
+name: cleanup
+# تنضيف لمرة واحدة: شيل الصفحات المكررة اللي اتخلقت بالغلط من الرفع من واجهة جيت هب
+# (ملفات زي "index (4).html" و"ulama/bukhari (2).html")، وإكمال قايمة الإغلاق،
+# وشيل الكارت الإضافي اللي فوق كروت الأقسام، ثم إعادة تشغيل النشر.
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: شيل المكرر وإكمال التعديلات
+        run: |
+          set -euo pipefail
+          git config user.name "Instinct"
+          git config user.email "agent@instinct.local"
+
+          git ls-files -z | tr '\0' '\n' | grep -E '\([0-9]+\)\.html$' > /tmp/dups.txt || true
+          echo "ملفات مكررة: $(wc -l < /tmp/dups.txt)"
+          if [ -s /tmp/dups.txt ]; then
+            while IFS= read -r p; do
+              [ -n "$p" ] || continue
+              git rm -q -- "$p"
+              if ! grep -qxF -- "-$p" reports/allowlist.txt; then
+                printf -- '-%s\n' "$p" >> reports/allowlist.txt
+              fi
+            done < /tmp/dups.txt
+          fi
+
+      - name: إكمال اللينكات والكارت
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob
+          old = "https://sami-apps.pages.dev/jannat-quran/app.apk"
+          new = "/app/jannat-alquran.apk"
+          n = 0
+          for p in glob.glob('**/*.html', recursive=True):
+              s = open(p, encoding='utf-8').read()
+              if old in s:
+                  open(p, 'w', encoding='utf-8').write(s.replace(old, new))
+                  n += 1
+          print('dead-link files fixed:', n)
+
+          s = open('index.html', encoding='utf-8').read()
+          s = s.replace('href="/app/" download', 'href="/app/jannat-alquran.apk" download')
+          s = s.replace('design/home.css?v=20261227-layout1', 'design/home.css?v=20261227-layout2')
+          open('index.html', 'w', encoding='utf-8').write(s)
+
+          r = open('radio.html', encoding='utf-8').read()
+          r = r.replace('https://samisaleh875-ai.github.io/app/quran-qibla-1.3.33-notif.apk',
+                        '/app/jannat-alquran.apk')
+          open('radio.html', 'w', encoding='utf-8').write(r)
+
+          css = open('design/home.css', encoding='utf-8').read()
+          rule = 'html[data-jn-ds] .stage-main:not(.no-img) .tiles>.tile.card>.lb{display:none!important}'
+          if rule not in css:
+              css = css.rstrip() + "\n\n/* ٢٧ ديسمبر ٢٠٢٦ — طلب سامي: شيل الكارت الإضافي اللي فوق كروت الأقسام. */\n" + rule + "\n"
+              open('design/home.css', 'w', encoding='utf-8').write(css)
+              print('css rule added')
+          PY
+
+      - name: commit and push
+        run: |
+          set -euo pipefail
+          git add -A
+          if git diff --cached --quiet; then
+            echo "مفيش حاجة تتغير — التنضيف كان خلص قبل كده"
+            exit 0
+          fi
+          git commit -q -m "تنضيف: شيل الصفحات المكررة اللي اتخلقت بالغلط + إكمال قايمة الإغلاق + شيل الكارت الإضافي فوق كروت الأقسام"
+          git push origin HEAD:main
+
+      - name: إعادة تشغيل النشر
+        run: |
+          set -euo pipefail
+          curl -sS -X POST \
+            -H "Authorization: Bearer ${{ github.token }}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" \
+            -d '{"ref":"main"}'
+          echo "تم طلب تشغيل pages"
