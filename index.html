@@ -390,8 +390,9 @@ html[data-theme="light"] .cd.g{opacity:.9}
 }
 </style>
 <style id="jn-hero-img">
-.hero-img{grid-column:2;grid-row:1;align-self:stretch;width:100%;height:auto;min-height:320px;object-fit:cover;object-position:left center;border-radius:20px;display:block;position:relative;z-index:1;opacity:1;filter:none;transition:none}
-@media(max-width:760px){.hero-img{grid-column:1;grid-row:auto;min-height:0;height:200px;border-radius:18px;margin:0 0 12px}}
+.hero-img{grid-column:2;grid-row:1;align-self:stretch;width:100%;min-width:0;height:100%;max-height:480px;object-fit:cover;object-position:left center;border-radius:20px;display:block;position:relative;z-index:1;opacity:1;filter:none;transition:none}
+.hero-copy{grid-column:1;grid-row:1;min-width:0}
+@media(max-width:900px){.hero-img{grid-column:1;grid-row:auto;height:auto;max-height:none;min-height:0;border-radius:18px;margin:0 0 12px}.hero-copy{grid-column:1;grid-row:auto}}
 </style>
 </head>
 <body>
