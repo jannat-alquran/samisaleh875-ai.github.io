@@ -119,3 +119,27 @@ for base, _dirs, files in os.walk(ROOT):
         except Exception:
             missing.append(path)
 print('color-scheme: %d صفحة كانت ناقصة واتصلحت، %d لسه ناقصة' % (fixed, len(missing)))
+
+
+# تأكيد طبقة تباين الكروت: أي صفحة اتقدّمت للنشر ولازم يكون فيها الستايل ده.
+# من غيره خلفية الكارت بتضيع والنص يبان باهتًا. البوابة دي تمنع النشر لو صفحة ناقصة.
+no_fix = []
+for base, _dirs, files in os.walk(ROOT):
+    for name in files:
+        if not name.endswith('.html'):
+            continue
+        path = os.path.join(base, name)
+        try:
+            src = open(path, encoding='utf-8').read()
+        except Exception:
+            continue
+        # صفحات التحقق والملفات الصغيرة (زي ملفات تأكيد ملكية جوجل) مش صفحات عرض.
+        if len(src) < 600 or '</head>' not in src.lower():
+            continue
+        if 'jn-palette-fix' not in src:
+            no_fix.append(path)
+print('palette-fix: %d صفحة ناقصة' % len(no_fix))
+if no_fix:
+    for p in no_fix[:20]:
+        print('  -', p)
+    sys.exit(1)
