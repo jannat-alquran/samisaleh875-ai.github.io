@@ -647,6 +647,39 @@ jobs:
               pass
           print('بصمة البناء:', bid, '— صفحات:', n)
           PYEOF
+      # بوابة النشر: بتفحص النسخة المبنية (_site) قبل ما تترفع.
+      # GATE_ENFORCE=1 يخليها تمنع النشر. سايبينها 0 لحد ما نتأكد إنها مش بتفشل
+      # على حاجات مش أعطال — بعد كذا تشغيل نضيف، غيّر الرقم لـ1 وخلاص.
+      - name: بوابة النشر — فحص النسخة المبنية قبل الرفع
+        id: publishgate
+        env:
+          GATE_ENFORCE: '0'
+        run: |
+          set +e
+          node tools/publish-check.mjs --dir _site --baseline reports/publish-gate-baseline.json --json publish-gate.json
+          rc=$?
+          set -e
+          if [ -f publish-gate.json ]; then head -c 4000 publish-gate.json; fi
+          if [ "$rc" -eq 2 ]; then
+            echo "::warning::بوابة النشر نفسها وقعت (مش عطل في الموقع) — النشر بيكمل."
+          elif [ "$rc" -ne 0 ]; then
+            if [ "$GATE_ENFORCE" = "1" ]; then
+              echo "::error::بوابة النشر: فيه أعطال جديدة في النسخة المبنية — النشر اتوقف."
+              exit 1
+            else
+              echo "::warning::بوابة النشر: فيه أعطال جديدة — النشر بيكمل لأن البوابة لسه مش مفعّلة (GATE_ENFORCE=0)."
+            fi
+          fi
+          echo "gate_rc=$rc" >> "$GITHUB_OUTPUT"
+
+      - name: رفع تقرير بوابة النشر
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publish-gate
+          path: publish-gate.json
+          if-no-files-found: warn
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
