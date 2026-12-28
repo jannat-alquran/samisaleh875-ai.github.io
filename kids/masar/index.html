@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-rd="1">
+<head><meta name="jn-build" content="20261224-0055">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسار التعلّم — اسمع وردّد واختبر نفسك | جنة القرءان</title>
+<meta name="description" content="مسار تعلّم قصير للأطفال: اختار سورة، اسمعها آية آية بصوت الشيخ الحصري، ردّد ٣ مرات، جاوب ٣ أسئلة، وخد شهادة إنجاز على جهازك.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/kids/masar/">
+<link rel="stylesheet" href="/janna-theme.css?v=20261221b">
+<link rel="stylesheet" href="/brand/jannat-v1/reading.css?v=20261224a">
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--rd-bg,#e9f1f8);color:var(--rd-ink,#0b2035);font-family:"Noto Naskh Arabic","Cairo",Tahoma,sans-serif;font-size:21px;line-height:1.9;text-align:right}
+.wrap{max-width:820px;margin:0 auto;padding:14px 12px 44px}
+h1{font-size:29px;margin:10px 0 6px;text-align:center;line-height:1.45}
+h2{font-size:24px;margin:16px 0 8px;color:var(--rd-gold-ink,#6f4d12)}
+.crumb{font-size:16px;color:var(--rd-muted,#46617a);margin:0 0 10px;text-align:center}
+.crumb a{color:var(--rd-link,#0b3f63)}
+.lead{text-align:center;color:var(--rd-muted,#46617a);font-size:18px;margin:0 0 14px}
+html[data-jn-dark="1"],html[data-jn-theme="dark"]{--rd-bg:#0b1524;--rd-page:#131f2c;--rd-ink:#e8eef4;--rd-muted:#9fb0bf;--rd-line:#26333f;--rd-link:#7fc8e8;--rd-gold:#d8c39a;--rd-gold-ink:#e8d5ae;--rd-gold-soft:#1d2937}
+@media(max-width:420px){body{font-size:20px}h1{font-size:25px}.wrap{padding:10px 10px 36px}}
+.steps{display:flex;gap:6px;justify-content:center;margin:6px 0 16px;flex-wrap:wrap}
+.dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;border:2px solid var(--rd-line,#cfdeeb);background:var(--rd-page,#fff);color:var(--rd-muted,#46617a)}
+.dot.on{background:linear-gradient(180deg,#e9c46f,#c99a2e);border-color:#b98a26;color:#2b1d05}
+.dot.done{background:var(--rd-gold-soft,#f6ead0);border-color:var(--rd-gold,#a9761f);color:var(--rd-gold-ink,#6f4d12)}
+.card{background:var(--rd-page,#fff);border:2px solid var(--rd-line,#cfdeeb);border-radius:22px;padding:16px 14px;margin:0 0 14px}
+.card h2{margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.sur{display:flex;align-items:center;justify-content:space-between;gap:8px;font:inherit;text-align:right;cursor:pointer;background:var(--rd-page,#fff);border:2px solid var(--rd-line,#cfdeeb);border-radius:18px;padding:12px 14px;color:var(--rd-ink,#0b2035);min-height:64px}
+.sur[aria-pressed="true"]{border-color:var(--rd-gold,#a9761f);box-shadow:0 0 0 3px rgba(169,118,31,.18)}
+.sur b{font-size:21px}
+.sur small{display:block;font-size:15px;color:var(--rd-muted,#46617a)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:19px;font-weight:700;min-height:54px;padding:8px 20px;border-radius:16px;border:3px solid var(--rd-gold,#a9761f);background:var(--rd-page,#fff);color:var(--rd-gold-ink,#6f4d12);cursor:pointer;white-space:nowrap;max-width:100%}
+.btn.main{background:linear-gradient(180deg,#e9c46f,#c99a2e);border-color:#b98a26;color:#2b1d05}
+.btn.ghost{border-color:var(--rd-line,#cfdeeb);color:var(--rd-ink,#0b2035);font-weight:400}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 0}
+.now{font-size:19px;font-weight:700;margin:0 0 2px}
+.hint{font-size:16px;color:var(--rd-muted,#46617a);margin:0}
+.bar{height:12px;border-radius:999px;background:var(--rd-line,#cfdeeb);overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c99a2e,#e9c46f)}
+.q{border:2px solid var(--rd-line,#cfdeeb);border-radius:18px;padding:12px 14px;margin:0 0 12px}
+.q b{display:block;font-size:19px;margin-bottom:8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{font:inherit;font-size:18px;min-height:50px;padding:6px 18px;border-radius:14px;border:2px solid var(--rd-line,#cfdeeb);background:var(--rd-page,#fff);color:var(--rd-ink,#0b2035);cursor:pointer}
+.opt.ok{border-color:#2f8a55;background:#e7f6ec;color:#1c5c38;font-weight:700}
+.opt.no{border-color:#c25555;background:#fdeeee;color:#7a2020}
+html[data-jn-dark="1"] .opt.ok,html[data-jn-theme="dark"] .opt.ok{background:#12301f;color:#b6f0cd;border-color:#2f8a55}
+html[data-jn-dark="1"] .opt.no,html[data-jn-theme="dark"] .opt.no{background:#301616;color:#ffc9c9;border-color:#c25555}
+.fb{font-size:17px;margin:8px 0 0;min-height:1.4em}
+.cert{border:4px double var(--rd-gold,#a9761f);border-radius:22px;padding:18px 16px;text-align:center;background:var(--rd-page,#fff)}
+.cert h2{color:var(--rd-gold-ink,#6f4d12);margin:0 0 6px}
+.cert .big{font-size:26px;font-weight:700;margin:6px 0}
+.cert .meta{font-size:16px;color:var(--rd-muted,#46617a)}
+.badge{font-size:44px;line-height:1;margin:6px 0}
+.list{list-style:none;margin:8px 0 0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:8px;padding:8px 4px;border-bottom:1px solid var(--rd-line,#cfdeeb);font-size:17px}
+.list li:last-child{border-bottom:0}
+.note{font-size:15px;color:var(--rd-muted,#46617a);line-height:1.8}
+.foot{margin:26px 0 0;padding:16px 8px;text-align:center;font-size:16px;color:var(--rd-muted,#46617a);border-top:2px solid var(--rd-line,#cfdeeb)}
+.foot a{color:var(--rd-link,#0b3f63);text-decoration:none;margin:0 6px}
+.hide{display:none!important}
+@media print{.steps,.row,.crumb,.lead,.foot,.note,.noprint{display:none!important}.wrap{max-width:none}.card{border:0}}
+</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://cdn.mp3quran.net https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"></head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="/">جنة القرءان</a> › <a href="/kids/">ركن الأطفال</a> › مسار التعلّم</p>
+<h1>🪜 مسار التعلّم</h1>
+<p class="lead">اختار سورة قصيرة، اسمعها آية آية، ردّد ورا الشيخ ٣ مرات، جاوب ٣ أسئلة، وخُد شهادة إنجاز على جهازك.</p>
+
+<div class="steps" id="steps" aria-hidden="true">
+  <span class="dot" data-d="1">١</span><span class="dot" data-d="2">٢</span><span class="dot" data-d="3">٣</span><span class="dot" data-d="4">٤</span><span class="dot" data-d="5">٥</span>
+</div>
+
+<section class="card" id="s1">
+  <h2>١) اختار السورة</h2>
+  <p class="hint">ست سور قصيرة من جزء عمّ والفاتحة. كلها مكية، وعدد آياتها مكتوب جانبها.</p>
+  <div class="grid" id="surahGrid" style="margin-top:10px"></div>
+</section>
+
+<section class="card hide" id="s2">
+  <h2>٢) اسمع</h2>
+  <p class="now" id="listenNow">—</p>
+  <p class="hint" id="listenHint">اسمع الآية كويس. تقدر تعيدها زي ما تحب.</p>
+  <div class="bar"><i id="listenBar"></i></div>
+  <audio id="audio" preload="none" playsinline></audio>
+  <div class="row">
+    <button type="button" class="btn main" id="listenPlay">▶ اسمع</button>
+    <button type="button" class="btn ghost" id="listenPrev">⏮ السابقة</button>
+    <button type="button" class="btn ghost" id="listenNext">التالية ⏭</button>
+  </div>
+  <div class="row">
+    <button type="button" class="btn" id="toStep3" disabled>خلصت السماع →</button>
+  </div>
+</section>
+
+<section class="card hide" id="s3">
+  <h2>٣) ردّد</h2>
+  <p class="now" id="repNow">—</p>
+  <p class="hint">اضغط «ردّد مع الشيخ»: الشيخ بيقرأ الآية، وبعدها بتسمعها تاني. ردّد بصوتك في كل مرة.</p>
+  <div class="row">
+    <button type="button" class="btn main" id="repStart">🔁 ردّد مع الشيخ</button>
+    <button type="button" class="btn ghost" id="repDone" disabled>ردّدت ✓</button>
+  </div>
+  <p class="hint" id="repCount">التكرار: ٠ من ٣</p>
+  <div class="row"><button type="button" class="btn" id="toStep4" disabled>يلا للأسئلة →</button></div>
+</section>
+
+<section class="card hide" id="s4">
+  <h2>٤) اختبر نفسك</h2>
+  <p class="hint">تلات أسئلة بسيطة. لو غلطت، مش مشكلة — جرّب تاني.</p>
+  <div id="quiz"></div>
+  <div class="row"><button type="button" class="btn" id="toStep5" disabled>خلّصت الأسئلة →</button></div>
+</section>
+
+<section class="card hide" id="s5">
+  <h2>٥) شهادة الإنجاز</h2>
+  <div class="cert" id="cert">
+    <div class="badge">🎓</div>
+    <h2>شهادة إنجاز</h2>
+    <p class="big" id="certSurah">—</p>
+    <p class="meta" id="certMeta">—</p>
+    <p class="meta">أتمّ صاحب هذه الشهادة المسار كاملًا: سماع، ترديد ٣ مرات، و٣ أسئلة.</p>
+  </div>
+  <div class="row noprint">
+    <button type="button" class="btn main" id="certPrint">🖨 اطبع الشهادة</button>
+    <button type="button" class="btn" id="again">🪜 سورة تانية</button>
+  </div>
+  <p class="note">الشهادة دي محفوظة على جهازك بس — مفيش حساب، ومفيش بيانات بتتبعت لأي مكان.</p>
+</section>
+
+<section class="card" id="progressCard">
+  <h2>تقدّمي</h2>
+  <p class="hint" id="progEmpty">لسه ما خلصتش سورة. المسار بياخد ٥ دقايق تقريبًا.</p>
+  <ul class="list hide" id="progList"></ul>
+  <div class="row noprint">
+    <button type="button" class="btn ghost" id="clearProgress">🗑 امسح تقدّمي من الجهاز</button>
+  </div>
+  <p class="note">التقدّم محفوظ على جهازك أنت بس (مفيش حساب ولا إرسال بيانات). لو مسحته بيرجع من الأول.</p>
+</section>
+
+<footer class="foot"><a href="/kids/">↩ ركن الأطفال</a><a href="/">جنة القرءان</a></footer>
+</div>
+<script src="/js/jn-theme-restore.js" defer></script>
+<script src="/js/site-nav.js" defer></script>
+<script src="/js/jn-bar.js?v=20261222t" defer></script>
+<link rel="stylesheet" href="/sami-colors.css?v=h3">
+<script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" defer></script>
+<script src="/sami-header.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script>
+<script src="/js/build-check.js?v=2" defer></script>
+<script>
+/* مسار التعلّم — بيانات السور من نص المصحف المعتمد في الموقع (quran-uthmani.txt + فهرس الموقع). */
+var SURAHS = [{"n":1,"name":"الفاتحة","ayat":7,"type":"مكية"},{"n":103,"name":"العصر","ayat":3,"type":"مكية"},{"n":108,"name":"الكوثر","ayat":3,"type":"مكية"},{"n":112,"name":"الإخلاص","ayat":4,"type":"مكية"},{"n":113,"name":"الفلق","ayat":5,"type":"مكية"},{"n":114,"name":"الناس","ayat":6,"type":"مكية"}];
+var KEY = 'jannat-masar-v1';
+var BASE = 'https://everyayah.com/data/Husary_Muallim_128kbps/';
+var DIG = '٠١٢٣٤٥٦٧٨٩';
+function ar(x){ return String(x).replace(/[0-9]/g,function(d){ return DIG[+d]; }); }
+function pad3(n){ n=String(n); while(n.length<3) n='0'+n; return n; }
+function $(id){ return document.getElementById(id); }
+function surah(n){ for(var i=0;i<SURAHS.length;i++){ if(SURAHS[i].n===n) return SURAHS[i]; } return null; }
+function ayahUrl(s,a){ return BASE + pad3(s) + pad3(a) + '.mp3'; }
+
+var audio = $('audio');
+var st = { s:null, step:1, ayah:1, mode:'listen', heard:{}, rep:0, q:0, correct:0, done:[] };
+
+/* ---------- التنقل بين الخطوات ---------- */
+function showStep(n){
+  st.step = n;
+  for(var i=1;i<=5;i++){ $('s'+i).classList.toggle('hide', i!==n); }
+  var dots = document.querySelectorAll('#steps .dot');
+  for(var j=0;j<dots.length;j++){
+    var d = parseInt(dots[j].getAttribute('data-d'),10);
+    dots[j].classList.toggle('on', d===n);
+    dots[j].classList.toggle('done', d<n);
+  }
+  try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
+}
+
+/* ---------- ١) اختيار السورة ---------- */
+function renderSurahs(){
+  var g = $('surahGrid'); g.innerHTML='';
+  SURAHS.forEach(function(su){
+    var b = document.createElement('button');
+    b.type='button'; b.className='sur'; b.setAttribute('aria-pressed','false');
+    b.innerHTML = '<span><b>سورة '+su.name+'</b><small>'+ar(su.ayat)+' آيات · '+su.type+'</small></span><span aria-hidden="true">▶</span>';
+    b.addEventListener('click', function(){
+      var all = g.querySelectorAll('.sur');
+      for(var i=0;i<all.length;i++) all[i].setAttribute('aria-pressed','false');
+      b.setAttribute('aria-pressed','true');
+      pickSurah(su.n);
+    });
+    g.appendChild(b);
+  });
+}
+function pickSurah(n){
+  st.s = n; st.ayah = 1; st.heard = {}; st.rep = 0; st.correct = 0;
+  audio.pause(); audio.removeAttribute('src'); audio.load();
+  updateListen(); updateRepeat(); buildQuiz(); showStep(2);
+}
+
+/* ---------- ٢) الاستماع ---------- */
+function updateListen(){
+  var su = surah(st.s);
+  $('listenNow').textContent = 'سورة '+su.name+' — الآية '+ar(st.ayah)+' من '+ar(su.ayat);
+  $('listenPlay').textContent = audio.paused ? '▶ اسمع' : '⏸ وقف';
+  var heardCount = Object.keys(st.heard).length;
+  $('listenBar').style.width = Math.round((heardCount/su.ayat)*100)+'%';
+  $('toStep3').disabled = heardCount < su.ayat;
+}
+function loadAyah(play){
+  var su = surah(st.s);
+  audio.pause();
+  audio.src = ayahUrl(su.n, st.ayah);
+  audio.load();
+  if(play){ audio.play().catch(function(){ $('listenHint').textContent='المتصفح منع التشغيل — اضغط «اسمع» مرة كمان.'; }); }
+  updateListen();
+}
+$('listenPlay').addEventListener('click', function(){
+  if(st.mode!=='listen'){ st.mode='listen'; }
+  if(!audio.src){ loadAyah(true); return; }
+  if(audio.paused){ audio.play().catch(function(){}); } else { audio.pause(); }
+  updateListen();
+});
+$('listenPrev').addEventListener('click', function(){
+  if(st.ayah>1) st.ayah--;
+  loadAyah(!audio.paused);
+});
+$('listenNext').addEventListener('click', function(){
+  var su = surah(st.s);
+  if(st.ayah<su.ayat) st.ayah++;
+  loadAyah(!audio.paused);
+});
+audio.addEventListener('play', function(){ $('listenPlay').textContent='⏸ وقف'; });
+audio.addEventListener('pause', function(){ $('listenPlay').textContent='▶ اسمع'; });
+audio.addEventListener('error', function(){ if(audio.src) $('listenHint').textContent='الصوت مش راضي يشتغل — اتأكد من الإنترنت وجرّب تاني.'; });
+audio.addEventListener('ended', function(){
+  var su = surah(st.s);
+  if(st.mode==='repeat'){
+    if(st.ayah < su.ayat){ st.ayah++; loadAyah(true); }
+    else {
+      st.rep++;
+      updateRepeat();
+      if(st.rep < 3){ st.ayah = 1; loadAyah(true); }
+      else { st.ayah = 1; audio.pause(); $('repDone').disabled = false; }
+    }
+    return;
+  }
+  st.heard[st.ayah] = 1;
+  if(st.ayah < su.ayat){ st.ayah++; loadAyah(true); }
+  else { updateListen(); }
+});
+
+/* ---------- ٣) الترديد ---------- */
+function updateRepeat(){
+  var su = surah(st.s);
+  $('repNow').textContent = 'سورة '+su.name+' — '+ar(su.ayat)+' آيات';
+  $('repCount').textContent = 'التكرار: '+ar(Math.min(st.rep,3))+' من ٣';
+  $('repDone').disabled = st.rep < 3;
+  $('toStep4').disabled = st.rep < 3;
+}
+$('repStart').addEventListener('click', function(){
+  st.mode='repeat'; st.ayah=1; st.rep=0; updateRepeat();
+  $('repStart').textContent='⏸ وقف الترديد';
+  loadAyah(true);
+});
+$('repDone').addEventListener('click', function(){ st.rep=3; updateRepeat(); });
+$('toStep3').addEventListener('click', function(){ st.mode='listen'; audio.pause(); showStep(3); updateRepeat(); });
+
+/* ---------- ٤) الأسئلة ---------- */
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function buildQuiz(){
+  var su = surah(st.s), q = $('quiz'); q.innerHTML=''; st.correct=0; st.q=0;
+  $('toStep5').disabled = true;
+  var others = SURAHS.filter(function(x){ return x.n!==su.n; });
+  var qs = [
+    { id:'count', text:'كام آية في سورة '+su.name+'؟', opts:[su.ayat, su.ayat+1, Math.max(1,su.ayat-2)], ans:su.ayat,
+      why:'سورة '+su.name+' فيها '+ar(su.ayat)+' آيات.' },
+    { id:'name', text:'اسمع الآية الأولى، وبعدين اختار اسم السورة.', opts:[su.name].concat(shuffle(others).slice(0,2).map(function(x){return x.name;})), ans:su.name,
+      why:'دي أول آية في سورة '+su.name+'.', audio:true },
+    { id:'num', text:'سورة '+su.name+' رقم كام في المصحف؟', opts:[su.n, su.n+1, Math.max(1,su.n-1)], ans:su.n,
+      why:'سورة '+su.name+' هي السورة رقم '+ar(su.n)+' في المصحف.' }
+  ];
+  qs.forEach(function(item, idx){
+    var box = document.createElement('div'); box.className='q';
+    var b = document.createElement('b'); b.textContent = ar(idx+1)+') '+item.text; box.appendChild(b);
+    if(item.audio){
+      var ab = document.createElement('button'); ab.type='button'; ab.className='btn ghost'; ab.textContent='🔊 اسمع الآية';
+      ab.addEventListener('click', function(){ st.mode='quiz'; audio.pause(); audio.src=ayahUrl(su.n,1); audio.load(); audio.play().catch(function(){}); });
+      box.appendChild(ab);
+    }
+    var opts = document.createElement('div'); opts.className='opts'; opts.style.marginTop='8px';
+    var answered=false;
+    shuffle(item.opts.slice()).forEach(function(v){
+      var ob = document.createElement('button'); ob.type='button'; ob.className='opt'; ob.textContent = (typeof v==='number') ? ar(v) : v;
+      ob.addEventListener('click', function(){
+        if(answered) return;
+        var fb = box.querySelector('.fb');
+        if(String(v)===String(item.ans)){
+          ob.classList.add('ok'); answered=true;
+          fb.textContent = 'أحسنت! '+item.why;
+          st.correct++;
+          if(st.correct===qs.length) $('toStep5').disabled = false;
+        } else {
+          ob.classList.add('no');
+          fb.textContent = 'مش دقيقة — جرّب تاني، إنت قريب.';
+        }
+      });
+      opts.appendChild(ob);
+    });
+    box.appendChild(opts);
+    var fb = document.createElement('p'); fb.className='fb'; fb.setAttribute('aria-live','polite'); box.appendChild(fb);
+    q.appendChild(box);
+  });
+}
+
+/* ---------- ٥) الشهادة والتقدّم ---------- */
+function hijri(){
+  try{
+    return new Intl.DateTimeFormat('ar-EG-u-ca-islamic', {day:'numeric',month:'long',year:'numeric'}).format(new Date());
+  }catch(e){ return ''; }
+}
+function greg(){
+  try{ return new Intl.DateTimeFormat('ar-EG', {day:'numeric',month:'long',year:'numeric'}).format(new Date()); }catch(e){ return ''; }
+}
+function saveDone(su){
+  var rec = { n:su.n, name:su.name, g:greg(), h:hijri() };
+  st.done = st.done.filter(function(x){ return x.n!==su.n; });
+  st.done.push(rec);
+  try{ localStorage.setItem(KEY, JSON.stringify({v:1, done:st.done})); }catch(e){}
+  renderProgress();
+}
+function renderProgress(){
+  var ul = $('progList'), empty = $('progEmpty');
+  ul.innerHTML='';
+  if(!st.done.length){ ul.classList.add('hide'); empty.classList.remove('hide'); return; }
+  empty.classList.add('hide'); ul.classList.remove('hide');
+  st.done.forEach(function(x){
+    var li = document.createElement('li');
+    li.innerHTML = '<span>🎓 سورة '+x.name+'</span><span style="color:var(--rd-muted,#46617a)">'+x.g+'</span>';
+    ul.appendChild(li);
+  });
+}
+function loadProgress(){
+  try{
+    var raw = localStorage.getItem(KEY); if(!raw) return;
+    var d = JSON.parse(raw);
+    if(d && d.done && d.done.length) st.done = d.done;
+  }catch(e){}
+}
+$('toStep4').addEventListener('click', function(){ audio.pause(); buildQuiz(); showStep(4); });
+$('toStep5').addEventListener('click', function(){
+  var su = surah(st.s);
+  $('certSurah').textContent = 'سورة '+su.name;
+  $('certMeta').textContent = (greg()||'') + (hijri()? ' — ' + hijri() : '');
+  saveDone(su);
+  showStep(5);
+});
+$('certPrint').addEventListener('click', function(){ try{ window.print(); }catch(e){} });
+$('again').addEventListener('click', function(){ audio.pause(); st.s=null; st.ayah=1; st.rep=0; showStep(1); });
+$('clearProgress').addEventListener('click', function(){
+  st.done = [];
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  renderProgress();
+});
+
+/* ---------- تشغيل ---------- */
+loadProgress();
+renderSurahs();
+renderProgress();
+showStep(1);
+</script>
+</body>
+</html>

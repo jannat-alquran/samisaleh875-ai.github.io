@@ -91,7 +91,7 @@ html[data-jn-dark="1"] .err,html[data-jn-theme="dark"] .err{background:#2a1618;b
 <div class="wrap">
 <p class="crumb"><a href="/">جنة القرءان</a> › <a href="/kids/">ركن الأطفال</a> › المصحف المعلِّم</p>
 <h1>🎓 المصحف المعلِّم للأطفال</h1>
-<p class="lead">١١٤ سورة كاملة. الشيخ الحصري يقرأ الآية وتلاميذه يردّدون بعدها، أو المنشاوي بتلاوة تعليمية هادئة. اسمع، كرّر، واحفظ.</p>
+<p class="lead">١١٤ سورة كاملة. الشيخ الحصري يقرأ الآية وتلاميذه يردّدون بعدها، والمنشاوي كذلك مع ترديد الأطفال. اسمع، كرّر، واحفظ.</p>
 
 <div class="recs" id="recs">
   <button type="button" class="rec" id="recHusary" data-rec="husary" aria-pressed="true">
@@ -100,7 +100,7 @@ html[data-jn-dark="1"] .err,html[data-jn-theme="dark"] .err{background:#2a1618;b
   </button>
   <button type="button" class="rec" id="recMinshawi" data-rec="minshawi" aria-pressed="false">
     <b>المنشاوي <span class="tick">✓ مختار</span></b>
-    <small>المصحف المعلِّم — تلاوة تعليمية متأنّية، حفص عن عاصم، ١١٤ سورة</small>
+    <small>المصحف المعلِّم مع ترديد الأطفال — حفص عن عاصم، ١١٤ سورة، ٦٢٣٦ آية</small>
   </button>
 </div>
 
@@ -160,7 +160,7 @@ html[data-jn-dark="1"] .err,html[data-jn-theme="dark"] .err{background:#2a1618;b
   <button type="button" class="mini" id="clear">🗑 مسح آخر موضع</button>
 </div>
 
-<p class="attr">الصوت: شبكة القرآن الكريم mp3quran.net (الحصري والمنشاوي — المصحف المعلِّم) وeveryayah.com (الحصري المعلِّم آية آية). عدد السور وترتيبها وأرقام الآيات من نص المصحف المعتمد في الموقع.</p>
+<p class="attr">الصوت: everyayah.com — الحصري المعلِّم مع ترديد الأطفال، والمنشاوي المعلِّم مع ترديد الأطفال (آية آية)؛ وmp3quran.net — الحصري المعلِّم سورة كاملة. عدد السور وترتيبها وأرقام الآيات من نص المصحف المعتمد في الموقع.</p>
 <footer class="foot"></footer>
 </div>
 <script src="/js/jn-theme-restore.js" defer></script>
@@ -179,8 +179,8 @@ var RECITERS = {
   husary: { id:'husary', name:'محمود خليل الحصري', perAyah:true,
     ayahBase:'https://everyayah.com/data/Husary_Muallim_128kbps/',
     surahBase:'https://cdn.mp3quran.net/audio/mahmoud-husary/r6/' },
-  minshawi: { id:'minshawi', name:'محمد صديق المنشاوي', perAyah:false,
-    ayahBase:'', surahBase:'https://cdn.mp3quran.net/audio/muhammad-minshawi/r3/' }
+  minshawi: { id:'minshawi', name:'محمد صديق المنشاوي', perAyah:true,
+    ayahBase:'https://everyayah.com/data/Minshawy_Teacher_128kbps/', surahBase:'' }
 };
 var KEY = 'jannat-muallim-v2';
 var audio = document.getElementById('audio');
@@ -310,10 +310,11 @@ function highlight(){
 function setRecUI(){
   $('recHusary').setAttribute('aria-pressed', st.rec==='husary' ? 'true':'false');
   $('recMinshawi').setAttribute('aria-pressed', st.rec==='minshawi' ? 'true':'false');
-  var canAyah = RECITERS[st.rec].perAyah;
-  modeRow.style.display = canAyah ? '' : 'none';
-  if(!canAyah) st.mode = 'surah';
-  if(canAyah && st.mode!=='surah') st.mode='ayah';
+  var r = RECITERS[st.rec];
+  var hasSurahMode = !!(r.perAyah && r.surahBase);
+  modeRow.style.display = hasSurahMode ? '' : 'none';
+  if(!hasSurahMode) st.mode = 'ayah';
+  if(hasSurahMode && st.mode!=='surah') st.mode='ayah';
   modeAyah.setAttribute('aria-pressed', st.mode==='ayah' ? 'true':'false');
   modeSurah.setAttribute('aria-pressed', st.mode==='surah' ? 'true':'false');
   prevBtn.textContent = isAyahMode() ? '⏮\u00A0السابقة' : '⏮\u00A0السورة السابقة';
