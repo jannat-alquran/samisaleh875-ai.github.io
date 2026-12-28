@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-28T08:13:48+02:00",
+ "generated_at": "2026-12-28T08:15:32+02:00",
  "note": "Every English page that is complete and ready. The language button must read this file: show the English link only for pages listed here. Paths are absolute from the site root.",
- "count": 196,
+ "count": 216,
  "live_count": 164,
- "pending_publication": 32,
+ "pending_publication": 52,
  "pages": [
   {
    "en": "/en/ad3iya/",
@@ -911,13 +911,113 @@
    "live": false
   },
   {
+   "en": "/en/tafsir/21.html",
+   "ar": "/tafsir/21.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/22.html",
+   "ar": "/tafsir/22.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/23.html",
+   "ar": "/tafsir/23.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/24.html",
+   "ar": "/tafsir/24.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/25.html",
+   "ar": "/tafsir/25.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/26.html",
+   "ar": "/tafsir/26.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/27.html",
+   "ar": "/tafsir/27.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/28.html",
+   "ar": "/tafsir/28.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/29.html",
+   "ar": "/tafsir/29.html",
+   "live": false
+  },
+  {
    "en": "/en/tafsir/3.html",
    "ar": "/tafsir/3.html",
    "live": false
   },
   {
+   "en": "/en/tafsir/30.html",
+   "ar": "/tafsir/30.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/31.html",
+   "ar": "/tafsir/31.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/32.html",
+   "ar": "/tafsir/32.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/33.html",
+   "ar": "/tafsir/33.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/34.html",
+   "ar": "/tafsir/34.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/35.html",
+   "ar": "/tafsir/35.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/36.html",
+   "ar": "/tafsir/36.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/37.html",
+   "ar": "/tafsir/37.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/38.html",
+   "ar": "/tafsir/38.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/39.html",
+   "ar": "/tafsir/39.html",
+   "live": false
+  },
+  {
    "en": "/en/tafsir/4.html",
    "ar": "/tafsir/4.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/40.html",
+   "ar": "/tafsir/40.html",
    "live": false
   },
   {
