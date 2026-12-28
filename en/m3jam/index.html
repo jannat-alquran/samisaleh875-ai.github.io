@@ -163,9 +163,9 @@ footer.jfoot a{color:var(--brand)}
     if(tcache[ref]){ box.innerHTML=tcache[ref]; return; }
     var p=ref.split(':'), sura=('000'+p[0]).slice(-3);
     box.innerHTML='<div class="tfsrc">جارٍ تحميل التفسير…</div>';
-    fetch('/tafsir/s/'+sura+'.json').then(function(r){return r.json()}).then(function(d){
+    fetch('/tafsir/m/'+sura+'.json').then(function(r){return r.json()}).then(function(d){
       var t=d[String(+p[1])]||'';
-      var html = t ? ('<div>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div><div class="tfsrc"><span class="ar" lang="ar" dir="rtl">المصدر: تفسير السعدي — سورة '+SURA[+p[0]]+'، آية '+arN(p[1])+'</span></div>')
+      var html = t ? ('<div>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div><div class="tfsrc"><span class="ar" lang="ar" dir="rtl">المصدر: تفسير الميسر — سورة '+SURA[+p[0]]+'، آية '+arN(p[1])+'</span></div>')
                    : '<div class="tfsrc"><span class="ar" lang="ar" dir="rtl">التفسير مش متاح للآية دي دلوقتي.</span></div>';
       tcache[ref]=html; box.innerHTML=html;
     }).catch(function(){ box.innerHTML='<div class="tfsrc"><span class="ar" lang="ar" dir="rtl">مش قادر أحمّل التفسير. جرّب تاني.</span></div>'; });
@@ -182,7 +182,7 @@ footer.jfoot a{color:var(--brand)}
     var list=v.a.slice(0,shown+4);
     list.forEach(function(ref){
       var d=document.createElement('div'); d.className='ayah';
-      d.innerHTML=(ayat&&ayat[ref]?ayat[ref]:'')+'<div class="ref"><span>'+ref2name(ref)+'</span><button class="tfbtn" type="button">تفسير السعدي</button></div><div class="tfbox"></div>';
+      d.innerHTML=(ayat&&ayat[ref]?ayat[ref]:'')+'<div class="ref"><span>'+ref2name(ref)+'</span><button class="tfbtn" type="button">تفسير الميسر</button></div><div class="tfbox"></div>';
       d.querySelector('.tfbtn').addEventListener('click', function(){
         var tb=d.querySelector('.tfbox'); tb.hidden=false; tb.className='tfbox tf'; tafsirFor(ref, tb);
       });

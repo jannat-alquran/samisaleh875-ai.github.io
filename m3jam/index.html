@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-jn-dark="0" data-jn-theme="light" data-rd="1"><head><meta name="jn-build" content="20261224-0055"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>معجم غريب القرآن — ابحث بالكلمة أو بجذرها | جنة القرءان</title>
-<meta name="description" content="معجم غريب القرآن — ابحث بالكلمة أو بجذرها — اكتب كلمة من القرآن أو جذرها، وشوف كل الآيات اللي فيها مشتقاته، وتفسير السعدي لكل آية.">
+<meta name="description" content="معجم غريب القرآن — ابحث بالكلمة أو بجذرها — اكتب كلمة من القرآن أو جذرها، وشوف كل الآيات اللي فيها مشتقاته، وتفسير الميسر لكل آية.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/m3jam/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="جنة القرءان"><meta property="og:locale" content="ar_AR">
@@ -46,7 +46,7 @@ footer.jfoot a{color:var(--brand)}
 .statm table{width:100%;border-collapse:collapse;font-size:16px}.statm td,.statm th{border-bottom:1px solid #dde7ea;padding:5px 7px;text-align:right}
 </style>
 <meta property="og:title" content="معجم غريب القرآن — ابحث بالكلمة أو بجذرها | جنة القرءان">
-<meta property="og:description" content="معجم غريب القرآن — ابحث بالكلمة أو بجذرها — اكتب كلمة من القرآن أو جذرها، وشوف كل الآيات اللي فيها مشتقاته، وتفسير السعدي لكل آية.">
+<meta property="og:description" content="معجم غريب القرآن — ابحث بالكلمة أو بجذرها — اكتب كلمة من القرآن أو جذرها، وشوف كل الآيات اللي فيها مشتقاته، وتفسير الميسر لكل آية.">
 <meta property="og:url" content="https://samisaleh875-ai.github.io/m3jam/">
 <meta property="og:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -64,7 +64,7 @@ footer.jfoot a{color:var(--brand)}
 <body><div class="wrap">
 <main>
 <h1>معجم غريب القرآن</h1>
-<p class="lead">اكتب كلمة من القرآن أو جذرها، وشوف كل الآيات اللي فيها مشتقاته، وتفسير السعدي لكل آية.</p>
+<p class="lead">اكتب كلمة من القرآن أو جذرها، وشوف كل الآيات اللي فيها مشتقاته، وتفسير الميسر لكل آية.</p>
 
 <div class="searchbox">
   <input id="q" type="search" inputmode="search" placeholder="مثال: وسوس، فلق، صبر، غساق، هشيم…" aria-label="اكتب كلمة أو جذر">
@@ -78,7 +78,7 @@ footer.jfoot a{color:var(--brand)}
   <div class="chips" id="chips"></div>
   <div class="letters" id="letters"></div>
 </details>
-<p class="ref" style="margin-top:18px">الجذور والآيات مأخوذة من التحليل الصرفي للقرآن (Quranic Arabic Corpus)، ونص الآيات من المصحف العثماني، والتفسير من تفسير السعدي.</p>
+<p class="ref" style="margin-top:18px">الجذور والآيات مأخوذة من التحليل الصرفي للقرآن (Quranic Arabic Corpus)، ونص الآيات من المصحف العثماني، والتفسير من تفسير الميسر.</p>
 </main>
 <footer class="jfoot">
 <div style="margin-top:6px"><a href="https://samisaleh875-ai.github.io/">الرئيسية</a> · <a href="https://samisaleh875-ai.github.io/problems/">ابحث بمشكلتك</a> · <a href="https://samisaleh875-ai.github.io/tadabbur/">دفتر التدبر</a> · <a href="https://samisaleh875-ai.github.io/cards/">بطاقات الآيات</a> · <a href="https://samisaleh875-ai.github.io/privacy.html">سياسة الخصوصية</a> · <a href="https://samisaleh875-ai.github.io/contact.html">اتصل بنا</a></div>
@@ -163,9 +163,9 @@ footer.jfoot a{color:var(--brand)}
     if(tcache[ref]){ box.innerHTML=tcache[ref]; return; }
     var p=ref.split(':'), sura=('000'+p[0]).slice(-3);
     box.innerHTML='<div class="tfsrc">جارٍ تحميل التفسير…</div>';
-    fetch('/tafsir/s/'+sura+'.json').then(function(r){return r.json()}).then(function(d){
+    fetch('/tafsir/m/'+sura+'.json').then(function(r){return r.json()}).then(function(d){
       var t=d[String(+p[1])]||'';
-      var html = t ? ('<div>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div><div class="tfsrc">المصدر: تفسير السعدي — سورة '+SURA[+p[0]]+'، آية '+arN(p[1])+'</div>')
+      var html = t ? ('<div>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div><div class="tfsrc">المصدر: تفسير الميسر — سورة '+SURA[+p[0]]+'، آية '+arN(p[1])+'</div>')
                    : '<div class="tfsrc">التفسير مش متاح للآية دي دلوقتي.</div>';
       tcache[ref]=html; box.innerHTML=html;
     }).catch(function(){ box.innerHTML='<div class="tfsrc">مش قادر أحمّل التفسير. جرّب تاني.</div>'; });
@@ -182,7 +182,7 @@ footer.jfoot a{color:var(--brand)}
     var list=v.a.slice(0,shown+4);
     list.forEach(function(ref){
       var d=document.createElement('div'); d.className='ayah';
-      d.innerHTML=(ayat&&ayat[ref]?ayat[ref]:'')+'<div class="ref"><span>'+ref2name(ref)+'</span><button class="tfbtn" type="button">تفسير السعدي</button></div><div class="tfbox"></div>';
+      d.innerHTML=(ayat&&ayat[ref]?ayat[ref]:'')+'<div class="ref"><span>'+ref2name(ref)+'</span><button class="tfbtn" type="button">تفسير الميسر</button></div><div class="tfbox"></div>';
       d.querySelector('.tfbtn').addEventListener('click', function(){
         var tb=d.querySelector('.tfbox'); tb.hidden=false; tb.className='tfbox tf'; tafsirFor(ref, tb);
       });
