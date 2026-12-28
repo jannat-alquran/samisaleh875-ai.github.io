@@ -495,3 +495,7 @@ fatawa/index.html
 hadith/
 js/quran-audio.js
 assets/css/quran-audio.css
+
+# 28 ديسمبر 2026 — قسم الإذاعات الإنجليزي
+en/radio/
+radio/
