@@ -1,0 +1,51 @@
+name: apply-queue
+
+# تنفيذ حزمة نشر موصوفة في patches/QUEUE.json (فك tar.gz + باتش + حذف مسارات).
+# يشتغل تلقائيًا عند دفع الملف، ويحذفه في نفس الكوميت حتى لا يتكرر.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'patches/QUEUE.json'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: تنفيذ الوصف
+        run: |
+          set -euo pipefail
+          if [ ! -f patches/QUEUE.json ]; then echo "لا وصف — خروج"; exit 0; fi
+          MSG=$(python3 -c "import json;print(json.load(open('patches/QUEUE.json'))['message'])")
+          echo "الرسالة: $MSG"
+          python3 - <<'PY'
+          import json, subprocess, os
+          q = json.load(open('patches/QUEUE.json', encoding='utf-8'))
+          ex = q.get('extract_path') or ''
+          pa = q.get('patch_path') or ''
+          rm = q.get('remove_paths') or []
+          if ex:
+              subprocess.run(['tar','xzf',ex,'-C','.'], check=True)
+              print('extracted', ex)
+          if pa:
+              subprocess.run(['git','apply','--check',pa], check=True)
+              subprocess.run(['git','apply',pa], check=True)
+              print('patched', pa)
+          for p in rm:
+              if os.path.exists(p):
+                  subprocess.run(['rm','-rf',p], check=True)
+                  print('removed', p)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          rm -f patches/QUEUE.json
+          git add -A
+          if git diff --cached --quiet; then echo "لا تغييرات"; exit 0; fi
+          git commit -m "$MSG"
+          git push
