@@ -1,0 +1,92 @@
+{
+ "generated_at": "2026-12-28T20:04:26.605Z",
+ "source": "فحص الموقع الحي https://samisaleh875-ai.github.io/ — 817 صفحة",
+ "note": "أعطال موجودة قبل تشغيل البوابة. البوابة بتمنع الجديد بس. لما عطل يتصلح، شيله من هنا.",
+ "faults": [
+  {
+   "rule": "MISSING_ASSET",
+   "page": "/v4/",
+   "target": "/img/ayah-sky.jpg"
+  },
+  {
+   "rule": "FONT_SMALL",
+   "page": "/ (style مضمّن)",
+   "target": ".64rem"
+  },
+  {
+   "rule": "FONT_SMALL",
+   "page": "/ (style مضمّن)",
+   "target": ".72rem"
+  },
+  {
+   "rule": "FONT_SMALL",
+   "page": "/ (style مضمّن)",
+   "target": ".68rem"
+  },
+  {
+   "rule": "FONT_SMALL",
+   "page": "/ (style مضمّن)",
+   "target": ".74rem"
+  },
+  {
+   "rule": "FONT_SMALL",
+   "page": "/ (style مضمّن)",
+   "target": ".7rem"
+  },
+  {
+   "rule": "FONT_SMALL",
+   "page": "/quran/ (style مضمّن)",
+   "target": "9px"
+  },
+  {
+   "rule": "FONT_SMALL",
+   "page": "/quran/ (style مضمّن)",
+   "target": "10.5px"
+  },
+  {
+   "rule": "FONT_SMALL",
+   "page": "/quran/ (style مضمّن)",
+   "target": "11.5px"
+  },
+  {
+   "rule": "FONT_SMALL",
+   "page": "/quran/ (style مضمّن)",
+   "target": "11px"
+  },
+  {
+   "rule": "FONT_SMALL",
+   "page": "/v4/ (style مضمّن)",
+   "target": "11.5px"
+  },
+  {
+   "rule": "FONT_SMALL",
+   "page": "/v4/ (style مضمّن)",
+   "target": "11px"
+  },
+  {
+   "rule": "FONT_SMALL",
+   "page": "/app/styles.css",
+   "target": "11.5px"
+  },
+  {
+   "rule": "FONT_SMALL",
+   "page": "/app/styles.css",
+   "target": "11px"
+  },
+  {
+   "rule": "FONT_SMALL",
+   "page": "/app/css/radio.css",
+   "target": "11.5px"
+  },
+  {
+   "rule": "FONT_SMALL",
+   "page": "/taqweem/taqweem.css",
+   "target": "11px"
+  },
+  {
+   "rule": "FONT_SMALL",
+   "page": "/taqweem/taqweem.css",
+   "target": "9px"
+  }
+ ]
+}
