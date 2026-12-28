@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html data-jn-dark="0" data-jn-theme="light" data-rd="1" lang="en" dir="ltr">
+<head><meta name="jn-build" content="20261224-0055">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memorisation and review sheet — a tool for the teacher and the parent | Jannat Al-Qur'an</title>
+<meta name="description" content="Choose the surah and the range of verses, print the sheet, and the student writes from memory beneath each verse. The text is from the mushaf in the Uthmani script.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/en/moallem/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/en/moallem/"><link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/moallem/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/moallem/"><meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="ar_AR"><link rel="stylesheet" href="/en/assets/en.css"><script src="/en/assets/lang.js" defer></script>
+<style>
+@font-face{font-family:JNaskh;src:url("/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#1a1a1a;--teal:#0c7f8a}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f9fa;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.95}
+header{background:var(--teal);color:#fff;padding:14px 16px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:10px 0 4px}
+.intro{font-size:18px;color:#33505e;margin:0 0 14px}
+.panel{background:#fff;border:1px solid #dde7ea;border-radius:14px;padding:14px 16px;margin:12px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label{font-size:16px;font-weight:700;display:block}
+select,input[type=text],input[type=number]{font-family:inherit;font-size:17px;padding:8px 10px;border:1px solid #c8d8dd;border-radius:10px;background:#fff;color:var(--ink)}
+select{max-width:230px}
+button{font-family:inherit;font-size:17px;font-weight:700;padding:9px 18px;border:0;border-radius:10px;background:var(--teal);color:#fff;cursor:pointer}
+button.ghost{background:#e6f4f6;color:var(--teal)}
+.sheet{background:#fff;border:1px solid #dde7ea;border-radius:14px;padding:18px;margin-top:14px}
+.sheet h2{font-size:22px;margin:0 0 2px}
+.meta{font-size:15px;color:#5b7784;margin-bottom:10px}
+.student{display:flex;gap:14px;flex-wrap:wrap;font-size:16px;margin-bottom:14px}
+.student span{border-bottom:1px dotted #9fb6bf;min-width:170px;display:inline-block}
+.ayah{margin:14px 0 8px}
+.anum{display:inline-block;min-width:28px;height:28px;line-height:28px;text-align:center;background:#e6f4f6;color:var(--teal);border-radius:50%;font-size:15px;margin-left:6px;vertical-align:middle}
+.atxt{font-size:22px;font-weight:600;color:#0b3b45;display:block;margin:4px 0 6px}
+.wline{border-bottom:1px dotted #9fb6bf;height:34px}
+.note{font-size:16px;color:#5b7784;background:#fff;border:1px solid #dde7ea;border-radius:12px;padding:12px 14px;margin-top:16px}
+footer{text-align:center;font-size:13px;color:#5b7784;padding:18px 12px 26px}
+@media print{
+header,.panel,.note,footer{display:none!important}
+body{background:#fff}
+main{max-width:none;padding:0}
+.sheet{border:0;padding:0}
+}
+</style>
+<link rel="stylesheet" href="/brand/jannat-v1/reading.css?v=20261224a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="/assets/css/jn-typography.css">
+</head>
+<body>
+<header><a href="https://samisaleh875-ai.github.io/en/">Jannat Al-Qur'an</a></header>
+<main>
+<h1>Memorisation and review sheet</h1>
+<p class="intro">For the teacher and the parent: choose the surah and the range of verses, print the sheet, and the student writes from memory beneath each verse.</p>
+<div class="panel">
+<div><label for="s">The surah</label><select id="s"><option value="1" data-ay="7">Al-Fatihah (1)</option><option value="2" data-ay="286">Al-Baqarah (2)</option><option value="3" data-ay="200">Aal-Imran (3)</option><option value="4" data-ay="176">An-Nisa (4)</option><option value="5" data-ay="120">Al-Ma'idah (5)</option><option value="6" data-ay="165">Al-An'am (6)</option><option value="7" data-ay="206">Al-A'raf (7)</option><option value="8" data-ay="75">Al-Anfal (8)</option><option value="9" data-ay="129">At-Tawbah (9)</option><option value="10" data-ay="109">Yunus (10)</option><option value="11" data-ay="123">Hud (11)</option><option value="12" data-ay="111">Yusuf (12)</option><option value="13" data-ay="43">Ar-Ra'd (13)</option><option value="14" data-ay="52">Ibrahim (14)</option><option value="15" data-ay="99">Al-Hijr (15)</option><option value="16" data-ay="128">An-Nahl (16)</option><option value="17" data-ay="111">Al-Isra (17)</option><option value="18" data-ay="110">Al-Kahf (18)</option><option value="19" data-ay="98">Maryam (19)</option><option value="20" data-ay="135">Ta-Ha (20)</option><option value="21" data-ay="112">Al-Anbiya (21)</option><option value="22" data-ay="78">Al-Hajj (22)</option><option value="23" data-ay="118">Al-Mu'minun (23)</option><option value="24" data-ay="64">An-Nur (24)</option><option value="25" data-ay="77">Al-Furqan (25)</option><option value="26" data-ay="227">Ash-Shu'ara (26)</option><option value="27" data-ay="93">An-Naml (27)</option><option value="28" data-ay="88">Al-Qasas (28)</option><option value="29" data-ay="69">Al-Ankabut (29)</option><option value="30" data-ay="60">Ar-Rum (30)</option><option value="31" data-ay="34">Luqman (31)</option><option value="32" data-ay="30">As-Sajdah (32)</option><option value="33" data-ay="73">Al-Ahzab (33)</option><option value="34" data-ay="54">Saba (34)</option><option value="35" data-ay="45">Fatir (35)</option><option value="36" data-ay="83">Ya-Sin (36)</option><option value="37" data-ay="182">As-Saffat (37)</option><option value="38" data-ay="88">Sad (38)</option><option value="39" data-ay="75">Az-Zumar (39)</option><option value="40" data-ay="85">Ghafir (40)</option><option value="41" data-ay="54">Fussilat (41)</option><option value="42" data-ay="53">Ash-Shura (42)</option><option value="43" data-ay="89">Az-Zukhruf (43)</option><option value="44" data-ay="59">Ad-Dukhan (44)</option><option value="45" data-ay="37">Al-Jathiyah (45)</option><option value="46" data-ay="35">Al-Ahqaf (46)</option><option value="47" data-ay="38">Muhammad (47)</option><option value="48" data-ay="29">Al-Fath (48)</option><option value="49" data-ay="18">Al-Hujurat (49)</option><option value="50" data-ay="45">Qaf (50)</option><option value="51" data-ay="60">Adh-Dhariyat (51)</option><option value="52" data-ay="49">At-Tur (52)</option><option value="53" data-ay="62">An-Najm (53)</option><option value="54" data-ay="55">Al-Qamar (54)</option><option value="55" data-ay="78">Ar-Rahman (55)</option><option value="56" data-ay="96">Al-Waqi'ah (56)</option><option value="57" data-ay="29">Al-Hadid (57)</option><option value="58" data-ay="22">Al-Mujadilah (58)</option><option value="59" data-ay="24">Al-Hashr (59)</option><option value="60" data-ay="13">Al-Mumtahanah (60)</option><option value="61" data-ay="14">As-Saff (61)</option><option value="62" data-ay="11">Al-Jumu'ah (62)</option><option value="63" data-ay="11">Al-Munafiqun (63)</option><option value="64" data-ay="18">At-Taghabun (64)</option><option value="65" data-ay="12">At-Talaq (65)</option><option value="66" data-ay="12">At-Tahrim (66)</option><option value="67" data-ay="30">Al-Mulk (67)</option><option value="68" data-ay="52">Al-Qalam (68)</option><option value="69" data-ay="52">Al-Haqqah (69)</option><option value="70" data-ay="44">Al-Ma'arij (70)</option><option value="71" data-ay="28">Nuh (71)</option><option value="72" data-ay="28">Al-Jinn (72)</option><option value="73" data-ay="20">Al-Muzzammil (73)</option><option value="74" data-ay="56">Al-Muddaththir (74)</option><option value="75" data-ay="40">Al-Qiyamah (75)</option><option value="76" data-ay="31">Al-Insan (76)</option><option value="77" data-ay="50">Al-Mursalat (77)</option><option value="78" data-ay="40">An-Naba (78)</option><option value="79" data-ay="46">An-Nazi'at (79)</option><option value="80" data-ay="42">Abasa (80)</option><option value="81" data-ay="29">At-Takwir (81)</option><option value="82" data-ay="19">Al-Infitar (82)</option><option value="83" data-ay="36">Al-Mutaffifin (83)</option><option value="84" data-ay="25">Al-Inshiqaq (84)</option><option value="85" data-ay="22">Al-Buruj (85)</option><option value="86" data-ay="17">At-Tariq (86)</option><option value="87" data-ay="19">Al-A'la (87)</option><option value="88" data-ay="26">Al-Ghashiyah (88)</option><option value="89" data-ay="30">Al-Fajr (89)</option><option value="90" data-ay="20">Al-Balad (90)</option><option value="91" data-ay="15">Ash-Shams (91)</option><option value="92" data-ay="21">Al-Layl (92)</option><option value="93" data-ay="11">Ad-Duha (93)</option><option value="94" data-ay="8">Ash-Sharh (94)</option><option value="95" data-ay="8">At-Tin (95)</option><option value="96" data-ay="19">Al-Alaq (96)</option><option value="97" data-ay="5">Al-Qadr (97)</option><option value="98" data-ay="8">Al-Bayyinah (98)</option><option value="99" data-ay="8">Az-Zalzalah (99)</option><option value="100" data-ay="11">Al-Adiyat (100)</option><option value="101" data-ay="11">Al-Qari'ah (101)</option><option value="102" data-ay="8">At-Takathur (102)</option><option value="103" data-ay="3">Al-Asr (103)</option><option value="104" data-ay="9">Al-Humazah (104)</option><option value="105" data-ay="5">Al-Fil (105)</option><option value="106" data-ay="4">Quraysh (106)</option><option value="107" data-ay="7">Al-Ma'un (107)</option><option value="108" data-ay="3">Al-Kawthar (108)</option><option value="109" data-ay="6">Al-Kafirun (109)</option><option value="110" data-ay="3">An-Nasr (110)</option><option value="111" data-ay="5">Al-Masad (111)</option><option value="112" data-ay="4">Al-Ikhlas (112)</option><option value="113" data-ay="5">Al-Falaq (113)</option><option value="114" data-ay="6">An-Nas (114)</option></select></div>
+<div><label for="f">From verse</label><input id="f" type="number" min="1" value="1" style="width:90px"></div>
+<div><label for="t">To verse</label><input id="t" type="number" min="1" value="5" style="width:90px"></div>
+<div><label for="nm">Student's name</label><input id="nm" type="text" placeholder="اكتب الاسم" style="width:170px"></div>
+<div><button id="go">Prepare the sheet</button></div>
+<div><button id="pr" class="ghost">Print</button></div>
+</div>
+<div class="sheet" id="sheet" style="display:none">
+<h2 id="ttl"></h2>
+<div class="meta" id="mt"></div>
+<div class="student">Name: <span></span> Date: <span></span></div>
+<div id="body"></div>
+</div>
+<div class="note">The text is from the mushaf in the Uthmani script. The sheet prints on one page, with large type to make marking easy.</div>
+</main>
+<div class="en-note" role="note">Some sections are still being translated. A section without an English version opens in Arabic.</div><footer>
+Text in the Uthmani script as in the mushaf · Jannat Al-Qur'an
+
+</footer>
+<script>
+(function(){
+var API="https://api.alquran.cloud/v1/surah/";
+function ar(x){return String(x).replace(/[0-9]/g,function(d){return "0123456789"[d]})}
+var cache={};
+document.getElementById("go").onclick=async function(){
+  var s=+document.getElementById("s").value, f=+document.getElementById("f").value||1, t=+document.getElementById("t").value||f;
+  var name=document.getElementById("s").selectedOptions[0].textContent.replace(/\s*\([^)]*\)\s*$/,"");
+  var maxAy=+document.getElementById("s").selectedOptions[0].dataset.ay;
+  if(f<1)f=1; if(t>maxAy)t=maxAy; if(t<f)t=f;
+  document.getElementById("f").value=f; document.getElementById("t").value=t;
+  var sheet=document.getElementById("sheet"), body=document.getElementById("body");
+  body.innerHTML="جارٍ تحميل النص…"; sheet.style.display="block";
+  document.getElementById("ttl").textContent="سورة "+name;
+  document.getElementById("mt").textContent="الآيات من "+ar(f)+" إلى "+ar(t)+" · عدد الآيات: "+ar(t-f+1);
+  try{
+    var data=cache[s]||(cache[s]=await (await fetch(API+s+"/quran-uthmani")).json());
+    var ay=data.data.ayahs.filter(function(a){return a.numberInSurah>=f&&a.numberInSurah<=t});
+    body.innerHTML=ay.map(function(a){
+      return '<div class="ayah"><span class="anum">'+ar(a.numberInSurah)+'</span><span class="atxt">'+a.text+'</span><div class="wline"></div><div class="wline"></div></div>';
+    }).join("");
+  }catch(e){ body.innerHTML="تعذر تحميل النص، جرّب تاني."; }
+};
+document.getElementById("pr").onclick=function(){window.print()};
+})();
+</script>
+<script>if(navigator.serviceWorker){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script><script src="/js/site-nav.js" defer></script><script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
+<link rel="stylesheet" href="/janna-theme.css?v=20261221b"><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script><footer class="foot">
+  <div class="wrap">
+    
+    <p class="copy">© 2026 Sami Saleh — all rights reserved</p>
+    <div class="links">
+      <a href="https://samisaleh875-ai.github.io/en/about/">About the site</a><a href="/contact">Contact us</a><a href="/copyright">Copyright</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+    </div>
+    
+    <div id="sami-counter" class="sami-counts" role="status" aria-label="إحصاءات الموقع">Site visitors <b>—</b><span class="sep">·</span> Today <b>—</b><span class="sep">·</span> App downloads <b>—</b><a class="sami-dl" href="/apps" aria-label="صفحة التطبيق" title="صفحة التطبيق" style="display:inline-flex;align-items:center;vertical-align:-4px;margin-inline-start:6px;color:inherit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg></a></div>
+    <!-- خلفية المشهد (brand/jannat-live/scene-wide.webp): مقصوصة من صورة تصميم سامي نفسه (1000070028-c0b3c085-2f008149.jpg) بعرض كامل، مع إزالة عناصر الواجهة المطبوعة فوقها (الكارت والعنوان والزر) وتمديد الأرضية لأسفل — محلية، لا تحتاج ترخيصًا خارجيًا. -->
+  </div>
+</footer><script src="/js/build-check.js?v=2" defer></script>
+</body>
+</html>

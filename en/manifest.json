@@ -1,0 +1,829 @@
+{
+ "generated_at": "2026-12-28T07:30:09+02:00",
+ "note": "Every English page that is complete and ready. The language button must read this file: show the English link only for pages listed here. Paths are absolute from the site root.",
+ "count": 164,
+ "live_count": 126,
+ "pending_publication": 38,
+ "pages": [
+  {
+   "en": "/en/ad3iya/",
+   "ar": "/ad3iya/",
+   "live": false
+  },
+  {
+   "en": "/en/adhkar/safar.html",
+   "ar": "/adhkar/safar.html",
+   "live": false
+  },
+  {
+   "en": "/en/ayah-week/2026-12-18.html",
+   "ar": "/ayah-week/2026-12-18.html",
+   "live": false
+  },
+  {
+   "en": "/en/ayah-week/",
+   "ar": "/ayah-week/",
+   "live": false
+  },
+  {
+   "en": "/en/ayah/",
+   "ar": "/ayah/",
+   "live": false
+  },
+  {
+   "en": "/en/balad/",
+   "ar": "/balad/",
+   "live": false
+  },
+  {
+   "en": "/en/books/",
+   "ar": "/books/",
+   "live": false
+  },
+  {
+   "en": "/en/cards/copyright.html",
+   "ar": "/cards/copyright.html",
+   "live": false
+  },
+  {
+   "en": "/en/contact/",
+   "ar": "/contact.html",
+   "live": true
+  },
+  {
+   "en": "/en/contact/",
+   "ar": "/contact/",
+   "live": true
+  },
+  {
+   "en": "/en/copyright/",
+   "ar": "/copyright.html",
+   "live": true
+  },
+  {
+   "en": "/en/copyright/",
+   "ar": "/copyright/",
+   "live": true
+  },
+  {
+   "en": "/en/fatwa/",
+   "ar": "/fatwa/",
+   "live": false
+  },
+  {
+   "en": "/en/hifz/",
+   "ar": "/hifz/",
+   "live": false
+  },
+  {
+   "en": "/en/",
+   "ar": "/",
+   "live": true
+  },
+  {
+   "en": "/en/irth/",
+   "ar": "/irth/",
+   "live": false
+  },
+  {
+   "en": "/en/khaled-mohamed-khaled/",
+   "ar": "/khaled-mohamed-khaled/",
+   "live": false
+  },
+  {
+   "en": "/en/khatma/",
+   "ar": "/khatma/",
+   "live": false
+  },
+  {
+   "en": "/en/kids/",
+   "ar": "/kids/",
+   "live": true
+  },
+  {
+   "en": "/en/learn/",
+   "ar": "/learn/",
+   "live": false
+  },
+  {
+   "en": "/en/lugha/",
+   "ar": "/lugha/",
+   "live": false
+  },
+  {
+   "en": "/en/maktaba/catalog/",
+   "ar": "/maktaba/catalog/",
+   "live": false
+  },
+  {
+   "en": "/en/maktaba/",
+   "ar": "/maktaba/",
+   "live": false
+  },
+  {
+   "en": "/en/maktaba/sources/",
+   "ar": "/maktaba/sources/",
+   "live": false
+  },
+  {
+   "en": "/en/mawsu/alam.html",
+   "ar": "/mawsu/alam.html",
+   "live": false
+  },
+  {
+   "en": "/en/mawsu/hadith.html",
+   "ar": "/mawsu/hadith.html",
+   "live": false
+  },
+  {
+   "en": "/en/mawsu/",
+   "ar": "/mawsu/",
+   "live": false
+  },
+  {
+   "en": "/en/mawsu/places.html",
+   "ar": "/mawsu/places.html",
+   "live": false
+  },
+  {
+   "en": "/en/mawsu/quran.html",
+   "ar": "/mawsu/quran.html",
+   "live": false
+  },
+  {
+   "en": "/en/moallem/",
+   "ar": "/moallem/",
+   "live": false
+  },
+  {
+   "en": "/en/muhtadi/",
+   "ar": "/muhtadi/",
+   "live": false
+  },
+  {
+   "en": "/en/privacy/",
+   "ar": "/privacy.html",
+   "live": true
+  },
+  {
+   "en": "/en/privacy/",
+   "ar": "/privacy/",
+   "live": true
+  },
+  {
+   "en": "/en/problems/",
+   "ar": "/problems/",
+   "live": false
+  },
+  {
+   "en": "/en/quran/",
+   "ar": "/quran.html",
+   "live": true
+  },
+  {
+   "en": "/en/quran/",
+   "ar": "/quran/",
+   "live": true
+  },
+  {
+   "en": "/en/qurra/",
+   "ar": "/qurra/",
+   "live": false
+  },
+  {
+   "en": "/en/rights-new/",
+   "ar": "/rights-new/",
+   "live": false
+  },
+  {
+   "en": "/en/rights/",
+   "ar": "/rights/",
+   "live": false
+  },
+  {
+   "en": "/en/rijal/",
+   "ar": "/rijal/",
+   "live": false
+  },
+  {
+   "en": "/en/search.html",
+   "ar": "/search.html",
+   "live": false
+  },
+  {
+   "en": "/en/sites/",
+   "ar": "/sites/",
+   "live": false
+  },
+  {
+   "en": "/en/surah/1.html",
+   "ar": "/surah/1.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/10.html",
+   "ar": "/surah/10.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/100.html",
+   "ar": "/surah/100.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/101.html",
+   "ar": "/surah/101.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/102.html",
+   "ar": "/surah/102.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/103.html",
+   "ar": "/surah/103.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/104.html",
+   "ar": "/surah/104.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/105.html",
+   "ar": "/surah/105.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/106.html",
+   "ar": "/surah/106.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/107.html",
+   "ar": "/surah/107.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/108.html",
+   "ar": "/surah/108.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/109.html",
+   "ar": "/surah/109.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/11.html",
+   "ar": "/surah/11.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/110.html",
+   "ar": "/surah/110.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/111.html",
+   "ar": "/surah/111.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/112.html",
+   "ar": "/surah/112.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/113.html",
+   "ar": "/surah/113.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/114.html",
+   "ar": "/surah/114.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/12.html",
+   "ar": "/surah/12.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/13.html",
+   "ar": "/surah/13.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/14.html",
+   "ar": "/surah/14.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/15.html",
+   "ar": "/surah/15.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/16.html",
+   "ar": "/surah/16.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/17.html",
+   "ar": "/surah/17.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/18.html",
+   "ar": "/surah/18.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/19.html",
+   "ar": "/surah/19.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/2.html",
+   "ar": "/surah/2.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/20.html",
+   "ar": "/surah/20.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/21.html",
+   "ar": "/surah/21.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/22.html",
+   "ar": "/surah/22.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/23.html",
+   "ar": "/surah/23.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/24.html",
+   "ar": "/surah/24.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/25.html",
+   "ar": "/surah/25.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/26.html",
+   "ar": "/surah/26.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/27.html",
+   "ar": "/surah/27.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/28.html",
+   "ar": "/surah/28.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/29.html",
+   "ar": "/surah/29.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/3.html",
+   "ar": "/surah/3.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/30.html",
+   "ar": "/surah/30.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/31.html",
+   "ar": "/surah/31.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/32.html",
+   "ar": "/surah/32.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/33.html",
+   "ar": "/surah/33.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/34.html",
+   "ar": "/surah/34.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/35.html",
+   "ar": "/surah/35.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/36.html",
+   "ar": "/surah/36.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/37.html",
+   "ar": "/surah/37.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/38.html",
+   "ar": "/surah/38.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/39.html",
+   "ar": "/surah/39.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/4.html",
+   "ar": "/surah/4.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/40.html",
+   "ar": "/surah/40.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/41.html",
+   "ar": "/surah/41.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/42.html",
+   "ar": "/surah/42.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/43.html",
+   "ar": "/surah/43.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/44.html",
+   "ar": "/surah/44.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/45.html",
+   "ar": "/surah/45.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/46.html",
+   "ar": "/surah/46.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/47.html",
+   "ar": "/surah/47.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/48.html",
+   "ar": "/surah/48.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/49.html",
+   "ar": "/surah/49.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/5.html",
+   "ar": "/surah/5.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/50.html",
+   "ar": "/surah/50.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/51.html",
+   "ar": "/surah/51.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/52.html",
+   "ar": "/surah/52.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/53.html",
+   "ar": "/surah/53.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/54.html",
+   "ar": "/surah/54.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/55.html",
+   "ar": "/surah/55.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/56.html",
+   "ar": "/surah/56.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/57.html",
+   "ar": "/surah/57.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/58.html",
+   "ar": "/surah/58.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/59.html",
+   "ar": "/surah/59.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/6.html",
+   "ar": "/surah/6.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/60.html",
+   "ar": "/surah/60.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/61.html",
+   "ar": "/surah/61.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/62.html",
+   "ar": "/surah/62.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/63.html",
+   "ar": "/surah/63.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/64.html",
+   "ar": "/surah/64.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/65.html",
+   "ar": "/surah/65.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/66.html",
+   "ar": "/surah/66.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/67.html",
+   "ar": "/surah/67.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/68.html",
+   "ar": "/surah/68.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/69.html",
+   "ar": "/surah/69.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/7.html",
+   "ar": "/surah/7.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/70.html",
+   "ar": "/surah/70.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/71.html",
+   "ar": "/surah/71.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/72.html",
+   "ar": "/surah/72.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/73.html",
+   "ar": "/surah/73.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/74.html",
+   "ar": "/surah/74.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/75.html",
+   "ar": "/surah/75.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/76.html",
+   "ar": "/surah/76.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/77.html",
+   "ar": "/surah/77.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/78.html",
+   "ar": "/surah/78.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/79.html",
+   "ar": "/surah/79.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/8.html",
+   "ar": "/surah/8.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/80.html",
+   "ar": "/surah/80.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/81.html",
+   "ar": "/surah/81.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/82.html",
+   "ar": "/surah/82.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/83.html",
+   "ar": "/surah/83.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/84.html",
+   "ar": "/surah/84.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/85.html",
+   "ar": "/surah/85.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/86.html",
+   "ar": "/surah/86.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/87.html",
+   "ar": "/surah/87.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/88.html",
+   "ar": "/surah/88.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/89.html",
+   "ar": "/surah/89.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/9.html",
+   "ar": "/surah/9.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/90.html",
+   "ar": "/surah/90.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/91.html",
+   "ar": "/surah/91.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/92.html",
+   "ar": "/surah/92.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/93.html",
+   "ar": "/surah/93.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/94.html",
+   "ar": "/surah/94.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/95.html",
+   "ar": "/surah/95.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/96.html",
+   "ar": "/surah/96.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/97.html",
+   "ar": "/surah/97.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/98.html",
+   "ar": "/surah/98.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/99.html",
+   "ar": "/surah/99.html",
+   "live": true
+  },
+  {
+   "en": "/en/surah/",
+   "ar": "/surah/",
+   "live": false
+  },
+  {
+   "en": "/en/tasbeeh.html",
+   "ar": "/tasbeeh.html",
+   "live": false
+  },
+  {
+   "en": "/en/tasbih/",
+   "ar": "/tasbih/",
+   "live": false
+  },
+  {
+   "en": "/en/terms/",
+   "ar": "/terms.html",
+   "live": true
+  },
+  {
+   "en": "/en/terms/",
+   "ar": "/terms/",
+   "live": true
+  },
+  {
+   "en": "/en/ulum/",
+   "ar": "/ulum/",
+   "live": false
+  },
+  {
+   "en": "/en/wasaya/",
+   "ar": "/wasaya/",
+   "live": false
+  },
+  {
+   "en": "/en/zakat/",
+   "ar": "/zakat/",
+   "live": false
+  }
+ ]
+}

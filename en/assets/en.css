@@ -14,3 +14,11 @@ html[lang="en"] [dir="rtl"],html[lang="en"] .ar{font-family:"Amiri","Scheherazad
 
 /* the highlighted prayer row marks "next" in a CSS rule on the Arabic page */
 table.times tr.now .tn::after { content: " • Next" !important; }
+
+/* the site drawer is laid out for Arabic; on English pages it reads left to right */
+.jn-drawer { direction: ltr !important; }
+.jn-drawer .jn-dr-body, .jn-drawer .jn-dr-t { direction: ltr; text-align: left; }
+.jn-drawer .jn-dr-body a, .jn-drawer .jn-dr-body button { text-align: left; }
+
+/* LTR: forward chevron must point right */
+html[dir="ltr"] .jn-dr-fwd .jn-ico{transform:scaleX(-1)}

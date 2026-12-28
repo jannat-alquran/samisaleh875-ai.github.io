@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html data-jn-dark="0" data-jn-theme="light" data-rd="1" lang="en" dir="ltr">
+<head><meta name="jn-build" content="20261224-0055">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reciters and recitations — 246 reciters, with surahs to download | Jannat Al-Qur'an</title>
+<meta name="description" content="Complete mushaf recitations in the voices of 246 reciters, 302 recitations, from the mp3quran.net server: listen live and download surahs to listen offline.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/en/qurra/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/en/qurra/"><link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/qurra/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/qurra/"><meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="ar_AR"><link rel="stylesheet" href="/en/assets/en.css"><script src="/en/assets/lang.js" defer></script>
+<link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32">
+<link rel="stylesheet" href="/qurra/qurra.css?v=20261224c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob: data: https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com https://stream.radiojar.com https://*.radiojar.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"القرّاء والتلاوات — جنة القرءان","url":"https://samisaleh875-ai.github.io/qurra/","inLanguage":"ar","isPartOf":{"@type":"WebSite","name":"جنة القرءان","url":"https://samisaleh875-ai.github.io/"},"description":"٢٤٦ قارئًا و٣٠٢ تلاوة للمصحف كاملًا، مع الاستماع المباشر وتحميل السور للاستماع بلا إنترنت."}</script>
+</head>
+<body>
+<header class="top">
+  <a href="https://samisaleh875-ai.github.io/en/">Jannat Al-Qur'an</a>
+  <nav>
+    <a href="https://samisaleh875-ai.github.io/en/quran/">The Qur'an</a>
+    <a href="/radio/">Radio</a>
+    <a href="https://samisaleh875-ai.github.io/en/">Home</a>
+  </nav>
+</header>
+<main class="wrap">
+  <h1>Reciters and recitations</h1>
+  <p class="intro">Complete mushaf recitations in the voices of <b id="nRec">246</b> reciters in <b id="nTil">302</b> recitations, from the mp3quran.net server. Listen live, and download a surah to your device to hear it without internet.</p>
+
+  <section class="stats" aria-label="أرقام القسم">
+    <div class="stat"><b id="sRec">246</b><span>reciters</span></div>
+    <div class="stat"><b id="sTil">302</b><span>recitations</span></div>
+    <div class="stat"><b id="sDl">0</b><span>downloaded on your device</span></div>
+  </section>
+
+  <section class="tools" aria-label="البحث والترتيب">
+    <label for="q">Search by the reciter's name</label>
+    <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="مثال: المنشاوي، الحصري، السديس">
+    <div class="chips" id="letters" role="group" aria-label="الحرف الأول من اسم القارئ"></div>
+    <div class="row">
+      <div>
+        <label for="sort">Order</label>
+        <select id="sort">
+          <option value="alpha">Alphabetical (A – Z)</option>
+          <option value="surahs">Most recited</option>
+          <option value="new">Newest added</option>
+        </select>
+      </div>
+      <div>
+        <label for="rew">Narration</label>
+        <select id="rew"><option value="">All narrations</option></select>
+      </div>
+    </div>
+    <p class="count" id="count" aria-live="polite">Loading the list of reciters…</p>
+  </section>
+
+  <div class="grid" id="grid"></div>
+  <button class="more" id="more" type="button" hidden>Show more reciters</button>
+  <p class="empty" id="empty" hidden>No reciter with that name. Try another name or clear the search.</p>
+
+  <section class="dlbox" id="dlbox">
+    <h2>Downloads on this device</h2>
+    <p id="dlsum">No surahs downloaded yet.</p>
+    <p class="note" style="margin:8px 0 0">Downloading saves the whole surah on your device from the mp3quran.net server, so it works without internet. The files stay on your device and can be removed from here.</p>
+    <ul class="dllist" id="dllist" hidden></ul>
+  </section>
+
+  <section class="note">
+    <b>Where do the recitations come from?</b> All recitations are streamed and downloaded straight from the mp3quran.net server, and the site hosts no audio file. The rights belong to their owners, and we name the source.
+  </section>
+
+  <h2>Surah pages on the site</h2>
+  <p class="intro">Every surah has its page with the Uthmani text on the site; tap the surah's name to read it and hear it.</p>
+  <div class="statq"><ul class="sgrid2"><li><a href="/quran/1">1 · Al-Fatihah</a></li><li><a href="/quran/2">2 · Al-Baqarah</a></li><li><a href="/quran/3">3 · Aal-Imran</a></li><li><a href="/quran/4">4 · An-Nisa</a></li><li><a href="/quran/5">5 · Al-Ma'idah</a></li><li><a href="/quran/6">6 · Al-An'am</a></li><li><a href="/quran/7">7 · Al-A'raf</a></li><li><a href="/quran/8">8 · Al-Anfal</a></li><li><a href="/quran/9">9 · At-Tawbah</a></li><li><a href="/quran/10">10 · Yunus</a></li><li><a href="/quran/11">11 · Hud</a></li><li><a href="/quran/12">12 · Yusuf</a></li><li><a href="/quran/13">13 · Ar-Ra'd</a></li><li><a href="/quran/14">14 · Ibrahim</a></li><li><a href="/quran/15">15 · Al-Hijr</a></li><li><a href="/quran/16">16 · An-Nahl</a></li><li><a href="/quran/17">17 · Al-Isra</a></li><li><a href="/quran/18">18 · Al-Kahf</a></li><li><a href="/quran/19">19 · Maryam</a></li><li><a href="/quran/20">20 · Ta-Ha</a></li><li><a href="/quran/21">21 · Al-Anbiya</a></li><li><a href="/quran/22">22 · Al-Hajj</a></li><li><a href="/quran/23">23 · Al-Mu'minun</a></li><li><a href="/quran/24">24 · An-Nur</a></li><li><a href="/quran/25">25 · Al-Furqan</a></li><li><a href="/quran/26">26 · Ash-Shu'ara</a></li><li><a href="/quran/27">27 · An-Naml</a></li><li><a href="/quran/28">28 · Al-Qasas</a></li><li><a href="/quran/29">29 · Al-Ankabut</a></li><li><a href="/quran/30">30 · Ar-Rum</a></li><li><a href="/quran/31">31 · Luqman</a></li><li><a href="/quran/32">32 · As-Sajdah</a></li><li><a href="/quran/33">33 · Al-Ahzab</a></li><li><a href="/quran/34">34 · Saba</a></li><li><a href="/quran/35">35 · Fatir</a></li><li><a href="/quran/36">36 · Ya-Sin</a></li><li><a href="/quran/37">37 · As-Saffat</a></li><li><a href="/quran/38">38 · Sad</a></li><li><a href="/quran/39">39 · Az-Zumar</a></li><li><a href="/quran/40">40 · Ghafir</a></li><li><a href="/quran/41">41 · Fussilat</a></li><li><a href="/quran/42">42 · Ash-Shura</a></li><li><a href="/quran/43">43 · Az-Zukhruf</a></li><li><a href="/quran/44">44 · Ad-Dukhan</a></li><li><a href="/quran/45">45 · Al-Jathiyah</a></li><li><a href="/quran/46">46 · Al-Ahqaf</a></li><li><a href="/quran/47">47 · Muhammad</a></li><li><a href="/quran/48">48 · Al-Fath</a></li><li><a href="/quran/49">49 · Al-Hujurat</a></li><li><a href="/quran/50">50 · Qaf</a></li><li><a href="/quran/51">51 · Adh-Dhariyat</a></li><li><a href="/quran/52">52 · At-Tur</a></li><li><a href="/quran/53">53 · An-Najm</a></li><li><a href="/quran/54">54 · Al-Qamar</a></li><li><a href="/quran/55">55 · Ar-Rahman</a></li><li><a href="/quran/56">56 · Al-Waqi'ah</a></li><li><a href="/quran/57">57 · Al-Hadid</a></li><li><a href="/quran/58">58 · Al-Mujadilah</a></li><li><a href="/quran/59">59 · Al-Hashr</a></li><li><a href="/quran/60">60 · Al-Mumtahanah</a></li><li><a href="/quran/61">61 · As-Saff</a></li><li><a href="/quran/62">62 · Al-Jumu'ah</a></li><li><a href="/quran/63">63 · Al-Munafiqun</a></li><li><a href="/quran/64">64 · At-Taghabun</a></li><li><a href="/quran/65">65 · At-Talaq</a></li><li><a href="/quran/66">66 · At-Tahrim</a></li><li><a href="/quran/67">67 · Al-Mulk</a></li><li><a href="/quran/68">68 · Al-Qalam</a></li><li><a href="/quran/69">69 · Al-Haqqah</a></li><li><a href="/quran/70">70 · Al-Ma'arij</a></li><li><a href="/quran/71">71 · Nuh</a></li><li><a href="/quran/72">72 · Al-Jinn</a></li><li><a href="/quran/73">73 · Al-Muzzammil</a></li><li><a href="/quran/74">74 · Al-Muddaththir</a></li><li><a href="/quran/75">75 · Al-Qiyamah</a></li><li><a href="/quran/76">76 · Al-Insan</a></li><li><a href="/quran/77">77 · Al-Mursalat</a></li><li><a href="/quran/78">78 · An-Naba</a></li><li><a href="/quran/79">79 · An-Nazi'at</a></li><li><a href="/quran/80">80 · Abasa</a></li><li><a href="/quran/81">81 · At-Takwir</a></li><li><a href="/quran/82">82 · Al-Infitar</a></li><li><a href="/quran/83">83 · Al-Mutaffifin</a></li><li><a href="/quran/84">84 · Al-Inshiqaq</a></li><li><a href="/quran/85">85 · Al-Buruj</a></li><li><a href="/quran/86">86 · At-Tariq</a></li><li><a href="/quran/87">87 · Al-A'la</a></li><li><a href="/quran/88">88 · Al-Ghashiyah</a></li><li><a href="/quran/89">89 · Al-Fajr</a></li><li><a href="/quran/90">90 · Al-Balad</a></li><li><a href="/quran/91">91 · Ash-Shams</a></li><li><a href="/quran/92">92 · Al-Layl</a></li><li><a href="/quran/93">93 · Ad-Duha</a></li><li><a href="/quran/94">94 · Ash-Sharh</a></li><li><a href="/quran/95">95 · At-Tin</a></li><li><a href="/quran/96">96 · Al-Alaq</a></li><li><a href="/quran/97">97 · Al-Qadr</a></li><li><a href="/quran/98">98 · Al-Bayyinah</a></li><li><a href="/quran/99">99 · Az-Zalzalah</a></li><li><a href="/quran/100">100 · Al-Adiyat</a></li><li><a href="/quran/101">101 · Al-Qari'ah</a></li><li><a href="/quran/102">102 · At-Takathur</a></li><li><a href="/quran/103">103 · Al-Asr</a></li><li><a href="/quran/104">104 · Al-Humazah</a></li><li><a href="/quran/105">105 · Al-Fil</a></li><li><a href="/quran/106">106 · Quraysh</a></li><li><a href="/quran/107">107 · Al-Ma'un</a></li><li><a href="/quran/108">108 · Al-Kawthar</a></li><li><a href="/quran/109">109 · Al-Kafirun</a></li><li><a href="/quran/110">110 · An-Nasr</a></li><li><a href="/quran/111">111 · Al-Masad</a></li><li><a href="/quran/112">112 · Al-Ikhlas</a></li><li><a href="/quran/113">113 · Al-Falaq</a></li><li><a href="/quran/114">114 · An-Nas</a></li></ul></div>
+</main>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shName">
+  <div class="sheet-in">
+    <div class="sheet-head">
+      <div>
+        <h2 id="shName">—</h2>
+        <p id="shMeta">—</p>
+      </div>
+      <button class="xbtn" id="shClose" type="button">Close</button>
+    </div>
+    <div class="sheet-tools">
+      <div class="f">
+        <label for="shTil">The recitation</label>
+        <select id="shTil"></select>
+      </div>
+      <button class="btn ghost" id="shAll" type="button">Download all surahs</button>
+    </div>
+    <p class="dlnote" id="shNote" aria-live="polite"></p>
+    <div class="sgrid" id="shGrid"></div>
+  </div>
+</div>
+
+<div class="player" id="player" hidden>
+  <div class="pi"><span class="pn" id="pName">—</span><span class="ps" id="pSur">—</span></div>
+  <audio id="pAudio" controls preload="metadata" playsinline></audio>
+  <div class="pa">
+    <button type="button" id="pPrev" aria-label="السورة السابقة">Previous</button>
+    <button type="button" id="pDl" class="pri" aria-label="تحميل هذه السورة">Download</button>
+    <button type="button" id="pNext" aria-label="السورة التالية">Next</button>
+  </div>
+</div>
+
+<div class="en-note" role="note">Some sections are still being translated. A section without an English version opens in Arabic.</div><footer class="f">
+  <div>Text in the Uthmani script as in the mushaf · Jannat Al-Qur'an</div>
+  <div class="ded">An ongoing charity on behalf of Sami Saleh, his parents and his siblings, may Allah accept it from them.</div>
+</footer>
+
+<script src="/qurra/app.js?v=20261224c" defer></script>
+<script>if(navigator.serviceWorker){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script src="/js/site-nav.js" defer></script><script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
+<link rel="stylesheet" href="/janna-theme.css?v=20261221b"><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script><script src="/js/build-check.js?v=2" defer></script>
+</body>
+</html>

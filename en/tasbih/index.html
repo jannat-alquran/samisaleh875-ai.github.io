@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html data-jn-dark="0" data-jn-theme="light" data-rd="1" lang="en" dir="ltr">
+<head><meta name="jn-build" content="20261224-0055">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tasbih counter — count on your device | Jannat Al-Qur'an</title>
+<meta name="description" content="A simple digital tasbih: choose the dhikr, tap to count, and the count is saved on your device.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/en/tasbih/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/en/tasbih/"><link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/tasbih/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/tasbih/"><meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="ar_AR"><link rel="stylesheet" href="/en/assets/en.css"><script src="/en/assets/lang.js" defer></script>
+<style>
+@font-face{font-family:JNaskh;src:url("/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#1a1a1a;--teal:#0c7f8a}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f9fa;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.95}
+header{background:var(--teal);color:#fff;padding:14px 16px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:10px 0 4px;text-align:center}
+.intro{font-size:17px;color:#33505e;margin:0 0 14px;text-align:center}
+.panel{background:#fff;border:1px solid #dde7ea;border-radius:14px;padding:14px 16px}
+select{font-family:inherit;font-size:19px;padding:10px 12px;border:1px solid #c8d8dd;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.dhikr{font-size:30px;font-weight:600;color:#0b3b45;text-align:center;margin:16px 0 4px;line-height:1.8}
+.count{font-size:64px;font-weight:800;color:var(--teal);text-align:center;line-height:1.2;margin:6px 0}
+.target{font-size:16px;color:#5b7784;text-align:center;margin-bottom:10px}
+.tap{display:block;width:100%;font-family:inherit;font-size:24px;font-weight:800;padding:26px 12px;border:0;border-radius:18px;background:var(--teal);color:#fff;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.tap:active{transform:scale(.99);background:#0a6d76}
+.row{display:flex;gap:10px;margin-top:12px}
+.row button{flex:1;font-family:inherit;font-size:17px;font-weight:700;padding:12px;border:0;border-radius:12px;background:#e6f4f6;color:var(--teal);cursor:pointer}
+.note{font-size:16px;color:#5b7784;background:#fff;border:1px solid #dde7ea;border-radius:12px;padding:12px 14px;margin-top:16px}
+footer{text-align:center;font-size:13px;color:#5b7784;padding:18px 12px 26px}
+
+/* ===== الصوت والمظهر ===== */
+.skins{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 2px}
+.skins button{min-height:44px;min-width:44px;padding:8px 14px;font-family:inherit;font-size:15px;font-weight:700;border-radius:12px;border:2px solid transparent;background:#e6f4f6;color:var(--teal);cursor:pointer}
+.skins button[aria-pressed="true"]{border-color:var(--teal);background:#d3eef1}
+.snd{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 0}
+.snd button{min-height:44px;padding:8px 16px;font-family:inherit;font-size:16px;font-weight:700;border-radius:12px;border:1px solid var(--teal);background:#fff;color:var(--teal);cursor:pointer}
+.snd button[aria-pressed="false"]{border-color:#b9c9ce;color:#7d9099;background:#f2f6f7}
+.bead{width:200px;height:200px;margin:14px auto 6px;border-radius:50%;display:grid;place-items:center;border:10px solid var(--ring,#0c7f8a);background:var(--beadbg,#f0fafb);box-shadow:inset 0 0 0 2px rgba(0,0,0,.04)}
+body[data-skin="classic"]{--ring:#0c7f8a;--beadbg:#f0fafb;--cnt:#0c7f8a}
+body[data-skin="wood"]{--ring:#8a5a2b;--beadbg:#fdf6ea;--cnt:#7a4a20}
+body[data-skin="stone"]{--ring:#6b7c86;--beadbg:#f4f6f7;--cnt:#41525b}
+body[data-skin="night"]{--ring:#2f6f7a;--beadbg:#0f2b31;--cnt:#d8f3f7}
+body[data-skin="night"] .panel{background:#12333a;color:#e7f6f8;border-color:#1d4a53}
+body[data-skin="night"] .dhikr{color:#e7f6f8}
+body[data-skin="night"] .target,body[data-skin="night"] .note{color:#b7d4da}
+.bead .count{margin:0;color:var(--cnt);font-size:56px}
+.bead.full{box-shadow:0 0 0 4px rgba(12,127,138,.18),inset 0 0 0 2px rgba(0,0,0,.04)}
+@media(max-width:380px){.bead{width:170px;height:170px}.bead .count{font-size:48px}}
+</style>
+<link rel="stylesheet" href="/brand/jannat-v1/reading.css?v=20261224a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"></head>
+<body>
+<header><a href="https://samisaleh875-ai.github.io/en/">Jannat Al-Qur'an</a></header>
+<main>
+<h1>Tasbih counter</h1>
+<p class="intro">Choose the dhikr and the style of the counter, then tap to count. The count, the sound and the style are saved on your device.</p>
+<div class="panel">
+<select id="d"><option value="0">Glory be to Allah</option><option value="1">All praise is for Allah</option><option value="2">Allah is the Greatest</option><option value="3">There is no god but Allah</option><option value="4">I seek Allah's forgiveness</option><option value="5">There is no power and no strength except with Allah</option></select>
+<div class="skins" id="skins" role="group" aria-label="شكل العدّاد"><button type="button" data-s="classic" aria-pressed="true">Classic</button><button type="button" data-s="wood" aria-pressed="false">Wooden</button><button type="button" data-s="stone" aria-pressed="false">Marble</button><button type="button" data-s="night" aria-pressed="false">Night</button></div>
+<div class="dhikr" id="dt"></div>
+<div class="bead" id="bead"><div class="count" id="c">0</div></div>
+<div class="target" id="tg"></div>
+<button class="tap" id="tap">Tap to count</button>
+<div class="snd"><button type="button" id="sndBtn" aria-pressed="true">🔊 Sound: on</button></div>
+<div class="row"><button id="rst">Reset the count</button><button id="nxt">Next dhikr</button></div>
+</div>
+<div class="note">The target is 33 for each dhikr by default, and the count saves automatically. The tasbih is only a counting tool; the dhikr itself is the deed.</div>
+</main>
+<div class="en-note" role="note">Some sections are still being translated. A section without an English version opens in Arabic.</div><footer>
+Text in the Uthmani script as in the mushaf · Jannat Al-Qur'an
+
+</footer>
+<script>
+var D=[{"t":"سُبْحَانَ اللَّهِ","l":"سبحان الله"},{"t":"الْحَمْدُ لِلَّهِ","l":"الحمد لله"},{"t":"اللَّهُ أَكْبَرُ","l":"الله أكبر"},{"t":"لَا إِلَٰهَ إِلَّا اللَّهُ","l":"لا إله إلا الله"},{"t":"أَسْتَغْفِرُ اللَّهَ","l":"أستغفر الله"},{"t":"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","l":"لا حول ولا قوة إلا بالله"}], TARGET=33;
+function ar(x){return String(x).replace(/[0-9]/g,function(d){return "0123456789"[d]})}
+function key(i){return "jq_tasbih_"+i}
+function get(i){return +localStorage.getItem(key(i))||0}
+function draw(){
+  var i=+document.getElementById("d").value, n=get(i);
+  document.getElementById("dt").textContent=D[i].t;
+  document.getElementById("c").textContent=ar(n);
+  document.getElementById("tg").textContent="الهدف: "+ar(TARGET)+" · الباقي: "+ar(Math.max(0,TARGET-n));
+}
+document.getElementById("tap").onclick=function(){
+  var i=+document.getElementById("d").value, n=get(i)+1;
+  try{localStorage.setItem(key(i),n)}catch(e){}
+  if(navigator.vibrate){try{navigator.vibrate(n%TARGET===0?[40,40,120]:18)}catch(e){}}
+  if(n%TARGET===0){ chime(); document.getElementById("bead").classList.add("full"); setTimeout(function(){document.getElementById("bead").classList.remove("full")},900); }
+  else { clickSound(i); }
+  draw();
+};
+document.getElementById("rst").onclick=function(){try{localStorage.setItem(key(+document.getElementById("d").value),0)}catch(e){} draw()};
+document.getElementById("nxt").onclick=function(){var s=document.getElementById("d"); s.value=(+s.value+1)%D.length; draw()};
+
+/* ===== الصوت: نقرة لكل ذكر، وختام عند الهدف ===== */
+var AC=null, SND=localStorage.getItem("jq_tasbih_snd")!=="0";
+var TONES=[392,440,494,523,587,659];           /* نغمة مختلفة لكل ذكر */
+function ac(){ if(!AC){ var C=window.AudioContext||window.webkitAudioContext; if(!C) return null; AC=new C(); } if(AC.state==="suspended"){AC.resume()} return AC; }
+function beep(freq,dur,vol,type){
+  if(!SND) return; var c=ac(); if(!c) return;
+  var o=c.createOscillator(), g=c.createGain();
+  o.type=type||"triangle"; o.frequency.value=freq;
+  g.gain.setValueAtTime(0,c.currentTime);
+  g.gain.linearRampToValueAtTime(vol,c.currentTime+0.006);
+  g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+dur);
+  o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+dur+0.02);
+}
+function clickSound(i){ beep(TONES[i%TONES.length],0.07,0.16,"triangle"); }
+function chime(){ if(!SND) return; beep(660,0.14,0.16,"sine"); setTimeout(function(){beep(880,0.22,0.14,"sine")},130); }
+function paintSnd(){ var b=document.getElementById("sndBtn"); if(!b) return; b.textContent=SND?"🔊 الصوت: مفتوح":"🔇 الصوت: مقفول"; b.setAttribute("aria-pressed",SND?"true":"false"); }
+document.getElementById("sndBtn").onclick=function(){
+  SND=!SND; try{localStorage.setItem("jq_tasbih_snd",SND?"1":"0")}catch(e){}
+  paintSnd(); if(SND){ clickSound(+document.getElementById("d").value); }
+};
+/* ===== الأشكال ===== */
+var SKIN=localStorage.getItem("jq_tasbih_skin")||"classic";
+function paintSkin(){
+  document.body.setAttribute("data-skin",SKIN);
+  var bs=document.querySelectorAll("#skins button");
+  for(var k=0;k<bs.length;k++){ bs[k].setAttribute("aria-pressed", bs[k].getAttribute("data-s")===SKIN?"true":"false"); }
+}
+document.getElementById("skins").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-s]"); if(!b) return;
+  SKIN=b.getAttribute("data-s"); try{localStorage.setItem("jq_tasbih_skin",SKIN)}catch(err){}
+  paintSkin(); clickSound(2);
+});
+paintSkin(); paintSnd();
+
+document.getElementById("d").onchange=function(){draw();clickSound(+document.getElementById("d").value)};
+draw();
+</script>
+<script>if(navigator.serviceWorker){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script><script src="/js/site-nav.js" defer></script><script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
+<link rel="stylesheet" href="/janna-theme.css?v=20261221b"><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script><script src="/js/build-check.js?v=2" defer></script>
+</body>
+</html>
