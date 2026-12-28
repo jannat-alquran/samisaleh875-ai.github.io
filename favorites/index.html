@@ -61,8 +61,8 @@
     <div class="jqf-list" id="noteList"></div>
     <p class="jqf-empty" id="noteEmpty">لا توجد ملاحظات بعد. اضغط «ملاحظة» تحت أي آية واكتب ما تريد.</p>
 
-    <h2>نقل المحفوظ لجهاز تاني</h2>
-    <p class="lead jqf-lead">بلا حساب ولا تسجيل: نزّل ملفًا أو انسخ كودًا، وفي الجهاز التاني الصق الكود أو اختر الملف.</p>
+    <h2>نقل المحفوظ إلى جهاز آخر</h2>
+    <p class="lead jqf-lead">بلا حساب ولا تسجيل: نزّل ملفًا أو انسخ كودًا، وفي الجهاز الآخر الصق الكود أو اختر الملف.</p>
     <div class="jqf-tools">
       <button type="button" class="jqf-btn pri" id="expFile">تنزيل ملف</button>
       <button type="button" class="jqf-btn" id="expCode">نسخ كود</button>
@@ -198,12 +198,12 @@
     var a=document.createElement('a'); a.href=URL.createObjectURL(b);
     a.download='jannat-ayats-'+new Date().toISOString().slice(0,10)+'.json';
     document.body.appendChild(a); a.click(); a.remove();
-    msg('نزّل الملف. انقله للجهاز التاني واستورده من «استيراد من ملف».');
+    msg('نزّل الملف. انقله إلى الجهاز الآخر واستورده من «استيراد من ملف».');
   });
   document.getElementById('expCode').addEventListener('click', function(){
     var code=b64(payload());
     var ta=document.getElementById('impBox'); ta.value=code; ta.select();
-    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(function(){msg('اتنسخ الكود. الصقه في الجهاز التاني.')},function(){msg('الكود جاهز في الصندوق — انسخه يدويًا.')}); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(function(){msg('اتنسخ الكود. الصقه في الجهاز الآخر.')},function(){msg('الكود جاهز في الصندوق — انسخه يدويًا.')}); }
     else { try{document.execCommand('copy')}catch(e){} msg('الكود جاهز في الصندوق — انسخه يدويًا.'); }
   });
   function merge(data){
@@ -222,7 +222,7 @@
   document.getElementById('impGo').addEventListener('click', function(){
     var v=document.getElementById('impBox').value.trim();
     if(!v){ msg('الصق الكود أولًا.'); return; }
-    try{ merge(unb64(v)); }catch(e){ try{ merge(JSON.parse(v)); }catch(e2){ msg('الكود غير مقروء. جرّب ملف التصدير بدل الكود.'); } }
+    try{ merge(unb64(v)); }catch(e){ try{ merge(JSON.parse(v)); }catch(e2){ msg('الكود غير مقروء. جرّب ملف التصدير بدلًا من الكود.'); } }
   });
   document.getElementById('impFile').addEventListener('change', function(){
     var f=this.files && this.files[0]; if(!f) return;

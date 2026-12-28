@@ -21,6 +21,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe
 .wrap{max-width:880px;margin:0 auto;padding:16px 14px 40px}
 h1{font-size:31px;line-height:1.45;margin:8px 0 6px;color:var(--brand)}
 .lead{margin:0 0 14px;color:var(--muted);font-size:19px;line-height:1.9}
+.refgo{margin:6px 0 2px}
+.refgo .go{background:var(--card);border:2px solid var(--brand);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.refgo .go b{display:block;font-size:19px;color:var(--brand);margin:0 0 8px}
+.refgo .go a{display:inline-block;margin:6px 8px 0 0;padding:10px 16px;border-radius:12px;background:var(--chip);color:var(--ink);text-decoration:none;font-weight:700;border:1px solid var(--line)}
+.refgo .go a:hover{background:var(--gold);color:#231a00}
+.refgo .go small{display:block;color:var(--muted);font-size:15px;margin-top:8px;line-height:1.7}
 .sbox{position:sticky;top:58px;z-index:7;background:var(--bg);padding:8px 0 6px;margin:0 0 4px}
 .sbox input{width:100%;font:inherit;font-size:22px;padding:15px 52px 15px 16px;border-radius:18px;border:2px solid var(--brand);background:var(--card);color:var(--ink);min-height:60px;outline:none}
 .sbox input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,78,.25)}
@@ -73,6 +79,8 @@ footer.jfoot{margin-top:26px}
 <div class="chips" id="chips"></div>
 <p class="st" id="st" role="status" aria-live="polite"></p>
 
+<div id="refgo" class="refgo"></div>
+
 <main>
 <div id="ayah"></div>
 <div id="out"><div class="browse"><h2>تصفّح بدل ما تبحث</h2><p>البحث في الموقع بيدوّر في نص القرآن وتفسيره والحديث والأذكار والأدعية والأسماء الحسنى وأسباب النزول والفتاوى والعلماء والكتب ومعجم غريب القرآن في وقت واحد. ولو مش عارف الكلمة اللي تدوّر بيها، الأقسام دي هي المدخل الأسرع:</p><ul><li><a href="/quran/"><b>المصحف كاملًا</b></a> — ١١٤ سورة بالرسم العثماني، صفحة لكل سورة</li><li><a href="/tafsir/"><b>التفسير</b></a> — تفسير الآيات من كتب معتمدة</li><li><a href="/qiraat/"><b>القراءات</b></a> — الروايات: حفص وورش وقالون والدوري</li><li><a href="/qurra/"><b>القرّاء</b></a> — استماع لأي سورة بأصوات القراء</li><li><a href="/tajweed/"><b>التجويد</b></a> — أحكام التلاوة مبسّطة</li><li><a href="/ulum/"><b>علوم القرآن</b></a> — المكي والمدني وأسباب النزول</li><li><a href="/asbab/"><b>أسباب النزول</b></a> — ٥٦٤ سببًا في ٨٢ سورة</li><li><a href="/mawsu/"><b>الموسوعة</b></a> — تعريفات في علوم القرآن والحديث والأماكن</li><li><a href="/asma/"><b>أسماء الله الحسنى</b></a> — التسعة والتسعون مع معانيها</li><li><a href="/m3jam/"><b>معجم غريب القرآن</b></a> — معاني كلمات القرآن</li><li><a href="/hadith/"><b>الحديث الشريف</b></a> — أحاديث من الصحيحين والسنن</li><li><a href="/ulama/"><b>موسوعة العلماء</b></a> — تراجم وأعلام الأمة</li><li><a href="/alam/"><b>أعلام وأماكن القرآن</b></a> — كل اسم ومكان وآياته</li><li><a href="/seera/"><b>محطات السيرة</b></a> — سيرة النبي ﷺ</li><li><a href="/fatawa/"><b>الفتاوى والإرشادات</b></a> — فتاوى موثقة</li><li><a href="/adhkar/"><b>الأذكار والرقية</b></a> — ٢٦٧ ذكرًا بتخريجها</li><li><a href="/duaa/"><b>الأدعية</b></a> — أدعية الأنبياء وأدعية حصن المسلم</li><li><a href="/prayer-times/"><b>مواقيت الصلاة والقبلة</b></a> — مواقيت مدينتك واتجاه القبلة</li><li><a href="/ramadan/"><b>مخطط رمضان</b></a> — ثلاثون يومًا لتتابع عبادتك</li><li><a href="/hifz/"><b>شجرة الحفظ</b></a> — حالة كل سورة ونسبة حفظك</li><li><a href="/muraja3a/"><b>مراجعة التسميع</b></a> — تكرار متباعد على ما حفظته</li><li><a href="/maktaba/"><b>المكتبة الإسلامية</b></a> — كتب للتحميل المباشر</li><li><a href="/kids/"><b>ركن الأطفال</b></a> — قصص وحروف وآداب وألعاب</li><li><a href="/langs/"><b>القرءان بأربع عشرة لغة</b></a> — الترجمات مع كل آية</li></ul><p>أمثلة على كلمات بحث مجرّبة: «صبر» · «إنما الأعمال بالنيات» · «آية الكرسي» · «موسى» · «الضحى» · «أسماء الله الحسنى» · «سجود السهو». كل نتيجة بتيجي بلينك على موضعها في القسم اللي جواها.</p></div></div>
@@ -92,6 +100,8 @@ var CORE_STARTED=0;
 var SECS=[],SUR=[],ITEMS=[],HAD_ITEMS=[],AYAT=[],AYAT_N=[],MERGED=0,HADITH_SEC=-1,CORE_OK=0,CORE_FAIL=0,HAD_OK=0,HAD_FAIL=0,Q_OK=0,Q_FAIL=0;
 var AR='٠١٢٣٤٥٦٧٨٩';
 var state={q:'',sec:-1,open:{},openAyah:0};
+/* عدد آيات كل سورة — العد الكوفي — لضبط مرجع الآية قبل تحميل فهرس الآيات */
+var AYC=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
 
 var elQ=document.getElementById('q'),elOut=document.getElementById('out'),elSt=document.getElementById('st'),
     elChips=document.getElementById('chips'),elAyah=document.getElementById('ayah'),elBox=document.getElementById('sbox');
@@ -232,6 +242,50 @@ function loadHadith(){
 
 function hadNum(t){var m=/([٠-٩0-9]+(?:\.[٠-٩0-9]+)?)\s*$/.exec(t||'');if(!m)return '';return m[1].replace(/[٠-٩]/g,function(d){return String(AR.indexOf(d));}).replace(/\./g,'-');}
 function resUrl(it){var u=it[2];if(it[0]===HADITH_SEC){var n=hadNum(it[1]);if(n)u+='#h'+n;}return u;}
+/* ---------- البحث بمرجع الآية: «٢:٢٥٥» أو «البقرة ٢٥٥» أو «البقرة: ٢٥٥» ---------- */
+function toLatin(q){
+  return String(q).replace(/[٠-٩]/g,function(d){return String(AR.indexOf(d))})
+                    .replace(/[۰-۹]/g,function(d){return String(d.charCodeAt(0)-0x06F0)});
+}
+function surahByName(name){
+  var n=normAr(name).replace(/^سوره/,'').replace(/\s+/g,' ').trim();
+  if(!n) return 0;
+  var i,nm;
+  for(i=0;i<SUR.length;i++){
+    nm=normAr(SUR[i]).replace(/^سوره/,'').replace(/\s+/g,' ').trim();
+    if(nm===n) return i+1;
+  }
+  for(i=0;i<SUR.length;i++){
+    nm=normAr(SUR[i]).replace(/^سوره/,'').replace(/\s+/g,' ').trim();
+    if(nm.indexOf(n)===0||n.indexOf(nm)===0) return i+1;
+  }
+  return 0;
+}
+function parseRef(q){
+  var t=toLatin(q).replace(/\s+/g,' ').trim();
+  var m=t.match(/^(\d{1,3})\s*[:：\/]\s*(\d{1,3})$/);
+  var s=0,a=0;
+  if(m){ s=+m[1]; a=+m[2]; }
+  else {
+    m=t.match(/^(?:سوره\s+|سورة\s+)?([\u0621-\u064A\s]{2,40}?)\s*(?:[:：\/]|الايه|الآية|ايه|آية)?\s*(\d{1,3})$/);
+    if(m){ s=surahByName(m[1]); a=+m[2]; }
+  }
+  if(!(s>=1&&s<=114)||!(a>=1)) return null;
+  if(a>AYC[s-1]) return null;
+  return {s:s,a:a};
+}
+function fillRef(r){
+  var el=document.getElementById('refgo');
+  if(!el) return;
+  if(!r){ el.innerHTML=''; return; }
+  var nm=SUR[r.s-1]||('سورة '+r.s);
+  el.innerHTML='<div class="go"><b>'+esc(nm)+' — الآية '+arNum(r.a)+'</b>'+
+    '<a href="/quran/'+r.s+'.html#a'+r.a+'">اقرأ الآية في المصحف</a>'+
+    '<a href="/tafsir/#/'+r.s+'/'+r.a+'">تفسير الآية</a>'+
+    '<a href="/quran/'+r.s+'.html#a'+r.a+'">صفحة السورة كاملة</a>'+
+    '<small>الرابط المباشر: /quran/'+r.s+'.html#a'+r.a+'</small></div>';
+}
+
 /* ---------- الرسم ---------- */
 /* الحديث بيوصل ممكن قبل الأساسي — بنضمه هنا بعد ما القسمين يكونوا جاهزين */
 function merge(){
@@ -247,6 +301,8 @@ function merge(){
 
 function paint(){
   merge();
+  var ref=parseRef(state.q);
+  fillRef(ref);
   var q=state.q.replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
   var b=q.length>=2?buildQuery(q):null,rx=b?b.rx:[],any=b?b.any:null,qwords=b?b.words:[];
   var counts=[],groups=[],total=0,i,j,it,sec;
@@ -315,7 +371,10 @@ function paint(){
   else if(!Q_OK) warnings.push('جارٍ تحميل فهرس الآيات');
   if(!CORE_OK){ elSt.textContent='بنجهّز الفهرس…'; }
   else if(!rx.length){ elSt.textContent='الفهرس جاهز: '+arNum(ITEMS.length)+' مادة. اكتب حرفين على الأقل.'+(warnings.length?' — '+warnings.join(' · '):''); }
-  else if(!total){ elSt.textContent='لا توجد نتائج عن «'+q+'» في الموقع.'+(warnings.length?' — '+warnings.join(' · '):''); }
+  else if(!total){
+    if(ref){ elSt.textContent='مرجع آية: '+(SUR[ref.s-1]||('سورة '+ref.s))+' — الآية '+arNum(ref.a)+'. اختر ما تريد فتحه.'+(warnings.length?' — '+warnings.join(' · '):''); }
+    else { elSt.textContent='لا توجد نتائج عن «'+q+'» في الموقع.'+(warnings.length?' — '+warnings.join(' · '):''); }
+  }
   else { elSt.textContent='النتايج: '+arNum(total)+' في الموقع'+(an?' · '+arNum(an)+' آية':'')+(warnings.length?' — '+warnings.join(' · '):''); }
 
   /* النتايج */
