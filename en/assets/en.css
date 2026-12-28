@@ -49,3 +49,5 @@ html[dir="ltr"] .chips,html[dir="ltr"] .chips-wrap{justify-content:flex-start;te
 /* Qur'anic text needs a font with the full mark set; the English body font lacks it */
 html[dir="ltr"] .ayah,html[dir="ltr"] [lang="ar"],html[dir="ltr"] .q,html[dir="ltr"] .zk .zt,html[dir="ltr"] .ar{
   font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic","Segoe UI",Tahoma,sans-serif}
+/* verse reference sits on its own line under the verse */
+html[dir="ltr"] span.src.qf{display:block;text-align:right}

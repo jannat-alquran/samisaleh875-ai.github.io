@@ -6,6 +6,7 @@
   var EN = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
   function TT(k, d) { return (S[k] !== undefined && S[k] !== null) ? S[k] : d; }
   function recName(r) { return (EN && r.e) ? r.e : r.n; }
+  function recMoshaf(r) { return (EN && r.me) ? r.me : (r.m || ''); }
   var audio = document.getElementById('rdAudio');
   if (!audio) { return; }
   var playBtn = document.getElementById('rdPlay'), stopBtn = document.getElementById('rdStop'),
@@ -388,7 +389,7 @@
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'rd-ritem-main';
     var n = document.createElement('span'); n.className = 'rd-rn'; n.textContent = recName(r);
-    var m = document.createElement('span'); m.className = 'rd-rm'; m.textContent = r.m || '';
+    var m = document.createElement('span'); m.className = 'rd-rm'; m.textContent = recMoshaf(r);
     b.appendChild(n); b.appendChild(m);
     b.addEventListener('click', function () { selectReciter(r); });
     var x = document.createElement('button');
@@ -434,7 +435,7 @@
     var box = document.getElementById('rdSurahBox');
     box.hidden = false;
     document.getElementById('rdSurahTitle').textContent = recName(r);
-    document.getElementById('rdSurahSub').textContent = (r.m || '') + TT('surahPick',' — اختر سورة للاستماع. التلاوة المسجَّلة تختلف عن البث الإذاعي.');
+    document.getElementById('rdSurahSub').textContent = recMoshaf(r) + TT('surahPick',' — اختر سورة للاستماع. التلاوة المسجَّلة تختلف عن البث الإذاعي.');
     var grid = document.getElementById('rdSurahGrid');
     grid.innerHTML = '';
     for (var i = 1; i <= 114; i++) {
