@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-pal="gold">
-<head><meta name="build" content="20261227-223200-fixcw"><script>try{var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");if(d&&d.get){Object.defineProperty(Navigator.prototype,"serviceWorker",{configurable:true,enumerable:d.enumerable,get:function(){return undefined}});}}catch(e){}</script><script>try{var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");if(d&&d.get){Object.defineProperty(Navigator.prototype,"serviceWorker",{configurable:true,enumerable:d.enumerable,get:function(){return undefined}});}}catch(e){}</script><script>/* جَنَّة — تنضيف أي service worker أو كاش قديم قبل أي حاجة */
+<head><meta name="build" content="20261228-163842-bab816c"><script>/* جَنَّة — تنضيف أي service worker أو كاش قديم قبل أي حاجة */
 try{
   /* ٢٨ ديسمبر ٢٠٢٦: التنضيف ده على مستوى الأصل كله، فكان بيمسح كاش التطبيق (qapp5-…) ويسجّل
      خروج الـSW بتاع /app/، فيتكسر الأوفلاين لأي حد فتح الرئيسية بعد ما ثبّت التطبيق.
@@ -1022,17 +1022,19 @@ var CITIES = [
  var el=document.getElementById("sami-counter");
  if(!el)return;
  var bs=el.querySelectorAll("b");
+ var cur={v:null,t:null,d:null};
  function num(n){
   var v=Number(n);
   if(!isFinite(v)||v<0)return "—";
   try{return v.toLocaleString("ar-EG");}catch(e){return A(v);}
  }
- function paint(v,t,d){
-  var any=false;
-  if(typeof v==="number"){bs[0].textContent=num(v);any=true;}
-  if(typeof t==="number"){bs[1].textContent=num(t);}
-  if(typeof d==="number"){bs[2].textContent=num(d);}
-  el.hidden=!any;
+ function bump(k,n){if(typeof n!=="number"||!isFinite(n)||n<0)return;if(cur[k]===null||n>cur[k])cur[k]=n;}
+ function paint(){
+  if(cur.v===null)return;
+  bs[0].textContent=num(cur.v);
+  if(cur.t!==null)bs[1].textContent=num(cur.t);
+  if(cur.d!==null)bs[2].textContent=num(cur.d);
+  el.hidden=false;
  }
  function vid(){
   try{var k="jn_vid_v1",v=localStorage.getItem(k);
@@ -1041,15 +1043,15 @@ var CITIES = [
   }catch(e){return "";}
  }
  function read(){
-  return fetch(SVC+"/?site="+SITE+"&t="+Date.now(),{cache:"no-store",mode:"cors"})
+  return fetch(SVC+"/api/count?site="+SITE+"&t="+Date.now(),{cache:"no-store",mode:"cors"})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(o){
-    if(!o||typeof o.views!=="number")return;
-    paint(o.views,o.today,typeof o.downloads==="number"?o.downloads:o.dlTotal);
+    if(!o||o.error||typeof o.views!=="number")return;
+    bump("v",o.views);bump("t",o.today);bump("d",typeof o.downloads==="number"?o.downloads:o.dlTotal);paint();
    }).catch(function(){});
  }
  fetch("https://samisaleh875-ai.github.io/counters.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(o){
-  if(o&&typeof o.total==="number")paint(o.total,o.today,o.dl);
+  if(!o)return;bump("v",o.total);bump("t",o.today);bump("d",o.dl);paint();
  }).catch(function(){});
  var seen=false;
  try{seen=!!sessionStorage.getItem("jn_seen");}catch(e){}
@@ -1073,7 +1075,7 @@ var CITIES = [
 })();
 })();
 </script>
-<script type="application/json" id="jnBake7">{"2026-12-27":{"Fajr":"05:20","Sunrise":"06:54","Dhuhr":"11:58","Asr":"14:44","Maghrib":"17:03","Isha":"18:27","tz":"Africa/Cairo","hijri":"١٨ رجب ١٤٤٨ هـ","weekday":"الاحد","greg":"٢٧ ديسمبر ٢٠٢٦","key":"2026-12-27"},"2026-12-28":{"Fajr":"05:21","Sunrise":"06:55","Dhuhr":"11:59","Asr":"14:45","Maghrib":"17:03","Isha":"18:27","tz":"Africa/Cairo","hijri":"١٩ رجب ١٤٤٨ هـ","weekday":"الاثنين","greg":"٢٨ ديسمبر ٢٠٢٦","key":"2026-12-28"},"2026-12-29":{"Fajr":"05:21","Sunrise":"06:55","Dhuhr":"11:59","Asr":"14:45","Maghrib":"17:04","Isha":"18:28","tz":"Africa/Cairo","hijri":"٢٠ رجب ١٤٤٨ هـ","weekday":"الثلاثاء","greg":"٢٩ ديسمبر ٢٠٢٦","key":"2026-12-29"},"2026-12-30":{"Fajr":"05:22","Sunrise":"06:55","Dhuhr":"12:00","Asr":"14:46","Maghrib":"17:05","Isha":"18:28","tz":"Africa/Cairo","hijri":"٢١ رجب ١٤٤٨ هـ","weekday":"الاربعاء","greg":"٣٠ ديسمبر ٢٠٢٦","key":"2026-12-30"},"2026-12-31":{"Fajr":"05:22","Sunrise":"06:56","Dhuhr":"12:00","Asr":"14:46","Maghrib":"17:05","Isha":"18:29","tz":"Africa/Cairo","hijri":"٢٢ رجب ١٤٤٨ هـ","weekday":"الخميس","greg":"٣١ ديسمبر ٢٠٢٦","key":"2026-12-31"},"2027-1-1":{"Fajr":"05:22","Sunrise":"06:56","Dhuhr":"12:01","Asr":"14:47","Maghrib":"17:06","Isha":"18:30","tz":"Africa/Cairo","hijri":"٢٣ رجب ١٤٤٨ هـ","weekday":"الجمعة","greg":"٠١ يناير ٢٠٢٧","key":"2027-1-1"},"2027-1-2":{"Fajr":"05:23","Sunrise":"06:56","Dhuhr":"12:01","Asr":"14:48","Maghrib":"17:07","Isha":"18:30","tz":"Africa/Cairo","hijri":"٢٤ رجب ١٤٤٨ هـ","weekday":"السبت","greg":"٠٢ يناير ٢٠٢٧","key":"2027-1-2"}}</script>
+<script type="application/json" id="jnBake7">{"2026-12-28":{"Fajr":"05:21","Sunrise":"06:55","Dhuhr":"11:59","Asr":"14:45","Maghrib":"17:03","Isha":"18:27","tz":"Africa/Cairo","hijri":"١٩ رجب ١٤٤٨ هـ","weekday":"الاثنين","greg":"٢٨ ديسمبر ٢٠٢٦","key":"2026-12-28"},"2026-12-29":{"Fajr":"05:21","Sunrise":"06:55","Dhuhr":"11:59","Asr":"14:45","Maghrib":"17:04","Isha":"18:28","tz":"Africa/Cairo","hijri":"٢٠ رجب ١٤٤٨ هـ","weekday":"الثلاثاء","greg":"٢٩ ديسمبر ٢٠٢٦","key":"2026-12-29"},"2026-12-30":{"Fajr":"05:22","Sunrise":"06:55","Dhuhr":"12:00","Asr":"14:46","Maghrib":"17:05","Isha":"18:28","tz":"Africa/Cairo","hijri":"٢١ رجب ١٤٤٨ هـ","weekday":"الاربعاء","greg":"٣٠ ديسمبر ٢٠٢٦","key":"2026-12-30"},"2026-12-31":{"Fajr":"05:22","Sunrise":"06:56","Dhuhr":"12:00","Asr":"14:47","Maghrib":"17:05","Isha":"18:29","tz":"Africa/Cairo","hijri":"٢٢ رجب ١٤٤٨ هـ","weekday":"الخميس","greg":"٣١ ديسمبر ٢٠٢٦","key":"2026-12-31"},"2027-1-1":{"Fajr":"05:22","Sunrise":"06:56","Dhuhr":"12:01","Asr":"14:47","Maghrib":"17:06","Isha":"18:30","tz":"Africa/Cairo","hijri":"٢٣ رجب ١٤٤٨ هـ","weekday":"الجمعة","greg":"٠١ يناير ٢٠٢٧","key":"2027-1-1"},"2027-1-2":{"Fajr":"05:23","Sunrise":"06:56","Dhuhr":"12:01","Asr":"14:48","Maghrib":"17:07","Isha":"18:30","tz":"Africa/Cairo","hijri":"٢٤ رجب ١٤٤٨ هـ","weekday":"السبت","greg":"٠٢ يناير ٢٠٢٧","key":"2027-1-2"},"2027-1-3":{"Fajr":"05:23","Sunrise":"06:56","Dhuhr":"12:02","Asr":"14:49","Maghrib":"17:07","Isha":"18:31","tz":"Africa/Cairo","hijri":"٢٥ رجب ١٤٤٨ هـ","weekday":"الاحد","greg":"٠٣ يناير ٢٠٢٧","key":"2027-1-3"}}</script>
 <script src="https://samisaleh875-ai.github.io/jn-time.js?v=20261227c"></script>
 
 <style>
@@ -1096,7 +1098,6 @@ else{r.removeAttribute('data-theme');b.setAttribute('aria-pressed','false');b.se
 try{var saved=localStorage.getItem(K);apply(saved==='light'?'light':'dark');}catch(e){}
 b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='light'?'dark':'light';apply(t);try{localStorage.setItem(K,t);}catch(e){}});})();
 </script>
-<script src="fresh-check.js" defer></script>
 <style id="jn-clock-fix">
 .cwL{flex:0 0 auto!important;min-width:220px!important;white-space:nowrap!important}
 .clock{white-space:nowrap!important;font-size:clamp(1.45rem,3.3vw,2.5rem)!important}
@@ -1160,5 +1161,5 @@ b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='ligh
  setTimeout(function(){if(!done){done=true;go(DESSOUQ);}},9000);
 })();
 </script>
-</body>
+<script src="fresh-check.js" defer></script></body>
 </html>
