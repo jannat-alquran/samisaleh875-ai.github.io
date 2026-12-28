@@ -33,6 +33,11 @@
   var CSS = ''
     + '.sc-panel{position:fixed!important;z-index:2147483601!important;inset-inline-end:14px!important;top:72px!important;width:min(340px,calc(100vw - 24px))!important;max-height:76vh!important;overflow:auto!important;background:#fff!important;color:#14202b!important;border:1px solid #dcd6c8!important;border-radius:18px!important;box-shadow:0 14px 40px rgba(0,0,0,.32)!important;padding:14px!important;font-family:inherit!important;direction:rtl!important;text-align:right!important}'
     + '.sc-panel[hidden]{display:none!important}'
+    + '.sc-modes{display:block!important;margin:10px 0 4px!important;padding:11px 12px!important;border-radius:12px!important;'
+    + 'background:#0b1b2c!important;color:#f3e3b6!important;font-weight:800!important;font-size:15px!important;'
+    + 'text-decoration:none!important;text-align:center!important;line-height:1.7!important}'
+    + '.sc-modes:hover,.sc-modes:focus{background:#132b43!important}'
+    + '.sc-modes small{display:block!important;font-weight:400!important;font-size:12.5px!important;color:#cfd8e2!important;margin-top:2px!important}'
     + '.sc-head{display:flex!important;align-items:center!important;gap:12px!important;margin:0 0 12px!important;padding:0 0 12px!important;border-bottom:1px solid #ece5d6!important}'
     + '.sc-panel img.sc-face{display:block!important;width:72px!important;height:72px!important;border-radius:16px!important;object-fit:cover!important;flex:0 0 auto!important;border:1px solid #e2dccb!important}'
     + '.sc-head b{display:block!important;font-size:20px!important;font-weight:800!important;line-height:1.35!important;color:#14202b!important}'
@@ -99,7 +104,8 @@
       grid += '<button type="button" data-id="' + t.id + '"><span class="sw" style="background:' + t.dot + '"></span><span>' + t.name + '</span></button>';
     });
     grid += '</div>';
-    panel.innerHTML = head + dn + fs + grid + '<button type="button" class="sc-reset">رجوع للأصل</button>';
+    var modes = '<a class="sc-modes" href="/quran/reader/">أنماط القراءة<small>صفحة · متصل · آية بآية · حفظ · تفسير · ترجمة · استماع</small></a>';
+    panel.innerHTML = head + dn + fs + grid + modes + '<button type="button" class="sc-reset">رجوع للأصل</button>';
     /* ٢٦ ديسمبر ٢٠٢٦: صورة الهوية — لو فشلت نجرب /icon-192.png، ولو فشلت برضه المربع يتشال خالص */
     (function () {
       var face = panel.querySelector('img.sc-face');
