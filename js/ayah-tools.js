@@ -2,7 +2,7 @@
    ayah-tools.js — أدوات الآية في صفحات السور · جَنَّة القُرءَان
    --------------------------------------------------------------------------
    ١) تفسير لكل آية: الميسر · السعدي · ابن كثير · الطبري · القرطبي.
-      النصوص ملفات ثابتة في /tafsir-data/ — مفيش أي طلب لخدمة خارجية وقت التصفح،
+      النصوص ملفات ثابتة في /tafsir/m/ (ملف لكل سورة) — مفيش أي طلب لخدمة خارجية وقت التصفح،
       والتفسير الفاضي ما بيتعرضش أبدًا (قايمة المتاح لكل تفسير في index.json).
    ٢) مشغّل آية بآية: تشغيل/إيقاف بزرار واحد · تظليل الآية · انتقال تلقائي ·
       تكرار الآية ١–٩٩ · تكرار مقطع · سرعة · مؤقت نوم · اختيار القارئ.
@@ -55,8 +55,7 @@
      تخزين المحتوى في مستودع عام أو تقديمه من ملفات ثابتة (إعادة توزيع).
      الأعمال نفسها ملك عام، وتُعاد بعد استبدال النص بنسخة موثّقة المصدر. */
   var EDS = [
-    { k: 'm', n: 'الميسر', book: 'تفسير الميسر', who: 'مجمع الملك فهد لطباعة المصحف الشريف' },
-    { k: 's', n: 'السعدي', book: 'تيسير الكريم الرحمن', who: 'عبد الرحمن بن ناصر السعدي' }
+    { k: 'm', n: 'الميسر', book: 'تفسير الميسر', who: 'مجمع الملك فهد لطباعة المصحف الشريف' }
   ];
   var ED_BY_K = {}; EDS.forEach(function (e) { ED_BY_K[e.k] = e; });
 
@@ -162,19 +161,9 @@
   var IDX_WAIT = [];
   function idxReady(cb) { if (IDX_READY) return cb(); IDX_WAIT.push(cb); }
   (function loadIndex() {
-    fetch('/tafsir-data/index.json?v=20261224a', { cache: 'force-cache' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) {
-        if (j && j.chunks) CHUNKSIDX = j.chunks;
-        if (j && j.missing) {
-          Object.keys(j.missing).forEach(function (k) {
-            MISSING[k] = {};
-            (j.missing[k] || []).forEach(function (key) { MISSING[k][key] = 1; });
-          });
-        }
-        IDX_READY = true; IDX_WAIT.forEach(function (f) { try { f(); } catch (e) {} }); IDX_WAIT = [];
-      })
-      .catch(function () { IDX_READY = true; IDX_WAIT.forEach(function (f) { try { f(); } catch (e) {} }); IDX_WAIT = []; });
+    /* لا يوجد فهرس مركزي: التفسير ملف لكل سورة في /tafsir/m/ */
+    IDX_READY = true;
+    IDX_WAIT.forEach(function (f) { try { f(); } catch (e) {} }); IDX_WAIT = [];
   })();
   function avail(k, n) { return !(MISSING[k] && MISSING[k][S + ':' + n]); }
 
@@ -187,12 +176,14 @@
     }
     return Math.floor((n - 1) / 20) * 20 + 1;
   }
-  var CHUNKS = {};        // k|sura|from -> promise
+  var CHUNKS = {};        // k|sura -> promise
   function chunk(k, from) {
-    var key = k + '|' + S + '|' + from;
+    var key = k + '|' + S;
     if (!CHUNKS[key]) {
-      CHUNKS[key] = fetch('/tafsir-data/' + k + '/' + S + '-' + from + '.json?v=20261224a', { cache: 'force-cache' })
+      var pad = ('000' + S).slice(-3);
+      CHUNKS[key] = fetch('/tafsir/m/' + pad + '.json?v=20261229b', { cache: 'force-cache' })
         .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function (j) { return { x: j }; })
         .catch(function (e) { CHUNKS[key] = null; throw e; });
     }
     return CHUNKS[key];
