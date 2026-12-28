@@ -653,10 +653,13 @@ jobs:
       - name: بوابة النشر — فحص النسخة المبنية قبل الرفع
         id: publishgate
         env:
-          GATE_ENFORCE: '0'
+          GATE_ENFORCE: '1'
         run: |
           set +e
-          node tools/publish-check.mjs --dir _site --baseline reports/publish-gate-baseline.json --json publish-gate.json
+          node tools/publish-check.mjs --dir _site --baseline reports/publish-gate-baseline.json --json publish-gate.json \
+            --allow-prefix /rawabti --allow-prefix /withaq --allow-prefix /bawsala-tools \
+            --allow-prefix /shatranj --allow-prefix /rawafed --allow-prefix /sanad \
+            --allow-prefix /sami-apps --allow-prefix /miraj --allow-prefix /mashro3ak
           rc=$?
           set -e
           if [ -f publish-gate.json ]; then head -c 4000 publish-gate.json; fi
