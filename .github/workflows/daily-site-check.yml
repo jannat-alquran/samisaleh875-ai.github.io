@@ -1,0 +1,94 @@
+name: daily-site-check
+
+# فحص يومي لجنة القرءان — بيمشي لوحده كل يوم وبيبعت الأعطال بس.
+# مفيش أي حاجة مدفوعة: GitHub Actions مجاني على المستودعات العامة.
+# التقرير بيطلع كـissue هنا لما يلاقي عطل، وسطر واحد في ملخّص التشغيل لما يكون نضيف.
+
+on:
+  schedule:
+    - cron: '15 4 * * *'      # ٦:١٥ ص بتوقيت القاهرة (UTC+2)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: daily-site-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: فحص ثابت — كل صفحة ولينك وأصل وأصغر خط
+        run: |
+          set +e
+          node tools/publish-check.mjs --base https://samisaleh875-ai.github.io/ \
+            --baseline reports/publish-gate-baseline.json --json live-gate.json --report-only
+          echo "static_rc=$?" >> "$GITHUB_OUTPUT"
+
+      - name: فحص المتصفح — نداءات ٤٠٤ وقت التحميل والخط المحسوب
+        continue-on-error: true
+        run: |
+          node tools/render-check.mjs --base https://samisaleh875-ai.github.io/ --pages 10 --json render-gate.json || true
+
+      - name: تقرير — الأعطال بس
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          # -*- coding: utf-8 -*-
+          import json, os, datetime
+          def load(p):
+              try: return json.load(open(p, encoding='utf-8'))
+              except Exception: return {}
+          st = load('live-gate.json'); rd = load('render-gate.json')
+          faults = []
+          for f in st.get('faults', []):
+              faults.append(('ثابت', f.get('rule'), f.get('page'), f.get('target'), f.get('detail', '')))
+          for f in rd.get('faults', []):
+              faults.append(('متصفح', f.get('rule'), f.get('page'), f.get('target'), f.get('detail', '')))
+          today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).strftime('%Y-%m-%d')
+          lines = ['# فحص جنة اليومي — %s' % today, '']
+          lines.append('- صفحات: **%s** · لينكات: **%s** · أصول: **%s**' % (
+              st.get('pages_scanned', '؟'), st.get('links_checked', '؟'), st.get('assets_checked', '؟')))
+          if rd.get('pages_scanned'):
+              lines.append('- فحص المتصفح: **%s** صفحة' % rd.get('pages_scanned'))
+          lines.append('- أعطال: **%d**' % len(faults))
+          if faults:
+              lines += ['', '| النوع | القاعدة | الصفحة | الهدف | التفاصيل |', '|---|---|---|---|---|']
+              for kind, rule, page, target, detail in faults[:60]:
+                  lines.append('| %s | `%s` | `%s` | `%s` | %s |' % (kind, rule, page, target, detail))
+              if len(faults) > 60:
+                  lines.append('')
+                  lines.append('… و**%d** عطل كمان (شوف gate JSON في الـartifacts).' % (len(faults) - 60))
+          open('report.md', 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+          open('fault_count', 'w').write(str(len(faults)))
+          print('\n'.join(lines[:6]))
+          PY
+          echo "$(cat report.md)" >> "$GITHUB_STEP_SUMMARY"
+          N=$(cat fault_count)
+          if [ "$N" -gt 0 ]; then
+            TITLE="فحص جنة اليومي: $N عطل — $(TZ=Africa/Cairo date +%F)"
+            gh issue create --title "$TITLE" --body-file report.md || echo "::warning::إنشاء الـissue فشل"
+          else
+            echo "الموقع نضيف — مفيش أعطال."
+          fi
+
+      - name: رفع تقارير الفحص
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-check-reports
+          path: |
+            live-gate.json
+            render-gate.json
+          if-no-files-found: warn
