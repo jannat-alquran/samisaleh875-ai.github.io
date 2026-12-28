@@ -51,10 +51,6 @@
 
   /* خط المصحف المعتمد — بيتغيّرش إلا بمراجعة مسؤول المصحف */
   --jn-mushaf-font:"KFGQPC Hafs","Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
-
-  /* الخط الحالي المثبَّت لنص السور في صفحات /quran/N.html —
-     مقصود إنه يفضل زي ما هو وقت تعميم خط الواجهة. تغييره قرار منفصل. */
-  --jn-quran-page-font:"JNCairo","Cairo",system-ui,"Segoe UI",Tahoma,Arial,sans-serif;
 }
 
 /* ---------- ٣) القواعد الأساسية ---------- */
@@ -92,11 +88,12 @@ p,li,dd,blockquote{line-height:var(--jn-line-reading)}
   font-synthesis:weight style small-caps;
 }
 
-/* نص السور في صفحات /quran/N.html — مثبَّت حرفيًا على خطه الحالي.
-   هنا !important اضطرارية ومحدودة: قاعدة .a في reading.css بتفرض خط الواجهة
-   على كل فقرة آية بـ!important، ولازم نحمي نص القرءان منها. النطاق ده
-   هو فقرات الآيات بس (data-script="uthmani") — مش !important على مستوى الموقع. */
-[data-script="uthmani"],p[data-script="uthmani"],p.a[data-script="uthmani"]{
-  font-family:var(--jn-quran-page-font)!important;
+/* نص السور في صفحات /quran/N.html — بخط المصحف المعتمد (KFGQPC Hafs).
+   التحديد هنا أعلى من قاعدة الصفحة القديمة (p.a) عشان نمنع أي تعارض،
+   وبدون !important: قاعدة .a في reading.css استُثني منها uthmani أصلًا.
+   النص نفسه ما اتغيّرش ولا حرف. */
+p.a[data-script="uthmani"],p[data-script="uthmani"],.a[data-script="uthmani"]{
+  font-family:var(--jn-mushaf-font);
+  letter-spacing:0;
   font-synthesis:weight style small-caps;
 }

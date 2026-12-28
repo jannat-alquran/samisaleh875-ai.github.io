@@ -113,9 +113,11 @@ body > .wrap > .meta{
   font-weight:400!important;
 }
 
-/* ---------- ٦) متن الحديث ---------- */
+/* ---------- ٦) متن الحديث ----------
+   كل خصائص المتن هنا بتنطبق على فقرات الآيات كمان (مقاس، سطر، محاذاة)،
+   ما عدا الخط: فقرات الآيات اللي عليها data-script="uthmani" بتاخد خط
+   المصحف المعتمد من assets/css/jn-typography.css. */
 .a, p.a, .a.hz{
-  font-family:var(--rd-sans)!important;
   font-size:21.5px!important;
   line-height:1.95!important;
   font-weight:400!important;
@@ -125,6 +127,9 @@ body > .wrap > .meta{
   hyphens:none;
   margin:0 0 18px!important;
   overflow-wrap:break-word;
+}
+.a:not([data-script="uthmani"]), p.a:not([data-script="uthmani"]), .a.hz:not([data-script="uthmani"]){
+  font-family:var(--rd-sans)!important;
 }
 @media(min-width:700px){.a, p.a, .a.hz{font-size:23px!important;line-height:1.95!important}}
 .hz{
