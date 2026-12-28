@@ -1,0 +1,412 @@
+diff --git a/quran/hifz.html b/quran/hifz.html
+new file mode 100644
+index 0000000..4c2a8e0
+--- /dev/null
++++ b/quran/hifz.html
+@@ -0,0 +1,138 @@
++<!DOCTYPE html><html lang="ar" dir="rtl" data-jn-dark="0" data-jn-theme="light" data-rd="1"><head><meta name="jn-build" content="20261224-0055">
++<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
++<link rel="preload" href="/fonts/noto-naskh.woff2" as="font" type="font/woff2" crossorigin><title>الحفظ والمراجعة — جنة القرءان</title>
++<meta name="description" content="وضع حفظ ومراجعة للقرآن: اختر نطاق الآيات، أخفِ النص وسمّع لنفسك، وسجّل ما حفظته محليًا على جهازك.">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/quran/hifz.html">
++<meta property="og:type" content="article">
++<meta property="og:url" content="https://samisaleh875-ai.github.io/quran/1">
++<meta property="og:locale" content="ar_AR">
++<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "سورة الفاتحة مكتوبة كاملة", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "name": "جنة القرءان", "url": "https://samisaleh875-ai.github.io/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://samisaleh875-ai.github.io/surah/1.html"}, "about": {"@type": "Thing", "name": "سورة الفاتحة"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://samisaleh875-ai.github.io/"}, {"@type": "ListItem", "position": 2, "name": "القرآن الكريم", "item": "https://samisaleh875-ai.github.io/quran/"}, {"@type": "ListItem", "position": 3, "name": "سورة الفاتحة", "item": "https://samisaleh875-ai.github.io/surah/1.html"}]}]}</script>
++<style>@font-face{font-family:'JNaskh';src:url('/fonts/noto-naskh.woff2') format('woff2');font-weight:400 700;font-display:swap}
++body{margin:0;background:#f4f9fb;color:#1a1a1a;font-family:'JNaskh','Noto Naskh Arabic',Amiri,'Traditional Arabic',serif;font-weight:600;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;font-size:21px;line-height:2.15}
++.wrap{max-width:820px;margin:0 auto;padding:14px}
++nav{font-size:16px;margin:6px 0 10px}nav a{color:#0b5f7a;text-decoration:none}
++h1{font-size:26px;color:#0e7490;margin:6px 0 4px}
++.meta{font-size:16px;color:#4a6572;margin:0 0 14px}
++.bis{text-align:center;font-size:24px;margin:16px 0;color:#0e7490}
++.a{margin:0 0 14px;text-align:justify;font-size:21px;line-height:2;color:#1a1a1a}
++.a b{color:#0e7490;font-size:17px;font-weight:700;margin:0 4px}
++.nav2{display:flex;justify-content:space-between;gap:10px;margin:22px 0;font-size:17px}
++.nav2 a{color:#0b5f7a;text-decoration:none;border:1px solid #cfe3ea;border-radius:10px;padding:10px 14px;background:#fff}
++footer{margin:18px 0 8px;font-size:15px;color:#4a6572;text-align:center}
++@media(min-width:900px){.a{font-size:23px}}@media(max-width:480px){body{font-size:20px;line-height:2;font-weight:600}.wrap{padding:10px}h1{font-size:22px}.bis{font-size:21px}}[id^="a"]{scroll-margin-top:74px}p.a,.a{font-family:'JNaskh','Noto Naskh Arabic',Amiri,'Traditional Arabic',serif}p.bsm{text-align:center;font-size:1.02em;margin:.2em 0 1.1em;opacity:.95}</style><link rel="stylesheet" href="/brand/jannat-v1/reading.css?v=20261224a">
++<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="/assets/css/jn-typography.css">
++</head><body><div class="wrap">
++<nav><a href="https://samisaleh875-ai.github.io/">جنة القرءان</a> › <a href="https://samisaleh875-ai.github.io/quran/">القرآن الكريم</a> › الحفظ والمراجعة</nav>
++<h1>الحفظ والمراجعة</h1>
++<p class="meta">اختر نطاقًا، أخفِ النص، سمّع لنفسك، وسجّل ما حفظته — كله على جهازك</p>
++<main>
++<div style="background:#fff;border:1px solid #e3edf1;border-radius:16px;padding:14px;margin:14px 0">
++  <div style="display:flex;gap:10px;flex-wrap:wrap">
++    <label style="flex:1 1 180px;font-size:15px;color:#5b7784">السورة
++      <select id="su" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:12px;border:1px solid #cfe0e6;font-size:17px;background:#fff;color:#12313a"></select>
++    </label>
++    <label style="flex:0 1 110px;font-size:15px;color:#5b7784">من الآية
++      <input id="from" type="number" min="1" value="1" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:12px;border:1px solid #cfe0e6;font-size:17px">
++    </label>
++    <label style="flex:0 1 110px;font-size:15px;color:#5b7784">إلى الآية
++      <input id="to" type="number" min="1" value="7" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:12px;border:1px solid #cfe0e6;font-size:17px">
++    </label>
++  </div>
++  <button id="go" style="width:100%;margin-top:12px;padding:13px;border:0;border-radius:14px;background:#8a6a2a;color:#fff;font-size:17px;font-weight:700;cursor:pointer">ابدأ</button>
++</div>
++<div id="prog" style="font-size:15px;color:#5b7784;margin:6px 0 12px"></div>
++<div id="out" aria-live="polite"></div>
++</main>
++<script>
++(function(){
++"use strict";
++var NAMES=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
++var SRC='/quran-uthmani.txt';
++var verses=null;
++var KEY='jn_hifz_v1';
++function store(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
++function save(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
++function el(t,c,x){ var e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e; }
++function load(){
++  if(verses) return Promise.resolve(verses);
++  return fetch(SRC,{credentials:'omit'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){
++    var out=[],L=t.split('\n');
++    for(var i=0;i<L.length;i++){ var p=L[i].split('|'); if(p.length<3) continue;
++      var s=parseInt(p[0],10),a=parseInt(p[1],10); if(!s||!a) continue;
++      out.push({s:s,a:a,text:p.slice(2).join('|')}); }
++    verses=out; return out;
++  });
++}
++var sel=document.getElementById('su');
++NAMES.forEach(function(n,i){ var o=document.createElement('option'); o.value=i+1; o.textContent='سورة '+n; sel.appendChild(o); });
++function counts(){ var m={}; verses.forEach(function(v){ m[v.s]=(m[v.s]||0)+1; }); return m; }
++function render(){
++  var s=parseInt(sel.value,10), f=parseInt(document.getElementById('from').value,10)||1, t=parseInt(document.getElementById('to').value,10)||f;
++  if(t<f){ var x=f; f=t; t=x; }
++  load().then(function(vs){
++    var list=vs.filter(function(v){ return v.s===s && v.a>=f && v.a<=t; });
++    var out=document.getElementById('out'); out.innerHTML='';
++    var st=store(), done=0;
++    list.forEach(function(v){
++      var k=v.s+':'+v.a, ok=!!st[k]; if(ok) done++;
++      var card=el('div');
++      card.style.cssText='background:#fff;border:1px solid #e3edf1;border-radius:16px;padding:12px;margin:10px 0';
++      var head=el('div');
++      head.style.cssText='display:flex;align-items:center;gap:8px;margin-bottom:8px';
++      var num=el('b',null,'الآية '+ar(v.a)); num.style.cssText='color:#8a6a2a;font-size:15px';
++      var btn=el('button',null,'أظهر'); btn.type='button';
++      btn.style.cssText='margin-inline-start:auto;padding:8px 14px;border:1px solid #cfe0e6;border-radius:10px;background:#fff;color:#12313a;font-size:15px;cursor:pointer';
++      var chk=el('button',null,ok?'✓ حفظتها':'أسجّل حفظها'); chk.type='button';
++      chk.style.cssText='padding:8px 14px;border:1px solid '+(ok?'#8a6a2a':'#cfe0e6')+';border-radius:10px;background:'+(ok?'#8a6a2a':'#fff')+';color:'+(ok?'#fff':'#12313a')+';font-size:15px;cursor:pointer';
++      var txt=el('div',null,v.text);
++      txt.style.cssText='font-size:21px;line-height:2.1;filter:blur(7px);transition:filter .18s;user-select:none';
++      btn.addEventListener('click',function(){
++        var hid=txt.style.filter.indexOf('blur')>=0;
++        txt.style.filter=hid?'none':'blur(7px)'; btn.textContent=hid?'أخفِ':'أظهر';
++      });
++      chk.addEventListener('click',function(){
++        var s2=store(); if(s2[k]) delete s2[k]; else s2[k]=Date.now(); save(s2);
++        var now=!!s2[k];
++        chk.textContent=now?'✓ حفظتها':'أسجّل حفظها';
++        chk.style.background=now?'#8a6a2a':'#fff'; chk.style.color=now?'#fff':'#12313a';
++        chk.style.borderColor=now?'#8a6a2a':'#cfe0e6';
++        updateProg();
++      });
++      head.appendChild(num); head.appendChild(btn); head.appendChild(chk);
++      card.appendChild(head); card.appendChild(txt);
++      out.appendChild(card);
++    });
++    window.__scope={s:s,f:f,t:t,n:list.length};
++    updateProg();
++  }).catch(function(){ document.getElementById('out').textContent='تعذّر تحميل النص. جرّب تحديث الصفحة.'; });
++}
++function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
++function updateProg(){
++  var sc=window.__scope; if(!sc) return;
++  var st=store(), done=0;
++  for(var k in st){ var p=k.split(':'); if(parseInt(p[0],10)===sc.s){ var a=parseInt(p[1],10); if(a>=sc.f&&a<=sc.t) done++; } }
++  var pct=sc.n?Math.round(done*100/sc.n):0;
++  var bar=document.getElementById('prog');
++  bar.innerHTML='';
++  var t=el('div',null,'محفوظ في النطاق: '+ar(done)+' من '+ar(sc.n)+' ('+ar(pct)+'٪)');
++  t.style.marginBottom='6px';
++  var outer=el('div'); outer.style.cssText='height:8px;background:#e3edf1;border-radius:6px;overflow:hidden';
++  var inner=el('div'); inner.style.cssText='height:100%;width:'+pct+'%;background:#8a6a2a;border-radius:6px;transition:width .2s';
++  outer.appendChild(inner); bar.appendChild(t); bar.appendChild(outer);
++}
++document.getElementById('go').addEventListener('click',render);
++sel.addEventListener('change',function(){
++  load().then(function(vs){
++    var m={}; vs.forEach(function(v){ m[v.s]=(m[v.s]||0)+1; });
++    var n=m[parseInt(sel.value,10)]||1;
++    document.getElementById('from').value=1; document.getElementById('to').value=n;
++  });
++});
++load().then(function(vs){
++  var m={}; vs.forEach(function(v){ m[v.s]=(m[v.s]||0)+1; });
++  document.getElementById('to').value=m[1]||7;
++  render();
++});
++})();
++</script>
++</div></body></html>
+diff --git a/quran/index.html b/quran/index.html
+index de0068a..0e3aad4 100644
+--- a/quran/index.html
++++ b/quran/index.html
+@@ -321,6 +321,7 @@ input,select,textarea{border-radius:10px}
+     <nav class="crumb"><a href="/">الرئيسية</a><span class="sep">/</span><span>القرآن الكريم</span></nav>
+     <h1>القرآن الكريم كامل بالرسم العثماني</h1>
+     <p>قسم القرآن في «جنة القرءان» يعرض المصحف الشريف كاملًا بالرسم العثماني، ١١٤ سورة، مع بحث في نص القرآن والانتقال لأي سورة. وفي هذه الصفحة فهرس السور كلها بأعداد آياتها.</p>
++    <p style="margin:14px 0 4px"><a href="/quran/search.html" style="display:inline-block;padding:12px 20px;border-radius:14px;background:#8a6a2a;color:#fff;text-decoration:none;font-weight:700;font-size:17px">ابحث في القرآن — بمرجع الآية أو بكلمة</a> <a href="/quran/hifz.html" style="display:inline-block;margin-inline-start:8px;padding:12px 20px;border-radius:14px;background:#fff;border:1px solid #8a6a2a;color:#8a6a2a;text-decoration:none;font-weight:700;font-size:17px">الحفظ والمراجعة</a></p>
+   </div>
+ </section>
+ 
+diff --git a/quran/search.html b/quran/search.html
+new file mode 100644
+index 0000000..060b323
+--- /dev/null
++++ b/quran/search.html
+@@ -0,0 +1,250 @@
++<!DOCTYPE html><html lang="ar" dir="rtl" data-jn-dark="0" data-jn-theme="light" data-rd="1"><head><meta name="jn-build" content="20261224-0055">
++<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
++<link rel="preload" href="/fonts/noto-naskh.woff2" as="font" type="font/woff2" crossorigin><title>البحث في القرآن الكريم — بالمرجع أو بالكلمة | جنة القرءان</title>
++<meta name="description" content="بحث في نص القرآن الكريم: بمرجع الآية (البقرة ٢٥٥ أو 2:255) أو باسم السورة أو بكلمة من النص، مع رابط ثابت لكل آية.">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/quran/search.html">
++<meta property="og:type" content="article"><meta property="og:title" content="سورة الفاتحة مكتوبة كاملة | جنة القرءان">
++<meta property="og:description" content="سورة الفاتحة كاملة بالرسم العثماني — ٧ آية، مكية. اقرأ السورة كاملة مع أرقام الآيات وروابط السور قبلها وبعدها."><meta property="og:url" content="https://samisaleh875-ai.github.io/quran/1">
++<meta property="og:locale" content="ar_AR">
++<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "سورة الفاتحة مكتوبة كاملة", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "name": "جنة القرءان", "url": "https://samisaleh875-ai.github.io/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://samisaleh875-ai.github.io/surah/1.html"}, "about": {"@type": "Thing", "name": "سورة الفاتحة"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://samisaleh875-ai.github.io/"}, {"@type": "ListItem", "position": 2, "name": "القرآن الكريم", "item": "https://samisaleh875-ai.github.io/quran/"}, {"@type": "ListItem", "position": 3, "name": "سورة الفاتحة", "item": "https://samisaleh875-ai.github.io/surah/1.html"}]}]}</script>
++<style>@font-face{font-family:'JNaskh';src:url('/fonts/noto-naskh.woff2') format('woff2');font-weight:400 700;font-display:swap}
++body{margin:0;background:#f4f9fb;color:#1a1a1a;font-family:'JNaskh','Noto Naskh Arabic',Amiri,'Traditional Arabic',serif;font-weight:600;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;font-size:21px;line-height:2.15}
++.wrap{max-width:820px;margin:0 auto;padding:14px}
++nav{font-size:16px;margin:6px 0 10px}nav a{color:#0b5f7a;text-decoration:none}
++h1{font-size:26px;color:#0e7490;margin:6px 0 4px}
++.meta{font-size:16px;color:#4a6572;margin:0 0 14px}
++.bis{text-align:center;font-size:24px;margin:16px 0;color:#0e7490}
++.a{margin:0 0 14px;text-align:justify;font-size:21px;line-height:2;color:#1a1a1a}
++.a b{color:#0e7490;font-size:17px;font-weight:700;margin:0 4px}
++.nav2{display:flex;justify-content:space-between;gap:10px;margin:22px 0;font-size:17px}
++.nav2 a{color:#0b5f7a;text-decoration:none;border:1px solid #cfe3ea;border-radius:10px;padding:10px 14px;background:#fff}
++footer{margin:18px 0 8px;font-size:15px;color:#4a6572;text-align:center}
++@media(min-width:900px){.a{font-size:23px}}@media(max-width:480px){body{font-size:20px;line-height:2;font-weight:600}.wrap{padding:10px}h1{font-size:22px}.bis{font-size:21px}}[id^="a"]{scroll-margin-top:74px}p.a,.a{font-family:'JNaskh','Noto Naskh Arabic',Amiri,'Traditional Arabic',serif}p.bsm{text-align:center;font-size:1.02em;margin:.2em 0 1.1em;opacity:.95}</style><link rel="stylesheet" href="/brand/jannat-v1/reading.css?v=20261224a">
++<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="/assets/css/jn-typography.css">
++</head><body><div class="wrap">
++<nav><a href="https://samisaleh875-ai.github.io/">جنة القرءان</a> › <a href="https://samisaleh875-ai.github.io/quran/">القرآن الكريم</a> › البحث</nav>
++<h1>البحث في القرآن الكريم</h1>
++<p class="meta">بالمرجع أو باسم السورة أو بكلمة من النص</p>
++<main>
++<form id="f" role="search" style="margin:16px 0">
++<label for="q" style="display:block;font-size:15px;color:#5b7784;margin-bottom:6px">اكتب مرجع الآية أو كلمة</label>
++<input id="q" name="q" type="search" autocomplete="off" placeholder="مثال: 2:255 · البقرة ٢٥٥ · الرحمن · الصلاة"
++ style="width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:1px solid #cfe0e6;font-size:18px;background:#fff;color:#12313a">
++<div style="margin-top:10px">
++<select id="mode" style="width:100%;padding:11px;border-radius:12px;border:1px solid #cfe0e6;font-size:16px;background:#fff;color:#12313a">
++<option value="any">أي موضع في الآية</option>
++<option value="word">كلمة كاملة</option>
++<option value="start">بداية كلمة</option>
++</select>
++</div>
++<div style="display:flex;gap:8px;margin-top:10px">
++<button type="submit" style="flex:1;padding:13px;border:0;border-radius:14px;background:#8a6a2a;color:#fff;font-size:17px;font-weight:700;cursor:pointer">ابحث</button>
++<button type="button" id="clr" style="padding:13px 18px;border:1px solid #cfe0e6;border-radius:14px;background:#fff;color:#12313a;font-size:16px;cursor:pointer">مسح</button>
++</div>
++</form>
++<div id="hint" style="font-size:14px;color:#5b7784;line-height:1.9">أمثلة: <b>2:255</b> · <b>البقرة ٢٥٥</b> · <b>يس</b> · <b>الرحمن</b> · <b>الصلاة</b></div>
++<div id="out" aria-live="polite"></div>
++</main>
++<script>
++(function(){
++"use strict";
++var NAMES=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
++var SRC='/quran-uthmani.txt';
++var verses=null, loading=null, pos=null, posLoading=null;
++function norm(t){
++  var o='';
++  for(var i=0;i<t.length;i++){
++    var c=t.charCodeAt(i);
++    if(c>=0x0300&&c<=0x036F) continue;
++    if(c>=0x064B&&c<=0x065F) continue;
++    if(c===0x0670||c===0x0640||c===0x06DE||c===0x06E9||c===0x06E5||c===0x06E6) continue;
++    if(c>=0x06D6&&c<=0x06ED) continue;
++    if(c===0x20||c===0x09||c===0x0A||c===0x0D) continue;
++    var ch=t.charAt(i);
++    if(ch==='ٱ'||ch==='أ'||ch==='إ'||ch==='آ') ch='ا';
++    else if(ch==='ى') ch='ي';
++    else if(ch==='ؤ') ch='و';
++    else if(ch==='ئ') ch='ي';
++    else if(ch==='ة') ch='ه';
++    o+=ch;
++  }
++  return o;
++}
++function arDigits(s){
++  var m={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
++  return s.replace(/[٠-٩]/g,function(d){return m[d];});
++}
++function load(){
++  if(verses) return Promise.resolve(verses);
++  if(loading) return loading;
++  loading=fetch(SRC,{credentials:'omit'}).then(function(r){
++    if(!r.ok) throw new Error('load');
++    return r.text();
++  }).then(function(txt){
++    var out=[], lines=txt.split('\n');
++    for(var i=0;i<lines.length;i++){
++      var p=lines[i].split('|');
++      if(p.length<3) continue;
++      var s=parseInt(p[0],10), a=parseInt(p[1],10);
++      if(!s||!a) continue;
++      var text=p.slice(2).join('|');
++      out.push({s:s,a:a,text:text,n:norm(text),w:normw(text),k:skel(text)});
++    }
++    verses=out; return verses;
++  });
++  return loading;
++}
++function normw(t){
++  var parts=t.split(/\s+/), out=[];
++  for(var i=0;i<parts.length;i++){ var x=norm(parts[i]); if(x) out.push(x); }
++  return out.join(' ');
++}
++function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
++function skel(t){
++  return norm(t).replace(/[اويى]/g,'');
++}
++function loadPos(){
++  if(pos) return Promise.resolve(pos);
++  if(posLoading) return posLoading;
++  posLoading=fetch('/data/quran-positions.json',{credentials:'omit'}).then(function(r){
++    if(!r.ok) throw new Error('pos');
++    return r.json();
++  }).then(function(j){ pos=j; return j; });
++  return posLoading;
++}
++function parsePos(q){
++  var s=arDigits(q).trim();
++  var m=s.match(/^(?:ال)?جزء\s*(\d{1,2})$/); if(m) return {t:'juz',n:parseInt(m[1],10)};
++  m=s.match(/^(?:ال)?(?:صفحة|صفحه)\s*(\d{1,3})$/); if(m) return {t:'page',n:parseInt(m[1],10)};
++  return null;
++}
++function surahName(s){ return NAMES[s-1]||('سورة '+s); }
++function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
++function out(){ return document.getElementById('out'); }
++function clear(){ out().innerHTML=''; }
++function msg(t){ clear(); var p=el('p',null,t); p.style.cssText='padding:12px;color:#5b7784;font-size:16px'; out().appendChild(p); }
++function show(nodes){ clear(); nodes.forEach(function(n){ out().appendChild(n); }); }
++function linkFor(s,a){
++  var p=el('p'); p.style.cssText='margin:14px 0 0';
++  var a1=el('a',null,'سورة '+surahName(s)+' — الآية '+ar(a));
++  a1.href='/quran/'+s+'.html#a'+a;
++  a1.style.cssText='font-weight:700;text-decoration:none;color:#8a6a2a';
++  p.appendChild(a1); return p;
++}
++function verseBox(text){
++  var d=el('div',null,text);
++  d.style.cssText='margin:6px 0 12px;padding:12px;background:#fff;border:1px solid #e3edf1;border-radius:12px;font-size:21px;line-height:2.1';
++  return d;
++}
++function parseRef(q){
++  var s=arDigits(q).trim().replace(/：/g,':');
++  var m=s.match(/^(?:\d{1,3})\s*[:\/]\s*(?:\d{1,3})$/);
++  if(m){ var mm=s.split(/[:\/]/); return {s:parseInt(mm[0],10),a:parseInt(mm[1],10)}; }
++  m=s.match(/^(?:سورة\s+)?(.+?)\s*[:\s]\s*(\d{1,3})$/);
++  if(m){ var r=byName(m[1],parseInt(m[2],10)); if(r.s) return r; }
++  m=s.match(/^(?:سورة\s+)?(.+?)\s+(\d{1,3})$/);
++  if(m){ var r2=byName(m[1],parseInt(m[2],10)); if(r2.s) return r2; }
++  return null;
++}
++function nameKey(x){ return norm((x||'').replace(/^سورة\s+/,'')).replace(/^ال/,''); }
++function byName(name,a){
++  var k=nameKey(name);
++  for(var i=0;i<NAMES.length;i++){ if(nameKey(NAMES[i])===k) return {s:i+1,a:a}; }
++  return {s:0,a:0};
++}
++function run(qRaw){
++  var q=(qRaw||'').trim();
++  if(!q){ clear(); return; }
++  var ref=parseRef(q);
++  var pRef=parsePos(q);
++  if(pRef){
++    Promise.all([load(),loadPos()]).then(function(res){
++      var vs=res[0], pj=res[1];
++      var arr=pj[pRef.t]||[], hit=null;
++      for(var i=0;i<arr.length;i++){ if(arr[i][0]===pRef.n){ hit=arr[i]; break; } }
++      var label=(pRef.t==='juz'?'الجزء ':'الصفحة ')+ar(pRef.n);
++      if(!hit){ msg(label+' غير موجود. الجزء من ١ إلى ٣٠ والصفحة من ١ إلى ٦٠٤.'); return; }
++      var s2=hit[1], a2=hit[2], v=null;
++      for(var k=0;k<vs.length;k++){ if(vs[k].s===s2&&vs[k].a===a2){ v=vs[k]; break; } }
++      var h=el('p',null,label+' يبدأ من سورة '+surahName(s2)+' — الآية '+ar(a2));
++      h.style.cssText='font-weight:700;color:#12313a;margin:12px 0 8px;font-size:18px';
++      var nodes=[h, linkFor(s2,a2)];
++      if(v) nodes.push(verseBox(v.text));
++      show(nodes);
++    }).catch(function(){ msg('تعذّر تحميل بيانات الأجزاء والصفحات.'); });
++    return;
++  }
++  load().then(function(vs){
++    if(ref){
++      if(ref.s<1||ref.s>114||ref.a<1){ msg('المرجع غير صحيح. مثال: 2:255 أو البقرة ٢٥٥'); return; }
++      var v=null;
++      for(var i=0;i<vs.length;i++){ if(vs[i].s===ref.s&&vs[i].a===ref.a){ v=vs[i]; break; } }
++      if(!v){
++        var cnt=0; for(var k=0;k<vs.length;k++) if(vs[k].s===ref.s) cnt++;
++        msg('مفيش آية بالرقم ده. سورة '+surahName(ref.s)+' عدد آياتها '+ar(cnt)+'.'); return;
++      }
++      show([linkFor(v.s,v.a), verseBox(v.text)]); return;
++    }
++    var onlyKey=nameKey(q);
++    var pre=[];
++    for(var i2=0;i2<NAMES.length;i2++){
++      if(nameKey(NAMES[i2])===onlyKey){
++        var cnt2=0; for(var k2=0;k2<vs.length;k2++) if(vs[k2].s===i2+1) cnt2++;
++        var h=el('p',null,'سورة '+NAMES[i2]+' — '+ar(cnt2)+' آية');
++        h.style.cssText='font-weight:700;color:#12313a;margin:12px 0 6px;font-size:18px';
++        var a2=el('a',null,'افتح السورة'); a2.href='/quran/'+(i2+1)+'.html';
++        a2.style.cssText='display:inline-block;padding:11px 16px;background:#8a6a2a;color:#fff;border-radius:12px;text-decoration:none;font-weight:700';
++        var sep=el('hr'); sep.style.cssText='border:0;border-top:1px solid #e3edf1;margin:16px 0 6px';
++        pre=[h,a2,sep];
++        break;
++      }
++    }
++    var qn=norm(q);
++    if(qn.length<2){ msg('اكتب حرفين على الأقل للبحث في النص.'); return; }
++    var hits=[], loose=false;
++    var mode=document.getElementById('mode').value||'any';
++    var qw=normw(q);
++    function m(v){
++      if(mode==='any') return v.w.indexOf(qw)>=0;
++      var re=new RegExp((mode==='word'?'(^|\\s)':'^|\\s')+qw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(mode==='word'?'(\\s|$)':''));
++      return re.test(v.w);
++    }
++    for(var j=0;j<vs.length&&hits.length<200;j++){ if(m(vs[j])) hits.push(vs[j]); }
++    if(!hits.length){
++      var qk=skel(q);
++      if(qk.length>=2){
++        loose=true;
++        for(var j2=0;j2<vs.length&&hits.length<200;j2++){ if(vs[j2].k.indexOf(qk)>=0) hits.push(vs[j2]); }
++      }
++    }
++    if(!hits.length){ if(pre.length){ show(pre); return; } msg('مفيش نتيجة لـ«'+q+'». جرّب كلمة أقصر أو بدون تشكيل.'); return; }
++    var MODEN={any:'أي موضع',word:'كلمة كاملة',start:'بداية كلمة'};
++    var head=el('p',null,(hits.length>=200?'أول ٢٠٠ نتيجة':'عدد النتائج: '+ar(hits.length))+' — '+MODEN[mode]+(loose?' · بحث موسّع (تجاهل حروف المد)':''));
++    head.style.cssText='font-size:15px;color:#5b7784;margin:14px 0 4px';
++    var nodes=pre.concat([head]);
++    hits.forEach(function(v){ nodes.push(linkFor(v.s,v.a)); nodes.push(verseBox(v.text)); });
++    show(nodes);
++  }).catch(function(){ msg('تعذّر تحميل نص القرآن. جرّب تحديث الصفحة.'); });
++}
++document.getElementById('f').addEventListener('submit',function(e){
++  e.preventDefault();
++  var q=document.getElementById('q').value;
++  var u=new URL(location.href);
++  if(q) u.searchParams.set('q',q); else u.searchParams.delete('q');
++  var md=document.getElementById('mode').value;
++  if(md&&md!=='any') u.searchParams.set('mode',md); else u.searchParams.delete('mode');
++  history.replaceState(null,'',u.toString());
++  run(q);
++});
++document.getElementById('clr').addEventListener('click',function(){
++  document.getElementById('q').value=''; clear();
++  var u=new URL(location.href); u.searchParams.delete('q'); history.replaceState(null,'',u.toString());
++});
++var params=new URL(location.href).searchParams;
++var mInit=params.get('mode');
++if(mInit){ var selm=document.getElementById('mode'); for(var mi=0;mi<selm.options.length;mi++){ if(selm.options[mi].value===mInit) selm.value=mInit; } }
++var initial=params.get('q');
++if(initial){ document.getElementById('q').value=initial; run(initial); }
++})();
++</script>
++</div></body></html>
