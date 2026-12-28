@@ -81,7 +81,26 @@
     resolve(function (u) { if (u) a.href = u; });
   }
 
-  function tick() { try { mount(); } catch (e) {} }
+  /* أيقونة الكرة الأرضية في صف أيقونات الهيدر (#langbtn أو أي زر اسمه «اللغة»)
+     كانت ميتة — بنخليها تبدّل اللغة بنفس منطق المسار. */
+  function wireGlobe() {
+    var g = document.getElementById('langbtn');
+    if (!g) {
+      var cands = document.querySelectorAll('[aria-label]');
+      for (var i = 0; i < cands.length; i++) {
+        if ((cands[i].getAttribute('aria-label') || '').trim() === 'اللغة') { g = cands[i]; break; }
+      }
+    }
+    if (!g || g.getAttribute('data-jnLangWired') === '1') return;
+    g.setAttribute('data-jnLangWired', '1');
+    g.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var a = document.getElementById('jnLangSwitch');
+      location.href = a ? a.href : flip(path);
+    }, true);
+  }
+
+  function tick() { try { mount(); wireGlobe(); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick);
   else tick();
   [500, 1500, 3000].forEach(function (ms) { setTimeout(tick, ms); });
