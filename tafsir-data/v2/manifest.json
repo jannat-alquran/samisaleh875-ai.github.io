@@ -1,0 +1,679 @@
+{
+ "schema": "jannat-tafsir/2",
+ "updated": "2026-12-28",
+ "editions": [
+  {
+   "id": "muyassar",
+   "name": "تفسير الميسر",
+   "short": "الميسر",
+   "book": "التفسير الميسر",
+   "author": "نخبة من العلماء بإشراف مجمع الملك فهد لطباعة المصحف الشريف",
+   "publisher": "مجمع الملك فهد لطباعة المصحف الشريف — المدينة المنورة",
+   "edition": "الإصدار الرقمي 1.0.1",
+   "version": "1.0.1",
+   "version_date": "2026-11-09",
+   "provider": "موسوعة القرآن الكريم — QuranEnc.com",
+   "provider_url": "https://quranenc.com/ar/browse/arabic_moyassar",
+   "terms_url": "https://quranenc.com/ar/home/about/terms-of-use",
+   "retrieved": "2026-12-28",
+   "rights_status": "documented",
+   "rights_line": "إعادة النشر بإذن صريح من الموسوعة مع شروطها: بلا تعديل، وذكر الناشر وQuranEnc.com ورقم الإصدار.",
+   "coverage": {
+    "suras": 114,
+    "ayat": 6236
+   },
+   "data": "tafsir-data/v2/muyassar/",
+   "search": [
+    "tafsir-data/v2/search/muyassar-1.json",
+    "tafsir-data/v2/search/muyassar-2.json",
+    "tafsir-data/v2/search/muyassar-3.json",
+    "tafsir-data/v2/search/muyassar-4.json",
+    "tafsir-data/v2/search/muyassar-5.json",
+    "tafsir-data/v2/search/muyassar-6.json"
+   ]
+  },
+  {
+   "id": "saadi",
+   "name": "تفسير السعدي",
+   "short": "السعدي",
+   "book": "تيسير الكريم الرحمن في تفسير كلام المنان",
+   "author": "عبد الرحمن بن ناصر السعدي (ت ١٣٧٦هـ / ١٩٥٧م)",
+   "publisher": "مؤسسة الرسالة — الطبعة الأولى ١٤٢٠هـ / ٢٠٠٠م، بتحقيق عبد الرحمن بن معلا اللويحق",
+   "edition": "طبعة مؤسسة الرسالة، الأولى ١٤٢٠هـ / ٢٠٠٠م",
+   "version": "1.0.0",
+   "version_date": "2026-12-28",
+   "provider": "نسخة نصية من الطبعة نفسها، قوبلت وحُذفت منها حواشي المحقق",
+   "provider_url": "",
+   "terms_url": "",
+   "retrieved": "2026-12-28",
+   "rights_status": "public_domain",
+   "rights_line": "المتن ملك عام: المؤلف توفي ١٩٥٧، ومدة الحماية (حياة + ٥٠ سنة) انتهت ٢٠٠٧. النص المنشور هو متن المؤلف، وحُذفت حواشي المحقق.",
+   "coverage": {
+    "suras": 114,
+    "ayat": 6236
+   },
+   "data": "tafsir-data/v2/saadi/",
+   "search": [
+    "tafsir-data/v2/search/saadi-1.json",
+    "tafsir-data/v2/search/saadi-2.json",
+    "tafsir-data/v2/search/saadi-3.json",
+    "tafsir-data/v2/search/saadi-4.json",
+    "tafsir-data/v2/search/saadi-5.json",
+    "tafsir-data/v2/search/saadi-6.json"
+   ]
+  }
+ ],
+ "pending": [
+  {
+   "id": "ibnkathir",
+   "name": "تفسير ابن كثير",
+   "book": "تفسير القرآن العظيم",
+   "author": "إسماعيل بن عمر ابن كثير (ت ٧٧٤هـ)",
+   "rights_status": "stopped_source_terms",
+   "note": "النص السابق كان من Quran.com وشروطه تمنع إعادة التوزيع. العمل ملك عام، وينتظر إعادة المصدر."
+  },
+  {
+   "id": "tabari",
+   "name": "تفسير الطبري",
+   "book": "جامع البيان",
+   "author": "محمد بن جرير الطبري (ت ٣١٠هـ)",
+   "rights_status": "stopped_source_terms",
+   "note": "النص السابق كان من Quran.com وشروطه تمنع إعادة التوزيع. العمل ملك عام، وينتظر إعادة المصدر."
+  },
+  {
+   "id": "qurtubi",
+   "name": "تفسير القرطبي",
+   "book": "الجامع لأحكام القرآن",
+   "author": "أحمد بن أبي بكر القرطبي (ت ٦٧١هـ)",
+   "rights_status": "stopped_source_terms",
+   "note": "النص السابق كان من Quran.com وشروطه تمنع إعادة التوزيع. العمل ملك عام، وينتظر إعادة المصدر."
+  },
+  {
+   "id": "jalalayn",
+   "name": "تفسير الجلالين",
+   "book": "تفسير الجلالين",
+   "author": "جلال الدين المحلي (ت ٨٦٤هـ) وجلال الدين السيوطي (ت ٩١١هـ)",
+   "rights_status": "stopped_source_terms",
+   "note": "النسخة السابقة من تنزيل وشروطها تمنع إعادة النشر في موقع آخر بدون إذن. العمل ملك عام، وينتظر إعادة المصدر."
+  }
+ ],
+ "quran_text": {
+  "source": "مشروع تنزيل — tanzil.net",
+  "license": "CC BY 3.0",
+  "file": "quran-uthmani.txt",
+  "sha256": "96452f3069e93d0bdfff508b69e497fcb28dc80d3d19ed5bbc7bafea9556dd11"
+ },
+ "data_sha256": "6f83ac00bcdc65c2f933606971bdfccc39f5fbf15a4e2b6c302e7cec3f505cd7",
+ "suras": [
+  {
+   "sura": 1,
+   "name": "الفاتحة",
+   "ayat": 7
+  },
+  {
+   "sura": 2,
+   "name": "البقرة",
+   "ayat": 286
+  },
+  {
+   "sura": 3,
+   "name": "ال عمران",
+   "ayat": 200
+  },
+  {
+   "sura": 4,
+   "name": "النساء",
+   "ayat": 176
+  },
+  {
+   "sura": 5,
+   "name": "المائدة",
+   "ayat": 120
+  },
+  {
+   "sura": 6,
+   "name": "الأنعام",
+   "ayat": 165
+  },
+  {
+   "sura": 7,
+   "name": "الأعراف",
+   "ayat": 206
+  },
+  {
+   "sura": 8,
+   "name": "الأنفال",
+   "ayat": 75
+  },
+  {
+   "sura": 9,
+   "name": "التوبة",
+   "ayat": 129
+  },
+  {
+   "sura": 10,
+   "name": "يونس",
+   "ayat": 109
+  },
+  {
+   "sura": 11,
+   "name": "هود",
+   "ayat": 123
+  },
+  {
+   "sura": 12,
+   "name": "يوسف",
+   "ayat": 111
+  },
+  {
+   "sura": 13,
+   "name": "الرعد",
+   "ayat": 43
+  },
+  {
+   "sura": 14,
+   "name": "إبراهيم",
+   "ayat": 52
+  },
+  {
+   "sura": 15,
+   "name": "الحجر",
+   "ayat": 99
+  },
+  {
+   "sura": 16,
+   "name": "النحل",
+   "ayat": 128
+  },
+  {
+   "sura": 17,
+   "name": "الإسراء",
+   "ayat": 111
+  },
+  {
+   "sura": 18,
+   "name": "الكهف",
+   "ayat": 110
+  },
+  {
+   "sura": 19,
+   "name": "مريم",
+   "ayat": 98
+  },
+  {
+   "sura": 20,
+   "name": "طه",
+   "ayat": 135
+  },
+  {
+   "sura": 21,
+   "name": "الأنبياء",
+   "ayat": 112
+  },
+  {
+   "sura": 22,
+   "name": "الحج",
+   "ayat": 78
+  },
+  {
+   "sura": 23,
+   "name": "المؤمنون",
+   "ayat": 118
+  },
+  {
+   "sura": 24,
+   "name": "النور",
+   "ayat": 64
+  },
+  {
+   "sura": 25,
+   "name": "الفرقان",
+   "ayat": 77
+  },
+  {
+   "sura": 26,
+   "name": "الشعراء",
+   "ayat": 227
+  },
+  {
+   "sura": 27,
+   "name": "النمل",
+   "ayat": 93
+  },
+  {
+   "sura": 28,
+   "name": "القصص",
+   "ayat": 88
+  },
+  {
+   "sura": 29,
+   "name": "العنكبوت",
+   "ayat": 69
+  },
+  {
+   "sura": 30,
+   "name": "الروم",
+   "ayat": 60
+  },
+  {
+   "sura": 31,
+   "name": "لقمان",
+   "ayat": 34
+  },
+  {
+   "sura": 32,
+   "name": "السجدة",
+   "ayat": 30
+  },
+  {
+   "sura": 33,
+   "name": "الأحزاب",
+   "ayat": 73
+  },
+  {
+   "sura": 34,
+   "name": "سبإ",
+   "ayat": 54
+  },
+  {
+   "sura": 35,
+   "name": "فاطر",
+   "ayat": 45
+  },
+  {
+   "sura": 36,
+   "name": "يس",
+   "ayat": 83
+  },
+  {
+   "sura": 37,
+   "name": "الصافات",
+   "ayat": 182
+  },
+  {
+   "sura": 38,
+   "name": "ص",
+   "ayat": 88
+  },
+  {
+   "sura": 39,
+   "name": "الزمر",
+   "ayat": 75
+  },
+  {
+   "sura": 40,
+   "name": "غافر",
+   "ayat": 85
+  },
+  {
+   "sura": 41,
+   "name": "فصلت",
+   "ayat": 54
+  },
+  {
+   "sura": 42,
+   "name": "الشورى",
+   "ayat": 53
+  },
+  {
+   "sura": 43,
+   "name": "الزخرف",
+   "ayat": 89
+  },
+  {
+   "sura": 44,
+   "name": "الدخان",
+   "ayat": 59
+  },
+  {
+   "sura": 45,
+   "name": "الجاثية",
+   "ayat": 37
+  },
+  {
+   "sura": 46,
+   "name": "الأحقاف",
+   "ayat": 35
+  },
+  {
+   "sura": 47,
+   "name": "محمد",
+   "ayat": 38
+  },
+  {
+   "sura": 48,
+   "name": "الفتح",
+   "ayat": 29
+  },
+  {
+   "sura": 49,
+   "name": "الحجرات",
+   "ayat": 18
+  },
+  {
+   "sura": 50,
+   "name": "ق",
+   "ayat": 45
+  },
+  {
+   "sura": 51,
+   "name": "الذاريات",
+   "ayat": 60
+  },
+  {
+   "sura": 52,
+   "name": "الطور",
+   "ayat": 49
+  },
+  {
+   "sura": 53,
+   "name": "النجم",
+   "ayat": 62
+  },
+  {
+   "sura": 54,
+   "name": "القمر",
+   "ayat": 55
+  },
+  {
+   "sura": 55,
+   "name": "الرحمن",
+   "ayat": 78
+  },
+  {
+   "sura": 56,
+   "name": "الواقعة",
+   "ayat": 96
+  },
+  {
+   "sura": 57,
+   "name": "الحديد",
+   "ayat": 29
+  },
+  {
+   "sura": 58,
+   "name": "المجادلة",
+   "ayat": 22
+  },
+  {
+   "sura": 59,
+   "name": "الحشر",
+   "ayat": 24
+  },
+  {
+   "sura": 60,
+   "name": "الممتحنة",
+   "ayat": 13
+  },
+  {
+   "sura": 61,
+   "name": "الصف",
+   "ayat": 14
+  },
+  {
+   "sura": 62,
+   "name": "الجمعة",
+   "ayat": 11
+  },
+  {
+   "sura": 63,
+   "name": "المنافقون",
+   "ayat": 11
+  },
+  {
+   "sura": 64,
+   "name": "التغابن",
+   "ayat": 18
+  },
+  {
+   "sura": 65,
+   "name": "الطلاق",
+   "ayat": 12
+  },
+  {
+   "sura": 66,
+   "name": "التحريم",
+   "ayat": 12
+  },
+  {
+   "sura": 67,
+   "name": "الملك",
+   "ayat": 30
+  },
+  {
+   "sura": 68,
+   "name": "القلم",
+   "ayat": 52
+  },
+  {
+   "sura": 69,
+   "name": "الحاقة",
+   "ayat": 52
+  },
+  {
+   "sura": 70,
+   "name": "المعارج",
+   "ayat": 44
+  },
+  {
+   "sura": 71,
+   "name": "نوح",
+   "ayat": 28
+  },
+  {
+   "sura": 72,
+   "name": "الجن",
+   "ayat": 28
+  },
+  {
+   "sura": 73,
+   "name": "المزمل",
+   "ayat": 20
+  },
+  {
+   "sura": 74,
+   "name": "المدثر",
+   "ayat": 56
+  },
+  {
+   "sura": 75,
+   "name": "القيامة",
+   "ayat": 40
+  },
+  {
+   "sura": 76,
+   "name": "الإنسان",
+   "ayat": 31
+  },
+  {
+   "sura": 77,
+   "name": "المرسلات",
+   "ayat": 50
+  },
+  {
+   "sura": 78,
+   "name": "النبإ",
+   "ayat": 40
+  },
+  {
+   "sura": 79,
+   "name": "النازعات",
+   "ayat": 46
+  },
+  {
+   "sura": 80,
+   "name": "عبس",
+   "ayat": 42
+  },
+  {
+   "sura": 81,
+   "name": "التكوير",
+   "ayat": 29
+  },
+  {
+   "sura": 82,
+   "name": "الانفطار",
+   "ayat": 19
+  },
+  {
+   "sura": 83,
+   "name": "المطففين",
+   "ayat": 36
+  },
+  {
+   "sura": 84,
+   "name": "الانشقاق",
+   "ayat": 25
+  },
+  {
+   "sura": 85,
+   "name": "البروج",
+   "ayat": 22
+  },
+  {
+   "sura": 86,
+   "name": "الطارق",
+   "ayat": 17
+  },
+  {
+   "sura": 87,
+   "name": "الأعلى",
+   "ayat": 19
+  },
+  {
+   "sura": 88,
+   "name": "الغاشية",
+   "ayat": 26
+  },
+  {
+   "sura": 89,
+   "name": "الفجر",
+   "ayat": 30
+  },
+  {
+   "sura": 90,
+   "name": "البلد",
+   "ayat": 20
+  },
+  {
+   "sura": 91,
+   "name": "الشمس",
+   "ayat": 15
+  },
+  {
+   "sura": 92,
+   "name": "الليل",
+   "ayat": 21
+  },
+  {
+   "sura": 93,
+   "name": "الضحى",
+   "ayat": 11
+  },
+  {
+   "sura": 94,
+   "name": "الشرح",
+   "ayat": 8
+  },
+  {
+   "sura": 95,
+   "name": "التين",
+   "ayat": 8
+  },
+  {
+   "sura": 96,
+   "name": "العلق",
+   "ayat": 19
+  },
+  {
+   "sura": 97,
+   "name": "القدر",
+   "ayat": 5
+  },
+  {
+   "sura": 98,
+   "name": "البينة",
+   "ayat": 8
+  },
+  {
+   "sura": 99,
+   "name": "الزلزلة",
+   "ayat": 8
+  },
+  {
+   "sura": 100,
+   "name": "العاديات",
+   "ayat": 11
+  },
+  {
+   "sura": 101,
+   "name": "القارعة",
+   "ayat": 11
+  },
+  {
+   "sura": 102,
+   "name": "التكاثر",
+   "ayat": 8
+  },
+  {
+   "sura": 103,
+   "name": "العصر",
+   "ayat": 3
+  },
+  {
+   "sura": 104,
+   "name": "الهمزة",
+   "ayat": 9
+  },
+  {
+   "sura": 105,
+   "name": "الفيل",
+   "ayat": 5
+  },
+  {
+   "sura": 106,
+   "name": "قريش",
+   "ayat": 4
+  },
+  {
+   "sura": 107,
+   "name": "الماعون",
+   "ayat": 7
+  },
+  {
+   "sura": 108,
+   "name": "الكوثر",
+   "ayat": 3
+  },
+  {
+   "sura": 109,
+   "name": "الكافرون",
+   "ayat": 6
+  },
+  {
+   "sura": 110,
+   "name": "النصر",
+   "ayat": 3
+  },
+  {
+   "sura": 111,
+   "name": "المسد",
+   "ayat": 5
+  },
+  {
+   "sura": 112,
+   "name": "الإخلاص",
+   "ayat": 4
+  },
+  {
+   "sura": 113,
+   "name": "الفلق",
+   "ayat": 5
+  },
+  {
+   "sura": 114,
+   "name": "الناس",
+   "ayat": 6
+  }
+ ]
+}
