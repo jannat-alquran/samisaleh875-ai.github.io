@@ -103,3 +103,13 @@ a.rd-station-main:hover .rd-st-ext{background:#f3f6f4}
 .rd-rn{line-height:1.45}
 .rd-rm{line-height:1.5}
 @media(max-width:520px){.rd-list{grid-template-columns:1fr}}
+
+/* جدول المصادر: كروت على الهاتف */
+@media(max-width:600px){
+  .rd-wrap-x{overflow:visible}
+  .rd-table thead{display:none}
+  .rd-table,.rd-table tbody{display:block;width:100%}
+  .rd-table tr{display:block;border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px 14px;margin:0 0 10px}
+  .rd-table td{display:block;border:0;padding:5px 0;font-size:16px}
+  .rd-table td::before{content:attr(data-label);display:block;font-weight:800;color:#0b2035;font-size:14.5px;margin-bottom:2px}
+}
