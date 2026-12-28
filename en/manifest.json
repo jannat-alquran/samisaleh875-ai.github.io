@@ -1,8 +1,8 @@
 {
  "generated_at": "2026-12-28T08:18:41+02:00",
  "note": "Every English page that is complete and ready. The language button must read this file: show the English link only for pages listed here. Paths are absolute from the site root.",
- "count": 256,
- "live_count": 176,
+ "count": 264,
+ "live_count": 184,
  "pending_publication": 80,
  "pages": [
   {
@@ -1283,6 +1283,46 @@
   {
    "en": "/en/zakat/",
    "ar": "/zakat/",
+   "live": true
+  },
+  {
+   "en": "/en/about/",
+   "ar": null,
+   "live": true
+  },
+  {
+   "en": "/en/apps/",
+   "ar": null,
+   "live": true
+  },
+  {
+   "en": "/en/charity/",
+   "ar": null,
+   "live": true
+  },
+  {
+   "en": "/en/favorites/",
+   "ar": null,
+   "live": true
+  },
+  {
+   "en": "/en/heritage/",
+   "ar": null,
+   "live": true
+  },
+  {
+   "en": "/en/manasik/",
+   "ar": null,
+   "live": true
+  },
+  {
+   "en": "/en/prayer-times/",
+   "ar": null,
+   "live": true
+  },
+  {
+   "en": "/en/radio/",
+   "ar": null,
    "live": true
   }
  ]

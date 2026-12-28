@@ -19,3 +19,18 @@
     })
     .catch(function () {});
 })();
+
+/* تعطيل تسجيل service worker القديم — مرة واحدة في ملف واحد بدل حقن سكربت في كل صفحة.
+   تطبيق القرآن وموسوعة الشيوخ ليهم أوفلاين حقيقي، فمستثنيين. */
+(function () {
+  try {
+    var p = location.pathname;
+    if (/^\/(app|shuyukh)(\/|$)/.test(p)) return;
+    var d = Object.getOwnPropertyDescriptor(Navigator.prototype, 'serviceWorker');
+    if (d && d.get) {
+      Object.defineProperty(Navigator.prototype, 'serviceWorker', {
+        configurable: true, enumerable: d.enumerable, get: function () { return undefined; }
+      });
+    }
+  } catch (e) {}
+})();
