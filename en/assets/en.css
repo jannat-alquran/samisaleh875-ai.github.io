@@ -46,3 +46,6 @@ html[dir="ltr"] h1,html[dir="ltr"] h2,html[dir="ltr"] h3{text-align:left}
 html[dir="ltr"] .toc{text-align:left;justify-content:flex-start}
 html[dir="ltr"] .toc a{margin:0 8px 8px 0}
 html[dir="ltr"] .chips,html[dir="ltr"] .chips-wrap{justify-content:flex-start;text-align:left}
+/* Qur'anic text needs a font with the full mark set; the English body font lacks it */
+html[dir="ltr"] .ayah,html[dir="ltr"] [lang="ar"],html[dir="ltr"] .q,html[dir="ltr"] .zk .zt,html[dir="ltr"] .ar{
+  font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic","Segoe UI",Tahoma,sans-serif}

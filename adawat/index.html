@@ -47,7 +47,7 @@ section.tool>h2 svg{width:24px;height:24px;stroke:var(--gd);fill:none;stroke-wid
 .hint{margin:0 0 12px;font-size:15px;color:var(--muted)}
 .row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
 label.fld{display:block;font-size:15px;font-weight:700;margin:0 0 4px;color:var(--muted)}
-select,input[type=text]{width:100%;min-height:50px;font-family:inherit;font-size:17px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:8px 10px}
+select,input[type=text],input[type=search]{width:100%;min-height:50px;font-family:inherit;font-size:17px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:8px 10px}
 button{font-family:inherit;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--nv);color:#F0DDA8;font-size:17px;font-weight:800}
 .btn.ghost{background:transparent;color:var(--nv);border:1.8px solid var(--gd);font-weight:700}
@@ -57,6 +57,21 @@ html[data-jn-dark="1"] .btn.ghost,html[data-jn-theme="dark"] .btn.ghost{color:va
 .chips button{padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg1);color:var(--ink);font-size:15px;font-weight:700}
 .chips button[aria-pressed="true"]{border-color:var(--gd);background:rgba(200,162,74,.16);box-shadow:inset 0 0 0 2px rgba(200,162,74,.25)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:640px){.grid3{grid-template-columns:1fr}}
+.manual{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg1)}
+.manual>summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--nv)}
+html[data-jn-dark="1"] .manual>summary,html[data-jn-theme="dark"] .manual>summary{color:var(--gd2)}
+.mrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mrow .mn{flex:1;font-weight:700}
+.mrow button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--gd);background:var(--card);color:var(--nv);font-size:20px;font-weight:800;line-height:1}
+html[data-jn-dark="1"] .mrow button,html[data-jn-theme="dark"] .mrow button{color:var(--gd2)}
+.mrow b{min-width:82px;text-align:center;font-size:15px;font-weight:700;color:var(--muted)}
+.kind{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--gd);color:var(--nv);margin-inline-end:6px}
+html[data-jn-dark="1"] .kind,html[data-jn-theme="dark"] .kind{color:var(--gd2)}
+.grade{display:inline-block;font-size:13px;font-weight:700;color:var(--ok)}
+.kindrow{margin:0 0 8px}
 @media(max-width:640px){.grid2{grid-template-columns:1fr}}
 .next{background:linear-gradient(180deg,var(--nv),#0a2a3d);color:#FFF8E7;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}
 .next .nm{font-size:16px;color:#E8DDBB}
@@ -147,7 +162,9 @@ footer.f a{text-decoration:none;border-bottom:1px dotted var(--gd)}
 
   <div class="grid2">
    <div>
-    <label class="fld" for="citySel">المدينة</label>
+    <label class="fld" for="citySearch">ابحث عن مدينتك</label>
+    <input type="search" id="citySearch" placeholder="اكتب اسم المدينة…" aria-label="ابحث عن مدينتك" autocomplete="off">
+    <label class="fld" for="citySel" style="margin-top:8px">المدينة</label>
     <select id="citySel" aria-label="اختر المدينة"></select>
    </div>
    <div>
@@ -155,6 +172,18 @@ footer.f a{text-decoration:none;border-bottom:1px dotted var(--gd)}
     <select id="methSel" aria-label="طريقة حساب المواقيت"></select>
    </div>
   </div>
+
+  <details class="manual" id="coordBox">
+   <summary>مدينتي غير موجودة؟ أدخل الإحداثيات</summary>
+   <p class="hint">اكتب الاسم إن شئت، وخط العرض وخط الطول. تُقبل الأرقام العربية والإنجليزية.</p>
+   <div class="grid3">
+    <div><label class="fld" for="cName">الاسم</label><input type="text" id="cName" placeholder="اسم المكان"></div>
+    <div><label class="fld" for="cLat">خط العرض</label><input type="text" id="cLat" inputmode="decimal" placeholder="٣١.١٣"></div>
+    <div><label class="fld" for="cLon">خط الطول</label><input type="text" id="cLon" inputmode="decimal" placeholder="٣٠.٦٥"></div>
+   </div>
+   <button type="button" class="btn ghost" id="coordBtn" style="margin-top:10px">استخدم هذه الإحداثيات</button>
+   <p class="note" id="coordNote" role="status" aria-live="polite"></p>
+  </details>
 
   <div class="row" style="margin-top:10px">
    <button type="button" class="btn ghost" id="geoBtn">استخدم موقعي الحالي</button>
@@ -182,6 +211,14 @@ footer.f a{text-decoration:none;border-bottom:1px dotted var(--gd)}
   <table class="times" id="timesTable" aria-label="مواقيت اليوم">
    <tbody></tbody>
   </table>
+
+  <details class="manual" id="manualBox">
+   <summary>ضبط يدوي بالدقائق لكل صلاة</summary>
+   <p class="hint">المساجد تختلف في دقائق الأذان. ما تعدّله هنا منك وحدك، ويُحفظ في متصفحك، ويدخل في العدّاد التنازلي.</p>
+   <div id="manualRows"></div>
+   <button type="button" class="btn ghost" id="manualReset" style="margin-top:10px">تصفير كل التعديلات</button>
+   <p class="note" id="manualNote" role="status" aria-live="polite"></p>
+  </details>
 
   <div class="basis">
    <b>أساس الحساب:</b> حساب فلكي محلي لموضع الشمس، لا يعتمد على أي واجهة خارجية.
@@ -238,6 +275,9 @@ footer.f a{text-decoration:none;border-bottom:1px dotted var(--gd)}
   </div>
 
   <div id="adhList" style="margin-top:12px"></div>
+  <div class="row" style="margin-top:6px">
+   <button type="button" class="btn ghost" id="adhClear">مسح عدّادات الأذكار</button>
+  </div>
 
   <a class="linkmore" href="/adhkar/">الأذكار كاملة — ٢٦٧ ذكرًا بتخريجها ←</a>
  </section>
@@ -272,6 +312,7 @@ footer.f a{text-decoration:none;border-bottom:1px dotted var(--gd)}
    </div>
 
    <div class="row" style="justify-content:center">
+    <button type="button" class="btn ghost" id="sibMinus">إنقاص واحد</button>
     <button type="button" class="btn ghost" id="sibReset">تصفير العدّاد</button>
     <button type="button" class="btn ghost" id="sibVib" aria-pressed="true">اهتزاز: مُفعَّل</button>
    </div>
@@ -396,6 +437,15 @@ var CITIES=[
  ['المنصورة',31.0409,31.3785,'Africa/Cairo','مصر'],
  ['طنطا',30.7885,31.0019,'Africa/Cairo','مصر'],
  ['كفر الشيخ',31.1107,30.9388,'Africa/Cairo','مصر'],
+ ['دسوق',31.1339,30.6472,'Africa/Cairo','مصر'],
+ ['فوه',31.0997,30.6739,'Africa/Cairo','مصر'],
+ ['سيدي سالم',31.2678,30.7833,'Africa/Cairo','مصر'],
+ ['قلين',31.0472,30.8497,'Africa/Cairo','مصر'],
+ ['بيلا',31.1739,31.2167,'Africa/Cairo','مصر'],
+ ['المحلة الكبرى',30.9706,31.1667,'Africa/Cairo','مصر'],
+ ['كفر الزيات',30.8189,30.8139,'Africa/Cairo','مصر'],
+ ['زفتى',30.7142,31.2442,'Africa/Cairo','مصر'],
+ ['السنطة',30.8500,31.0500,'Africa/Cairo','مصر'],
  ['دمنهور',31.0341,30.4682,'Africa/Cairo','مصر'],
  ['دمياط',31.4165,31.8133,'Africa/Cairo','مصر'],
  ['الزقازيق',30.5877,31.5020,'Africa/Cairo','مصر'],
@@ -454,9 +504,35 @@ function ls(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e)
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
 
-/* ---- قائمة المدن ---- */
+/* ---- قائمة المدن + البحث + الإحداثيات اليدوية ---- */
+var CUSTOM=null;
+try{CUSTOM=JSON.parse(ls('adawat.custom','null'));}catch(e){CUSTOM=null;}
+
+function normAr(t){
+  return String(t||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+   .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
+}
+function numOf(v){
+  var s=String(v||'').trim()
+   .replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))})
+   .replace(/[۰-۹]/g,function(d){return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))})
+   .replace(/[٫,]/g,'.').replace(/[^\d.\-]/g,'');
+  var n=parseFloat(s); return isFinite(n)?n:NaN;
+}
+function setCustomState(c){
+  ST.lat=+c.lat;ST.lon=+c.lon;ST.label=c.name||'إحداثياتي';ST.geo=true;
+  try{ST.tz=Intl.DateTimeFormat().resolvedOptions().timeZone||ST.tz;}catch(e){}
+}
+function useCustom(c,remember){
+  setCustomState(c);
+  if(remember){lsSet('adawat.city','custom');}
+  var sel=$('#citySel');
+  if(sel){var o=sel.querySelector('option[value="custom"]');if(o){o.textContent=ST.label;o.hidden=false;}sel.value='custom';}
+  refreshAll();
+}
+
 (function buildCities(){
-  var sel=$('#citySel'),groups={},i,c;
+  var sel=$('#citySel'),groups={},i;
   for(i=0;i<CITIES.length;i++){groups[CITIES[i][4]]=groups[CITIES[i][4]]||[];groups[CITIES[i][4]].push(i);}
   for(var g in groups){
     var og=document.createElement('optgroup');og.label=g;
@@ -465,14 +541,56 @@ function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
     });
     sel.appendChild(og);
   }
-  var opt=document.createElement('option');opt.value='geo';opt.textContent='موقعي الحالي';opt.hidden=true;sel.appendChild(opt);
+  var geo=document.createElement('option');geo.value='geo';geo.textContent='موقعي الحالي';geo.hidden=true;sel.appendChild(geo);
+  var cus=document.createElement('option');cus.value='custom';cus.textContent=(CUSTOM&&CUSTOM.name)?CUSTOM.name:'إحداثياتي';cus.hidden=true;sel.appendChild(cus);
+
   var saved=ls('adawat.city','0');
-  if(saved!=='geo'&&CITIES[+saved]){setCityState(+saved);sel.value=saved;}
+  if(saved==='custom'&&CUSTOM){setCustomState(CUSTOM);sel.value='custom';}
+  else if(saved!=='geo'&&CITIES[+saved]){setCityState(+saved);sel.value=saved;}
   else{setCityState(0);sel.value='0';}
+
   sel.addEventListener('change',function(){
     if(sel.value==='geo'){askGeo();return;}
+    if(sel.value==='custom'){if(CUSTOM){useCustom(CUSTOM,true);}return;}
     setCity(+sel.value,true);
   });
+
+  var search=$('#citySearch');
+  if(search){
+    search.addEventListener('input',function(){
+      var q=normAr(search.value),first=null;
+      var opts=sel.querySelectorAll('option');
+      for(var j=0;j<opts.length;j++){
+        var o=opts[j];
+        if(o.value==='geo'||o.value==='custom'){continue;}
+        var m=!q||normAr(o.textContent).indexOf(q)>=0;
+        o.hidden=!m;o.disabled=!m;
+        if(m&&!first){first=o;}
+      }
+      var ogs=sel.querySelectorAll('optgroup');
+      for(var k=0;k<ogs.length;k++){
+        var vis=0,oo=ogs[k].querySelectorAll('option');
+        for(var z=0;z<oo.length;z++){if(!oo[z].hidden){vis++;}}
+        ogs[k].hidden=!vis;
+      }
+      if(q&&first){sel.value=first.value;setCity(+first.value,true);}
+    });
+  }
+
+  var cb=$('#coordBtn');
+  if(cb){
+    cb.addEventListener('click',function(){
+      var lat=numOf($('#cLat').value),lon=numOf($('#cLon').value),note=$('#coordNote');
+      if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){
+        note.textContent='تحقّق من الإحداثيات: خط العرض بين −٩٠ و٩٠، وخط الطول بين −١٨٠ و١٨٠.';return;
+      }
+      var name=($('#cName').value||'').trim()||'إحداثياتي';
+      CUSTOM={name:name,lat:lat,lon:lon};
+      lsSet('adawat.custom',JSON.stringify(CUSTOM));
+      useCustom(CUSTOM,true);
+      note.textContent='تم: المواقيت والقبلة محسوبة الآن على «'+name+'».';
+    });
+  }
 })();
 
 function setCityState(idx){
@@ -526,6 +644,42 @@ $('#qGeo').addEventListener('click',askGeo);
 var ORDER=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
 var PRAYERS=[['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
 var CACHE=null;
+var OFF={};try{OFF=JSON.parse(ls('adawat.offsets','{}'))||{};}catch(e){OFF={};}
+var PNAMES={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
+function adjH(k,h){if(h==null||isNaN(h)){return h;}var o=+OFF[k]||0;return o?h+o/60:h;}
+function fmtOff(o){o=+o||0;if(!o){return 'بدون تعديل';}return (o>0?'+':'−')+ar(Math.abs(o))+' دقيقة';}
+function renderManual(){
+  var box=$('#manualRows');if(!box){return;}
+  box.innerHTML='';
+  ['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){
+    var row=document.createElement('div');row.className='mrow';
+    row.innerHTML='<span class="mn">'+PNAMES[k]+'</span>'+
+      '<button type="button" data-k="'+k+'" data-d="-1" aria-label="أنقص دقيقة من '+PNAMES[k]+'">−</button>'+
+      '<b>'+fmtOff(OFF[k])+'</b>'+
+      '<button type="button" data-k="'+k+'" data-d="1" aria-label="زد دقيقة على '+PNAMES[k]+'">+</button>';
+    box.appendChild(row);
+  });
+  var any=Object.keys(OFF).some(function(k){return +OFF[k];});
+  var n=$('#manualNote');if(n){n.textContent=any?'التعديل اليدوي مُفعَّل الآن على المواقيت.':'لا يوجد تعديل يدوي الآن.';}
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('#manualRows button[data-k]'):null;
+  if(!b){return;}
+  var k=b.getAttribute('data-k'),d=+b.getAttribute('data-d');
+  var v=(+OFF[k]||0)+d;
+  if(v>30){v=30;}
+  if(v<-30){v=-30;}
+  OFF[k]=v;
+  lsSet('adawat.offsets',JSON.stringify(OFF));
+  renderManual();renderTimes();
+});
+document.addEventListener('click',function(e){
+  var r=e.target.closest?e.target.closest('#manualReset'):null;
+  if(!r){return;}
+  OFF={};lsDel('adawat.offsets');
+  renderManual();renderTimes();
+  var n=$('#manualNote');if(n){n.textContent='تم تصفير كل التعديلات.';}
+});
 
 function cityNow(){
   var now=new Date();
@@ -577,6 +731,7 @@ function nextPrayer(){
 function renderTimes(){
   var n=cityNow();
   CACHE=computeDay(n.y,n.m,n.d);
+  ['fajr','sunrise','dhuhr','asr','maghrib','isha'].forEach(function(k){CACHE[k]=adjH(k,CACHE[k]);});
   var nx=nextPrayer();
   var tb=$('#timesTable tbody');tb.innerHTML='';
   ORDER.forEach(function(pair){
@@ -599,6 +754,7 @@ function renderTimes(){
    '<li>المدينة: <b>'+ST.label+'</b> ('+ar(Math.abs(ST.lat).toFixed(2))+'° '+(ST.lat>=0?'شمالًا':'جنوبًا')+'، '+ar(Math.abs(ST.lon).toFixed(2))+'° '+(ST.lon>=0?'شرقًا':'غربًا')+')، والمنطقة الزمنية: <b dir="ltr">'+ST.tz+'</b>.</li>'+
    '<li>الطريقة: <b>'+M.name+'</b> — زاوية الفجر '+ar(M.fajr)+'°، وزاوية العشاء '+(M.isha>=90?('بعد المغرب بـ'+ar(M.isha)+' دقيقة'):(ar(M.isha)+'°'))+'.</li>'+
    '<li>العصر على مذهب <b>'+(ST.asr==='hanafi'?'الحنفي (الظل مثليه)':'الجمهور (الظل مثله)')+'</b>، والشروق بزاوية '+ar('0.833')+'° تحت الأفق.</li>'+
+   '<li>الفروق بين المواقيت قد ترجع إلى اختلاف طريقة الحساب أو إلى اعتماد الجهة المحلية في بلدك.</li>'+
    (CACHE.estimated?'<li>في هذا التاريخ لا تغيب الشمس بالقدر الكافي عند خط عرضك، فقُدِّرت مواقيت الفجر والعشاء بقاعدة <b>منتصف الليل</b>، وهي طريقة معروفة عند اختلاف المطالع.</li>':'')+
    '<li>طابقت هذه الحساباتُ نتائجَ المرجع المعتمد في صفحة المواقيت (Aladhan) في ٢١٣ قيمة من ٢١٦ لمدنٍ وتواريخَ مختلفة، بفارق دقيقة واحدة على الأكثر، والفروق الباقية في خطوط العرض العالية ويوم تغيير التوقيت.</li>';
   updateCountdown();
@@ -653,7 +809,7 @@ function startCompass(){
 $('#compBtn').addEventListener('click',startCompass);
 
 /* ---- الأذكار ---- */
-var ADH={"morning":[{"t":"أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ ﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾.","rep":null,"src":"رواه النسائي في \"السنن الكبرى\": ٩٨٤٨، والطبراني في \"المعجم الأوسط\": ٨٠٦٨، وصححه الألباني في \"صحيح الترغيب والترهيب\": ١٥٩٥"},{"t":"بسم الله الرحمن الرحيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ* اللَّهُ الصَّمَدُ* لَمْ يَلِدْ وَلَمْ يُولَدْ* وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ* مِن شَرِّ مَا خَلَقَ* وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ* وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ* وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ* مَلِكِ النَّاسِ* إِلَهِ النَّاسِ* مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ* الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ* مِنَ الْجِنَّةِ وَ النَّاسِ﴾ (ثلاثَ مرَّاتٍ).","rep":3,"src":"رواه أبو داود: ٥٠٨٢، والترمذي: ٣٥٧٥"},{"t":"((أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ)). [ وإذا أمسى قال: أمسينا وأمسى الملك للَّه] [وإذا أمسى قال: رب أسألك خير ما في هذه الليلة، وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة، وشر ما بعدها.]","rep":null,"src":"رواه مسلم: ٢٧٢٣"},{"t":"((اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا ، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ)). [وإذا أمسى قال: اللَّهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.]","rep":null,"src":"رواه البخاري في \"الأدب المفرد\": ١١٩٩، وأبو داود: ٥٠٦٨، والترمذي: ٣٣٩١، وصححه الألباني في \"السلسلة الصحيحة\": ٢٦٢"},{"t":"((اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ)).","rep":null,"src":"رواه البخاري: ٦٣٠٦ و٦٣٢٣. أي: أُقِرُّ وأعترف. يُنظَر: \"سبل السلام\" للصنعاني: ٨/ ٣١٣. من قالها مُوقنًا بها حين يُمسي فمات من ليلته دخل الجنة، وكذلك إذا أصبح"},{"t":"((اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ)) (ثلاثَ مرَّاتٍ).","rep":3,"src":"رواه بنحوه: أبو داود: ٥٠٩٠، والنسائي في \"السنن الكبرى\": ٩٧٦٦، وحسنه ابن باز في \"تحفة الأخيار\": ص٢٦"}],"after":[{"t":"((أَسْتَغْفِرُ اللَّهَ (ثَلاَثَاً) اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ)).","rep":null,"src":"رواه مسلم: ٥٩١، وأبو داود: ١٥١٣، والترمذي: ٣٠٠ واللفظ له"},{"t":"((سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ (ثلاثاً وثلاثين) لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)).","rep":33,"src":"رواه مسلم: ٥٩٧، وفيه: أن من قال ذلك دُبُر كل صلاةٍ غُفِرَت خطاياه، وإن كانت مثل زَبَد البحر"},{"t":"﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾ عَقِبَ كلِّ صَلاَةٍ.","rep":null,"src":"رواه النسائي في \"السنن الكبرى\": ٩٨٤٨"},{"t":"((لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)) عَشْرَ مَرّاتٍ بَعْدَ صَلاةِ الْمَغْرِبِ وَالصُّبْحِ.","rep":10,"src":"رواه الترمذي: ٣٤٧٤، وأحمد: ١٧٩٩٠، وحسنه الألباني في \"صحيح الترغيب والترهيب\": ٤٧٧"}],"sleep":[{"t":"﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾.","rep":null,"src":"رواه البخاري: ٢٣١١"},{"t":"﴿آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ كُلٌّ آمَنَ بِاللَّهِ وَمَلآئِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لاَ نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ وَقَالُواْ سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ* لاَ يُكَلِّفُ اللَّهُ نَفْساً إِلاَّ وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ رَبَّنَا لاَ تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا رَبَّنَا وَلاَ تَحْمِلْ عَلَيْنَا إِصْراً كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا رَبَّنَا وَلاَ تُحَمِّلْنَا مَا لاَ طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَآ أَنتَ مَوْلاَنَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ﴾.","rep":null,"src":"رواه البخاري: ٤٠٠٨، ومسلم: ٨٠٧"},{"t":"((بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِن أَمْسَكْتَ نَفْسِي فارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا، بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ)).","rep":null,"src":"رواه بنحوه: البخاري: ٦٣٢٠، ومسلم: ٢٧١٤. وداخلة الإزار: طَرَفُه وحاشيتُه من داخل. يُنظَر: \"النهاية\" لابن الأثير: ٢/ ١٠٧"},{"t":"((سُبْحَانَ اللَّهِ (ثلاثاً وثلاثين) وَالْحَمْدُ لِلَّهِ (ثلاثاً وثلاثين) وَاللَّهُ أَكْبَرُ (أربعاً وثلاثينَ))).","rep":null,"src":"رواه البخاري: ٣٧٠٥، ومسلم: ٢٧٢٧. من قال ذلك عندما يأوي إلى فراشه، كان خيرًا له من خادمٍ"}]};
+var ADH={"morning":[{"t":"أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ ﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾.","rep":null,"src":"رواه النسائي في \"السنن الكبرى\": ٩٨٤٨، والطبراني في \"المعجم الأوسط\": ٨٠٦٨، وصححه الألباني في \"صحيح الترغيب والترهيب\": ١٥٩٥","type":"قرآن كريم","grade":""},{"t":"بسم الله الرحمن الرحيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ* اللَّهُ الصَّمَدُ* لَمْ يَلِدْ وَلَمْ يُولَدْ* وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ* مِن شَرِّ مَا خَلَقَ* وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ* وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ* وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ* مَلِكِ النَّاسِ* إِلَهِ النَّاسِ* مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ* الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ* مِنَ الْجِنَّةِ وَ النَّاسِ﴾ (ثلاثَ مرَّاتٍ).","rep":3,"src":"رواه أبو داود: ٥٠٨٢، والترمذي: ٣٥٧٥","type":"قرآن كريم","grade":""},{"t":"((أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ)). [ وإذا أمسى قال: أمسينا وأمسى الملك للَّه] [وإذا أمسى قال: رب أسألك خير ما في هذه الليلة، وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة، وشر ما بعدها.]","rep":null,"src":"رواه مسلم: ٢٧٢٣","type":"ذكر نبوي","grade":"صحيح — رواه مسلم"},{"t":"((اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا ، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ)). [وإذا أمسى قال: اللَّهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.]","rep":null,"src":"رواه البخاري في \"الأدب المفرد\": ١١٩٩، وأبو داود: ٥٠٦٨، والترمذي: ٣٣٩١، وصححه الألباني في \"السلسلة الصحيحة\": ٢٦٢","type":"ذكر نبوي","grade":"صحيح — صححه الألباني"},{"t":"((اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ)).","rep":null,"src":"رواه البخاري: ٦٣٠٦ و٦٣٢٣. أي: أُقِرُّ وأعترف. يُنظَر: \"سبل السلام\" للصنعاني: ٨/ ٣١٣. من قالها مُوقنًا بها حين يُمسي فمات من ليلته دخل الجنة، وكذلك إذا أصبح","type":"دعاء نبوي","grade":"صحيح — رواه البخاري"},{"t":"((اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ)) (ثلاثَ مرَّاتٍ).","rep":3,"src":"رواه بنحوه: أبو داود: ٥٠٩٠، والنسائي في \"السنن الكبرى\": ٩٧٦٦، وحسنه ابن باز في \"تحفة الأخيار\": ص٢٦","type":"دعاء نبوي","grade":"حسن — حسّنه ابن باز"}],"after":[{"t":"((أَسْتَغْفِرُ اللَّهَ (ثَلاَثَاً) اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ)).","rep":null,"src":"رواه مسلم: ٥٩١، وأبو داود: ١٥١٣، والترمذي: ٣٠٠ واللفظ له","type":"ذكر نبوي","grade":"صحيح — رواه مسلم"},{"t":"((سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ (ثلاثاً وثلاثين) لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)).","rep":33,"src":"رواه مسلم: ٥٩٧، وفيه: أن من قال ذلك دُبُر كل صلاةٍ غُفِرَت خطاياه، وإن كانت مثل زَبَد البحر","type":"ذكر نبوي","grade":"صحيح — رواه مسلم"},{"t":"﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾ عَقِبَ كلِّ صَلاَةٍ.","rep":null,"src":"رواه النسائي في \"السنن الكبرى\": ٩٨٤٨","type":"قرآن كريم","grade":""},{"t":"((لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)) عَشْرَ مَرّاتٍ بَعْدَ صَلاةِ الْمَغْرِبِ وَالصُّبْحِ.","rep":10,"src":"رواه الترمذي: ٣٤٧٤، وأحمد: ١٧٩٩٠، وحسنه الألباني في \"صحيح الترغيب والترهيب\": ٤٧٧","type":"ذكر نبوي","grade":"حسن — حسّنه الألباني"}],"sleep":[{"t":"﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾.","rep":null,"src":"رواه البخاري: ٢٣١١","type":"قرآن كريم","grade":""},{"t":"﴿آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ كُلٌّ آمَنَ بِاللَّهِ وَمَلآئِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لاَ نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ وَقَالُواْ سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ* لاَ يُكَلِّفُ اللَّهُ نَفْساً إِلاَّ وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ رَبَّنَا لاَ تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا رَبَّنَا وَلاَ تَحْمِلْ عَلَيْنَا إِصْراً كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا رَبَّنَا وَلاَ تُحَمِّلْنَا مَا لاَ طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَآ أَنتَ مَوْلاَنَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ﴾.","rep":null,"src":"رواه البخاري: ٤٠٠٨، ومسلم: ٨٠٧","type":"قرآن كريم","grade":""},{"t":"((بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِن أَمْسَكْتَ نَفْسِي فارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا، بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ)).","rep":null,"src":"رواه بنحوه: البخاري: ٦٣٢٠، ومسلم: ٢٧١٤. وداخلة الإزار: طَرَفُه وحاشيتُه من داخل. يُنظَر: \"النهاية\" لابن الأثير: ٢/ ١٠٧","type":"دعاء نبوي","grade":"صحيح — رواه البخاري ومسلم"},{"t":"((سُبْحَانَ اللَّهِ (ثلاثاً وثلاثين) وَالْحَمْدُ لِلَّهِ (ثلاثاً وثلاثين) وَاللَّهُ أَكْبَرُ (أربعاً وثلاثينَ))).","rep":null,"src":"رواه البخاري: ٣٧٠٥، ومسلم: ٢٧٢٧. من قال ذلك عندما يأوي إلى فراشه، كان خيرًا له من خادمٍ","type":"ذكر نبوي","grade":"صحيح — رواه البخاري ومسلم"}]};
 var ADH_NAMES={morning:'الصباح والمساء',after:'بعد الصلاة',sleep:'النوم'};
 var adhGroup=ls('adawat.adhGroup','morning');
 if(!ADH[adhGroup]){adhGroup='morning';}
@@ -667,7 +823,8 @@ function renderAdh(){
     var c=counts[id]||0;
     var target=it.rep||0;
     var wrap=document.createElement('div');wrap.className='zk';
-    var html='<p class="zt">'+it.t+'</p>';
+    var html='<div class="kindrow"><span class="kind">'+(it.type||'')+'</span>'+(it.grade?'<span class="grade">'+it.grade+'</span>':'')+'</div>';
+    html+='<p class="zt">'+it.t+'</p>';
     html+='<p class="zr">'+it.src+'</p>';
     html+='<div class="zf"><span class="rep">'+(target?('يُقال: '+ar(target)+' مرة'):'مرة واحدة')+'</span>';
     var lbl=target?(ar(Math.min(c,target))+' / '+ar(target)):(c?ar(c):'عدّ');
@@ -692,6 +849,11 @@ function renderAdh(){
   var btns=$('#adhGroups').querySelectorAll('button');
   for(var i=0;i<btns.length;i++){btns[i].setAttribute('aria-pressed',btns[i].getAttribute('data-g')===adhGroup?'true':'false');}
 }
+$('#adhClear').addEventListener('click',function(){
+  if(!confirm('هل تريد مسح كل عدّادات الأذكار المحفوظة؟')){return;}
+  lsDel('adawat.adhCounts');renderAdh();
+});
+
 $('#adhGroups').addEventListener('click',function(e){
   var b=e.target.closest('button[data-g]');if(!b){return;}
   adhGroup=b.getAttribute('data-g');lsSet('adawat.adhGroup',adhGroup);renderAdh();
@@ -722,6 +884,12 @@ function bump(){
   }
 }
 $('#sibBtn').addEventListener('click',bump);
+$('#sibMinus').addEventListener('click',function(){
+  if(SIB.count<=0){return;}
+  SIB.count--;lsSet('adawat.sibCount',String(SIB.count));
+  if(SIB.vib&&navigator.vibrate){try{navigator.vibrate(10);}catch(e){}}
+  renderSib();
+});
 $('#sibTarget').addEventListener('click',function(e){
   var b=e.target.closest('button[data-t]');if(!b){return;}
   SIB.target=+b.getAttribute('data-t');lsSet('adawat.sibTarget',String(SIB.target));renderSib();
@@ -754,7 +922,7 @@ links.forEach(function(a){a.addEventListener('click',function(e){
 
 /* ---- الإقلاع ---- */
 function refreshAll(){renderTimes();renderQibla();}
-renderAdh();renderSib();refreshAll();mark();
+renderAdh();renderSib();renderManual();refreshAll();mark();
 })();
 </script>
 </body>
