@@ -1,0 +1,58 @@
+diff --git a/articles/index.html b/articles/index.html
+index 650e0ed..de25cde 100755
+--- a/articles/index.html
++++ b/articles/index.html
+@@ -107,6 +107,11 @@ var ok=!t||norm(it.textContent).indexOf(t)>-1; it.style.display=ok?'':'none'; if
+ out.textContent='المقالات الظاهرة: '+n+' من '+items.length; }
+ q.addEventListener('input',apply); apply();})();
+ </script>
++<section class="jn-card">
++  <h2>دفتر التدبر</h2>
++  <p>الخواطر التي تكتبها في دفتر التدبر خاصة بك: تُحفظ على جهازك ولا تُنشر، وليست مقالات في هذا القسم.</p>
++  <div class="jn-grid"><a class="jn-item" href="/tadabbur/"><b>افتح دفتر التدبر</b><span>اختر آية واكتب تدبرك، ويُحفظ محليًا على جهازك.</span></a></div>
++</section>
+ </main>
+ <footer class="jn-foot"><div class="jn-wrap">
+   <div>جَنَّة القُرءَانِ · علوم القرآن</div>
+diff --git a/index.html b/index.html
+index 762be00..64fcc78 100644
+--- a/index.html
++++ b/index.html
+@@ -685,11 +685,11 @@ section.console{width:auto;max-width:100%;margin:14px 0 16px}
+    <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/cards41/seerah.png" alt="السيرة النبوية — محطاتٌ من سيرة النبي ﷺ" width="307" height="205" loading="lazy" decoding="async"></span>
+    <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/></svg></span><span class="tx"><b>السيرة النبوية</b><span class="dsc">حياة الرسول ﷺ وسير الصحابة</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
+   </a>
+-<a class="card" data-g="g2" data-name="الدروس والمحاضرات" href="https://samisaleh875-ai.github.io/learn/" target="_blank" rel="noopener">
++<a class="card" data-g="g2" data-name="الدروس والمحاضرات" href="https://samisaleh875-ai.github.io/durus/" target="_blank" rel="noopener">
+    <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/cards41/durus.png" alt="الدروس والمحاضرات — دروسٌ ومتونٌ علمية" width="307" height="205" loading="lazy" decoding="async"></span>
+    <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.6l5.6 3.4-5.6 3.4z"/></svg></span><span class="tx"><b>الدروس والمحاضرات</b><span class="dsc">دروس مرئية ومسموعة</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
+   </a>
+-<a class="card" data-g="g2" data-name="المقالات والدراسات" href="https://samisaleh875-ai.github.io/tadabbur/" target="_blank" rel="noopener">
++<a class="card" data-g="g2" data-name="المقالات والدراسات" href="https://samisaleh875-ai.github.io/articles/" target="_blank" rel="noopener">
+    <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/cards41/maqalat.png" alt="المقالات والدراسات — مقالاتٌ وخواطرُ قصيرة" width="307" height="205" loading="lazy" decoding="async"></span>
+    <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M6.4 3.4h7.2l4 4v13.2H6.4z"/><path d="M13.6 3.4v4h4"/><path d="M9.4 12.6h5.6M9.4 16.2h3.8"/></svg></span><span class="tx"><b>المقالات والدراسات</b><span class="dsc">بحوث ومقالات موثقة</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
+   </a>
+diff --git a/sitemap.xml b/sitemap.xml
+index e561349..c74b9a9 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -919,4 +919,19 @@
+ <url><loc>https://samisaleh875-ai.github.io/fiqh/jinayat.html</loc><lastmod>2026-12-28</lastmod></url>
+ <url><loc>https://samisaleh875-ai.github.io/fiqh/adab.html</loc><lastmod>2026-12-28</lastmod></url>
+ <url><loc>https://samisaleh875-ai.github.io/fiqh/manhaj.html</loc><lastmod>2026-12-28</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/ulum/makki-madani/</loc><lastmod>2026-12-28</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/ulum/asbab-nuzul/</loc><lastmod>2026-12-28</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/ulum/awwal-ma-nazal/</loc><lastmod>2026-12-28</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/ulum/naskh/</loc><lastmod>2026-12-28</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/ulum/gharib-quran/</loc><lastmod>2026-12-28</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/ulum/ijaz-bayani/</loc><lastmod>2026-12-28</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/ulum/muhkam-mutashabih/</loc><lastmod>2026-12-28</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/ulum/jam3-quran/</loc><lastmod>2026-12-28</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/durus/</loc><lastmod>2026-12-28</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/articles/</loc><lastmod>2026-12-28</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/articles/sabr/</loc><lastmod>2026-12-28</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/articles/huquq-al-walidayn/</loc><lastmod>2026-12-28</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/articles/talab-al-ilm/</loc><lastmod>2026-12-28</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/articles/adab-al-mutaallim/</loc><lastmod>2026-12-28</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/articles/quran-al-ilm/</loc><lastmod>2026-12-28</lastmod></url>
+ </urlset>
