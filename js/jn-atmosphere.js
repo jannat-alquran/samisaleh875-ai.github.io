@@ -75,18 +75,38 @@
     /* Progressive reveal: content remains visible if the observer is unavailable. */
     if ("IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
       var revealTargets = document.querySelectorAll(".jn-card,.jnd-hero,.jnd-card,.jn-clock,.stats .it,.tiles .tile,.card,.panel,.zk,.sgrid > a,.grid > a,.links > a,.toc > a,.qib,.u");
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("jn-visible");
-          observer.unobserve(entry.target);
+      /* شبكة أمان: المحتوى مايفضلش مخفي لو الأنيميشن أو الـobserver وقع أو اتأخر. */
+      var jnShowAll = function () {
+        var hidden = document.querySelectorAll(".jn-reveal:not(.jn-visible)");
+        Array.prototype.forEach.call(hidden, function (node) {
+          node.classList.add("jn-visible");
         });
-      }, { threshold: .08, rootMargin: "0px 0px -28px 0px" });
-      Array.prototype.forEach.call(revealTargets, function (node, index) {
-        node.classList.add("jn-reveal");
-        node.style.transitionDelay = (Math.min(index % 6, 5) * 45) + "ms";
-        observer.observe(node);
-      });
+      };
+      var observer = null;
+      try {
+        observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("jn-visible");
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: .08, rootMargin: "0px 0px -28px 0px" });
+      } catch (e) {
+        observer = null;
+      }
+      if (observer) {
+        Array.prototype.forEach.call(revealTargets, function (node, index) {
+          node.classList.add("jn-reveal");
+          node.style.transitionDelay = (Math.min(index % 6, 5) * 45) + "ms";
+          observer.observe(node);
+        });
+        window.setTimeout(jnShowAll, 1500);
+        window.addEventListener("load", function () { window.setTimeout(jnShowAll, 700); });
+        window.addEventListener("pageshow", function () { window.setTimeout(jnShowAll, 300); });
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) window.setTimeout(jnShowAll, 1200);
+        });
+      }
     }
 
     var ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
