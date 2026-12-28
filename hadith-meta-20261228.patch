@@ -1,0 +1,15 @@
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -121,4 +121,5 @@
+ <url><loc>https://samisaleh875-ai.github.io/favorites/</loc><lastmod>2026-12-24</lastmod></url>
+ <url><loc>https://samisaleh875-ai.github.io/hadith/</loc><lastmod>2026-12-24</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/hadith/manhaj.html</loc><lastmod>2026-12-28</lastmod></url>
+ <url><loc>https://samisaleh875-ai.github.io/hadith/abudawud</loc><lastmod>2026-12-24</lastmod></url>
+ <url><loc>https://samisaleh875-ai.github.io/hadith/bukhari/</loc><lastmod>2026-12-24</lastmod></url>
+--- a/reports/allowlist.txt
++++ b/reports/allowlist.txt
+@@ -477,3 +477,4 @@
+ -ulama/tirmidhi (2).html
+ -ulama/umm-darda (2).html
+ -zakat/index (8).html
++hadith/
