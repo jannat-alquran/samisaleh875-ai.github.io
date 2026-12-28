@@ -37,3 +37,12 @@ html[dir="ltr"] header.topbar .wrap{padding:0}
 html[dir="ltr"] main.wrap{max-width:860px;margin:14px auto 30px;padding:18px 16px 22px;background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border:1px solid var(--t-line,#E5D8BC);border-radius:16px;box-sizing:border-box}
 html[dir="ltr"] main.wrap h2{margin:18px 0 8px}
 html[dir="ltr"] main.wrap .lead{margin:0 0 14px}
+/* lifted original blocks: right-to-left, Arabic line-height */
+html[dir="ltr"] [lang="ar"]{line-height:1.9}
+html[dir="ltr"] article[lang="ar"],html[dir="ltr"] li[lang="ar"],html[dir="ltr"] section[lang="ar"]{text-align:right}
+html[dir="ltr"] .zk .zt,html[dir="ltr"] .zk .zr{line-height:1.95}
+/* headings and chip rows read from the left on English pages */
+html[dir="ltr"] h1,html[dir="ltr"] h2,html[dir="ltr"] h3{text-align:left}
+html[dir="ltr"] .toc{text-align:left;justify-content:flex-start}
+html[dir="ltr"] .toc a{margin:0 8px 8px 0}
+html[dir="ltr"] .chips,html[dir="ltr"] .chips-wrap{justify-content:flex-start;text-align:left}
