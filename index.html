@@ -554,19 +554,20 @@ section.console{width:auto;max-width:100%;margin:14px 0 16px}
   <div class="cwL">
   <span class="lbl">الوقت الآن</span>
   <div class="clock" id="clock">—</div>
-  <div class="cd" id="hdate">—</div>
-  <div class="cd g" id="gdate">—</div>
+  <div class="cd" id="hdate">الاثنين ١٩ رجب ١٤٤٨ هـ</div>
+  <div class="cd g" id="gdate">الاثنين ٢٨ ديسمبر ٢٠٢٦</div>
   </div>
   <div class="cwR">
   <div class="ptimes" id="jndTimes" aria-label="مواقيت الصلاة">
-   <div class="jnd-t" data-k="Fajr"><div class="n">الفجر</div><div class="h">٥:٢٠</div><div class="p">ص</div></div>
-   <div class="jnd-t" data-k="Sunrise"><div class="n">الشروق</div><div class="h">٦:٥٤</div><div class="p">ص</div></div>
-   <div class="jnd-t" data-k="Dhuhr"><div class="n">الظهر</div><div class="h">١١:٥٨</div><div class="p">ص</div></div>
-   <div class="jnd-t" data-k="Asr"><div class="n">العصر</div><div class="h">٢:٤٤</div><div class="p">م</div></div>
+   <div class="jnd-t" data-k="Fajr"><div class="n">الفجر</div><div class="h">٥:٢١</div><div class="p">ص</div></div>
+   <div class="jnd-t" data-k="Sunrise"><div class="n">الشروق</div><div class="h">٦:٥٥</div><div class="p">ص</div></div>
+   <div class="jnd-t" data-k="Dhuhr"><div class="n">الظهر</div><div class="h">١١:٥٩</div><div class="p">ص</div></div>
+   <div class="jnd-t" data-k="Asr"><div class="n">العصر</div><div class="h">٢:٤٥</div><div class="p">م</div></div>
    <div class="jnd-t" data-k="Maghrib"><div class="n">المغرب</div><div class="h">٥:٠٣</div><div class="p">م</div></div>
    <div class="jnd-t" data-k="Isha"><div class="n">العشاء</div><div class="h">٦:٢٧</div><div class="p">م</div></div>
   </div>
-  <div class="ptimes-city">بتوقيت <b id="jndCity">القاهرة</b> · <a href="https://samisaleh875-ai.github.io/prayer-times/">عرض الكل</a></div>
+  <div class="ptimes-city">بتوقيت <b id="jndCity">دسوق</b> · <a href="https://samisaleh875-ai.github.io/prayer-times/">عرض الكل</a></div>
+  <div class="psrc" id="jndSrc">الطريقة: الهيئة المصرية العامة للمساحة (method 5) · دسوق ٣١٫١٣° شمالًا، ٣٠٫٦٥° شرقًا · تُحسب لحظيًا من aladhan.com</div>
   <div class="pcity">
    <label for="pCitySel">المدينة</label>
    <select id="pCitySel"></select>
@@ -746,19 +747,27 @@ document.addEventListener("click",function(e){
 });
 
 /* الساعة والتاريخ */
+/* الساعة والتاريخ — ثلاث كتل مستقلة، كل واحدة بحارسها (٢٨ ديسمبر ٢٠٢٦) */
 function tick(){
- var d=new Date(),h=d.getHours(),m=d.getMinutes();
- var hh=h%12;if(hh===0)hh=12;
- document.getElementById("clock").textContent=ar(hh)+":"+ar(pad(m))+" "+(h<12?"صباحًا":"مساءً");
+ try{
+  var d=new Date(),h=d.getHours(),m=d.getMinutes();
+  var hh=h%12;if(hh===0)hh=12;
+  var e=document.getElementById("clock");
+  if(e)e.textContent=ar(hh)+":"+ar(pad(m))+" "+(h<12?"صباحًا":"مساءً");
+ }catch(e){}
 }
-tick();setInterval(tick,15000);
-(function(){
- var d=new Date(),h="",g="";
- try{h=d.toLocaleDateString("ar-EG-u-ca-islamic-umalqura",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(e){h="";}
- try{g=d.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(e){g="";}
- document.getElementById("hdate").textContent=h;
- document.getElementById("gdate").textContent=g;
-})();
+function jnDates(){
+ try{
+  var d=new Date(),h="",g="";
+  try{h=d.toLocaleDateString("ar-EG-u-ca-islamic-umalqura",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(e){h="";}
+  try{g=d.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(e){g="";}
+  var eh=document.getElementById("hdate"),eg=document.getElementById("gdate");
+  if(eh&&h)eh.textContent=h;
+  if(eg&&g)eg.textContent=g;
+ }catch(e){}
+}
+try{tick();setInterval(tick,15000);}catch(e){}
+try{jnDates();setInterval(jnDates,60000);}catch(e){}
 
 /* البحث والتصفية */
 var cards=[].slice.call(document.querySelectorAll(".card"));
@@ -1093,5 +1102,63 @@ b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='ligh
 .clock{white-space:nowrap!important;font-size:clamp(1.45rem,3.3vw,2.5rem)!important}
 @media(max-width:760px){.cwL{flex:1 1 auto!important;min-width:0!important;white-space:normal!important}.clock{font-size:clamp(1.6rem,6.4vw,2.2rem)!important}}
 </style>
+
+<style id="jn-psrc-css">.psrc{font-size:.72rem;line-height:1.7;opacity:.72;margin-top:6px;max-width:52ch}</style>
+<script id="jn-prayer-live">
+(function(){
+ 'use strict';
+ var AR='٠١٢٣٤٥٦٧٨٩';
+ function ar(x){return String(x).replace(/[0-9]/g,function(d){return AR.charAt(+d);});}
+ function el(i){return document.getElementById(i);}
+ var DESSOUQ={label:'دسوق',lat:31.13259,lng:30.64784};
+ var KEY='jn_place_v1';
+ function saved(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&isFinite(o.lat)&&isFinite(o.lng))return o;}catch(e){}return null;}
+ function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+ function paintRows(t){
+  var box=el('jndTimes');if(!box)return;
+  ['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].forEach(function(k){
+   var row=box.querySelector('[data-k="'+k+'"]');if(!row)return;
+   var v=String(t[k]||'').slice(0,5);if(!v)return;
+   var p=v.split(':'),h=parseInt(p[0],10)||0;
+   var h12=h%12||12;
+   var eh=row.querySelector('.h'),ep=row.querySelector('.p');
+   if(eh)eh.textContent=ar(h12)+':'+ar(p[1]||'00');
+   if(ep)ep.textContent=h>=12?'م':'ص';
+  });
+ }
+ function paintSrc(pl){
+  var e=el('jndSrc');if(!e)return;
+  var lat=Math.abs(pl.lat).toFixed(2),lng=Math.abs(pl.lng).toFixed(2);
+  e.textContent='الطريقة: الهيئة المصرية العامة للمساحة (method 5) · '+pl.label+' '+
+   ar(lat)+'° '+(pl.lat>=0?'شمالًا':'جنوبًا')+'، '+ar(lng)+'° '+(pl.lng>=0?'شرقًا':'غربًا')+
+   ' · تُحسب لحظيًا من aladhan.com';
+ }
+ function paintCity(pl){var e=el('jndCity');if(e)e.textContent=pl.label;}
+ function get(lat,lng,cb){
+  try{
+   var u='https://api.aladhan.com/v1/timings?latitude='+lat+'&longitude='+lng+'&method=5';
+   fetch(u,{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+    if(j&&j.data&&j.data.timings)cb(j.data.timings);
+   })['catch'](function(){});
+  }catch(e){}
+ }
+ function go(pl){
+  paintCity(pl);paintSrc(pl);
+  get(pl.lat,pl.lng,function(t){try{paintRows(t);}catch(e){}});
+ }
+ var pl=saved();
+ if(pl){go(pl);return;}
+ if(!navigator.geolocation){pl=DESSOUQ;go(pl);return;}
+ var done=false;
+ try{
+  navigator.geolocation.getCurrentPosition(function(pos){
+   if(done)return;done=true;
+   var p={label:'موقعي',lat:pos.coords.latitude,lng:pos.coords.longitude,tz:'Africa/Cairo',method:5,src:'geo'};
+   save(p);go(p);
+  },function(){if(done)return;done=true;go(DESSOUQ);},{timeout:8000,maximumAge:600000});
+ }catch(e){if(!done){done=true;go(DESSOUQ);}}
+ setTimeout(function(){if(!done){done=true;go(DESSOUQ);}},9000);
+})();
+</script>
 </body>
 </html>
