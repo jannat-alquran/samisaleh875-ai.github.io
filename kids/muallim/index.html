@@ -75,6 +75,7 @@ html[data-jn-dark="1"] .err,html[data-jn-theme="dark"] .err{background:#2a1618;b
   .player .row{gap:8px;margin-bottom:8px}
   .ctrl{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;align-items:stretch}
   .ctrl .big,.ctrl .sq{width:100%;min-width:0;max-width:none;font-size:17px;min-height:54px;padding:6px 4px}
+  .volrow .sq{min-height:50px;padding:6px 12px;font-size:17px}
   .optgrid{grid-template-columns:1fr}
 }
 .opts{margin-top:6px;border-top:1px solid var(--rd-line,#cfdeeb);padding-top:8px}
@@ -82,6 +83,9 @@ html[data-jn-dark="1"] .err,html[data-jn-theme="dark"] .err{background:#2a1618;b
 .opts summary::-webkit-details-marker{display:none}
 .opts summary:before{content:"⚙ ";color:var(--rd-gold-ink,#6f4d12)}
 .optgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.volrow{justify-content:center}
+.volrow .vol-label{flex:1 0 100%;font-size:16px;color:var(--rd-muted,#46617a);text-align:center}
+.volrow .sq:disabled{opacity:.55;cursor:not-allowed}
 .opt{display:flex;flex-direction:column;gap:4px}
 .opt input[type=range]{width:100%}
 </style>
@@ -113,6 +117,11 @@ html[data-jn-dark="1"] .err,html[data-jn-theme="dark"] .err{background:#2a1618;b
     <button type="button" class="big main" id="play" aria-label="تشغيل">▶&nbsp;تشغيل</button>
     <button type="button" class="sq" id="prev" aria-label="السابق">⏮ السابق</button>
     <button type="button" class="sq" id="next" aria-label="التالي">التالي ⏭</button>
+  </div>
+  <div class="row volrow" aria-label="التحكم في مستوى الصوت">
+    <button type="button" class="sq" id="volDown" aria-label="خفض الصوت">🔉 خفض الصوت</button>
+    <button type="button" class="sq" id="volUp" aria-label="رفع الصوت">🔊 رفع الصوت</button>
+    <span class="vol-label" id="volLabel" aria-live="polite"></span>
   </div>
   <div class="row seek">
     <span class="times" id="cur">٠:٠٠</span>
@@ -268,7 +277,21 @@ qEl.addEventListener('input', function(){ currentFilter = qEl.value; render(); }
 /* ---------- الحالة والواجهة ---------- */
 var nowEl=$('now'), statusEl=$('status'), errEl=$('err'), playBtn=$('play'), prevBtn=$('prev'), nextBtn=$('next'),
     seekEl=$('seek'), curEl=$('cur'), durEl=$('dur'), repEl=$('rep'), spdEl=$('spd'), volEl=$('vol'),
+    volDownBtn=$('volDown'), volUpBtn=$('volUp'), volLabel=$('volLabel'),
     modeRow=$('modeRow'), modeAyah=$('modeAyah'), modeSurah=$('modeSurah');
+
+function updateVolumeUI(){
+  volLabel.textContent = 'مستوى الصوت: '+ar(st.vol)+'٪';
+  volDownBtn.disabled = st.vol <= 0;
+  volUpBtn.disabled = st.vol >= 100;
+}
+function setVolume(value){
+  st.vol = Math.max(0, Math.min(100, value));
+  volEl.value = String(st.vol);
+  audio.volume = st.vol/100;
+  updateVolumeUI();
+  save();
+}
 
 function showErr(msg){
   if(!msg){ errEl.textContent=''; errEl.style.display='none'; return; }
@@ -456,7 +479,9 @@ repEl.addEventListener('change', function(){
   st.rep = parseInt(repEl.value,10); st.left = st.rep; audio.loop = (st.rep===0); describe(); save();
 });
 spdEl.addEventListener('change', function(){ st.spd = parseFloat(spdEl.value); audio.playbackRate = st.spd; save(); });
-volEl.addEventListener('input', function(){ st.vol = parseInt(volEl.value,10); audio.volume = st.vol/100; save(); });
+volEl.addEventListener('input', function(){ setVolume(parseInt(volEl.value,10)); });
+volDownBtn.addEventListener('click', function(){ setVolume(st.vol-10); });
+volUpBtn.addEventListener('click', function(){ setVolume(st.vol+10); });
 modeAyah.addEventListener('click', function(){ if(st.mode==='ayah') return; st.mode='ayah'; st.a=1; st.left=st.rep; setRecUI(); loadTrack(false); describe(); save(); });
 modeSurah.addEventListener('click', function(){ if(st.mode==='surah') return; st.mode='surah'; st.a=1; st.left=st.rep; setRecUI(); loadTrack(false); describe(); save(); });
 $('recHusary').addEventListener('click', function(){ setRec('husary'); });
@@ -471,7 +496,7 @@ $('clear').addEventListener('click', function(){
   try{ localStorage.removeItem(KEY); }catch(e){}
   audio.pause(); setPlayingUI(false);
   st.rec='husary'; st.s=1; st.a=1; st.mode='ayah'; st.rep=1; st.spd=1; st.vol=100; st.fs=21; st.left=1; st.pendingSeek=0;
-  repEl.value='1'; spdEl.value='1'; volEl.value='100'; audio.volume=1; audio.playbackRate=1;
+  repEl.value='1'; spdEl.value='1'; volEl.value='100'; audio.volume=1; audio.playbackRate=1; updateVolumeUI();
   audio.removeAttribute('src'); audio.load(); st.loadedUrl='';
   applyFont(); setRecUI(); highlight(); describe(); showErr('');
   statusEl.textContent = 'اتمسح آخر موضع. اختر سورة من القائمة.';
@@ -502,6 +527,7 @@ $('clear').addEventListener('click', function(){
   } else {
     setRecUI(); applyFont(); describe();
   }
+  updateVolumeUI();
   render();
 })();
 
