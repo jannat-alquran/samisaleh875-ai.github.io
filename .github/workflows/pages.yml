@@ -345,7 +345,7 @@ jobs:
           import glob, os, re, urllib.parse
           NEW = 'https://samisaleh875-ai.github.io/shuyukh'
           for f in glob.glob('out/**/*', recursive=True):
-              if not os.path.isfile(f) or not f.endswith(('.html', '.js', '.css', '.webmanifest')):
+              if not os.path.isfile(f) or not f.endswith(('.html', '.js', '.css', '.webmanifest')) or f.endswith('build-static.js'):
                   continue
               try:
                   s = open(f, encoding='utf-8').read()
@@ -355,7 +355,11 @@ jobs:
               if f.endswith('.html'):
                   s = re.sub(r'((?:href|src|srcset|action|content|data-[a-z-]+)\s*=\s*)(["\'])/(?!/|shuyukh/)',
                              lambda m: m.group(1) + m.group(2) + '/shuyukh/', s, flags=re.I)
-              s = re.sub(r"""(['"])/(?!/|shuyukh/)""", lambda m: m.group(1) + '/shuyukh/', s)
+              if f.endswith('.js'):
+                  s = re.sub(r'((?:href|src|srcset|action|content|data-[a-z-]+)\s*=\s*)(["\'])/(?!/|shuyukh/)', r'\1\2/shuyukh/', s, flags=re.I)
+              # Prefix nonempty paths only; a bare slash is also the SPA hash-router delimiter.
+              # YouTube thumbnail suffixes stay as they are: they are appended to i.ytimg.com, not to this site.
+              s = re.sub(r"""(["'`])/(?!/|shuyukh/)(?!(?:hq|mq|maxres|sd)default\.jpg)(?=[A-Za-z0-9._%~#?_-])""", lambda m: m.group(1) + '/shuyukh/', s)
               s = re.sub(r'url\(/(?!/|shuyukh/)', 'url(/shuyukh/', s)
               tags = re.findall(r'<link[^>]+rel=["\']canonical["\'][^>]*>', s, re.I)
               if len(tags) > 1:
