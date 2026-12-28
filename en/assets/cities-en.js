@@ -15,6 +15,7 @@
     while ((n = w.nextNode())) if (/[\u0600-\u06FF]/.test(n.nodeValue)) batch.push(n);
     for (var b = 0; b < batch.length; b++) {
       var node = batch[b], t = node.nodeValue, tt = t.trim(), done = false;
+      if (node.parentNode && node.parentNode.closest && node.parentNode.closest('.ar,[data-keep-ar],[dir="rtl"]')) continue;
       if (EXTRA[tt]) { node.nodeValue = t.replace(tt, EXTRA[tt]); continue; }
       if (M[tt]) { node.nodeValue = t.replace(tt, M[tt]); continue; }
       for (var k = 0; k < names.length && !done; k++) {
