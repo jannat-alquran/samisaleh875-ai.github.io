@@ -1,13 +1,1 @@
-{
- "extract_path": "patches/tafsir-v2.tar.gz",
- "patch_path": "patches/tafsir-ayah-tools.diff",
- "remove_paths": [
-  "tafsir/s",
-  "tafsir-data/k",
-  "tafsir-data/t",
-  "tafsir-data/q",
-  "tafsir-data/s",
-  "tafsir-data/index.json"
- ],
- "message": "التفسير: إيقاف ابن كثير والطبري والقرطبي والجلالين + الميسر والسعدي الموثقان"
-}
+{"extract_path":"patches/langfix.tar.gz","message":"مبدّل اللغة: العربية/English في الشريط الموحّد + تصحيح زر العربية في /en/"}
