@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-rd="1" data-jn-theme="light">
-<head>
+<head><meta name="build" content="20261228-101845-5138828">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأدوات الإسلامية — المواقيت والقبلة والأذكار والسبحة | جَنَّة القرءان</title>
@@ -131,7 +131,7 @@ footer.f a{text-decoration:none;border-bottom:1px dotted var(--gd)}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
-</head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="color-scheme" content="light"><style>:root{color-scheme:light}</style><style id="jn-palette-fix">.zk,.bab,.card,.panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.zk .zt,.zk .zr,.bab>summary,.bab>summary small{color:inherit}</style></head>
 <body>
 <header class="top">
  <div class="in">
@@ -544,10 +544,12 @@ function useCustom(c,remember){
   var geo=document.createElement('option');geo.value='geo';geo.textContent='موقعي الحالي';geo.hidden=true;sel.appendChild(geo);
   var cus=document.createElement('option');cus.value='custom';cus.textContent=(CUSTOM&&CUSTOM.name)?CUSTOM.name:'إحداثياتي';cus.hidden=true;sel.appendChild(cus);
 
-  var saved=ls('adawat.city','0');
+  var saved=ls('adawat.city',null);
+  var defIdx=0;
+  for(var di=0;di<CITIES.length;di++){if(CITIES[di][0]==='دسوق'){defIdx=di;break;}}
   if(saved==='custom'&&CUSTOM){setCustomState(CUSTOM);sel.value='custom';}
-  else if(saved!=='geo'&&CITIES[+saved]){setCityState(+saved);sel.value=saved;}
-  else{setCityState(0);sel.value='0';}
+  else if(saved!==null&&saved!=='geo'&&CITIES[+saved]){setCityState(+saved);sel.value=saved;}
+  else{setCityState(defIdx);sel.value=String(defIdx);}
 
   sel.addEventListener('change',function(){
     if(sel.value==='geo'){askGeo();return;}
@@ -925,5 +927,5 @@ function refreshAll(){renderTimes();renderQibla();}
 renderAdh();renderSib();renderManual();refreshAll();mark();
 })();
 </script>
-</body>
+<script src="../fresh-check.js" defer></script></body>
 </html>
