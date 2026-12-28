@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-12-28T20:04:26.605Z",
  "source": "فحص الموقع الحي https://samisaleh875-ai.github.io/ — 817 صفحة",
- "note": "أعطال موجودة قبل تشغيل البوابة. البوابة بتمنع الجديد بس. لما عطل يتصلح، شيله من هنا.",
+ "note": "أعطال موجودة قبل تشغيل البوابة (اتأكدت من النسخة المبنية _site كمان). البوابة بتمنع الجديد بس. المطلوب يتصلح: /img/ayah-sky.jpg مفقود، لينكات APK «اشتغل من البيت» في /apps.html و/apps/، وخطوط أصغر من ١٢px في / و/quran/ و/v4/ و/app/styles.css و/taqweem/taqweem.css.",
  "faults": [
   {
    "rule": "MISSING_ASSET",
@@ -87,6 +87,16 @@
    "rule": "FONT_SMALL",
    "page": "/taqweem/taqweem.css",
    "target": "9px"
+  },
+  {
+   "rule": "BROKEN_LINK",
+   "page": "/apps.html",
+   "target": "/eshtaghal-min-elbait/download/eshtaghal-min-elbait.apk"
+  },
+  {
+   "rule": "BROKEN_LINK",
+   "page": "/apps/",
+   "target": "/eshtaghal-min-elbait/download/eshtaghal-min-elbait.apk"
   }
  ]
 }
