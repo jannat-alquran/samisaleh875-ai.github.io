@@ -478,3 +478,6 @@ prayer-adv.js
 -ulama/umm-darda (2).html
 -zakat/index (8).html
 taqweem/
+radio/
+radio.html
+privacy.html
