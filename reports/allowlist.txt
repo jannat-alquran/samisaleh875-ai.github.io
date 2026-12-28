@@ -485,3 +485,8 @@ quran-stage/
 js/quran-nav.js
 assets/css/quran-nav.css
 data/quran-positions.json
+
+# 28 ديسمبر 2026 — قسم الفقه الإسلامي
+fiqh/
+index.html
+fatawa/index.html
