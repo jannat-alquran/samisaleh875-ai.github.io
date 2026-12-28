@@ -1,0 +1,966 @@
+diff --git a/.github/workflows/pages.yml b/.github/workflows/pages.yml
+index 4687d49..44d253c 100644
+--- a/.github/workflows/pages.yml
++++ b/.github/workflows/pages.yml
+@@ -4,6 +4,9 @@ name: pages
+ # كل بوابات الحارس (قايمة الملفات، اختبار الحارس، HTML، البوابات الرخيصة، التدرّجات، خريطة الموقع)
+ # وبوابة العرض وخطوة site-gate بتشتغل وبتسجّل نتيجتها (continue-on-error)،
+ # لكن مفيش حاجة منهم بتوقف الـbuild أو الـdeploy: أي push لـmain بينزل للموقع.
++# الاستثناء الوحيد: بوابة نص المصحف (quran-text). دي بوابة مانعة — أي فرق حرف
++# واحد بين نص أي آية في صفحات السور والنص المرجعي quran-uthmani.txt بيوقف الـbuild
++# والـdeploy خالص. النص القرآني خط أحمر، والباقي بيراقب وبيبلّغ.
+ 
+ on:
+   push:
+@@ -100,6 +103,20 @@ jobs:
+             echo "### ✅ كل البوابات عدّت" >> "$GITHUB_STEP_SUMMARY"
+           fi
+ 
++  # بوابة نص المصحف — مانعة للنشر. بتقارن كل آية في كل صفحة سورة مع المرجع
++  # quran-uthmani.txt حرفًا بحرف، وبتتحقق من ١١٤ سورة و٦٢٣٦ آية والترتيب
++  # وعدم التكرار أو السقوط. أي فرق = النشر بيتوقف.
++  quran-text:
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    steps:
++      - uses: actions/checkout@v5
++      - uses: actions/setup-node@v4
++        with:
++          node-version: "22"
++      - name: بوابة نص المصحف — كل آية حرفًا بحرف
++        run: node tools/quran-text-check.mjs
++
+   # بوابة العرض بتشتغل على كل push لـmain، مستقلة عن الحارس — بتفحص وبتسجّل، ومش بتوقف النشر.
+   render:
+     runs-on: ubuntu-latest
+@@ -299,8 +316,10 @@ jobs:
+           if-no-files-found: warn
+ 
+   build:
+-    # النشر المباشر: build بيمشي على كل push لـmain من غير أي شرط بوابة.
+-    if: ${{ !cancelled() && !inputs.dry_run }}
++    # النشر المباشر: build بيمشي على كل push لـmain، إلا بوابة واحدة مانعة:
++    # بوابة نص المصحف. لو فيها أي فرق، build ما بيبدأش خالص.
++    needs: [quran-text]
++    if: ${{ !cancelled() && !inputs.dry_run && needs.quran-text.result == 'success' }}
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v5
+diff --git a/copyright.html b/copyright.html
+index aaf5365..2bfb5da 100644
+--- a/copyright.html
++++ b/copyright.html
+@@ -25,6 +25,13 @@
+ <p>أسماء كتب الحديث العربية مأخوذة من مجموعة <b>hadith-json</b> المفتوحة على GitHub (AhmedBaset/hadith-json) — عناوين الكتب فقط. وبيانات الحديث نفسها مصدرها غير موثق في المستودع، ومسجلة في <code>CREDITS.md</code>.</p>
+ <h3>بيانات الصفحات والأجزاء</h3>
+ <p>أرقام الصفحات والأجزاء وأسماء السور مأخوذة من ملف <code>quran-data.xml</code> الخاص بـ <b>مشروع تنزيل</b> — <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a> — برخصة <b>CC-BY</b>.</p>
++<h3>إصدارات ملفات النص والبيانات وبصماتها</h3>
++<p>كل ملف نصي أو بيانات في المستودع مسجَّل هنا بإصداره وبصمة SHA-256 الخاصة به، لمقارنتها عند كل تحديث ومنع أي تغيير غير مقصود:</p>
++<ul>
++<li><code>quran-uthmani.txt</code> — نص القرآن الكريم بالرسم العثماني، <b>مشروع تنزيل — الإصدار ١٫١</b>، حقوق النشر (C) 2007–2026 لمشروع تنزيل. شروط الملف نفسه: يُسمح بنسخ النص وتوزيعه كما هو حرفيًا، <b>ولا يجوز تغييره</b>، مع ذكر المصدر والرابط إلى tanzil.net. بصمة SHA-256: <code dir="ltr">96452f3069e93d0bdfff508b69e497fcb28dc80d3d19ed5bbc7bafea9556dd11</code></li>
++<li><code>quran-data.xml</code> — بيانات الصفحات والأجزاء وأسماء السور، <b>مشروع تنزيل — الإصدار ١٫٠</b>، حقوق النشر (C) 2008–2009 لمشروع تنزيل، برخصة <b>cc-by</b>. بصمة SHA-256: <code dir="ltr">8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a</code></li>
++</ul>
++<p>وتُفحص كل آية في صفحات السور آليًا مقابل <code>quran-uthmani.txt</code> حرفًا بحرف قبل النشر، وأي اختلاف يوقف النشر.</p>
+ <p>بيانات التفسير: <b>تفسير الميسر</b> صادر عن مجمع الملك فهد لطباعة المصحف الشريف، و<b>تفسير السعدي</b> — والاتنين من غير نص ترخيص معلن لإعادة التوزيع، ومسجلين في <code>CREDITS.md</code> كبند محتاج تأكيد.</p>
+ <p>بيانات الحديث (صحيح البخاري وصحيح مسلم والأربعين النووية والأحاديث القدسية): ملفات موجودة في المستودع، ومصدرها وترخيصها <b>غير موثق</b>، ومسجلين في <code>CREDITS.md</code> كخطر. الحديث مش معروض في أي صفحة على الموقع حاليًا.</p>
+ <p>تنبيه: ترقيم الصفحات في الموقع هو ترقيم مصحف المدينة (أي آية في أي صفحة)، وليس مطابقة السطور سطرًا بسطر.</p>
+diff --git a/favorites/index.html b/favorites/index.html
+index 83ea8ef..ae97de6 100644
+--- a/favorites/index.html
++++ b/favorites/index.html
+@@ -61,8 +61,8 @@
+     <div class="jqf-list" id="noteList"></div>
+     <p class="jqf-empty" id="noteEmpty">لا توجد ملاحظات بعد. اضغط «ملاحظة» تحت أي آية واكتب ما تريد.</p>
+ 
+-    <h2>نقل المحفوظ لجهاز تاني</h2>
+-    <p class="lead jqf-lead">بلا حساب ولا تسجيل: نزّل ملفًا أو انسخ كودًا، وفي الجهاز التاني الصق الكود أو اختر الملف.</p>
++    <h2>نقل المحفوظ إلى جهاز آخر</h2>
++    <p class="lead jqf-lead">بلا حساب ولا تسجيل: نزّل ملفًا أو انسخ كودًا، وفي الجهاز الآخر الصق الكود أو اختر الملف.</p>
+     <div class="jqf-tools">
+       <button type="button" class="jqf-btn pri" id="expFile">تنزيل ملف</button>
+       <button type="button" class="jqf-btn" id="expCode">نسخ كود</button>
+@@ -198,12 +198,12 @@
+     var a=document.createElement('a'); a.href=URL.createObjectURL(b);
+     a.download='jannat-ayats-'+new Date().toISOString().slice(0,10)+'.json';
+     document.body.appendChild(a); a.click(); a.remove();
+-    msg('نزّل الملف. انقله للجهاز التاني واستورده من «استيراد من ملف».');
++    msg('نزّل الملف. انقله إلى الجهاز الآخر واستورده من «استيراد من ملف».');
+   });
+   document.getElementById('expCode').addEventListener('click', function(){
+     var code=b64(payload());
+     var ta=document.getElementById('impBox'); ta.value=code; ta.select();
+-    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(function(){msg('اتنسخ الكود. الصقه في الجهاز التاني.')},function(){msg('الكود جاهز في الصندوق — انسخه يدويًا.')}); }
++    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(function(){msg('اتنسخ الكود. الصقه في الجهاز الآخر.')},function(){msg('الكود جاهز في الصندوق — انسخه يدويًا.')}); }
+     else { try{document.execCommand('copy')}catch(e){} msg('الكود جاهز في الصندوق — انسخه يدويًا.'); }
+   });
+   function merge(data){
+@@ -222,7 +222,7 @@
+   document.getElementById('impGo').addEventListener('click', function(){
+     var v=document.getElementById('impBox').value.trim();
+     if(!v){ msg('الصق الكود أولًا.'); return; }
+-    try{ merge(unb64(v)); }catch(e){ try{ merge(JSON.parse(v)); }catch(e2){ msg('الكود غير مقروء. جرّب ملف التصدير بدل الكود.'); } }
++    try{ merge(unb64(v)); }catch(e){ try{ merge(JSON.parse(v)); }catch(e2){ msg('الكود غير مقروء. جرّب ملف التصدير بدلًا من الكود.'); } }
+   });
+   document.getElementById('impFile').addEventListener('change', function(){
+     var f=this.files && this.files[0]; if(!f) return;
+diff --git a/hifz/index.html b/hifz/index.html
+index 377a824..6faddfa 100644
+--- a/hifz/index.html
++++ b/hifz/index.html
+@@ -48,7 +48,7 @@ a.s{text-decoration:none;color:inherit;display:block}
+ <header><a href="/">→ الرئيسية</a><b>شجرة الحفظ</b><a href="/quran.html">المصحف</a></header>
+ <main>
+ <h1>شجرة الحفظ</h1>
+-<p class="intro">اضغط على أي سورة تبدّل حالتها: <b>لم تبدأ</b> ← <b>قيد الحفظ</b> ← <b>محفوظة</b>. النسبة بتتحسب بعدد الآيات المحفوظة من إجمالي المصحف، والحالة محفوظة على جهازك وحده.</p>
++<p class="intro">اضغط على أي سورة تبدّل حالتها: <b>لم تبدأ</b> ← <b>قيد الحفظ</b> ← <b>محفوظة</b>. وتُحسب النسبة بعدد الآيات المحفوظة من إجمالي المصحف، والحالة محفوظة على جهازك وحده.</p>
+ 
+ <div class="card">
+   <div class="pct" id="pct">…</div>
+diff --git a/khatma/index.html b/khatma/index.html
+index 08a26d9..6806428 100644
+--- a/khatma/index.html
++++ b/khatma/index.html
+@@ -1,7 +1,7 @@
+ <!doctype html>
+ <html lang="ar" dir="rtl" data-jn-dark="0" data-jn-theme="light" data-rd="1"><head><meta name="jn-build" content="20261224-0055"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+-<title>ختمة العيلة — وزّع الأجزاء وتابعوا الختمة | جنة القرءان</title>
+-<meta name="description" content="ختمة العيلة — وزّع الأجزاء وتابعوا الختمة — اكتب أسماء أهل البيت، وزّع عليهم أجزاء القرآن التلاتين، وتابعوا مين خلّص.">
++<title>ختمة العائلة — وزّع الأجزاء وتابعوا الختمة | جنة القرءان</title>
++<meta name="description" content="ختمة العائلة — وزّع الأجزاء وتابعوا الختمة — اكتب أسماء أهل البيت، ووزّع عليهم أجزاء القرآن الثلاثين، وتابعوا من أتمّ الختمة.">
+ <link rel="canonical" href="https://samisaleh875-ai.github.io/khatma/">
+ <meta property="og:type" content="website"><meta property="og:site_name" content="جنة القرءان"><meta property="og:locale" content="ar_AR">
+ <link rel="alternate icon" href="https://samisaleh875-ai.github.io/favicon.ico">
+@@ -36,8 +36,8 @@ footer.jfoot{margin-top:26px;padding:22px 14px 30px;text-align:center;font-size:
+ footer.jfoot a{color:var(--brand)}
+ @media(max-width:420px){body{font-size:20px}h1{font-size:29px}.juz{grid-template-columns:repeat(4,1fr)}}
+ </style>
+-<meta property="og:title" content="ختمة العيلة — وزّع الأجزاء وتابعوا الختمة | جنة القرءان">
+-<meta property="og:description" content="ختمة العيلة — وزّع الأجزاء وتابعوا الختمة — اكتب أسماء أهل البيت، وزّع عليهم أجزاء القرآن التلاتين، وتابعوا مين خلّص.">
++<meta property="og:title" content="ختمة العائلة — وزّع الأجزاء وتابعوا الختمة | جنة القرءان">
++<meta property="og:description" content="ختمة العائلة — وزّع الأجزاء وتابعوا الختمة — اكتب أسماء أهل البيت، ووزّع عليهم أجزاء القرآن الثلاثين، وتابعوا من أتمّ الختمة.">
+ <meta property="og:url" content="https://samisaleh875-ai.github.io/khatma/">
+ <meta property="og:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+ <meta property="og:image:width" content="1200">
+@@ -54,38 +54,38 @@ footer.jfoot a{color:var(--brand)}
+ </head>
+ <body><div class="wrap">
+ <main>
+-<h1>ختمة العيلة</h1>
+-<p class="lead">اكتب أسماء أهل البيت، وزّع عليهم أجزاء القرآن التلاتين، وتابعوا مين خلّص.</p>
++<h1>ختمة العائلة</h1>
++<p class="lead">اكتب أسماء أهل البيت، ووزّع عليهم أجزاء القرآن الثلاثين، وتابعوا من أتمّ الختمة.</p>
+ 
+ <div class="card">
+-  <div class="warn">تنبيه مهم: الختمة بتتحفظ في اللينك نفسه، ومفيش كلمة سر. أي حد معاه اللينك يقدر يفتحه ويعدّل فيه. ابعت اللينك لأهل البيت بس.</div>
++  <div class="warn">تنبيه مهم: تُحفظ الختمة في الرابط نفسه، ولا كلمة سر لها. وأي شخص معه الرابط يستطيع فتحه والتعديل فيه. أرسل الرابط إلى أهل البيت فقط.</div>
+   <div class="meta" id="src" style="margin-top:10px"></div>
+ </div>
+ 
+ <div class="card">
+   <h2>تقدّم الختمة</h2>
+-  <div class="meta" id="progText">لسه مفيش حد اتضاف.</div>
++  <div class="meta" id="progText">لم يُضَف أحد بعد.</div>
+   <div class="bar"><i id="fill"></i></div>
+   <div class="row">
+-    <button class="btn pri" id="share" type="button">اعمل لينك المشاركة</button>
+-    <button class="btn" id="copy" type="button">انسخ اللينك</button>
++    <button class="btn pri" id="share" type="button">أنشئ رابط المشاركة</button>
++    <button class="btn" id="copy" type="button">انسخ الرابط</button>
+     <button class="btn" id="reset" type="button">ابدأ ختمة جديدة</button>
+   </div>
+   <div id="linkwrap" hidden style="margin-top:10px">
+-    <div class="meta">ده اللينك اللي تبعته لأهل البيت. أي تعديل بعد كده محتاج لينك جديد، فاضغط «اعمل لينك المشاركة» تاني وابعته.</div>
++    <div class="meta">هذا هو الرابط الذي ترسله إلى أهل البيت. وأي تعديل بعد ذلك يحتاج رابطًا جديدًا، فاضغط «أنشئ رابط المشاركة» مرة أخرى وأرسله.</div>
+     <input class="linkbox" id="linkout" readonly>
+   </div>
+ </div>
+ 
+ <div class="card">
+   <h2>أهل الختمة</h2>
+-  <div class="row"><input type="text" id="newname" placeholder="اسم الشخص"><button class="btn" id="add" type="button">ضيف</button></div>
++  <div class="row"><input type="text" id="newname" placeholder="اسم الشخص"><button class="btn" id="add" type="button">أضف</button></div>
+   <div id="members"></div>
+ </div>
+ 
+ <div class="card">
+-  <h2>إزاي بيشتغل</h2>
+-  <p class="meta" style="font-size:17px;line-height:1.9;margin:0">الموقع ساكن ومفيش سيرفر بيحفظ حاجة، فحالة الختمة بتتحفظ جوه اللينك نفسه: تكتب الأسماء وتعلّم الأجزاء، وتضغط «اعمل لينك المشاركة»، وتبعته لأهل البيت. اللي يفتح اللينك يشوف نفس الحالة ويكمّل، وبعد ما يعلّم اللي خلّصه يعمل لينك جديد ويبعته تاني. اللي على الجهاز بس محفوظ كمان لو قفلت الصفحة.</p>
++  <h2>كيف يعمل</h2>
++  <p class="meta" style="font-size:17px;line-height:1.9;margin:0">الموقع ساكن ولا خادم يحفظ شيئًا، فحالة الختمة تُحفظ داخل الرابط نفسه: تكتب الأسماء وتعلّم الأجزاء، وتضغط «أنشئ رابط المشاركة»، وترسله إلى أهل البيت. ومن يفتح الرابط يرى الحالة نفسها ويكمل، وبعد أن يعلّم ما أتمّه ينشئ رابطًا جديدًا ويرسله مرة أخرى. وما على الجهاز وحده محفوظ أيضًا إن أغلقت الصفحة.</p>
+ </div>
+ </main>
+ <footer class="jfoot">
+@@ -151,7 +151,7 @@ footer.jfoot a{color:var(--brand)}
+   function render(){
+     membersEl.innerHTML='';
+     if(!state.people.length){
+-      membersEl.innerHTML='<div class="meta">لسه مفيش أسماء. اكتب اسم أول واحد فوق واضغط «ضيف».</div>';
++      membersEl.innerHTML='<div class="meta">لا أسماء بعد. اكتب اسم أول واحد أعلاه واضغط «أضف».</div>';
+     }
+     state.people.forEach(function(p, i){
+       var el=document.createElement('div'); el.className='member';
+@@ -195,9 +195,9 @@ footer.jfoot a{color:var(--brand)}
+     var done=totalDone();
+     var pct=Math.round(done*100/30);
+     fill.style.width=pct+'%';
+-    if(!state.people.length){ progText.textContent='لسه مفيش حد اتضاف.'; }
+-    else { progText.textContent='الأجزاء اللي خلصت: '+words(done)+' من تلاتين · '+arNum(pct)+'٪'; }
+-    srcEl.textContent = fromLink? 'إنت فاتح نسخة من لينك مشترك. أي تعديل هيتحفظ على جهازك، وبعد ما تعدّل اضغط «اعمل لينك المشاركة» وابعت اللينك الجديد.' : 'الختمة محفوظة على الجهاز ده لحد ما تعمل لينك وتشاركه.';
++    if(!state.people.length){ progText.textContent='لم يُضَف أحد بعد.'; }
++    else { progText.textContent='الأجزاء التي أُتمّت: '+words(done)+' من تلاتين · '+arNum(pct)+'٪'; }
++    srcEl.textContent = fromLink? 'أنت تفتح نسخة من رابط مشترك. أي تعديل يُحفظ على جهازك، وبعد أن تعدّل اضغط «أنشئ رابط المشاركة» وأرسل الرابط الجديد.' : 'الختمة محفوظة على هذا الجهاز حتى تنشئ رابطًا وتشاركه.';
+   }
+ 
+   function buildLink(){
+@@ -228,10 +228,10 @@ footer.jfoot a{color:var(--brand)}
+     var ok=false;
+     try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+     if(navigator.clipboard){ navigator.clipboard.writeText(linkout.value).catch(function(){}); }
+-    alert(ok? 'اتنسخ. ابعته لأهل البيت.' : 'انسخ اللينك اللي تحت بإيدك.');
++    alert(ok? 'نُسخ. أرسله إلى أهل البيت.' : 'انسخ الرابط أدناه بنفسك.');
+   });
+   document.getElementById('reset').addEventListener('click', function(){
+-    if(!confirm('تبدأ ختمة جديدة؟ الأسماء والعلامات هتتمسح من الجهاز.')) return;
++    if(!confirm('هل تبدأ ختمة جديدة؟ ستُمسح الأسماء والعلامات من الجهاز.')) return;
+     state={people:[]}; fromLink=false; save();
+     try{ history.replaceState(null,'',location.pathname); }catch(e){}
+     linkwrap.hidden=true; render();
+diff --git a/muraja3a/index.html b/muraja3a/index.html
+index d1bef4c..c8c52d4 100644
+--- a/muraja3a/index.html
++++ b/muraja3a/index.html
+@@ -1,7 +1,7 @@
+ <!doctype html>
+ <html lang="ar" dir="rtl" data-jn-dark="0" data-jn-theme="light" data-rd="1"><head><meta name="jn-build" content="20261224-0055"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+-<title>مراجعة التسميع — تكرار متباعد على اللي حفظته | جنة القرءان</title>
+-<meta name="description" content="مراجعة التسميع — تكرار متباعد على اللي حفظته — ده بيكمّل التسميع اللي إنت بتسجله في الموقع. بيفرأ اللي حفظته، ويقولك تراجع إيه النهارده، وكل مرة تراجع…">
++<title>مراجعة التسميع — تكرار متباعد على ما حفظته | جنة القرءان</title>
++<meta name="description" content="مراجعة التسميع — تكرار متباعد على ما حفظته — تكمل التسميع الذي تسجّله في الموقع: تقرأ ما حفظته، وتدلّك على ما تراجعه اليوم، وكل مرة تراجع…">
+ <meta name="robots" content="index,follow">
+ <link rel="canonical" href="https://samisaleh875-ai.github.io/muraja3a/">
+ <meta property="og:type" content="website"><meta property="og:site_name" content="جنة القرءان"><meta property="og:locale" content="ar_AR">
+@@ -31,8 +31,8 @@ footer.jfoot a{color:var(--brand)}
+ @media(max-width:420px){body{font-size:20px}h1{font-size:29px}.iname{font-size:20px}}
+ .statm2 ul{padding-inline-start:18px}.statm2 li{margin:6px 0}
+ </style>
+-<meta property="og:title" content="مراجعة التسميع — تكرار متباعد على اللي حفظته | جنة القرءان">
+-<meta property="og:description" content="مراجعة التسميع — تكرار متباعد على اللي حفظته — ده بيكمّل التسميع اللي إنت بتسجله في الموقع. بيفرأ اللي حفظته، ويقولك تراجع إيه النهارده، وكل مرة تراجع…">
++<meta property="og:title" content="مراجعة التسميع — تكرار متباعد على ما حفظته | جنة القرءان">
++<meta property="og:description" content="مراجعة التسميع — تكرار متباعد على ما حفظته — تكمل التسميع الذي تسجّله في الموقع: تقرأ ما حفظته، وتدلّك على ما تراجعه اليوم، وكل مرة تراجع…">
+ <meta property="og:url" content="https://samisaleh875-ai.github.io/muraja3a/">
+ <meta property="og:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+ <meta property="og:image:width" content="1200">
+@@ -50,23 +50,23 @@ footer.jfoot a{color:var(--brand)}
+ <body><div class="wrap">
+ <main>
+ <h1>مراجعة التسميع</h1>
+-<p class="lead">ده بيكمّل التسميع اللي إنت بتسجله في الموقع. بيفرأ اللي حفظته، ويقولك تراجع إيه النهارده، وكل مرة تراجع فيها بيبعّد المراجعة الجاية.</p>
++<p class="lead">تكمل هذه الصفحة التسميع الذي تسجّله في الموقع: تقرأ ما حفظته، وتدلّك على ما تراجعه اليوم، وكل مرة تراجع فيها يُبعَّد الموعد التالي.</p>
+ 
+ <div class="card">
+-  <h2>النهارده</h2>
+-  <div class="meta" id="todayMeta">جارٍ القراءة من سجل التسميع…</div>
+-  <div id="due"><div class="statm2"><h2>إزاي المراجعة بتتحسب</h2><p>كل سورة تسجّل فيها تسميع بتدخل جدول مراجعة بالتكرار المتباعد: أول مراجعة بعد يوم، وبعدها بعد ٣ أيام، ثم ٧، ثم ١٦، ثم ٣٥ يومًا. لو قلت «محتاج مراجعة» بترجع لأول الجدول وتتكرر من جديد. الصفحة بتحسب المستحق النهارده من سجل التسميع المحفوظ على جهازك، ومفيش أي بيانات بتطلع من المتصفح.</p><p>السجل نفسه بيتسجّل من قسم التسميع، والجدول بيعرض لكل سورة: عدد الآيات المسجّلة، وآخر تاريخ تسميع، ورقم المراجعة. والدرجات أربع: راجعتها تمام · محتاج مراجعة، ولكل واحدة أثرها في الميعاد الجاي.</p><h2>جدول المواعيد</h2><table><thead><tr><th>المراجعة</th><th>بعد كام يوم</th></tr></thead><tbody><tr><td>الأولى</td><td>يوم واحد</td></tr><tr><td>التانية</td><td>٣ أيام</td></tr><tr><td>التالتة</td><td>٧ أيام</td></tr><tr><td>الرابعة</td><td>١٦ يومًا</td></tr><tr><td>الخامسة</td><td>٣٥ يومًا</td></tr></tbody></table><p>الفكرة إن كل مراجعة ناجحة بتباعد الميعاد اللي بعدها، فاللي ثبت في الذاكرة بياخد وقت أطول قبل ما يرجع، واللي بيتفلت بيرجع بسرعة. والجدول بيشتغل على مستوى السورة مش الآية، عشان التسميع في العادة سورة سورة.</p><p>مفيش حساب ولا تسجيل دخول: الجدول بيتحفظ في مخزن المتصفح على جهازك، وزرار «تصفير» بيمسح الجدول بس وسجل التسميع بيفضل زي ما هو. ولو فتحت الصفحة من جهاز تاني هتلاقي جدول فاضي، لأن كل جهاز بحاله.</p><p>ومحتاج تعرف أكتر عن الحفظ نفسه؟ <a href="/hifz/">شجرة الحفظ</a> فيها حالة كل سورة، و<a href="/quran/">المصحف</a> فيه النص كامل، و<a href="/qurra/">القرّاء</a> للاستماع.</p><h2>أقسام تعينك على المراجعة</h2><ul><li><a href="/hifz/">شجرة الحفظ</a></li><li><a href="/quran/">المصحف كاملًا</a></li><li><a href="/qurra/">القرّاء</a></li><li><a href="/tafsir/">التفسير</a></li><li><a href="/qiraat/">القراءات</a></li><li><a href="/tajweed/">التجويد</a></li><li><a href="/ulum/">علوم القرآن</a></li><li><a href="/m3jam/">معجم غريب القرآن</a></li><li><a href="/tadabbur/">دفتر التدبر</a></li><li><a href="/adhkar/">الأذكار</a></li><li><a href="/duaa/">الأدعية</a></li><li><a href="/hadith/">الحديث الشريف</a></li><li><a href="/fatawa/">الفتاوى</a></li><li><a href="/kids/">ركن الأطفال</a></li><li><a href="/langs/">الترجمات</a></li><li><a href="/sections/">كل الأقسام</a></li></ul></div></div>
++  <h2>اليوم</h2>
++  <div class="meta" id="todayMeta">جارٍ اليوم القراءة من سجل التسميع…</div>
++  <div id="due"><div class="statm2"><h2>كيف تُحسب المراجعة</h2><p>كل سورة تسجّل فيها تسميعًا تدخل جدول مراجعة بالتكرار المتباعد: أول مراجعة بعد يوم، ثم بعد ٣ أيام، ثم ٧، ثم ١٦، ثم ٣٥ يومًا. وإذا اخترت «محتاج مراجعة» رجعت إلى أول الجدول وتكررت من جديد. وتحسب الصفحة المستحق اليوم من سجل التسميع المحفوظ على جهازك، ولا تخرج أي بيانات من المتصفح.</p><p>والسجل نفسه يُسجَّل من قسم التسميع، ويعرض الجدول لكل سورة: عدد الآيات المسجّلة، وآخر تاريخ تسميع، ورقم المراجعة. والدرجات أربع: راجعتها تمام · محتاج مراجعة، ولكل واحدة أثرها في الموعد التالي.</p><h2>جدول المواعيد</h2><table><thead><tr><th>المراجعة</th><th>بعد كم يوم</th></tr></thead><tbody><tr><td>الأولى</td><td>يوم واحد</td></tr><tr><td>الثانية</td><td>٣ أيام</td></tr><tr><td>الثالثة</td><td>٧ أيام</td></tr><tr><td>الرابعة</td><td>١٦ يومًا</td></tr><tr><td>الخامسة</td><td>٣٥ يومًا</td></tr></tbody></table><p>والفكرة أن كل مراجعة ناجحة تُبعّد الموعد الذي بعدها، فما ثبت في الذاكرة يأخذ وقتًا أطول قبل أن يعود، وما تفلّت يعود سريعًا. ويعمل الجدول على مستوى السورة لا الآية، لأن التسميع في العادة سورة سورة.</p><p>ولا حساب ولا تسجيل دخول: يُحفظ الجدول في مخزن المتصفح على جهازك، وزر «تصفير» يمسح الجدول وحده ويبقى سجل التسميع كما هو. وإذا فتحت الصفحة من جهاز آخر وجدت جدولًا فارغًا، لأن كل جهاز على حدة.</p><p>وتريد معرفة المزيد عن الحفظ نفسه؟ <a href="/hifz/">شجرة الحفظ</a> فيها حالة كل سورة، و<a href="/quran/">المصحف</a> فيه النص كامل، و<a href="/qurra/">القرّاء</a> للاستماع.</p><h2>أقسام تعينك على المراجعة</h2><ul><li><a href="/hifz/">شجرة الحفظ</a></li><li><a href="/quran/">المصحف كاملًا</a></li><li><a href="/qurra/">القرّاء</a></li><li><a href="/tafsir/">التفسير</a></li><li><a href="/qiraat/">القراءات</a></li><li><a href="/tajweed/">التجويد</a></li><li><a href="/ulum/">علوم القرآن</a></li><li><a href="/m3jam/">معجم غريب القرآن</a></li><li><a href="/tadabbur/">دفتر التدبر</a></li><li><a href="/adhkar/">الأذكار</a></li><li><a href="/duaa/">الأدعية</a></li><li><a href="/hadith/">الحديث الشريف</a></li><li><a href="/fatawa/">الفتاوى</a></li><li><a href="/kids/">ركن الأطفال</a></li><li><a href="/langs/">الترجمات</a></li><li><a href="/sections/">كل الأقسام</a></li></ul></div></div>
+   <div class="row"><a class="btn pri" href="/app/" style="text-decoration:none;color:#0b2035 !important;display:inline-block;text-align:center">افتح التسميع في التطبيق</a></div>
+ </div>
+ 
+ <div class="card">
+-  <h2>بعد كده</h2>
++  <h2>بعد ذلك</h2>
+   <div id="later"></div>
+ </div>
+ 
+ <div class="card">
+-  <h2>إزاي بيشتغل</h2>
+-  <p class="hint" style="font-size:17px;line-height:1.9;margin:0">كل سورة سجلت فيها تسميع بتدخل جدول مراجعة: أول مرة بعد يوم، وبعدين تلاتة، وبعدين سبعة، وبعدين ستاشر، وبعدين خمسة وتلاتين يوم. لو دُست «محتاج مراجعة» الجدول يرجع لأول يوم. كل حاجة محفوظة على جهازك، مفيش رفع لأي مكان.</p>
++  <h2>كيف يعمل</h2>
++  <p class="hint" style="font-size:17px;line-height:1.9;margin:0">كل سورة سجلت فيها تسميعًا تدخل جدول مراجعة: أول مرة بعد يوم، ثم ثلاثة، ثم سبعة، ثم ستة عشر، ثم خمسة وثلاثين يومًا. وإذا ضغطت «محتاج مراجعة» رجع الجدول إلى أول يوم. وكل شيء محفوظ على جهازك، ولا رفع إلى أي مكان.</p>
+   <div class="row"><button class="btn" id="reset" type="button">امسح جدول المراجعة</button></div>
+ </div>
+ </main>
+@@ -130,8 +130,8 @@ footer.jfoot a{color:var(--brand)}
+ 
+   function item(o, isDue){
+     var el=document.createElement('div'); el.className='item';
+-    var badge = isDue? '<span class="ibadge">مستحقة النهارده</span>' : '<span class="ibadge ok">مستحقة بعدين</span>';
+-    var lastTxt = o.last? ('آخر تسميع: '+fmt(dayKey(o.last))) : 'مفيش تاريخ تسميع';
++    var badge = isDue? '<span class="ibadge">مستحقة اليوم</span>' : '<span class="ibadge ok">مستحقة لاحقًا</span>';
++    var lastTxt = o.last? ('آخر تسميع: '+fmt(dayKey(o.last))) : 'لا تاريخ تسميع';
+     el.innerHTML='<div class="ihead"><div class="iname">'+o.name+'</div>'+badge+'</div>'+
+       '<div class="meta">آيات مسجّلة: '+words(o.ayas)+' · '+lastTxt+' · مراجعة رقم '+words(o.reps+1)+'</div>'+
+       '<div class="row">'+
+@@ -161,14 +161,14 @@ footer.jfoot a{color:var(--brand)}
+     var later=d.list.filter(function(o){ return o.due>t; });
+     dueEl.innerHTML=''; laterEl.innerHTML='';
+     if(!d.list.length){
+-      metaEl.textContent='مفيش تسميع مسجّل على الجهاز ده لسه.';
+-      dueEl.innerHTML='<div class="empty">سجّل تسميعك الأول من قسم التسميع في الرئيسية، وبعدها الصفحة دي هتقولك تراجع إيه وإمتى.</div>';
+-      laterEl.innerHTML='<div class="hint">لسه مفيش سور داخلة جدول المراجعة.</div>';
++      metaEl.textContent='لا تسميع مسجّل على هذا الجهاز بعد.';
++      dueEl.innerHTML='<div class="empty">سجّل تسميعك الأول من قسم التسميع في الرئيسية، وبعدها تدلّك هذه الصفحة على ما تراجعه ومتى.</div>';
++      laterEl.innerHTML='<div class="hint">لم تدخل سورة في جدول المراجعة بعد.</div>';
+       return;
+     }
+-    metaEl.textContent='عندك '+words(d.list.length)+' سورة في جدول المراجعة، منهم '+words(due.length)+' مستحقة النهارده.';
++    metaEl.textContent='عندك '+words(d.list.length)+' سورة في جدول المراجعة، منهم '+words(due.length)+' مستحقة اليوم.';
+     if(!due.length){
+-      dueEl.innerHTML='<div class="empty">مفيش حاجة مستحقة النهارده. اللي جاي مكتوب تحت.</div>';
++      dueEl.innerHTML='<div class="empty">لا شيء مستحق اليوم. وما هو قادم مكتوب أدناه.</div>';
+     } else {
+       due.forEach(function(o){ dueEl.appendChild(item(o, true)); });
+     }
+@@ -179,12 +179,12 @@ footer.jfoot a{color:var(--brand)}
+         laterEl.appendChild(el);
+       });
+     } else {
+-      laterEl.innerHTML='<div class="hint">مفيش سور مؤجلة.</div>';
++      laterEl.innerHTML='<div class="hint">لا سور مؤجلة.</div>';
+     }
+   }
+ 
+   document.getElementById('reset').addEventListener('click', function(){
+-    if(!confirm('متأكد إنك عايز تمسح جدول المراجعة؟ سجل التسميع نفسه مش هيتمسح.')) return;
++    if(!confirm('هل أنت متأكد من مسح جدول المراجعة؟ سجل التسميع نفسه لا يُمسح.')) return;
+     try{ localStorage.removeItem(SRS); }catch(e){}
+     render();
+   });
+diff --git a/qiraat/index.html b/qiraat/index.html
+index 89e77a0..ab2e154 100644
+--- a/qiraat/index.html
++++ b/qiraat/index.html
+@@ -53,7 +53,7 @@ select{width:100%;min-height:50px;font:inherit;font-size:18px;padding:8px 10px;b
+ <header><a href="/">→ الرئيسية</a><b>القراءات</b><a href="/qurra/">القرّاء</a></header>
+ <main>
+ <h1>القراءات — نص القرآن بالروايات</h1>
+-<p class="intro">كل رواية لها نصها وترقيمها. والفرق ليس في الصوت وحده: الحروف بتتكتب بشكل مختلف، وعدد الآيات بيتغيّر، فمرجع زي «٢:٢٥٥» في حفص يقابله في ورش «٢:٢٥٣–٢٥٤». الأرقام هنا بتتقرأ من ملف الرواية نفسه، مش مكتوبة في الصفحة.</p>
++<p class="intro">كل رواية لها نصها وترقيمها. والفرق ليس في الصوت وحده: فالحروف تُكتب بشكل مختلف، وعدد الآيات يتغير، فمرجع مثل «٢:٢٥٥» في حفص يقابله في ورش «٢:٢٥٣–٢٥٤». والأرقام هنا تُقرأ من ملف الرواية نفسه، وليست مكتوبة في الصفحة.</p>
+ 
+ <div class="card">
+   <div class="row" id="rts"></div>
+@@ -63,7 +63,7 @@ select{width:100%;min-height:50px;font:inherit;font-size:18px;padding:8px 10px;b
+ </div>
+ 
+ <div class="card">
+-  <div class="ayat" id="ayat"><div class="statq2"><h2>الروايات المتاحة في القسم</h2><p>7 روايات متواترة، كل رواية بنصها الكامل لكل سورة. النص بيجي من مصدر منشور باسم روايته، والمقارنة بين الروايات بتوضّح الفرق في الرسم والضبط. ودي الروايات المتاحة:</p><table><thead><tr><th>الرواية</th><th>الرمز</th></tr></thead><tbody><tr><td>حفص عن عاصم</td><td><code>hafs</code></td></tr><tr><td>شعبة عن عاصم</td><td><code>shubah</code></td></tr><tr><td>ورش عن نافع</td><td><code>warsh</code></td></tr><tr><td>قالون عن نافع</td><td><code>qalun</code></td></tr><tr><td>الدوري عن أبي عمرو</td><td><code>duri</code></td></tr><tr><td>السوسي عن أبي عمرو</td><td><code>susi</code></td></tr><tr><td>البزي عن ابن كثير</td><td><code>bazzi</code></td></tr></tbody></table><h2>السور</h2><p>لكل سورة صفحتها بالنص العثماني في الموقع، و<a href="/qiraat/">هنا</a> تقدر تقراها بأي رواية. وللاستماع: <a href="/qurra/">القرّاء</a> · وللتفسير: <a href="/tafsir/">التفسير</a> · وللقراءات المتقنة: <a href="/tajweed/">التجويد</a>.</p><ul class="sgrid2"><li><a href="/quran/1">١ · ٱلْفَاتِحَةِ</a></li><li><a href="/quran/2">٢ · البَقَرَةِ</a></li><li><a href="/quran/3">٣ · آلِ عِمۡرَانَ</a></li><li><a href="/quran/4">٤ · النِّسَاءِ</a></li><li><a href="/quran/5">٥ · المَائـِدَةِ</a></li><li><a href="/quran/6">٦ · الأَنۡعَامِ</a></li><li><a href="/quran/7">٧ · الأَعۡرَافِ</a></li><li><a href="/quran/8">٨ · الأَنفَالِ</a></li><li><a href="/quran/9">٩ · التَّوۡبَةِ</a></li><li><a href="/quran/10">١٠ · يُونُسَ</a></li><li><a href="/quran/11">١١ · هُودٍ</a></li><li><a href="/quran/12">١٢ · يُوسُفَ</a></li><li><a href="/quran/13">١٣ · الرَّعۡدِ</a></li><li><a href="/quran/14">١٤ · إِبۡرَاهِيمَ</a></li><li><a href="/quran/15">١٥ · الحِجۡرِ</a></li><li><a href="/quran/16">١٦ · النَّحۡلِ</a></li><li><a href="/quran/17">١٧ · الإِسۡرَاءِ</a></li><li><a href="/quran/18">١٨ · الكَهۡفِ</a></li><li><a href="/quran/19">١٩ · مَرۡيَمَ</a></li><li><a href="/quran/20">٢٠ · طه</a></li><li><a href="/quran/21">٢١ · الأَنبِيَاءِ</a></li><li><a href="/quran/22">٢٢ · الحَجِّ</a></li><li><a href="/quran/23">٢٣ · المُؤۡمِنُونَ</a></li><li><a href="/quran/24">٢٤ · النُّورِ</a></li><li><a href="/quran/25">٢٥ · الفُرۡقَانِ</a></li><li><a href="/quran/26">٢٦ · الشُّعَرَاءِ</a></li><li><a href="/quran/27">٢٧ · النَّمۡلِ</a></li><li><a href="/quran/28">٢٨ · القَصَصِ</a></li><li><a href="/quran/29">٢٩ · العَنكَبُوتِ</a></li><li><a href="/quran/30">٣٠ · الرُّومِ</a></li><li><a href="/quran/31">٣١ · لُقۡمَانَ</a></li><li><a href="/quran/32">٣٢ · السَّجۡدَةِ</a></li><li><a href="/quran/33">٣٣ · الأَحۡزَابِ</a></li><li><a href="/quran/34">٣٤ · سَبَإٍ</a></li><li><a href="/quran/35">٣٥ · فَاطِرٍ</a></li><li><a href="/quran/36">٣٦ · يسٓ</a></li><li><a href="/quran/37">٣٧ · الصَّافَّاتِ</a></li><li><a href="/quran/38">٣٨ · صٓ</a></li><li><a href="/quran/39">٣٩ · الزُّمَرِ</a></li><li><a href="/quran/40">٤٠ · غَافِرٍ</a></li><li><a href="/quran/41">٤١ · فُصِّلَتۡ</a></li><li><a href="/quran/42">٤٢ · الشُّورَىٰ</a></li><li><a href="/quran/43">٤٣ · الزُّخۡرُفِ</a></li><li><a href="/quran/44">٤٤ · الدُّخَانِ</a></li><li><a href="/quran/45">٤٥ · الجَاثِيَةِ</a></li><li><a href="/quran/46">٤٦ · الأَحۡقَافِ</a></li><li><a href="/quran/47">٤٧ · مُحَمَّدٍ</a></li><li><a href="/quran/48">٤٨ · الفَتۡحِ</a></li><li><a href="/quran/49">٤٩ · الحُجُرَاتِ</a></li><li><a href="/quran/50">٥٠ · قٓ</a></li><li><a href="/quran/51">٥١ · الذَّارِيَاتِ</a></li><li><a href="/quran/52">٥٢ · الطُّورِ</a></li><li><a href="/quran/53">٥٣ · النَّجۡمِ</a></li><li><a href="/quran/54">٥٤ · القَمَرِ</a></li><li><a href="/quran/55">٥٥ · الرَّحۡمَٰن</a></li><li><a href="/quran/56">٥٦ · الوَاقِعَةِ</a></li><li><a href="/quran/57">٥٧ · الحَدِيدِ</a></li><li><a href="/quran/58">٥٨ · المُجَادلَةِ</a></li><li><a href="/quran/59">٥٩ · الحَشۡرِ</a></li><li><a href="/quran/60">٦٠ · المُمۡتَحنَةِ</a></li><li><a href="/quran/61">٦١ · الصَّفِّ</a></li><li><a href="/quran/62">٦٢ · الجُمُعَةِ</a></li><li><a href="/quran/63">٦٣ · المُنَافِقُونَ</a></li><li><a href="/quran/64">٦٤ · التَّغَابُنِ</a></li><li><a href="/quran/65">٦٥ · الطَّلَاقِ</a></li><li><a href="/quran/66">٦٦ · التَّحۡرِيمِ</a></li><li><a href="/quran/67">٦٧ · المُلۡكِ</a></li><li><a href="/quran/68">٦٨ · القَلَمِ</a></li><li><a href="/quran/69">٦٩ · الحَاقَّةِ</a></li><li><a href="/quran/70">٧٠ · المَعَارِجِ</a></li><li><a href="/quran/71">٧١ · نُوحٍ</a></li><li><a href="/quran/72">٧٢ · الجِنِّ</a></li><li><a href="/quran/73">٧٣ · المُزَّمِّلِ</a></li><li><a href="/quran/74">٧٤ · المُدَّثِّرِ</a></li><li><a href="/quran/75">٧٥ · القِيَامَةِ</a></li><li><a href="/quran/76">٧٦ · الإِنسَانِ</a></li><li><a href="/quran/77">٧٧ · المُرۡسَلَاتِ</a></li><li><a href="/quran/78">٧٨ · النَّبَإِ</a></li><li><a href="/quran/79">٧٩ · النَّازِعَاتِ</a></li><li><a href="/quran/80">٨٠ · عَبَسَ</a></li><li><a href="/quran/81">٨١ · التَّكۡوِيرِ</a></li><li><a href="/quran/82">٨٢ · الانفِطَارِ</a></li><li><a href="/quran/83">٨٣ · المُطَفِّفِينَ</a></li><li><a href="/quran/84">٨٤ · الانشِقَاقِ</a></li><li><a href="/quran/85">٨٥ · البُرُوجِ</a></li><li><a href="/quran/86">٨٦ · الطَّارِقِ</a></li><li><a href="/quran/87">٨٧ · الأَعۡلَىٰ</a></li><li><a href="/quran/88">٨٨ · الغَاشِيَةِ</a></li><li><a href="/quran/89">٨٩ · الفَجۡرِ</a></li><li><a href="/quran/90">٩٠ · البَلَدِ</a></li><li><a href="/quran/91">٩١ · الشَّمۡسِ</a></li><li><a href="/quran/92">٩٢ · اللَّيۡلِ</a></li><li><a href="/quran/93">٩٣ · الضُّحَىٰ</a></li><li><a href="/quran/94">٩٤ · الشَّرۡحِ</a></li><li><a href="/quran/95">٩٥ · التِّينِ</a></li><li><a href="/quran/96">٩٦ · العَلَقِ</a></li><li><a href="/quran/97">٩٧ · القَدۡرِ</a></li><li><a href="/quran/98">٩٨ · البَيِّنَةِ</a></li><li><a href="/quran/99">٩٩ · الزَّلۡزَلَةِ</a></li><li><a href="/quran/100">١٠٠ · العَادِيَاتِ</a></li><li><a href="/quran/101">١٠١ · القَارِعَةِ</a></li><li><a href="/quran/102">١٠٢ · التَّكَاثُرِ</a></li><li><a href="/quran/103">١٠٣ · العَصۡرِ</a></li><li><a href="/quran/104">١٠٤ · الهُمَزَةِ</a></li><li><a href="/quran/105">١٠٥ · الفِيلِ</a></li><li><a href="/quran/106">١٠٦ · قُرَيۡشٍ</a></li><li><a href="/quran/107">١٠٧ · المَاعُونِ</a></li><li><a href="/quran/108">١٠٨ · الكَوۡثَرِ</a></li><li><a href="/quran/109">١٠٩ · الكَافِرُونَ</a></li><li><a href="/quran/110">١١٠ · النَّصۡرِ</a></li><li><a href="/quran/111">١١١ · المَسَدِ</a></li><li><a href="/quran/112">١١٢ · الإِخۡلَاصِ</a></li><li><a href="/quran/113">١١٣ · الفَلَقِ</a></li><li><a href="/quran/114">١١٤ · النَّاسِ</a></li></ul></div></div>
++  <div class="ayat" id="ayat"><div class="statq2"><h2>الروايات المتاحة في القسم</h2><p>سبع روايات متواترة، كل رواية بنصها الكامل لكل سورة. والنص مأخوذ من مصدر منشور باسم روايته، والمقارنة بين الروايات تُوضّح الفرق في الرسم والضبط. وهذه الروايات المتاحة:</p><table><thead><tr><th>الرواية</th><th>الرمز</th></tr></thead><tbody><tr><td>حفص عن عاصم</td><td><code>hafs</code></td></tr><tr><td>شعبة عن عاصم</td><td><code>shubah</code></td></tr><tr><td>ورش عن نافع</td><td><code>warsh</code></td></tr><tr><td>قالون عن نافع</td><td><code>qalun</code></td></tr><tr><td>الدوري عن أبي عمرو</td><td><code>duri</code></td></tr><tr><td>السوسي عن أبي عمرو</td><td><code>susi</code></td></tr><tr><td>البزي عن ابن كثير</td><td><code>bazzi</code></td></tr></tbody></table><h2>السور</h2><p>لكل سورة صفحتها بالنص العثماني في الموقع، و<a href="/qiraat/">هنا</a> يمكنك قراءتها بأي رواية. وللاستماع: <a href="/qurra/">القرّاء</a> · وللتفسير: <a href="/tafsir/">التفسير</a> · وللقراءات المتقنة: <a href="/tajweed/">التجويد</a>.</p><ul class="sgrid2"><li><a href="/quran/1">١ · ٱلْفَاتِحَةِ</a></li><li><a href="/quran/2">٢ · البَقَرَةِ</a></li><li><a href="/quran/3">٣ · آلِ عِمۡرَانَ</a></li><li><a href="/quran/4">٤ · النِّسَاءِ</a></li><li><a href="/quran/5">٥ · المَائـِدَةِ</a></li><li><a href="/quran/6">٦ · الأَنۡعَامِ</a></li><li><a href="/quran/7">٧ · الأَعۡرَافِ</a></li><li><a href="/quran/8">٨ · الأَنفَالِ</a></li><li><a href="/quran/9">٩ · التَّوۡبَةِ</a></li><li><a href="/quran/10">١٠ · يُونُسَ</a></li><li><a href="/quran/11">١١ · هُودٍ</a></li><li><a href="/quran/12">١٢ · يُوسُفَ</a></li><li><a href="/quran/13">١٣ · الرَّعۡدِ</a></li><li><a href="/quran/14">١٤ · إِبۡرَاهِيمَ</a></li><li><a href="/quran/15">١٥ · الحِجۡرِ</a></li><li><a href="/quran/16">١٦ · النَّحۡلِ</a></li><li><a href="/quran/17">١٧ · الإِسۡرَاءِ</a></li><li><a href="/quran/18">١٨ · الكَهۡفِ</a></li><li><a href="/quran/19">١٩ · مَرۡيَمَ</a></li><li><a href="/quran/20">٢٠ · طه</a></li><li><a href="/quran/21">٢١ · الأَنبِيَاءِ</a></li><li><a href="/quran/22">٢٢ · الحَجِّ</a></li><li><a href="/quran/23">٢٣ · المُؤۡمِنُونَ</a></li><li><a href="/quran/24">٢٤ · النُّورِ</a></li><li><a href="/quran/25">٢٥ · الفُرۡقَانِ</a></li><li><a href="/quran/26">٢٦ · الشُّعَرَاءِ</a></li><li><a href="/quran/27">٢٧ · النَّمۡلِ</a></li><li><a href="/quran/28">٢٨ · القَصَصِ</a></li><li><a href="/quran/29">٢٩ · العَنكَبُوتِ</a></li><li><a href="/quran/30">٣٠ · الرُّومِ</a></li><li><a href="/quran/31">٣١ · لُقۡمَانَ</a></li><li><a href="/quran/32">٣٢ · السَّجۡدَةِ</a></li><li><a href="/quran/33">٣٣ · الأَحۡزَابِ</a></li><li><a href="/quran/34">٣٤ · سَبَإٍ</a></li><li><a href="/quran/35">٣٥ · فَاطِرٍ</a></li><li><a href="/quran/36">٣٦ · يسٓ</a></li><li><a href="/quran/37">٣٧ · الصَّافَّاتِ</a></li><li><a href="/quran/38">٣٨ · صٓ</a></li><li><a href="/quran/39">٣٩ · الزُّمَرِ</a></li><li><a href="/quran/40">٤٠ · غَافِرٍ</a></li><li><a href="/quran/41">٤١ · فُصِّلَتۡ</a></li><li><a href="/quran/42">٤٢ · الشُّورَىٰ</a></li><li><a href="/quran/43">٤٣ · الزُّخۡرُفِ</a></li><li><a href="/quran/44">٤٤ · الدُّخَانِ</a></li><li><a href="/quran/45">٤٥ · الجَاثِيَةِ</a></li><li><a href="/quran/46">٤٦ · الأَحۡقَافِ</a></li><li><a href="/quran/47">٤٧ · مُحَمَّدٍ</a></li><li><a href="/quran/48">٤٨ · الفَتۡحِ</a></li><li><a href="/quran/49">٤٩ · الحُجُرَاتِ</a></li><li><a href="/quran/50">٥٠ · قٓ</a></li><li><a href="/quran/51">٥١ · الذَّارِيَاتِ</a></li><li><a href="/quran/52">٥٢ · الطُّورِ</a></li><li><a href="/quran/53">٥٣ · النَّجۡمِ</a></li><li><a href="/quran/54">٥٤ · القَمَرِ</a></li><li><a href="/quran/55">٥٥ · الرَّحۡمَٰن</a></li><li><a href="/quran/56">٥٦ · الوَاقِعَةِ</a></li><li><a href="/quran/57">٥٧ · الحَدِيدِ</a></li><li><a href="/quran/58">٥٨ · المُجَادلَةِ</a></li><li><a href="/quran/59">٥٩ · الحَشۡرِ</a></li><li><a href="/quran/60">٦٠ · المُمۡتَحنَةِ</a></li><li><a href="/quran/61">٦١ · الصَّفِّ</a></li><li><a href="/quran/62">٦٢ · الجُمُعَةِ</a></li><li><a href="/quran/63">٦٣ · المُنَافِقُونَ</a></li><li><a href="/quran/64">٦٤ · التَّغَابُنِ</a></li><li><a href="/quran/65">٦٥ · الطَّلَاقِ</a></li><li><a href="/quran/66">٦٦ · التَّحۡرِيمِ</a></li><li><a href="/quran/67">٦٧ · المُلۡكِ</a></li><li><a href="/quran/68">٦٨ · القَلَمِ</a></li><li><a href="/quran/69">٦٩ · الحَاقَّةِ</a></li><li><a href="/quran/70">٧٠ · المَعَارِجِ</a></li><li><a href="/quran/71">٧١ · نُوحٍ</a></li><li><a href="/quran/72">٧٢ · الجِنِّ</a></li><li><a href="/quran/73">٧٣ · المُزَّمِّلِ</a></li><li><a href="/quran/74">٧٤ · المُدَّثِّرِ</a></li><li><a href="/quran/75">٧٥ · القِيَامَةِ</a></li><li><a href="/quran/76">٧٦ · الإِنسَانِ</a></li><li><a href="/quran/77">٧٧ · المُرۡسَلَاتِ</a></li><li><a href="/quran/78">٧٨ · النَّبَإِ</a></li><li><a href="/quran/79">٧٩ · النَّازِعَاتِ</a></li><li><a href="/quran/80">٨٠ · عَبَسَ</a></li><li><a href="/quran/81">٨١ · التَّكۡوِيرِ</a></li><li><a href="/quran/82">٨٢ · الانفِطَارِ</a></li><li><a href="/quran/83">٨٣ · المُطَفِّفِينَ</a></li><li><a href="/quran/84">٨٤ · الانشِقَاقِ</a></li><li><a href="/quran/85">٨٥ · البُرُوجِ</a></li><li><a href="/quran/86">٨٦ · الطَّارِقِ</a></li><li><a href="/quran/87">٨٧ · الأَعۡلَىٰ</a></li><li><a href="/quran/88">٨٨ · الغَاشِيَةِ</a></li><li><a href="/quran/89">٨٩ · الفَجۡرِ</a></li><li><a href="/quran/90">٩٠ · البَلَدِ</a></li><li><a href="/quran/91">٩١ · الشَّمۡسِ</a></li><li><a href="/quran/92">٩٢ · اللَّيۡلِ</a></li><li><a href="/quran/93">٩٣ · الضُّحَىٰ</a></li><li><a href="/quran/94">٩٤ · الشَّرۡحِ</a></li><li><a href="/quran/95">٩٥ · التِّينِ</a></li><li><a href="/quran/96">٩٦ · العَلَقِ</a></li><li><a href="/quran/97">٩٧ · القَدۡرِ</a></li><li><a href="/quran/98">٩٨ · البَيِّنَةِ</a></li><li><a href="/quran/99">٩٩ · الزَّلۡزَلَةِ</a></li><li><a href="/quran/100">١٠٠ · العَادِيَاتِ</a></li><li><a href="/quran/101">١٠١ · القَارِعَةِ</a></li><li><a href="/quran/102">١٠٢ · التَّكَاثُرِ</a></li><li><a href="/quran/103">١٠٣ · العَصۡرِ</a></li><li><a href="/quran/104">١٠٤ · الهُمَزَةِ</a></li><li><a href="/quran/105">١٠٥ · الفِيلِ</a></li><li><a href="/quran/106">١٠٦ · قُرَيۡشٍ</a></li><li><a href="/quran/107">١٠٧ · المَاعُونِ</a></li><li><a href="/quran/108">١٠٨ · الكَوۡثَرِ</a></li><li><a href="/quran/109">١٠٩ · الكَافِرُونَ</a></li><li><a href="/quran/110">١١٠ · النَّصۡرِ</a></li><li><a href="/quran/111">١١١ · المَسَدِ</a></li><li><a href="/quran/112">١١٢ · الإِخۡلَاصِ</a></li><li><a href="/quran/113">١١٣ · الفَلَقِ</a></li><li><a href="/quran/114">١١٤ · النَّاسِ</a></li></ul></div></div>
+ </div>
+ 
+ <div class="card src" id="source"></div>
+@@ -113,7 +113,7 @@ select{width:100%;min-height:50px;font:inherit;font-size:18px;padding:8px 10px;b
+       });
+       var FF={hafs:'QHafs',shubah:'QShubah',warsh:'QWarsh',qalun:'QQalun',duri:'QDuri',susi:'QSusi',bazzi:'QBazzi'};
+       box.style.fontFamily=(FF[cur]||'QHafs')+',JNaskh,serif';
+-      if(!any){var e2=document.createElement("span");e2.className="state";e2.textContent="مفيش نص في الملف ده.";box.appendChild(e2)}
++      if(!any){var e2=document.createElement("span");e2.className="state";e2.textContent="لا نص في هذا الملف.";box.appendChild(e2)}
+       var src=el("source");src.textContent="";
+       var b1=document.createElement("b");b1.textContent="المصدر:";src.appendChild(b1);
+       src.appendChild(document.createTextNode(" نص مجمع الملك فهد لطباعة المصحف الشريف، عن طريق مشروع "));
+@@ -128,7 +128,7 @@ select{width:100%;min-height:50px;font:inherit;font-size:18px;padding:8px 10px;b
+       src.appendChild(document.createTextNode(" "+String(m.license||"النص لمجمع الملك فهد، وإعادة توزيعه تخضع لشروطهم.")+" · "));
+       var a2=document.createElement("a");a2.href=url;a2.target="_blank";a2.rel="noopener";a2.textContent="الملف كما هو";src.appendChild(a2);
+     }).catch(function(){
+-      box.textContent="";var e3=document.createElement("span");e3.className="state";e3.textContent="تعذّر تحميل نص هذه الرواية دلوقتي. تأكد من النت وجرّب تاني.";box.appendChild(e3);
++      box.textContent="";var e3=document.createElement("span");e3.className="state";e3.textContent="تعذّر تحميل نص هذه الرواية الآن. تأكد من الاتصال ثم أعد المحاولة.";box.appendChild(e3);
+     });
+   }
+   load();
+diff --git a/search.html b/search.html
+index 4dfe4a5..22a63fe 100644
+--- a/search.html
++++ b/search.html
+@@ -21,6 +21,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe
+ .wrap{max-width:880px;margin:0 auto;padding:16px 14px 40px}
+ h1{font-size:31px;line-height:1.45;margin:8px 0 6px;color:var(--brand)}
+ .lead{margin:0 0 14px;color:var(--muted);font-size:19px;line-height:1.9}
++.refgo{margin:6px 0 2px}
++.refgo .go{background:var(--card);border:2px solid var(--brand);border-radius:16px;padding:14px 16px;margin:0 0 12px}
++.refgo .go b{display:block;font-size:19px;color:var(--brand);margin:0 0 8px}
++.refgo .go a{display:inline-block;margin:6px 8px 0 0;padding:10px 16px;border-radius:12px;background:var(--chip);color:var(--ink);text-decoration:none;font-weight:700;border:1px solid var(--line)}
++.refgo .go a:hover{background:var(--gold);color:#231a00}
++.refgo .go small{display:block;color:var(--muted);font-size:15px;margin-top:8px;line-height:1.7}
+ .sbox{position:sticky;top:58px;z-index:7;background:var(--bg);padding:8px 0 6px;margin:0 0 4px}
+ .sbox input{width:100%;font:inherit;font-size:22px;padding:15px 52px 15px 16px;border-radius:18px;border:2px solid var(--brand);background:var(--card);color:var(--ink);min-height:60px;outline:none}
+ .sbox input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,78,.25)}
+@@ -73,6 +79,8 @@ footer.jfoot{margin-top:26px}
+ <div class="chips" id="chips"></div>
+ <p class="st" id="st" role="status" aria-live="polite"></p>
+ 
++<div id="refgo" class="refgo"></div>
++
+ <main>
+ <div id="ayah"></div>
+ <div id="out"><div class="browse"><h2>تصفّح بدل ما تبحث</h2><p>البحث في الموقع بيدوّر في نص القرآن وتفسيره والحديث والأذكار والأدعية والأسماء الحسنى وأسباب النزول والفتاوى والعلماء والكتب ومعجم غريب القرآن في وقت واحد. ولو مش عارف الكلمة اللي تدوّر بيها، الأقسام دي هي المدخل الأسرع:</p><ul><li><a href="/quran/"><b>المصحف كاملًا</b></a> — ١١٤ سورة بالرسم العثماني، صفحة لكل سورة</li><li><a href="/tafsir/"><b>التفسير</b></a> — تفسير الآيات من كتب معتمدة</li><li><a href="/qiraat/"><b>القراءات</b></a> — الروايات: حفص وورش وقالون والدوري</li><li><a href="/qurra/"><b>القرّاء</b></a> — استماع لأي سورة بأصوات القراء</li><li><a href="/tajweed/"><b>التجويد</b></a> — أحكام التلاوة مبسّطة</li><li><a href="/ulum/"><b>علوم القرآن</b></a> — المكي والمدني وأسباب النزول</li><li><a href="/asbab/"><b>أسباب النزول</b></a> — ٥٦٤ سببًا في ٨٢ سورة</li><li><a href="/mawsu/"><b>الموسوعة</b></a> — تعريفات في علوم القرآن والحديث والأماكن</li><li><a href="/asma/"><b>أسماء الله الحسنى</b></a> — التسعة والتسعون مع معانيها</li><li><a href="/m3jam/"><b>معجم غريب القرآن</b></a> — معاني كلمات القرآن</li><li><a href="/hadith/"><b>الحديث الشريف</b></a> — أحاديث من الصحيحين والسنن</li><li><a href="/ulama/"><b>موسوعة العلماء</b></a> — تراجم وأعلام الأمة</li><li><a href="/alam/"><b>أعلام وأماكن القرآن</b></a> — كل اسم ومكان وآياته</li><li><a href="/seera/"><b>محطات السيرة</b></a> — سيرة النبي ﷺ</li><li><a href="/fatawa/"><b>الفتاوى والإرشادات</b></a> — فتاوى موثقة</li><li><a href="/adhkar/"><b>الأذكار والرقية</b></a> — ٢٦٧ ذكرًا بتخريجها</li><li><a href="/duaa/"><b>الأدعية</b></a> — أدعية الأنبياء وأدعية حصن المسلم</li><li><a href="/prayer-times/"><b>مواقيت الصلاة والقبلة</b></a> — مواقيت مدينتك واتجاه القبلة</li><li><a href="/ramadan/"><b>مخطط رمضان</b></a> — ثلاثون يومًا لتتابع عبادتك</li><li><a href="/hifz/"><b>شجرة الحفظ</b></a> — حالة كل سورة ونسبة حفظك</li><li><a href="/muraja3a/"><b>مراجعة التسميع</b></a> — تكرار متباعد على ما حفظته</li><li><a href="/maktaba/"><b>المكتبة الإسلامية</b></a> — كتب للتحميل المباشر</li><li><a href="/kids/"><b>ركن الأطفال</b></a> — قصص وحروف وآداب وألعاب</li><li><a href="/langs/"><b>القرءان بأربع عشرة لغة</b></a> — الترجمات مع كل آية</li></ul><p>أمثلة على كلمات بحث مجرّبة: «صبر» · «إنما الأعمال بالنيات» · «آية الكرسي» · «موسى» · «الضحى» · «أسماء الله الحسنى» · «سجود السهو». كل نتيجة بتيجي بلينك على موضعها في القسم اللي جواها.</p></div></div>
+@@ -92,6 +100,8 @@ var CORE_STARTED=0;
+ var SECS=[],SUR=[],ITEMS=[],HAD_ITEMS=[],AYAT=[],AYAT_N=[],MERGED=0,HADITH_SEC=-1,CORE_OK=0,CORE_FAIL=0,HAD_OK=0,HAD_FAIL=0,Q_OK=0,Q_FAIL=0;
+ var AR='٠١٢٣٤٥٦٧٨٩';
+ var state={q:'',sec:-1,open:{},openAyah:0};
++/* عدد آيات كل سورة — العد الكوفي — لضبط مرجع الآية قبل تحميل فهرس الآيات */
++var AYC=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+ 
+ var elQ=document.getElementById('q'),elOut=document.getElementById('out'),elSt=document.getElementById('st'),
+     elChips=document.getElementById('chips'),elAyah=document.getElementById('ayah'),elBox=document.getElementById('sbox');
+@@ -232,6 +242,50 @@ function loadHadith(){
+ 
+ function hadNum(t){var m=/([٠-٩0-9]+(?:\.[٠-٩0-9]+)?)\s*$/.exec(t||'');if(!m)return '';return m[1].replace(/[٠-٩]/g,function(d){return String(AR.indexOf(d));}).replace(/\./g,'-');}
+ function resUrl(it){var u=it[2];if(it[0]===HADITH_SEC){var n=hadNum(it[1]);if(n)u+='#h'+n;}return u;}
++/* ---------- البحث بمرجع الآية: «٢:٢٥٥» أو «البقرة ٢٥٥» أو «البقرة: ٢٥٥» ---------- */
++function toLatin(q){
++  return String(q).replace(/[٠-٩]/g,function(d){return String(AR.indexOf(d))})
++                    .replace(/[۰-۹]/g,function(d){return String(d.charCodeAt(0)-0x06F0)});
++}
++function surahByName(name){
++  var n=normAr(name).replace(/^سوره/,'').replace(/\s+/g,' ').trim();
++  if(!n) return 0;
++  var i,nm;
++  for(i=0;i<SUR.length;i++){
++    nm=normAr(SUR[i]).replace(/^سوره/,'').replace(/\s+/g,' ').trim();
++    if(nm===n) return i+1;
++  }
++  for(i=0;i<SUR.length;i++){
++    nm=normAr(SUR[i]).replace(/^سوره/,'').replace(/\s+/g,' ').trim();
++    if(nm.indexOf(n)===0||n.indexOf(nm)===0) return i+1;
++  }
++  return 0;
++}
++function parseRef(q){
++  var t=toLatin(q).replace(/\s+/g,' ').trim();
++  var m=t.match(/^(\d{1,3})\s*[:：\/]\s*(\d{1,3})$/);
++  var s=0,a=0;
++  if(m){ s=+m[1]; a=+m[2]; }
++  else {
++    m=t.match(/^(?:سوره\s+|سورة\s+)?([\u0621-\u064A\s]{2,40}?)\s*(?:[:：\/]|الايه|الآية|ايه|آية)?\s*(\d{1,3})$/);
++    if(m){ s=surahByName(m[1]); a=+m[2]; }
++  }
++  if(!(s>=1&&s<=114)||!(a>=1)) return null;
++  if(a>AYC[s-1]) return null;
++  return {s:s,a:a};
++}
++function fillRef(r){
++  var el=document.getElementById('refgo');
++  if(!el) return;
++  if(!r){ el.innerHTML=''; return; }
++  var nm=SUR[r.s-1]||('سورة '+r.s);
++  el.innerHTML='<div class="go"><b>'+esc(nm)+' — الآية '+arNum(r.a)+'</b>'+
++    '<a href="/quran/'+r.s+'.html#a'+r.a+'">اقرأ الآية في المصحف</a>'+
++    '<a href="/tafsir/#/'+r.s+'/'+r.a+'">تفسير الآية</a>'+
++    '<a href="/quran/'+r.s+'.html#a'+r.a+'">صفحة السورة كاملة</a>'+
++    '<small>الرابط المباشر: /quran/'+r.s+'.html#a'+r.a+'</small></div>';
++}
++
+ /* ---------- الرسم ---------- */
+ /* الحديث بيوصل ممكن قبل الأساسي — بنضمه هنا بعد ما القسمين يكونوا جاهزين */
+ function merge(){
+@@ -247,6 +301,8 @@ function merge(){
+ 
+ function paint(){
+   merge();
++  var ref=parseRef(state.q);
++  fillRef(ref);
+   var q=state.q.replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
+   var b=q.length>=2?buildQuery(q):null,rx=b?b.rx:[],any=b?b.any:null,qwords=b?b.words:[];
+   var counts=[],groups=[],total=0,i,j,it,sec;
+@@ -315,7 +371,10 @@ function paint(){
+   else if(!Q_OK) warnings.push('جارٍ تحميل فهرس الآيات');
+   if(!CORE_OK){ elSt.textContent='بنجهّز الفهرس…'; }
+   else if(!rx.length){ elSt.textContent='الفهرس جاهز: '+arNum(ITEMS.length)+' مادة. اكتب حرفين على الأقل.'+(warnings.length?' — '+warnings.join(' · '):''); }
+-  else if(!total){ elSt.textContent='لا توجد نتائج عن «'+q+'» في الموقع.'+(warnings.length?' — '+warnings.join(' · '):''); }
++  else if(!total){
++    if(ref){ elSt.textContent='مرجع آية: '+(SUR[ref.s-1]||('سورة '+ref.s))+' — الآية '+arNum(ref.a)+'. اختر ما تريد فتحه.'+(warnings.length?' — '+warnings.join(' · '):''); }
++    else { elSt.textContent='لا توجد نتائج عن «'+q+'» في الموقع.'+(warnings.length?' — '+warnings.join(' · '):''); }
++  }
+   else { elSt.textContent='النتايج: '+arNum(total)+' في الموقع'+(an?' · '+arNum(an)+' آية':'')+(warnings.length?' — '+warnings.join(' · '):''); }
+ 
+   /* النتايج */
+diff --git a/tafsir/index.html b/tafsir/index.html
+index 34c78a6..8bc2ad8 100644
+--- a/tafsir/index.html
++++ b/tafsir/index.html
+@@ -64,7 +64,7 @@ html[data-jn-dark="1"] .msg{color:#9FB0BF!important}
+ 
+ <section class="card"><div class="crumb"><a href="/">جنة القرءان</a> &rsaquo; التفسير</div>
+ <h1>تفسير القرآن الكريم آية بآية</h1>
+-<p>اختر السورة والآية، يظهر لك النص العثماني كاملًا وتحته تفسير الميسر من غير تعديل ولا إضافة. تقدر تنقّل بالآية اللي قبل واللي بعد، والرابط بيتحفظ عشان ترجع لنفس الآية بعدين.</p>
++<p>اختر السورة والآية، يظهر لك النص العثماني كاملًا وتحته تفسير الميسر من غير تعديل ولا إضافة. ويمكنك التنقل إلى الآية السابقة والتالية، ويُحفظ الرابط لتعود إلى الآية نفسها لاحقًا.</p>
+ <div class="links"><a href="/quran/">افتح المصحف كاملًا</a><a href="/maktaba/">المكتبة</a><a href="/prayer-times/">مواقيت الصلاة</a></div></section>
+ 
+ <section class="card" id="reader">
+@@ -88,10 +88,10 @@ html[data-jn-dark="1"] .msg{color:#9FB0BF!important}
+ 
+ <section class="card"><h3>منهج القسم</h3>
+ <ul class="manhaj">
+-<li>النص العثماني كامل، من غير حذف ولا تشكيل من عندنا.</li>
++<li>النص العثماني كامل، دون حذف ولا تشكيل من عندنا.</li>
+ <li>التفسير هو «تفسير الميسر» كما صدر، ونسبته مكتوبة تحت كل آية.</li>
+-<li>مفيش رأي شخصي ولا تفسير من عندنا، ولا حديث ضعيف.</li>
+-<li>لو حصل خطأ في عرض نص، <a href="/contact.html">كلّمنا</a> ونصلحه فورًا.</li>
++<li>لا رأي شخصي ولا تفسير من عندنا، ولا حديث ضعيف.</li>
++<li>وإذا ظهر خطأ في عرض نص، <a href="/contact.html">فاتصل بنا</a> ولنصلحه فورًا.</li>
+ </ul>
+ <div class="links"><a href="/">الرئيسية</a><a href="/quran/">المصحف</a><a href="/maktaba/">المكتبة</a></div></section>
+ 
+diff --git a/tools/quran-text-check.mjs b/tools/quran-text-check.mjs
+new file mode 100644
+index 0000000..37e3709
+--- /dev/null
++++ b/tools/quran-text-check.mjs
+@@ -0,0 +1,352 @@
++#!/usr/bin/env node
++/* ==========================================================================
++   quran-text-check.mjs — بوابة سلامة نص المصحف في صفحات السور
++   --------------------------------------------------------------------------
++   تقارن كل آية في كل صفحة سورة مع النص المرجعي (quran-uthmani.txt)
++   حرفًا بحرف، وتتحقق من:
++     · عدد السور ١١٤ ووجود صفحة لكل سورة في كل مجموعة صفحات
++     · عدد الآيات في كل سورة وفي المصحف كله (٦٢٣٦ في العد الكوفي)
++     · عدم تكرار رقم آية أو سقوطه أو خروجه عن الترتيب
++     · مطابقة نص كل آية حرفًا بحرف بلا تطبيع ولا إزالة تشكيل
++     · سلامة صفحات التحويل quran/{n}/index.html (لا 404)
++     · بصمات SHA-256 للملف المرجعي ولكل صفحة (لسجل التدقيق)
++
++   البسملة: تُفحص مطابقتها للمرجع وتُعدّ مانعة افتراضيًا. أسطر البسملة
++   وُحِّدت إلى المرجع حرفًا بحرف في ١١٢ صفحة سورة في المجموعتين، فصار أي
++   انزياح فيها عطلًا يجب أن يوقف النشر. استخدم --allow-basmala-drift
++   لتحويلها إلى ملاحظة غير مانعة عند الحاجة.
++
++   الاستخدام:  node tools/quran-text-check.mjs [--json] [--quiet] [--allow-basmala-drift]
++   الخروج بغير صفر عند أي اختلاف.
++   ========================================================================== */
++import { readFileSync, existsSync } from 'node:fs';
++import { createHash } from 'node:crypto';
++import { join, dirname } from 'node:path';
++import { fileURLToPath } from 'node:url';
++
++const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
++const SRC = join(ROOT, 'quran-uthmani.txt');
++const jsonOut = process.argv.includes('--json');
++const quiet = process.argv.includes('--quiet');
++const allowBasmalaDrift = process.argv.includes('--allow-basmala-drift');
++
++const TOTAL_AYAHS = 6236;
++const SURAH_COUNT = 114;
++/* مجموعات صفحات السور المنشورة — كلها يجب أن تحمل النص نفسه */
++const PAGE_SETS = [
++  { id: 'quran', path: (n) => join(ROOT, 'quran', `${n}.html`) },
++  { id: 'surah', path: (n) => join(ROOT, 'surah', `${n}.html`) },
++];
++/* عدد الآيات في كل سورة — العد الكوفي — مرجع مستقل عن الملف نفسه */
++const AYAH_COUNTS = [
++  7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128, 111, 110, 98, 135,
++  112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73, 54, 45, 83, 182, 88, 75, 85,
++  54, 53, 89, 59, 37, 35, 38, 29, 18, 45, 60, 49, 62, 55, 78, 96, 29, 22, 24, 13,
++  14, 11, 11, 18, 12, 12, 30, 52, 52, 44, 28, 28, 20, 56, 40, 31, 50, 40, 46, 42,
++  29, 19, 36, 25, 22, 17, 19, 26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11,
++  11, 8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4, 5, 6,
++];
++
++const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
++
++
++/* هل النص مقتطع حرفيًا من المرجع؟ */
++function tajweedExact(t, ref) {
++  for (const v of ref.values()) if (v.includes(t)) return true;
++  return false;
++}
++/* اقتباس يبدو نصًّا قرآنيًا: فيه تشكيل وتنوين أو علامات وقف، وطوله يزيد على كلمتين */
++function looksQuranic(t) {
++  if (!/[\u064B-\u0652\u0670\u06D6-\u06ED]/.test(t)) return false;
++  return t.trim().split(/\s+/).length >= 3;
++}
++
++/* ---------------- قراءة النص المرجعي ---------------- */
++if (!existsSync(SRC)) {
++  console.error('خطأ: لم يُوجد الملف المرجعي quran-uthmani.txt');
++  process.exit(2);
++}
++const srcBuf = readFileSync(SRC);
++const ref = new Map();
++const refBySurah = new Map();
++let basmalaRef = null;
++
++for (const line of srcBuf.toString('utf8').split('\n')) {
++  if (!line || line.startsWith('#')) continue;
++  const parts = line.split('|');
++  if (parts.length < 3) continue;
++  const s = Number(parts[0]);
++  const a = Number(parts[1]);
++  if (!Number.isInteger(s) || !Number.isInteger(a)) continue;
++  const text = parts.slice(2).join('|');
++  ref.set(`${s}:${a}`, text);
++  if (!refBySurah.has(s)) refBySurah.set(s, []);
++  refBySurah.get(s).push(text);
++  if (s === 1 && a === 1) basmalaRef = text;
++}
++
++const blocking = [];
++const notes = [];
++const add = (kind, where, detail) => blocking.push({ kind, where, detail });
++const note = (kind, where, detail) => notes.push({ kind, where, detail });
++
++/* ---------------- فحص الملف المرجعي نفسه ---------------- */
++if (ref.size !== TOTAL_AYAHS) add('ref-count', 'quran-uthmani.txt', `عدد الآيات ${ref.size} والمتوقع ${TOTAL_AYAHS}`);
++if (refBySurah.size !== SURAH_COUNT) add('ref-surahs', 'quran-uthmani.txt', `عدد السور ${refBySurah.size}`);
++for (let s = 1; s <= SURAH_COUNT; s++) {
++  const got = refBySurah.get(s)?.length ?? 0;
++  if (got !== AYAH_COUNTS[s - 1]) add('ref-surah-count', `سورة ${s}`, `المرجع فيه ${got} والمتوقع ${AYAH_COUNTS[s - 1]}`);
++}
++if (!basmalaRef) add('ref-basmala', 'quran-uthmani.txt', 'لم تُوجد البسملة في ١:١');
++
++/* ---------------- فحص صفحات السور ---------------- */
++const setsReport = {};
++let totalChecked = 0;
++let totalMatched = 0;
++
++for (const set of PAGE_SETS) {
++  const hashes = {};
++  let checked = 0;
++  let matched = 0;
++  let missingPages = 0;
++
++  for (let s = 1; s <= SURAH_COUNT; s++) {
++    const p = set.path(s);
++    if (!existsSync(p)) {
++      add('page-missing', `${set.id}/${s}.html`, 'الصفحة غير موجودة');
++      missingPages++;
++      continue;
++    }
++    const buf = readFileSync(p);
++    hashes[s] = sha256(buf);
++    const html = buf.toString('utf8');
++
++    const re = /<p class="a"[^>]*id="a(\d+)"[^>]*>([\s\S]*?)<\/p>/g;
++    const got = [];
++    let m;
++    while ((m = re.exec(html)) !== null) {
++      let body = m[2];
++      /* إزالة رقم الآية المعروض داخل <b> فقط — لا مساس بالنص */
++      body = body.replace(/<b>[\s\S]*?<\/b>\s*$/, '');
++      body = body.replace(/<[^>]+>/g, '');
++      body = body.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
++      body = body.replace(/\s+$/, '');
++      got.push({ n: Number(m[1]), body });
++    }
++
++    const expected = refBySurah.get(s) || [];
++    if (got.length !== expected.length) {
++      add('ayah-count', `${set.id}/${s}.html`, `الصفحة فيها ${got.length} والمتوقع ${expected.length}`);
++    }
++
++    const seen = new Set();
++    let prev = 0;
++    for (const { n } of got) {
++      if (seen.has(n)) add('ayah-duplicate', `${set.id} سورة ${s}`, `رقم الآية ${n} مكرر`);
++      seen.add(n);
++      if (n !== prev + 1) add('ayah-order', `${set.id} سورة ${s}`, `ترقيم غير متصل عند ${n} (السابق ${prev})`);
++      prev = n;
++    }
++    for (let a = 1; a <= expected.length; a++) {
++      if (!seen.has(a)) add('ayah-missing', `${set.id} سورة ${s}`, `رقم الآية ${a} غير موجود في الصفحة`);
++    }
++
++    for (const { n, body } of got) {
++      const want = ref.get(`${s}:${n}`);
++      if (want === undefined) continue;
++      checked++;
++      if (body === want) { matched++; continue; }
++      let i = 0;
++      while (i < body.length && i < want.length && body[i] === want[i]) i++;
++      add('text-mismatch', `${set.id} سورة ${s} الآية ${n}`,
++        `أول اختلاف عند الحرف ${i + 1}: الصفحة «${body.slice(Math.max(0, i - 8), i + 8)}» والمرجع «${want.slice(Math.max(0, i - 8), i + 8)}»`);
++    }
++
++    /* البسملة */
++    const bsmMatch = html.match(/<p class="bsm"[^>]*>([\s\S]*?)<\/p>/);
++    if (s === 9) {
++      if (bsmMatch) add('basmala-extra', `${set.id}/9.html`, 'التوبة لا بسملة لها، لكن الصفحة تعرضها');
++    } else if (s === 1) {
++      /* البسملة في الفاتحة آية أولى، وتُفحص ضمن الآيات */
++    } else if (!bsmMatch) {
++      add('basmala-missing', `${set.id}/${s}.html`, 'لا بسملة قبل السورة');
++    } else {
++      const bsm = bsmMatch[1].replace(/<[^>]+>/g, '').replace(/\s+$/, '').trim();
++      if (bsm !== basmalaRef) {
++        (allowBasmalaDrift ? note : add)('basmala-drift', `${set.id} سورة ${s}`,
++          'سطر البسملة يخالف المرجع في ترتيب الحركات وعلامة التطويل (لا فرق في القراءة)');
++      }
++    }
++  }
++
++  /* صفحات التحويل quran/{n}/index.html — لا 404 على رابط مفهرس */
++  if (set.id === 'quran') {
++    for (let s = 1; s <= SURAH_COUNT; s++) {
++      const d = join(ROOT, 'quran', String(s), 'index.html');
++      if (!existsSync(d)) { add('redirect-missing', `quran/${s}/index.html`, 'صفحة التحويل غير موجودة'); continue; }
++      const t = readFileSync(d, 'utf8');
++      if (!new RegExp(`/quran/${s}\\.html`).test(t)) add('redirect-target', `quran/${s}/index.html`, 'لا تشير إلى quran/' + s + '.html');
++    }
++  }
++
++  setsReport[set.id] = { pages: Object.keys(hashes).length, missing_pages: missingPages, checked, matched, hashes };
++  totalChecked += checked;
++  totalMatched += matched;
++}
++
++/* ---------------- ملفات بيانات النص (البحث والتطبيق) ---------------- */
++const DATA_FILES = [
++  { id: 'search-quran.json', path: join(ROOT, 'search-quran.json'), key: 'ayat' },
++  { id: 'app/data/quran.json', path: join(ROOT, 'app', 'data', 'quran.json'), key: null },
++];
++const dataReport = {};
++for (const df of DATA_FILES) {
++  if (!existsSync(df.path)) { add('data-missing', df.id, 'الملف غير موجود'); continue; }
++  const buf = readFileSync(df.path);
++  let parsed;
++  try { parsed = JSON.parse(buf.toString('utf8')); }
++  catch (e) { add('data-json', df.id, 'JSON غير صالح'); continue; }
++  const arr = df.key ? parsed[df.key] : parsed;
++  if (!Array.isArray(arr)) { add('data-shape', df.id, 'لا يحتوي مصفوفة آيات'); continue; }
++  let ok = 0, bad = 0;
++  if (arr.length !== TOTAL_AYAHS) add('data-count', df.id, `فيه ${arr.length} والمتوقع ${TOTAL_AYAHS}`);
++  for (let i = 0; i < arr.length; i++) {
++    const row = arr[i];
++    const s = row[0], a = row[1], text = row[2];
++    const want = ref.get(`${s}:${a}`);
++    if (want === undefined) { add('data-ref', df.id, `مرجع غير معروف ${s}:${a}`); bad++; continue; }
++    if (text === want) ok++;
++    else {
++      bad++;
++      let k = 0;
++      while (k < text.length && k < want.length && text[k] === want[k]) k++;
++      add('data-mismatch', `${df.id} ${s}:${a}`,
++        `أول اختلاف عند الحرف ${k + 1}: الملف «${text.slice(Math.max(0, k - 8), k + 8)}» والمرجع «${want.slice(Math.max(0, k - 8), k + 8)}»`);
++    }
++  }
++  dataReport[df.id] = { sha256: sha256(buf), rows: arr.length, matched: ok, mismatched: bad };
++}
++
++/* ---------------- ملفات qtext/s{n}.txt ---------------- */
++let qtextReport = null;
++{
++  let ok = 0, bad = 0, files = 0;
++  for (let s = 1; s <= SURAH_COUNT; s++) {
++    const p = join(ROOT, 'qtext', `s${s}.txt`);
++    if (!existsSync(p)) { add('qtext-missing', `qtext/s${s}.txt`, 'الملف غير موجود'); bad++; continue; }
++    files++;
++    const lines = readFileSync(p, 'utf8').split('\n').filter((l) => l.trim());
++    const expected = refBySurah.get(s) || [];
++    if (lines.length !== expected.length) add('qtext-count', `qtext/s${s}.txt`, `فيه ${lines.length} والمتوقع ${expected.length}`);
++    for (let i = 0; i < lines.length; i++) {
++      const parts = lines[i].split('|');
++      const text = parts.slice(2).join('|');
++      const want = ref.get(`${s}:${i + 1}`);
++      if (want === undefined) continue;
++      if (text === want) ok++;
++      else {
++        bad++;
++        add('qtext-mismatch', `qtext/s${s}.txt الآية ${i + 1}`, 'النص لا يطابق المرجع حرفًا بحرف');
++      }
++    }
++  }
++  qtextReport = { files, matched: ok, mismatched: bad };
++}
++
++/* ---------------- quran-data.xml: الأعداد والترتيب ---------------- */
++let metaReport = null;
++{
++  const p = join(ROOT, 'quran-data.xml');
++  if (!existsSync(p)) add('meta-missing', 'quran-data.xml', 'الملف غير موجود');
++  else {
++    const xml = readFileSync(p, 'utf8');
++    const rows = [...xml.matchAll(/<sura\s+index="(\d+)"\s+ayas="(\d+)"/g)].map((m) => ({ index: +m[1], ayas: +m[2] }));
++    if (rows.length !== SURAH_COUNT) add('meta-count', 'quran-data.xml', `فيه ${rows.length} سورة والمتوقع ${SURAH_COUNT}`);
++    let ok = 0;
++    for (const r of rows) {
++      if (r.ayas === AYAH_COUNTS[r.index - 1] && (refBySurah.get(r.index) || []).length === r.ayas) ok++;
++      else add('meta-ayahs', `quran-data.xml سورة ${r.index}`, `العدد ${r.ayas} لا يطابق العد الكوفي ${AYAH_COUNTS[r.index - 1]}`);
++    }
++    metaReport = { suras: rows.length, matched: ok, sha256: sha256(readFileSync(p)) };
++  }
++}
++
++/* ---------------- أمثلة القرآن في صفحة التجويد ---------------- */
++const TAJ = join(ROOT, 'tajweed', 'index.html');
++let tajReport = null;
++if (existsSync(TAJ)) {
++  const buf = readFileSync(TAJ);
++  const html = buf.toString('utf8');
++  const checked = [];
++  const exampleBlocks = [...html.matchAll(/<div class="example">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
++  for (const block of exampleBlocks) {
++    for (const piece of block.split('·')) {
++      const t = piece.replace(/<[^>]+>/g, '').trim();
++      if (t) checked.push(t);
++    }
++  }
++  let ok = 0;
++  for (const t of checked) {
++    if (tajweedExact(t, ref)) ok++;
++    else add('tajweed-example', 'tajweed/index.html', `مثال غير مطابق للمرجع: «${t}»`);
++  }
++  /* اقتباسات بين «» التي تبدو نصًّا قرآنيًا: تُفحص فقط إذا طابقها المرجع أو كان لها شبيه */
++  const quotes = [...html.matchAll(/«([^»]+)»/g)].map((m) => m[1]);
++  let qOk = 0, qNotQuran = 0;
++  for (const q of quotes) {
++    if (tajweedExact(q, ref)) { qOk++; continue; }
++    if (looksQuranic(q)) add('tajweed-quote', 'tajweed/index.html', `اقتباس يشبه نصًّا قرآنيًا ولا يطابق المرجع: «${q}»`);
++    else qNotQuran++;
++  }
++  tajReport = { sha256: sha256(buf), examples: checked.length, examples_ok: ok, quotes_ok: qOk, quotes_not_quran: qNotQuran };
++} else {
++  add('tajweed-missing', 'tajweed/index.html', 'الصفحة غير موجودة');
++}
++
++/* ---------------- التقرير ---------------- */
++const report = {
++  generated_at: new Date().toISOString(),
++  source: { file: 'quran-uthmani.txt', sha256: sha256(srcBuf), ayahs: ref.size, surahs: refBySurah.size },
++  sets: setsReport,
++  checked_ayahs: totalChecked,
++  matched_ayahs: totalMatched,
++  data_files: dataReport,
++  tajweed: tajReport,
++  qtext: qtextReport,
++  metadata: metaReport,
++  blocking,
++  notes,
++  ok: blocking.length === 0,
++};
++
++if (jsonOut) {
++  process.stdout.write(JSON.stringify(report, null, 2) + '\n');
++} else if (!quiet) {
++  console.log('بوابة سلامة نص المصحف');
++  console.log(`  المرجع: ${report.source.ayahs} آية في ${report.source.surahs} سورة · SHA-256 ${report.source.sha256}`);
++  for (const [id, r] of Object.entries(setsReport)) {
++    console.log(`  ${id}: ${r.pages} صفحة · ${r.checked} آية مفحوصة · ${r.matched} مطابقة حرفًا بحرف`);
++  }
++  if (blocking.length === 0) {
++    console.log('  النتيجة: سليم — لا اختلاف مانع.');
++  } else {
++    console.log(`  النتيجة: ${blocking.length} اختلافًا مانعًا`);
++    for (const p of blocking.slice(0, 40)) console.log(`   · [${p.kind}] ${p.where} — ${p.detail}`);
++    if (blocking.length > 40) console.log(`   … و${blocking.length - 40} أخرى (شغّل --json للكل)`);
++  }
++  for (const [id, r] of Object.entries(dataReport)) {
++    console.log(`  ${id}: ${r.rows} صفًا · ${r.matched} مطابق · ${r.mismatched} مختلف · SHA-256 ${r.sha256.slice(0, 16)}…`);
++  }
++  if (qtextReport) console.log(`  qtext: ${qtextReport.files} ملفًا · ${qtextReport.matched} آية مطابقة · ${qtextReport.mismatched} مختلفة`);
++  if (metaReport) console.log(`  quran-data.xml: ${metaReport.suras} سورة · ${metaReport.matched} عددها مطابق`);
++  if (tajReport) {
++    console.log(`  tajweed: ${tajReport.examples_ok}/${tajReport.examples} مثالًا مطابقًا · ${tajReport.quotes_ok} اقتباسًا قرآنيًا مطابقًا · ${tajReport.quotes_not_quran} اقتباسًا غير قرآني`);
++  }
++  if (notes.length) {
++    console.log(`  ملاحظات غير مانعة: ${notes.length}`);
++    for (const p of notes.slice(0, 3)) console.log(`   · [${p.kind}] ${p.where} — ${p.detail}`);
++    if (notes.length > 3) console.log(`   … و${notes.length - 3} أخرى`);
++  }
++}
++
++process.exit(blocking.length === 0 ? 0 : 1);
+diff --git a/ulum/index.html b/ulum/index.html
+index 950b398..25e6e68 100644
+--- a/ulum/index.html
++++ b/ulum/index.html
+@@ -48,7 +48,7 @@ html.bm .ex{font-size:27px}
+ <section class="card">
+  <div class="crumb"><a href="https://samisaleh875-ai.github.io/">جنة القرءان</a> › علوم القرآن</div>
+  <h1>علوم القرآن</h1>
+- <p>مدخل مبسّط لأهم أبواب علوم القرآن: تعرف يعني إيه مكي ومدني، وليه آية بتنزل بسبب حادثة، وإيه الفرق بين الناسخ والمنسوخ، وأول ما نزل من القرآن، وإيه معنى الإعجاز البياني. كل باب مكتوب بكلام بسيط، وتحته المصدر اللي رجعنا له.</p>
++ <p>مدخل مبسّط لأهم أبواب علوم القرآن: تتعرّف على معنى المكي والمدني، ولماذا تنزل الآية بسبب حادثة، والفرق بين الناسخ والمنسوخ، وأول ما نزل من القرآن، ومعنى الإعجاز البياني. كل باب مكتوب بعبارة ميسّرة، وتحته المصدر الذي رجعنا إليه.</p>
+  <div class="toc">
+   <a href="#makki">المكي والمدني</a>
+   <a href="#asbab">أسباب النزول</a>
+@@ -61,62 +61,73 @@ html.bm .ex{font-size:27px}
+ 
+ <section class="card" id="makki">
+  <h2>المكي والمدني</h2>
+- <p>أشهر تعريف عند أهل العلم إن المكي هو اللي نزل قبل هجرة النبي ﷺ، والمدني هو اللي نزل بعدها، والاعتبار بالزمن مش بالمكان. يعني آية نزلت في مكة بعد الهجرة تبقى مدنية، وآية نزلت في سفر بره المدينة قبل الهجرة تبقى مكية.</p>
+- <p>وفيه تعريفين تانيين عند بعض العلماء: واحد بيعتبر المكان (اللي نزل بمكة ولو بعد الهجرة فهو مكي)، وواحد بيعتبر المخاطبين (يا أيها الناس = مكي، يا أيها الذين آمنوا = مدني). والتعريفين دول بيجروا على الغالب مش على الكل، فمثلاً سورة النساء مدنية وفي أولها ﴿يَٰٓأَيُّهَا ٱلنَّاسُ ٱتَّقُوا۟ رَبَّكُمُ﴾، وسورة الحج مكية وفي آخرها ﴿يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱرْكَعُوا۟ وَٱسْجُدُوا۟﴾.</p>
+- <p>وفيه علامات بيعرف بها الباحث السورة على الجملة:</p>
++ <p>أشهر تعريف عند أهل العلم أن المكي ما نزل قبل هجرة النبي ﷺ، والمدني ما نزل بعدها، والاعتبار بالزمن لا بالمكان. فآية نزلت في مكة بعد الهجرة تكون مدنية، وآية نزلت في سفر إلى المدينة قبل الهجرة تكون مكية.</p>
++ <p>وهناك تعريفان آخران عند بعض العلماء: أحدهما يعتبر المكان (فما نزل بمكة ولو بعد الهجرة فهو مكي)، والآخر يعتبر المخاطَبين (يا أيها الناس = مكي، يا أيها الذين آمنوا = مدني). وهذان التعريفان يجريان على الغالب لا على الكل، فمثلًا سورة النساء مدنية وفي أولها ﴿يَٰٓأَيُّهَا ٱلنَّاسُ ٱتَّقُوا۟ رَبَّكُمُ﴾، وسورة الحج مكية وفي آخرها ﴿يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱرْكَعُوا۟ وَٱسْجُدُوا۟﴾.</p>
++ <p>ومن العلامات الغالبة — لا القواعد المطّردة — التي يستأنس بها الباحث في تصنيف السورة على الجملة:</p>
+  <ul class="jnl">
+   <li>كل سورة فيها لفظ «كلّا» فهي مكية.</li>
+-  <li>كل سورة أولها حرف من حروف الهجاء زي «الم» و«ق» فهي مكية، إلا البقرة وآل عمران.</li>
++  <li>كل سورة أولها حرف من حروف الهجاء مثل «الم» و«ق» فهي مكية، إلا البقرة وآل عمران.</li>
+   <li>كل سورة فيها سجدة فهي مكية.</li>
+   <li>كل سورة فيها ذكر الجهاد أو المنافقين فهي مدنية، ما عدا العنكبوت فمعظمها مكي.</li>
+  </ul>
+- <p>وفي العدد: اللي عليه أكتر أهل العلم إن المدني باتفاق عشرين سورة، والمختلف فيه اتناشر سورة، والباقي مكي باتفاق، وهو اتنين وتمانين سورة.</p>
+- <p>وفايدة الباب إنه بيفرّق بين المتقدم والمتأخر، وده اللي بيتوقف عليه معرفة الناسخ من المنسوخ وفهم تدرّج التشريع.</p>
++ <p class="note">وهذه قرائن استقرائية أغلبية لا تُتخذ قواعد حاكمة، ولكل منها استثناءات ذكرها أهل العلم؛ فالمعتبر في التصنيف مجموع القرائن لا قرينة واحدة.</p>
++ <p>وفي العدد: الذي عليه أكثر أهل العلم أن المدني باتفاق عشرين سورة، والمختلف فيه اثنتا عشرة سورة، والباقي مكي باتفاق، وهو اثنتان وثمانون سورة. وهذه الأعداد منقولة عن «الإتقان» للسيوطي كما ذكرها المصدر، وقوائم السور المختلف فيها تختلف بحسب مناهج التصنيف والروايات، فلا تُتخذ إحصاءً وحيدًا نهائيًا.</p>
++ <p>وفائدة الباب أنه يفرّق بين المتقدم والمتأخر، وعليه يتوقف معرفة الناسخ من المنسوخ وفهم تدرّج التشريع.</p>
+  <p class="src">المصدر: «المكي والمدني» — أ.د. محمد بكر إسماعيل، موقع وزارة الأوقاف المصرية. <a href="https://awkafonline.gov.eg/content-sections/116/5011/%D8%A7%D9%84%D9%85%D9%83%D9%8A-%D9%88%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A">الصفحة الأصلية</a> — ونقل الأعداد عن الإتقان للسيوطي.</p>
+ </section>
+ 
+ <section class="card" id="asbab">
+  <h2>أسباب النزول</h2>
+- <p>القرآن ما نزل كله مرة واحدة، نزل مفرّقًا في مدة الرسالة، ومنه آيات نزلت في مواجهة حادثة أو ردًّا على سؤال. العلماء قسّموا النزول لقسمين: قسم نزل ابتداءً من غير سبب، وقسم نزل عقب واقعة أو سؤال، والقسم التاني هو اللي بنسميه «سبب النزول».</p>
++ <p>القرآن ما نزل كله مرة واحدة، نزل مفرّقًا في مدة الرسالة، ومنه آيات نزلت في مواجهة حادثة أو ردًّا على سؤال. العلماء قسّموا النزول لقسمين: قسم نزل ابتداءً دون سبب، وقسم نزل عقب واقعة أو سؤال، والقسم الثاني هو الذي نسميه «سبب النزول».</p>
+  <p>وتعريفه عندهم: ما نزلت الآية أو الآيات في شأنه وقت وقوعه، بيانًا لحكمه لو كان حادثة، أو جوابًا عنه لو كان سؤالًا اتوجه للنبي ﷺ.</p>
+- <p>وفيه نقطة مهمة: مش كل آية ليها سبب نزول. كتير من القرآن نزل ابتداءً، ومينفعش ندوّر لكل آية على قصة، واللي يعتبر سببًا هو الحادثة اللي وقعت في عهد النبي ﷺ، مش الحوادث القديمة اللي حكاها القرآن للعبرة زي قصص الأمم السابقة.</p>
++ <p>وهناك نقطة مهمة: ليس كل آية لها سبب نزول. وكثير من القرآن نزل ابتداءً، ولا يصح أن نبحث لكل آية عن قصة، والذي يعتبر سببًا هو الحادثة التي وقعت في عهد النبي ﷺ، لا الحوادث القديمة التي حكاها القرآن للعبرة مثل قصص الأمم السابقة.</p>
+  <div class="ex">﴿وَقُرْءَانًۭا فَرَقْنَٰهُ لِتَقْرَأَهُۥ عَلَى ٱلنَّاسِ عَلَىٰ مُكْثٍۢ وَنَزَّلْنَٰهُ تَنزِيلًۭا﴾</div>
+  <p class="src">الإسراء ١٠٦ — والمصدر: «أسباب النزول» — أ.د. محمد السيد جبريل، موقع وزارة الأوقاف المصرية. <a href="https://awkafonline.gov.eg/content-sections/116/4764/%D8%A3%D8%B3%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D9%86%D8%B2%D9%88%D9%84">الصفحة الأصلية</a></p>
+ </section>
+ 
+ <section class="card" id="awwal">
+  <h2>أول ما نزل من القرآن</h2>
+- <p>القول الصحيح اللي عليه الأحاديث إن أول ما نزل من القرآن صدر سورة العلق، أول خمس آيات، وهي اللي بتبدأ بـ﴿ٱقْرَأْ﴾. وبعدها نزل صدر سورة المدثر ﴿يَٰٓأَيُّهَا ٱلْمُدَّثِّرُ﴾ في بداية الدعوة.</p>
++ <p>القول الصحيح الذي عليه الأحاديث أن أول ما نزل من القرآن صدر سورة العلق، أول خمس آيات، وهي التي تبدأ بـ﴿ٱقْرَأْ﴾. وبعدها نزل صدر سورة المدثر ﴿يَٰٓأَيُّهَا ٱلْمُدَّثِّرُ﴾ في بداية الدعوة.</p>
+  <div class="ex">﴿ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ﴾</div>
+- <p>ومعرفة أول ما نزل وآخر ما نزل من أهم اللي بيساعد على فهم ترتيب التشريع، لأن الأحكام ما جاتش كلها مرة واحدة، جات على مراحل.</p>
++ <p>ومعرفة أول ما نزل وآخر ما نزل من أهم ما يعين على فهم ترتيب التشريع، لأن الأحكام لم تجئ كلها مرة واحدة، بل جاءت على مراحل.</p>
+  <p class="src">المصدر: «القرآن الكريم: أول ما نزل» — موقع وزارة الأوقاف المصرية. <a href="https://awkafonline.gov.eg/content-sections/116/3266/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86-%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85">الصفحة الأصلية</a> — والآية من سورة العلق ١.</p>
+ </section>
+ 
+ <section class="card" id="naskh">
+  <h2>الناسخ والمنسوخ</h2>
+- <p>النسخ معناه رفع حكم شرعي سابق بدليل شرعي جاي بعده. وهو بيقع في الأحكام العملية، وما بيقعش في العقيدة ولا في أصول الأخلاق، لأن دي حاجات ثابتة ما بتتغيرش.</p>
+- <p>والعلماء قسّموه باعتبارات: نسخ الحكم مع بقاء التلاوة، ونسخ التلاوة مع بقاء الحكم، ونسخ الاتنين مع بعض. وفيه كمان تقسيم ببدل ومن غير بدل، وتقسيم باعتبار الأخف والأثقل.</p>
++ <p>النسخ معناه رفع حكم شرعي سابق بدليل شرعي جاء بعده. وهو يقع في الأحكام العملية، ولا يقع في العقيدة ولا في أصول الأخلاق، لأن هذه أمور ثابتة لا تتغير.</p>
++ <p>والعلماء قسّموه باعتبارات: نسخ الحكم مع بقاء التلاوة، ونسخ التلاوة مع بقاء الحكم، ونسخ الاثنين معًا. وهناك أيضًا تقسيم ببدل ودون بدل، وتقسيم باعتبار الأخف والأثقل.</p>
+  <p>والدليل على جواز النسخ قوله تعالى:</p>
+  <div class="ex">﴿مَا نَنسَخْ مِنْ ءَايَةٍ أَوْ نُنسِهَا نَأْتِ بِخَيْرٍۢ مِّنْهَآ أَوْ مِثْلِهَآ﴾</div>
+- <p>ومعرفة الناسخ من المنسوخ بتحتاج نقلًا صحيحًا عن الصحابة والتابعين، مش مجرد اختلاف في الفهم. وكتير من الآيات اللي قيل إنها منسوخة الحقيقة إنها مخصّصة أو مقيّدة مش منسوخة.</p>
++ <p>ومعرفة الناسخ من المنسوخ تحتاج نقلًا صحيحًا عن الصحابة والتابعين، لا مجرد اختلاف في الفهم. وكثير من الآيات التي قيل إنها منسوخة هي في الحقيقة مخصّصة أو مقيّدة لا منسوخة.</p>
+  <p class="src">البقرة ١٠٦ — والمصدر: «النسخ في القرآن» — أ.د. محمد بكر إسماعيل، موقع وزارة الأوقاف المصرية. <a href="https://awkafonline.gov.eg/content-sections/116/4987/%D8%A7%D9%84%D9%86%D8%B3%D8%AE-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86">الصفحة الأصلية</a></p>
+ </section>
+ 
+ <section class="card" id="gharib">
+  <h2>غريب القرآن</h2>
+- <p>غريب القرآن هو الكلمات اللي بتبان غريبة على القارئ في زمانه، سواء لأنها من لغة قبيلة تانية، أو لأن معناها اتغير في الاستعمال. والعلماء صنّفوا فيه كتبًا من زمان، وأول ما بيحتاجه القارئ إنه يرجع لمعنى الكلمة في لسان العرب وفي كتب التفسير.</p>
+- <p>وعندنا في الموقع معجم كامل لكلمات القرآن مبني على الجذور: تكتب الكلمة أو جزء منها، وتلاقي الآيات اللي فيها الجذر نفسه، وتشوف معنى الجذر ومواضعه.</p>
++ <p>غريب القرآن هو الكلمات التي تبدو غريبة على القارئ في زمانه، إما لأنها من لغة قبيلة أخرى، أو لأن معناها تغيّر في الاستعمال. وقد صنّف العلماء فيه كتبًا قديمًا، وأول ما يحتاجه القارئ أن يرجع إلى معنى الكلمة في لسان العرب وفي كتب التفسير.</p>
++ <p>وفي الموقع معجم كامل لكلمات القرآن مبني على الجذور: تكتب الكلمة أو جزءًا منها، فتجد الآيات التي فيها الجذر نفسه، وترى معنى الجذر ومواضعه.</p>
+  <div class="links" style="margin-top:10px"><a href="https://samisaleh875-ai.github.io/m3jam/">افتح معجم كلمات القرآن</a></div>
+- <p class="src">المعجم مبني على جذور الكلمات من نص المصحف اللي في الموقع، والمعاني من كتب اللغة المعتمدة.</p>
++ <p class="src">المعجم مبني على جذور الكلمات من نص المصحف في الموقع، والمعاني من كتب اللغة المعتمدة.</p>
+ </section>
+ 
+ <section class="card" id="ijaz">
+  <h2>الإعجاز البياني</h2>
+- <p>الإعجاز البياني من أظهر وجوه إعجاز القرآن. القرآن نزل بلسان العرب وبكلماتهم وحروفهم، لكنه جاء في نظم ما قدروا يجاروه، مع إنهم كانوا فرسان البلاغة وأهل الفصاحة. تحدّاهم القرآن إنهم يجيبوا عشر سور من مثله، وبعدين سورة واحدة، فما استطاعوا.</p>
+- <p>والفرق بين أسلوب القرآن وأسلوب الكلام البشري إنه مش أسلوب شاعر ولا خطيب، وده اللي خلّى البلغاء يقفوا عاجزين رغم إنهم عارفين اللغة كلها. والعلماء كتبوا في ده كتب كاملة، ومنهم الباقلاني في «إعجاز القرآن».</p>
++ <p>الإعجاز البياني من أظهر وجوه إعجاز القرآن. القرآن نزل بلسان العرب وبكلماتهم وحروفهم، لكنه جاء في نظم لم يستطيعوا مجاراته، مع أنهم كانوا فرسان البلاغة وأهل الفصاحة. تحدّاهم القرآن أن يأتوا بعشر سور من مثله، ثم بسورة واحدة، فما استطاعوا.</p>
++ <p>والفرق بين أسلوب القرآن وأسلوب الكلام البشري أنه ليس أسلوب شاعر ولا خطيب، وهذا ما جعل البلغاء يقفون عاجزين مع معرفتهم اللغة كلها. وقد كتب العلماء في ذلك كتبًا كاملة، ومنهم الباقلاني في «إعجاز القرآن».</p>
+  <p class="src">المصدر: «الإعجاز البياني في القرآن الكريم» — أ.د. محمد رجب البيومي، موقع وزارة الأوقاف المصرية. <a href="https://awkafonline.gov.eg/content-sections/116/4968/%D8%A7%D9%84%D8%A5%D8%B9%D8%AC%D8%A7%D8%B2-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86-%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85">الصفحة الأصلية</a></p>
+ </section>
+ 
++<section class="card" id="lessons">
++ <h2>دروس مرئية في علوم القرآن</h2>
++ <p>سلاسل كاملة منشورة في موسوعة الشيوخ، تُفتح من مصدرها بلا إعادة رفع.</p>
++ <div class="links">
++  <a href="https://samisaleh875-ai.github.io/shuyukh/series/%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86-%D8%A3-%D8%AF-%D9%85%D8%B3%D8%A7%D8%B9%D8%AF-%D8%A7%D9%84%D8%B7%D9%8A%D8%A7%D8%B1/">علوم القرآن — د. مساعد الطيار</a>
++  <a href="https://samisaleh875-ai.github.io/shuyukh/series/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86/">برنامج علوم القرآن — د. محمد الخضيري</a>
++  <a href="https://samisaleh875-ai.github.io/shuyukh/section/tafsir/">قسم التفسير في موسوعة الشيوخ</a>
++ </div>
++</section>
++
+ <section class="card">
+  <h2>روابط تخص الموضوع</h2>
+  <div class="links">
