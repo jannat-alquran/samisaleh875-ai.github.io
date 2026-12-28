@@ -13,8 +13,22 @@
     'بنجيب موقعك…': 'Getting your location…',
     'بنجيب موقعك...': 'Getting your location…',
     'مقدرناش نحدد موقعك، اختار المدينة من القايمة': 'We could not detect your location. Please choose your city from the list.',
+    'الشهر الهجري': 'Hijri month', 'الشهر الميلادي': 'Gregorian month',
+    'عدد أيام الشهر الهجري': 'Days in the Hijri month', 'الباقي من الشهر': 'Days left in the month',
+    'يومًا': 'days', 'محسوب': 'Calculated', 'مشهور': 'Well known', 'مختلف فيه': 'Disputed',
+    'مصر': 'Egypt', 'السعودية': 'Saudi Arabia', 'التاريخ الهجري': 'Hijri date',
+    'الاثنين': 'Monday', 'الثلاثاء': 'Tuesday', 'الأربعاء': 'Wednesday', 'الخميس': 'Thursday',
+    'الجمعة': 'Friday', 'السبت': 'Saturday',
+    'الرئيسية': 'Home', 'رجوع': 'Back', 'المشهد الحي': 'Live view', 'جنة القرءان': "Jannat Al-Qur'an",
+    'شبكة المعرفة': 'Knowledge Network', 'مِعراج': "Mi'raj", 'موسوعة الشيوخ': 'Preachers Encyclopedia',
+    'موسوعة الشطرنج': 'Chess Encyclopedia', 'تطبيقاتي': 'My apps', 'موسوعة': 'Encyclopedia',
+    'المصحف': 'Mushaf', 'الأذكار': 'Adhkar', 'المكتبة': 'Library', 'المواقيت': 'Prayer times',
+    'الأقسام': 'Sections', 'المصادر': 'Sources', 'عن الموقع': 'About the site', 'الخصوصية': 'Privacy',
+    'الشروط': 'Terms', 'اتصل بنا': 'Contact us', 'الراديو': 'Radio', 'الأطفال': 'Kids',
+    'التفسير': 'Tafsir', 'الحديث': 'Hadith', 'القرءان': 'Qur\'an', 'القرآن': 'Qur\'an',
+    'القائمة': 'Menu', 'بحث في الموقع': 'Search the site',
     'موقعي': 'My location', 'مكانك': 'your location',
-    'صباحًا': 'AM', 'مساءً': 'PM', 'ص': 'AM', 'م': 'PM',
+    'صباحًا': 'AM', 'مساءً': 'PM', 'ص': 'AM', 'م': '',
     'الفجر': 'Fajr', 'الشروق': 'Sunrise', 'الظهر': 'Dhuhr', 'العصر': 'Asr', 'المغرب': 'Maghrib', 'العشاء': 'Isha',
     'محرم': 'Muharram', 'صفر': 'Safar', 'ربيع الأول': 'Rabi al-Awwal', 'ربيع الآخر': 'Rabi al-Thani',
     'جمادى الأولى': 'Jumada al-Ula', 'جمادى الآخرة': 'Jumada al-Akhira', 'رجب': 'Rajab', "شعبان": "Sha'ban",
@@ -54,9 +68,19 @@
     var t = s.trim().replace(/\u0647\u0640/g, ' AH ');
     if (!t) return null;
     if (D[t]) return D[t];
-    var out = latin(t).split(/(\s+)/).map(function (w) { return /[\u0600-\u06FF]/.test(w) ? lookup(w) : w; }).join('');
-    out = out.replace(/\s*\u060C\s*/g, ', ').replace(/\u061B/g, ';').replace(/\s+/g, ' ').trim();
-    return out === t ? null : out;
+    var toks = latin(t).split(/\s+/), out = [], i = 0;
+    while (i < toks.length) {
+      var done = false;
+      for (var n = Math.min(4, toks.length - i); n >= 2; n--) {
+        var key = toks.slice(i, i + n).join(' ');
+        if (D[key]) { out.push(D[key]); i += n; done = true; break; }
+      }
+      if (done) continue;
+      out.push(/[\u0600-\u06FF]/.test(toks[i]) ? lookup(toks[i]) : toks[i]);
+      i++;
+    }
+    var res = out.join(' ').replace(/\s*\u060C\s*/g, ', ').replace(/\u061B/g, ';').replace(/\s+/g, ' ').trim();
+    return res === t ? null : res;
   }
   function inArabicChunk(el) {
     for (var n = el; n && n.nodeType === 1; n = n.parentNode) {
@@ -71,7 +95,18 @@
       var v = n.nodeValue;
       if (!v || !/[\u0600-\u06FF\u0660-\u0669]/.test(v)) continue;
       var hasArabicLetters = /[\u0621-\u064A]/.test(v);
-      if (hasArabicLetters && inArabicChunk(n.parentNode)) continue;
+      var rtl = inArabicChunk(n.parentNode);
+      if (hasArabicLetters && rtl) {
+        /* inside an RTL block: only swap words that are known interface labels */
+        var parts = v.split(/(\s+)/).map(function (w) {
+          if (!/[\u0621-\u064A]/.test(w)) return latin(w);
+          var k = w.replace(/[\u064B-\u0652\u0670]/g, '');
+          return D[w] || D[k] || w;
+        });
+        var swapped = parts.join('');
+        if (swapped !== v) n.nodeValue = swapped;
+        continue;
+      }
       var t = tr(v);
       if (t) n.nodeValue = v.replace(v.trim(), t);
     }
@@ -110,5 +145,31 @@
   /* a light sweep for anything a widget injects later (counters, live times) */
   try { setInterval(function () { fix(document.body); }, 2500); } catch (e) {}
 
+  window.__jnTr = tr; window.__jnFix = fix;
   window.jqSetLang = function (l) { try { localStorage.setItem('jq_lang', l); } catch (e) {} };
+
+  /* shared site chrome: search overlay and the encyclopedia menu */
+  var UI = {"البحث الشامل": "Search everything", "الحديث والسيرة والعلماء": "Hadith, the Prophet's life and scholars", "الحديث النبوي": "The Prophet's Hadith", "السيرة النبوية": "The Prophet's life", "موسوعة العلماء": "Scholars encyclopedia", "الفتاوى والإرشادات": "Fatwas and guidance", "مقالات وخواطر": "Articles and reflections", "العبادة والذكر": "Worship and remembrance", "مواقيت الصلاة والقبلة": "Prayer times and Qibla", "الرقية الشرعية": "Ruqyah", "السبحة الإلكترونية": "Electronic tasbih", "الحفظ والمراجعة": "Memorisation and revision", "التسميع الصوتي": "Recitation practice", "المكتبة والوسائط": "Library and media", "المكتبة الإسلامية": "Islamic library", "إذاعة القرءان": "Qur'an radio", "ركن الأطفال": "Kids corner", "كل أقسام الموسوعة": "All encyclopedia sections", "تطبيق جنة القرءان": "Jannat Al-Qur'an app", "لا توجد أقسام مطابقة لبحثك.": "No sections match your search.", "وضع كبير ومريح": "Large comfortable text", "تقدم": "Forward", "لا توجد عناصر في المفضلة بعد. اضغط النجمة ☆ بجانب أي محطة أو قارئ لإضافته.": "Nothing in your favourites yet. Tap the star next to any station or reciter to add it.", "الرئيسية": "Home", "رجوع": "Back", "القرآن وعلومه": "Qur'an and its sciences", "القرآن الكريم": "The Holy Qur'an", "التفسير": "Tafsir", "علوم القرآن": "Qur'anic sciences", "موسوعة الشيوخ": "Preachers encyclopedia", "إذاعة القرآن": "Qur'an radio", "تطبيق جنة القرآن": "Jannat Al-Qur'an app", "ابحث في أقسام جنة القرآن": "Search Jannat Al-Qur'an sections", "ابحث عن قسم أو خدمة…": "Search for a section or service…", "قائمة جنة القرءان": "Jannat Al-Qur'an menu", "قفل القائمة": "Close the menu", "القائمة": "Menu", "الوضع النهاري": "Light mode", "الوضع الليلي": "Night mode", "تشغيل المشهد الحي": "Start the live scene", "إيقاف المشهد الحي": "Stop the live scene", "المشهد الحي": "Live scene", "شريط جنة القرءان": "Jannat Al-Qur'an bar", "جنة القرءان": "Jannat Al-Qur'an", "الأذكار": "Adhkar"};
+  (function applyUI() {
+    var keys = Object.keys(UI).sort(function (a, b) { return b.length - a.length; });
+    function fixNode(n) {
+      var t = n.nodeValue;
+      if (!t || !/[\u0600-\u06FF]/.test(t)) return;
+      var out = t;
+      for (var i = 0; i < keys.length; i++) if (out.indexOf(keys[i]) !== -1) out = out.split(keys[i]).join(UI[keys[i]]);
+      if (out !== t) n.nodeValue = out;
+    }
+    function sweepUI() {
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false), n;
+      while ((n = w.nextNode())) fixNode(n);
+    }
+    function start() {
+      sweepUI();
+      [400, 1200, 2500, 4500].forEach(function (ms) { setTimeout(sweepUI, ms); });
+      try { new MutationObserver(function () { setTimeout(sweepUI, 60); })
+        .observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+
 })();

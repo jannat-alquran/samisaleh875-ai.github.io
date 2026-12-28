@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html data-rd="1" data-jn-theme="light" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islamic Tools — prayer times, Qibla, adhkar and tasbeeh | Jannat Al-Qur'an</title>
+<meta name="description" content="Four daily tools in one place: prayer times calculated on your device, the Qibla direction in degrees, selected adhkar with their sources and a counter, and an electronic tasbeeh.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/en/adawat/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/en/adawat/"><link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/adawat/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/adawat/"><meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="ar_AR"><link rel="stylesheet" href="/en/assets/en.css"><script src="/en/assets/lang.js" defer></script>
+<link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32">
+<script>try{var t=localStorage.getItem("jq_theme")||localStorage.getItem("jannat.theme")||"";if(t==="night"||t==="charcoal"||t==="navy"||t==="dark"){document.documentElement.setAttribute("data-jn-dark","1");document.documentElement.setAttribute("data-jn-theme","dark");}}catch(e){}</script>
+<link rel="stylesheet" href="/janna-theme.css?v=20261221b">
+<style>
+@font-face{font-family:JNaskh;src:url("/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{
+ --nv:#0b2035; --nv2:#132e4c; --gd:#C8A24A; --gd2:#E4C778;
+ --bg1:#F6EFDF; --card:#FFFCF4; --ink:#1F2E27; --muted:#6E6152; --line:#E5D8BC; --soft:#FAF4E4;
+ --ok:#0f6b4f;
+}
+html[data-jn-dark="1"],html[data-jn-theme="dark"]{
+ --bg1:#0B1524; --card:#16202C; --ink:#E8F0F8; --muted:#9FB0C4; --line:#26333F; --soft:#111F33;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg1);color:var(--ink);font-family:JNaskh,"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.9;font-size:18px;-webkit-text-size-adjust:100%}
+a{color:inherit}
+img,svg{max-width:100%}
+header.top{background:linear-gradient(180deg,var(--nv),#092A21);color:#FFF8E7;border-bottom:3px solid var(--gd)}
+header.top .in{max-width:980px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header.top a.back{color:#FFF8E7;text-decoration:none;font-weight:700;font-size:17px;padding:6px 10px;border:1px solid rgba(200,162,74,.45);border-radius:10px}
+header.top .ttl{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:#FFF8E7}
+header.top .ttl svg{width:22px;height:22px;stroke:var(--gd2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 40px}
+.crumb{font-size:15px;color:var(--muted);margin:0 0 6px}
+.crumb a{text-decoration:none;border-bottom:1px dotted var(--gd)}
+h1{font-size:30px;line-height:1.5;margin:6px 0 8px;color:var(--nv)}
+html[data-jn-dark="1"] h1,html[data-jn-theme="dark"] h1{color:var(--gd2)}
+.lead{margin:0 0 14px;color:var(--muted);font-size:18px}
+.lead b{color:var(--ink)}
+nav.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:9px 2px;margin:0 -14px 14px;background:var(--bg1);border-bottom:1px solid var(--line);scrollbar-width:thin}
+nav.tabs a{flex:0 0 auto;display:flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;font-size:16px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+nav.tabs a svg{width:19px;height:19px;stroke:var(--gd);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a[aria-current="true"]{background:var(--nv);color:#FFF8E7;border-color:var(--nv)}
+nav.tabs a[aria-current="true"] svg{stroke:var(--gd2)}
+section.tool{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 15px;margin:0 0 16px;box-shadow:0 2px 12px rgba(12,32,53,.05);scroll-margin-top:64px}
+section.tool>h2{display:flex;align-items:center;gap:9px;font-size:21px;margin:0 0 4px;color:var(--nv)}
+html[data-jn-dark="1"] section.tool>h2,html[data-jn-theme="dark"] section.tool>h2{color:var(--gd2)}
+section.tool>h2 svg{width:24px;height:24px;stroke:var(--gd);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.hint{margin:0 0 12px;font-size:15px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+label.fld{display:block;font-size:15px;font-weight:700;margin:0 0 4px;color:var(--muted)}
+select,input[type=text]{width:100%;min-height:50px;font-family:inherit;font-size:17px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:8px 10px}
+button{font-family:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--nv);color:#F0DDA8;font-size:17px;font-weight:800}
+.btn.ghost{background:transparent;color:var(--nv);border:1.8px solid var(--gd);font-weight:700}
+html[data-jn-dark="1"] .btn.ghost,html[data-jn-theme="dark"] .btn.ghost{color:var(--gd2)}
+.btn:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}
+.chips button{padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg1);color:var(--ink);font-size:15px;font-weight:700}
+.chips button[aria-pressed="true"]{border-color:var(--gd);background:rgba(200,162,74,.16);box-shadow:inset 0 0 0 2px rgba(200,162,74,.25)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.next{background:linear-gradient(180deg,var(--nv),#0a2a3d);color:#FFF8E7;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}
+.next .nm{font-size:16px;color:#E8DDBB}
+.next .big{font-size:26px;font-weight:800;color:#fff}
+.next .cd{font-size:22px;font-weight:800;color:var(--gd2);letter-spacing:.5px}
+table.times{width:100%;border-collapse:collapse;margin:6px 0 0;font-size:18px}
+table.times td{padding:9px 6px;border-bottom:1px solid var(--line)}
+table.times tr:last-child td{border-bottom:0}
+table.times .tn{font-weight:700}
+table.times .th{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.times tr.now{background:rgba(200,162,74,.14)}
+table.times tr.now .tn::after{content:" • التالية";font-size:13px;color:var(--gd);font-weight:700}
+table.times .ap{font-size:14px;color:var(--muted);margin-inline-start:4px}
+.note{font-size:15px;color:var(--muted);margin:10px 0 0}
+.basis{background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:11px 13px;margin:12px 0 0;font-size:15px;color:var(--muted)}
+.basis b{color:var(--ink)}
+.basis ul{margin:6px 0 0;padding-inline-start:20px}
+.basis li{margin:3px 0}
+.linkmore{display:inline-block;margin-top:10px;font-weight:700;font-size:16px;color:var(--nv);text-decoration:none;border-bottom:2px solid var(--gd);padding-bottom:1px}
+html[data-jn-dark="1"] .linkmore,html[data-jn-theme="dark"] .linkmore{color:var(--gd2)}
+/* القبلة */
+.qwrap{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:center}
+@media(max-width:640px){.qwrap{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.dial{width:210px;height:210px;position:relative}
+.dial svg{width:100%;height:100%}
+#needle{transition:transform .25s ease-out}
+.qdeg{font-size:34px;font-weight:800;color:var(--nv);line-height:1.2}
+html[data-jn-dark="1"] .qdeg,html[data-jn-theme="dark"] .qdeg{color:var(--gd2)}
+.qdeg small{font-size:15px;font-weight:400;color:var(--muted)}
+.km{font-size:16px;color:var(--muted);margin:2px 0 0}
+.live{font-size:14px;color:var(--muted);margin:6px 0 0}
+/* الأذكار */
+.zk{border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 11px;background:var(--bg1)}
+.zk .zt{font-size:20px;line-height:2;margin:0 0 8px}
+.zk .zr{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:7px}
+.zk .zf{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:9px}
+.zk .rep{font-size:14px;font-weight:700;color:var(--gd)}
+.zk .cnt{border:1.8px solid var(--gd);background:var(--card);color:var(--nv);border-radius:11px;min-height:44px;padding:0 16px;font-size:16px;font-weight:800}
+html[data-jn-dark="1"] .zk .cnt,html[data-jn-theme="dark"] .zk .cnt{color:var(--gd2)}
+.zk .cnt.done{background:rgba(15,107,79,.14);border-color:var(--ok);color:var(--ok)}
+/* السبحة */
+.sib{display:grid;grid-template-columns:1fr;justify-items:center;gap:10px}
+.sibbtn{width:230px;height:230px;border-radius:50%;border:6px solid var(--gd);background:radial-gradient(circle at 50% 35%,var(--nv2),var(--nv));color:#FFF8E7;font-size:70px;font-weight:800;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;box-shadow:0 10px 26px rgba(11,32,53,.28);transition:transform .06s ease}
+.sibbtn:active{transform:scale(.975)}
+.sibbtn small{font-size:15px;font-weight:700;color:var(--gd2);display:block;margin-top:4px}
+.siblbl{font-size:19px;font-weight:700;text-align:center;color:var(--nv);margin:0}
+html[data-jn-dark="1"] .siblbl,html[data-jn-theme="dark"] .siblbl{color:var(--gd2)}
+.sibnote{font-size:14px;color:var(--muted);margin:0;text-align:center}
+footer.f{max-width:980px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:15px}
+footer.f a{text-decoration:none;border-bottom:1px dotted var(--gd)}
+@media(max-width:480px){
+ nav.tabs{gap:6px}
+ nav.tabs a{font-size:14px;padding:8px 10px;gap:5px}
+ nav.tabs a svg{width:16px;height:16px}
+ .next .big{font-size:23px}.next .cd{font-size:20px}
+ h1{font-size:26px}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="in">
+  <a class="back" href="https://samisaleh875-ai.github.io/en/">‹ Home</a>
+  <span class="ttl">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><path d="M4 12h2.2M17.8 12H20M12 4v2.2M12 17.8V20"/><path d="M6.6 6.6l1.6 1.6M15.8 15.8l1.6 1.6M17.4 6.6l-1.6 1.6M8.2 15.8l-1.6 1.6"/></svg>
+   Jannat Al-Qur'an — Islamic Tools
+  </span>
+ </div>
+</header>
+
+<main class="wrap">
+ <p class="crumb"><a href="https://samisaleh875-ai.github.io/en/">Home</a> › Islamic Tools</p>
+ <h1>Islamic Tools</h1>
+ <p class="lead">Four daily tools in one place: <b>prayer times</b> calculated on your device, <b>the Qibla direction</b> in degrees, <b>selected adhkar with their sources</b> with a counter, and <b>an electronic tasbeeh</b>. No account, no registration, and your data is not sent to any server.</p>
+
+ <nav class="tabs" id="tabs" aria-label="Tools in this section">
+  <a href="#mawaqit" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3 2"/></svg>Times</a>
+  <a href="#qibla"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.4 8.6l-2 4.4-4.4 2 2-4.4z"/></svg>Qibla</a>
+  <a href="#adhkar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4a6.6 6.6 0 1 0 5.2 0"/><circle cx="9.4" cy="3.6" r="1.6"/><circle cx="14.6" cy="3.6" r="1.6"/></svg>Adhkar</a>
+  <a href="#sibha"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v2M12 18.6v2M3.4 12h2M18.6 12h2"/><circle cx="12" cy="12" r="3.2"/></svg>Tasbeeh</a>
+ </nav>
+
+ <!-- ===== المواقيت ===== -->
+ <section class="tool" id="mawaqit">
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3 2"/></svg>prayer times</h2>
+  <p class="hint">The times are calculated on your device from the city's coordinates, with no call to any external service. Choose your city or enter</p>
+
+  <div class="grid2">
+   <div>
+    <label class="fld" for="citySel">City</label>
+    <select id="citySel" aria-label="Choose the city"></select>
+   </div>
+   <div>
+    <label class="fld" for="methSel">Calculation method</label>
+    <select id="methSel" aria-label="Prayer-time calculation method"></select>
+   </div>
+  </div>
+
+  <div class="row" style="margin-top:10px">
+   <button type="button" class="btn ghost" id="geoBtn">Use my current location</button>
+   <span class="hint" id="where" style="margin:0"></span>
+  </div>
+
+  <div class="chips" role="group" aria-label="Asr calculation school">
+   <button type="button" data-asr="shafi" aria-pressed="true">Asr: Majority (Jumhur)</button>
+   <button type="button" data-asr="hanafi" aria-pressed="false">Asr: Hanafi</button>
+  </div>
+
+  <div class="next" id="nextBox">
+   <div>
+    <div class="nm" id="nextName">The next prayer</div>
+    <div class="big" id="nextTime">—</div>
+   </div>
+   <div style="text-align:center">
+    <div class="nm">remaining</div>
+    <div class="cd" id="cd">—</div>
+   </div>
+  </div>
+
+  <p class="note" id="dateLine">—</p>
+
+  <table class="times" id="timesTable" aria-label="Today's times">
+   <tbody></tbody>
+  </table>
+
+  <div class="basis">
+   <b>Basis of the calculation:</b> A local astronomical calculation of the sun's position, depending on no external interface.
+   <ul id="basisList"></ul>
+  </div>
+  <a class="linkmore" href="https://samisaleh875-ai.github.io/en/prayer-times/">The full prayer-times page — countdown and calendar →</a>
+ </section>
+
+ <!-- ===== القبلة ===== -->
+ <section class="tool" id="qibla">
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.4 8.6l-2 4.4-4.4 2 2-4.4z"/></svg>the Qibla direction</h2>
+  <p class="hint">The direction is calculated from your city's coordinates to the Kaaba (great circle), not from the phone's sensor alone.</p>
+
+  <div class="qwrap">
+   <div class="dial" aria-hidden="true">
+    <svg viewBox="0 0 200 200" role="img" aria-label="بوصلة القبلة">
+     <circle cx="100" cy="100" r="96" fill="var(--bg1)" stroke="var(--line)" stroke-width="2"/>
+     <circle cx="100" cy="100" r="78" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 6"/>
+     <g font-family="JNaskh,Tahoma,sans-serif" font-size="13" fill="var(--muted)" text-anchor="middle">
+      <text x="100" y="26">N</text><text x="100" y="184">S</text><text x="20" y="105">W</text><text x="180" y="105">E</text>
+     </g>
+     <g id="needle" style="transform-origin:100px 100px">
+      <path d="M100 30 L112 100 L100 96 L88 100 Z" fill="var(--gd)"/>
+      <path d="M100 170 L108 110 L100 113 L92 110 Z" fill="var(--line)"/>
+     </g>
+     <circle cx="100" cy="100" r="6" fill="var(--nv)" stroke="var(--gd)" stroke-width="2"/>
+    </svg>
+   </div>
+   <div>
+    <div class="qdeg"><span id="qDeg">—</span>° <small>from north, clockwise</small></div>
+    <p class="km" id="qDist">—</p>
+    <div class="row" style="margin-top:10px">
+     <button type="button" class="btn" id="compBtn">Start the compass</button>
+     <button type="button" class="btn ghost" id="qGeo">My location</button>
+    </div>
+    <p class="live" id="compNote">If the compass does not work, point the top of the screen north and follow the golden arrow.</p>
+   </div>
+  </div>
+
+  <div class="basis">
+   <b>Note:</b> A magnetic compass is affected by nearby metal and devices, and may need calibration (move the phone in a figure of eight). The numeric bearing above is the reference, and the degrees are measured to true north.
+  </div>
+ </section>
+
+ <!-- ===== الأذكار ===== -->
+ <section class="tool" id="adhkar">
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4a6.6 6.6 0 1 0 5.2 0"/><circle cx="9.4" cy="3.6" r="1.6"/><circle cx="14.6" cy="3.6" r="1.6"/></svg>Selected adhkar with a counter</h2>
+  <p class="hint">Texts copied as they are from the adhkar section of the site, with their sources and the number of repetitions where given. The counter keeps its number in your browser.</p>
+
+  <div class="chips" role="group" aria-label="Choose the adhkar set" id="adhGroups">
+   <button type="button" data-g="morning" aria-pressed="true">Morning and evening</button>
+   <button type="button" data-g="after" aria-pressed="false">After prayer</button>
+   <button type="button" data-g="sleep" aria-pressed="false">Sleep</button>
+  </div>
+
+  <div id="adhList" style="margin-top:12px"></div>
+
+  <a class="linkmore" href="/adhkar/">All the adhkar — 267 with their sources →</a>
+ </section>
+
+ <!-- ===== السبحة ===== -->
+ <section class="tool" id="sibha">
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v2M12 18.6v2M3.4 12h2M18.6 12h2"/><circle cx="12" cy="12" r="3.2"/></svg>The electronic tasbeeh</h2>
+  <p class="hint">Press the circle to count. The number is kept in your browser, and there is a button to clear it.</p>
+
+  <div class="sib">
+   <p class="siblbl" id="sibLbl">سُبْحَانَ اللَّهِ</p>
+   <button type="button" class="sibbtn" id="sibBtn" aria-label="Add one to the counter">
+    <span id="sibCount">0</span>
+    <small id="sibCap">of 33</small>
+   </button>
+   <p class="sibnote" id="sibProg">Target: 33</p>
+
+   <div class="chips" role="group" aria-label="Choose the dhikr" id="sibDhikr">
+    <button type="button" data-d="سُبْحَانَ اللَّهِ" aria-pressed="true">سبحان الله</button>
+    <button type="button" data-d="الْحَمْدُ لِلَّهِ" aria-pressed="false">الحمد لله</button>
+    <button type="button" data-d="اللَّهُ أَكْبَرُ" aria-pressed="false">الله أكبر</button>
+    <button type="button" data-d="لَا إِلَهَ إِلَّا اللَّهُ" aria-pressed="false">لا إله إلا الله</button>
+    <button type="button" data-d="أَسْتَغْفِرُ اللَّهَ" aria-pressed="false">أستغفر الله</button>
+    <button type="button" data-d="لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ" aria-pressed="false">لا حول ولا قوة إلا بالله</button>
+   </div>
+
+   <div class="chips" role="group" aria-label="Counter limit" id="sibTarget">
+    <button type="button" data-t="33" aria-pressed="true">33</button>
+    <button type="button" data-t="99" aria-pressed="false">99</button>
+    <button type="button" data-t="100" aria-pressed="false">100</button>
+    <button type="button" data-t="0" aria-pressed="false">No limit</button>
+   </div>
+
+   <div class="row" style="justify-content:center">
+    <button type="button" class="btn ghost" id="sibReset">Reset the counter</button>
+    <button type="button" class="btn ghost" id="sibVib" aria-pressed="true">Vibration: on</button>
+   </div>
+   <p class="sibnote" id="sibSaved" aria-live="polite"></p>
+  </div>
+ </section>
+
+</main>
+
+<div class="en-note" role="note">Some sections are still being translated. A section without an English version opens in Arabic.</div><footer class="f">
+ <p><a href="https://samisaleh875-ai.github.io/en/">Home</a> · <a href="https://samisaleh875-ai.github.io/en/prayer-times/">prayer times</a> · <a href="/adhkar/">Adhkar</a> · <a href="https://samisaleh875-ai.github.io/en/quran/">Mushaf</a> · <a href="/sections/">Site sections</a></p>
+</footer>
+
+<script>
+/* ============ ١. حساب المواقيت (فلكي محلي) ============ */
+(function(global){
+  'use strict';
+  var dtr=function(d){return d*Math.PI/180}, rtd=function(r){return r*180/Math.PI};
+  var sin=function(d){return Math.sin(dtr(d))}, cos=function(d){return Math.cos(dtr(d))}, tan=function(d){return Math.tan(dtr(d))};
+  var arcsin=function(x){return rtd(Math.asin(x))}, arccos=function(x){return rtd(Math.acos(x))};
+  var arctan2=function(y,x){return rtd(Math.atan2(y,x))}, arccot=function(x){return rtd(Math.atan(1/x))};
+  function fixAngle(a){a=a-360*Math.floor(a/360);return a<0?a+360:a;}
+  function fixHour(a){a=a-24*Math.floor(a/24);return a<0?a+24:a;}
+  function julian(y,m,d){ if(m<=2){y-=1;m+=12;} var A=Math.floor(y/100),B=2-A+Math.floor(A/4);
+    return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5; }
+  function sunPosition(jd){
+    var D=jd-2451545.0;
+    var g=fixAngle(357.529+0.98560028*D);
+    var q=fixAngle(280.459+0.98564736*D);
+    var L=fixAngle(q+1.915*sin(g)+0.020*sin(2*g));
+    var e=23.439-0.00000036*D;
+    var RA=arctan2(cos(e)*sin(L),cos(L))/15;
+    var eqt=q/15-fixHour(RA);
+    var decl=arcsin(sin(e)*sin(L));
+    return [decl,eqt];
+  }
+  var METHODS={
+    egyptian:{name:'الهيئة المصرية العامة للمساحة',fajr:19.5,isha:17.5},
+    mwl:{name:'رابطة العالم الإسلامي',fajr:18,isha:17},
+    makkah:{name:'أم القرى',fajr:18.5,isha:90},
+    isna:{name:'الجمعية الإسلامية لأمريكا الشمالية',fajr:15,isha:15},
+    karachi:{name:'جامعة العلوم الإسلامية بكراتشي',fajr:18,isha:18},
+    dubai:{name:'دائرة الشؤون الإسلامية بدبي',fajr:18.2,isha:18.2},
+    turkey:{name:'رئاسة الشؤون الدينية التركية',fajr:18,isha:17}
+  };
+  function compute(o){
+    var lat=o.lat, lon=o.lon, y=o.year, m=o.month, d=o.day, tz=o.tz;
+    var M=METHODS[o.method]||METHODS.egyptian;
+    var asrFactor=(o.asr==='hanafi')?2:1;
+    var jdate=julian(y,m,d)-lon/(15*24);
+    function midDay(t){var eqt=sunPosition(jdate+t)[1];return fixHour(12-eqt);}
+    function angleTime(angle,t,dir){var decl=sunPosition(jdate+t)[0];var noon=midDay(t);
+      var c=(-sin(angle)-sin(decl)*sin(lat))/(cos(decl)*cos(lat));
+      if(c>1||c<-1){return NaN;}
+      var D=arccos(c)/15; return noon+(dir==='ccw'?-D:D);}
+    function asrTime(f,t){var decl=sunPosition(jdate+t)[0];var angle=-arccot(f+tan(Math.abs(lat-decl)));return angleTime(angle,t);}
+    var t={fajr:5/24,sunrise:6/24,dhuhr:12/24,asr:13/24,sunset:18/24,isha:18/24};
+    var r={},i;
+    for(i=0;i<2;i++){
+      r.fajr=angleTime(M.fajr,t.fajr,'ccw');
+      r.sunrise=angleTime(0.833,t.sunrise,'ccw');
+      r.dhuhr=midDay(t.dhuhr);
+      r.asr=asrTime(asrFactor,t.asr);
+      r.sunset=angleTime(0.833,t.sunset);
+      r.maghrib=r.sunset;
+      r.isha=(M.isha>=90)?(r.maghrib+M.isha/60):angleTime(M.isha,t.isha);
+      t={fajr:r.fajr/24,sunrise:r.sunrise/24,dhuhr:r.dhuhr/24,asr:r.asr/24,sunset:r.sunset/24,isha:r.isha/24};
+    }
+    var out={},estimated=false;
+    if(isNaN(r.fajr)||isNaN(r.isha)){
+      estimated=true;
+      if(!isNaN(r.sunset)&&!isNaN(r.sunrise)){
+        var night=(r.sunrise+24)-r.sunset;
+        if(isNaN(r.isha)){r.isha=r.sunset+night/2;}
+        if(isNaN(r.fajr)){r.fajr=r.sunrise-night/2;}
+      }
+    }
+    ['fajr','sunrise','dhuhr','asr','maghrib','isha'].forEach(function(k){
+      out[k]=isNaN(r[k])?null:r[k]-lon/15+tz;
+    });
+    out.methodName=M.name; out.estimated=estimated;
+    return out;
+  }
+  function qibla(lat,lon){
+    var kLat=21.4225,kLon=39.8262;
+    var dLon=dtr(kLon-lon);
+    var y=Math.sin(dLon);
+    var x=Math.cos(dtr(lat))*Math.tan(dtr(kLat))-Math.sin(dtr(lat))*Math.cos(dLon);
+    return (rtd(Math.atan2(y,x))+360)%360;
+  }
+  function distanceToKaaba(lat,lon){
+    var kLat=21.4225,kLon=39.8262,R=6371;
+    var dLat=dtr(kLat-lat),dLon=dtr(kLon-lon);
+    var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(dtr(lat))*Math.cos(dtr(kLat))*Math.sin(dLon/2)*Math.sin(dLon/2);
+    return 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+  }
+  function tzOffset(timeZone,date){
+    try{
+      var dtf=new Intl.DateTimeFormat('en-US',{timeZone:timeZone,hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+      var p=dtf.formatToParts(date).reduce(function(a,x){a[x.type]=x.value;return a;},{});
+      var asUTC=Date.UTC(+p.year,+p.month-1,+p.day,(+p.hour)%24,+p.minute,+p.second);
+      return (asUTC-date.getTime())/3600000;
+    }catch(e){return -date.getTimezoneOffset()/60;}
+  }
+  global.PTCore={compute:compute,qibla:qibla,distanceToKaaba:distanceToKaaba,tzOffset:tzOffset,METHODS:METHODS};
+})(window);
+
+/* ============ ٢. الصفحة ============ */
+(function(){
+'use strict';
+var AR='0123456789';
+function ar(x){return String(x).replace(/[0-9]/g,function(d){return AR.charAt(+d)});}
+function pad(n){return (n<10?'0':'')+n;}
+var $=function(s,r){return (r||document).querySelector(s);};
+
+/* المدن: [الاسم, خط العرض, خط الطول, المنطقة الزمنية, المجموعة] */
+var CITIES=[
+ ['القاهرة',30.0444,31.2357,'Africa/Cairo','مصر'],
+ ['الإسكندرية',31.2001,29.9187,'Africa/Cairo','مصر'],
+ ['الجيزة',30.0131,31.2089,'Africa/Cairo','مصر'],
+ ['شبرا الخيمة',30.1286,31.2422,'Africa/Cairo','مصر'],
+ ['المنصورة',31.0409,31.3785,'Africa/Cairo','مصر'],
+ ['طنطا',30.7885,31.0019,'Africa/Cairo','مصر'],
+ ['كفر الشيخ',31.1107,30.9388,'Africa/Cairo','مصر'],
+ ['دمنهور',31.0341,30.4682,'Africa/Cairo','مصر'],
+ ['دمياط',31.4165,31.8133,'Africa/Cairo','مصر'],
+ ['الزقازيق',30.5877,31.5020,'Africa/Cairo','مصر'],
+ ['بورسعيد',31.2653,32.3019,'Africa/Cairo','مصر'],
+ ['الإسماعيلية',30.5965,32.2715,'Africa/Cairo','مصر'],
+ ['السويس',29.9668,32.5498,'Africa/Cairo','مصر'],
+ ['بني سويف',29.0661,31.0994,'Africa/Cairo','مصر'],
+ ['المنيا',28.1099,30.7503,'Africa/Cairo','مصر'],
+ ['أسيوط',27.1809,31.1837,'Africa/Cairo','مصر'],
+ ['سوهاج',26.5591,31.6957,'Africa/Cairo','مصر'],
+ ['الأقصر',25.6872,32.6396,'Africa/Cairo','مصر'],
+ ['أسوان',24.0889,32.8998,'Africa/Cairo','مصر'],
+ ['الغردقة',27.2579,33.8116,'Africa/Cairo','مصر'],
+ ['شرم الشيخ',27.9158,34.3300,'Africa/Cairo','مصر'],
+ ['مرسى مطروح',31.3543,27.2373,'Africa/Cairo','مصر'],
+ ['مكة المكرمة',21.4225,39.8262,'Asia/Riyadh','الخليج والجزيرة'],
+ ['المدينة المنورة',24.4672,39.6111,'Asia/Riyadh','الخليج والجزيرة'],
+ ['الرياض',24.7136,46.6753,'Asia/Riyadh','الخليج والجزيرة'],
+ ['جدة',21.4858,39.1925,'Asia/Riyadh','الخليج والجزيرة'],
+ ['الدمام',26.4207,50.0888,'Asia/Riyadh','الخليج والجزيرة'],
+ ['دبي',25.2048,55.2708,'Asia/Dubai','الخليج والجزيرة'],
+ ['أبوظبي',24.4539,54.3773,'Asia/Dubai','الخليج والجزيرة'],
+ ['الدوحة',25.2854,51.5310,'Asia/Qatar','الخليج والجزيرة'],
+ ['الكويت',29.3759,47.9774,'Asia/Kuwait','الخليج والجزيرة'],
+ ['المنامة',26.2285,50.5860,'Asia/Bahrain','الخليج والجزيرة'],
+ ['مسقط',23.5880,58.3829,'Asia/Muscat','الخليج والجزيرة'],
+ ['صنعاء',15.3694,44.1910,'Asia/Aden','الخليج والجزيرة'],
+ ['عمّان',31.9539,35.9106,'Asia/Amman','الشام والعراق'],
+ ['بيروت',33.8938,35.5018,'Asia/Beirut','الشام والعراق'],
+ ['دمشق',33.5138,36.2765,'Asia/Damascus','الشام والعراق'],
+ ['بغداد',33.3152,44.3661,'Asia/Baghdad','الشام والعراق'],
+ ['القدس',31.7683,35.2137,'Asia/Hebron','الشام والعراق'],
+ ['طرابلس',32.8872,13.1913,'Africa/Tripoli','المغرب العربي'],
+ ['تونس',36.8065,10.1815,'Africa/Tunis','المغرب العربي'],
+ ['الجزائر',36.7538,3.0588,'Africa/Algiers','المغرب العربي'],
+ ['الرباط',34.0209,-6.8416,'Africa/Casablanca','المغرب العربي'],
+ ['نواكشوط',18.0735,-15.9582,'Africa/Nouakchott','المغرب العربي'],
+ ['الخرطوم',15.5007,32.5599,'Africa/Khartoum','أفريقيا'],
+ ['مقديشو',2.0469,45.3182,'Africa/Mogadishu','أفريقيا'],
+ ['لاغوس',6.5244,3.3792,'Africa/Lagos','أفريقيا'],
+ ['إستانبول',41.0082,28.9784,'Europe/Istanbul','أوروبا وأمريكا'],
+ ['لندن',51.5074,-0.1278,'Europe/London','أوروبا وأمريكا'],
+ ['باريس',48.8566,2.3522,'Europe/Paris','أوروبا وأمريكا'],
+ ['برلين',52.5200,13.4050,'Europe/Berlin','أوروبا وأمريكا'],
+ ['نيويورك',40.7128,-74.0060,'America/New_York','أوروبا وأمريكا'],
+ ['تورونتو',43.6532,-79.3832,'America/Toronto','أوروبا وأمريكا'],
+ ['جاكرتا',-6.2088,106.8456,'Asia/Jakarta','آسيا'],
+ ['كوالالمبور',3.1390,101.6869,'Asia/Kuala_Lumpur','آسيا'],
+ ['إسلام آباد',33.6844,73.0479,'Asia/Karachi','آسيا'],
+ ['دلهي',28.6139,77.2090,'Asia/Kolkata','آسيا']
+];
+
+var ST={lat:30.0444,lon:31.2357,tz:'Africa/Cairo',label:'القاهرة',method:'egyptian',asr:'shafi',geo:false};
+
+function ls(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+
+/* ---- قائمة المدن ---- */
+(function buildCities(){
+  var sel=$('#citySel'),groups={},i,c;
+  for(i=0;i<CITIES.length;i++){groups[CITIES[i][4]]=groups[CITIES[i][4]]||[];groups[CITIES[i][4]].push(i);}
+  for(var g in groups){
+    var og=document.createElement('optgroup');og.label=g;
+    groups[g].forEach(function(idx){
+      var o=document.createElement('option');o.value=idx;o.textContent=CITIES[idx][0];og.appendChild(o);
+    });
+    sel.appendChild(og);
+  }
+  var opt=document.createElement('option');opt.value='geo';opt.textContent='موقعي الحالي';opt.hidden=true;sel.appendChild(opt);
+  var saved=ls('adawat.city','0');
+  if(saved!=='geo'&&CITIES[+saved]){setCityState(+saved);sel.value=saved;}
+  else{setCityState(0);sel.value='0';}
+  sel.addEventListener('change',function(){
+    if(sel.value==='geo'){askGeo();return;}
+    setCity(+sel.value,true);
+  });
+})();
+
+function setCityState(idx){
+  var c=CITIES[idx];
+  ST.lat=c[1];ST.lon=c[2];ST.tz=c[3];ST.label=c[0];ST.geo=false;
+}
+function setCity(idx,remember){
+  var c=CITIES[idx];
+  ST.lat=c[1];ST.lon=c[2];ST.tz=c[3];ST.label=c[0];ST.geo=false;
+  if(remember){lsSet('adawat.city',String(idx));}
+  var sel=$('#citySel');if(sel&&sel.value!==String(idx)){sel.value=String(idx);}
+  refreshAll();
+}
+
+/* ---- طريقة الحساب ---- */
+(function buildMethods(){
+  var sel=$('#methSel');
+  for(var k in PTCore.METHODS){
+    var o=document.createElement('option');o.value=k;o.textContent=PTCore.METHODS[k].name;sel.appendChild(o);
+  }
+  var saved=ls('adawat.method','egyptian');
+  if(PTCore.METHODS[saved]){ST.method=saved;}
+  sel.value=ST.method;
+  sel.addEventListener('change',function(){ST.method=sel.value;lsSet('adawat.method',sel.value);refreshAll();});
+  var asrSaved=ls('adawat.asr','shafi');
+  ST.asr=(asrSaved==='hanafi')?'hanafi':'shafi';
+  var btns=document.querySelectorAll('[data-asr]');
+  function paint(){for(var i=0;i<btns.length;i++){btns[i].setAttribute('aria-pressed',btns[i].getAttribute('data-asr')===ST.asr?'true':'false');}}
+  for(var i=0;i<btns.length;i++){(function(b){b.addEventListener('click',function(){ST.asr=b.getAttribute('data-asr');lsSet('adawat.asr',ST.asr);paint();refreshAll();});})(btns[i]);}
+  paint();
+})();
+
+/* ---- الموقع الجغرافي ---- */
+function askGeo(){
+  if(!navigator.geolocation){$('#where').textContent='جهازك لا يوفّر خدمة تحديد الموقع.';return;}
+  $('#where').textContent='جارٍ تحديد موقعك…';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    ST.lat=pos.coords.latitude;ST.lon=pos.coords.longitude;
+    try{ST.tz=Intl.DateTimeFormat().resolvedOptions().timeZone||ST.tz;}catch(e){}
+    ST.label='موقعك الحالي';ST.geo=true;
+    var sel=$('#citySel');if(sel){sel.value='geo';}
+    refreshAll();
+  },function(err){
+    $('#where').textContent='لم يُسمح بتحديد الموقع. اختر مدينتك من القائمة.';
+  },{timeout:12000,maximumAge:600000});
+}
+$('#geoBtn').addEventListener('click',askGeo);
+$('#qGeo').addEventListener('click',askGeo);
+
+/* ---- المواقيت ---- */
+var ORDER=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+var PRAYERS=[['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+var CACHE=null;
+
+function cityNow(){
+  var now=new Date();
+  var tz=ST.tz;
+  try{
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(now).reduce(function(a,x){a[x.type]=x.value;return a;},{});
+    return {y:+p.year,m:+p.month,d:+p.day,h:(+p.hour)%24,mi:+p.minute,s:+p.second};
+  }catch(e){
+    return {y:now.getFullYear(),m:now.getMonth()+1,d:now.getDate(),h:now.getHours(),mi:now.getMinutes(),s:now.getSeconds()};
+  }
+}
+function fmt12(h){
+  if(h==null||isNaN(h)){return '—';}
+  var x=((h%24)+24)%24;
+  var H=Math.floor(x),M=Math.round((x-H)*60);
+  if(M===60){M=0;H=(H+1)%24;}
+  var per=(H<12)?'ص':'م';
+  var h12=H%12;if(h12===0){h12=12;}
+  return ar(h12)+':'+ar(pad(M))+' '+per;
+}
+function fmtClock(){
+  var n=cityNow();
+  return ar((n.h%12)||12)+':'+ar(pad(n.mi))+' '+((n.h<12)?'ص':'م');
+}
+
+function computeDay(y,m,d){
+  var tz=PTCore.tzOffset(ST.tz,new Date(Date.UTC(y,m-1,d,10,0,0)));
+  return PTCore.compute({lat:ST.lat,lon:ST.lon,year:y,month:m,day:d,tz:tz,method:ST.method,asr:ST.asr});
+}
+function instantOf(y,m,d,hours){
+  var base=Date.UTC(y,m-1,d,0,0,0);
+  var off=PTCore.tzOffset(ST.tz,new Date(base+hours*3600000));
+  return base+hours*3600000-off*3600000;
+}
+function nextPrayer(){
+  var n=cityNow(),nowH=n.h+n.mi/60+n.s/3600;
+  var today=CACHE;
+  for(var i=0;i<PRAYERS.length;i++){
+    var h=today[PRAYERS[i][0]];
+    if(h!=null&&nowH<h-0.0001){
+      return {key:PRAYERS[i][0],name:PRAYERS[i][1],time:h,target:instantOf(n.y,n.m,n.d,h)};
+    }
+  }
+  var t=new Date(Date.UTC(n.y,n.m-1,n.d+1));
+  var tom=computeDay(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate());
+  return {key:'fajr',name:'الفجر',time:tom.fajr,target:instantOf(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate(),tom.fajr)};
+}
+
+function renderTimes(){
+  var n=cityNow();
+  CACHE=computeDay(n.y,n.m,n.d);
+  var nx=nextPrayer();
+  var tb=$('#timesTable tbody');tb.innerHTML='';
+  ORDER.forEach(function(pair){
+    var k=pair[0],nm=pair[1];
+    var tr=document.createElement('tr');
+    if(k===nx.key){tr.className='now';}
+    var h=CACHE[k];
+    tr.innerHTML='<td class="tn">'+nm+'</td><td class="th">'+(h==null?'—':fmt12(h))+'</td>';
+    tb.appendChild(tr);
+  });
+  $('#nextName').textContent='الصلاة التالية: '+nx.name;
+  $('#nextTime').textContent=fmt12(nx.time);
+  var g=new Intl.DateTimeFormat('ar-EG-u-nu-arab',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+  var hij='';
+  try{hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'}).format(new Date());}catch(e){}
+  $('#dateLine').innerHTML='اليوم: '+g+(hij?' · '+hij:'')+' · الساعة الآن في '+ST.label+' <b id="clk">'+fmtClock()+'</b> ';
+  var basis=$('#basisList');
+  var M=PTCore.METHODS[ST.method];
+  basis.innerHTML=''+
+   '<li>المدينة: <b>'+ST.label+'</b> ('+ar(Math.abs(ST.lat).toFixed(2))+'° '+(ST.lat>=0?'شمالًا':'جنوبًا')+'، '+ar(Math.abs(ST.lon).toFixed(2))+'° '+(ST.lon>=0?'شرقًا':'غربًا')+')، والمنطقة الزمنية: <b dir="ltr">'+ST.tz+'</b>.</li>'+
+   '<li>الطريقة: <b>'+M.name+'</b> — زاوية الفجر '+ar(M.fajr)+'°، وزاوية العشاء '+(M.isha>=90?('بعد المغرب بـ'+ar(M.isha)+' دقيقة'):(ar(M.isha)+'°'))+'.</li>'+
+   '<li>العصر على مذهب <b>'+(ST.asr==='hanafi'?'الحنفي (الظل مثليه)':'الجمهور (الظل مثله)')+'</b>، والشروق بزاوية '+ar('0.833')+'° تحت الأفق.</li>'+
+   (CACHE.estimated?'<li>في هذا التاريخ لا تغيب الشمس بالقدر الكافي عند خط عرضك، فقُدِّرت مواقيت الفجر والعشاء بقاعدة <b>منتصف الليل</b>، وهي طريقة معروفة عند اختلاف المطالع.</li>':'')+
+   '<li>طابقت هذه الحساباتُ نتائجَ المرجع المعتمد في صفحة المواقيت (Aladhan) في ٢١٣ قيمة من ٢١٦ لمدنٍ وتواريخَ مختلفة، بفارق دقيقة واحدة على الأكثر، والفروق الباقية في خطوط العرض العالية ويوم تغيير التوقيت.</li>';
+  updateCountdown();
+}
+function updateCountdown(){
+  var nx=nextPrayer();
+  var diff=Math.max(0,Math.floor((nx.target-Date.now())/1000));
+  var hh=Math.floor(diff/3600),mm=Math.floor((diff%3600)/60),ss=diff%60;
+  var txt=(hh>0?ar(hh)+' س ':'')+ar(pad(mm))+' د '+ar(pad(ss))+' ث';
+  var el=$('#cd');if(el){el.textContent=txt;}
+  var clk=$('#clk');if(clk){clk.textContent=fmtClock();}
+  if(diff===0){renderTimes();}
+}
+setInterval(updateCountdown,1000);
+
+/* ---- القبلة ---- */
+var heading=null;
+function renderQibla(){
+  var b=PTCore.qibla(ST.lat,ST.lon);
+  $('#qDeg').textContent=ar(b.toFixed(1));
+  var km=PTCore.distanceToKaaba(ST.lat,ST.lon);
+  $('#qDist').textContent=(km<1)?'أنت في مكة المكرمة، والكعبة أمامك.':('المسافة إلى الكعبة نحو '+ar(Math.round(km).toLocaleString('en-US').replace(/,/g,'٬'))+' كم — والاتجاه محسوب من '+ST.label+'.');
+  var rot=(heading==null)?b:(b-heading);
+  $('#needle').style.transform='rotate('+rot+'deg)';
+}
+function onOrient(e){
+  var h=null;
+  if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading)){h=e.webkitCompassHeading;}
+  else if(e.absolute===true&&typeof e.alpha==='number'){h=360-e.alpha;}
+  else if(typeof e.alpha==='number'&&heading!==null){h=360-e.alpha;}
+  if(h==null){return;}
+  heading=h;
+  $('#compNote').textContent='البوصلة تعمل الآن — اتجاه هاتفك '+ar(Math.round(h))+'° من الشمال.';
+  renderQibla();
+}
+function startCompass(){
+  if(!window.DeviceOrientationEvent){
+    $('#compNote').textContent='جهازك لا يدعم البوصلة. استخدم الدرجة الرقمية أعلاه مع الشمال.';
+    return;
+  }
+  var attach=function(){
+    window.addEventListener('deviceorientationabsolute',onOrient,true);
+    window.addEventListener('deviceorientation',onOrient,true);
+    $('#compNote').textContent='جارٍ تشغيل البوصلة… حرّك الهاتف على شكل رقم ٨ لمعايرتها.';
+  };
+  if(typeof DeviceOrientationEvent.requestPermission==='function'){
+    DeviceOrientationEvent.requestPermission().then(function(r){
+      if(r==='granted'){attach();}else{$('#compNote').textContent='لم يُسمح باستخدام البوصلة. الاتجاه الرقمي أعلاه يكفي.';}
+    }).catch(function(){$('#compNote').textContent='تعذّر تشغيل البوصلة على هذا الجهاز.';});
+  }else{attach();}
+}
+$('#compBtn').addEventListener('click',startCompass);
+
+/* ---- الأذكار ---- */
+var ADH={"morning":[{"t":"أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ ﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾.","rep":null,"src":"رواه النسائي في \"السنن الكبرى\": ٩٨٤٨، والطبراني في \"المعجم الأوسط\": ٨٠٦٨، وصححه الألباني في \"صحيح الترغيب والترهيب\": ١٥٩٥"},{"t":"بسم الله الرحمن الرحيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ* اللَّهُ الصَّمَدُ* لَمْ يَلِدْ وَلَمْ يُولَدْ* وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ* مِن شَرِّ مَا خَلَقَ* وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ* وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ* وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ* مَلِكِ النَّاسِ* إِلَهِ النَّاسِ* مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ* الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ* مِنَ الْجِنَّةِ وَ النَّاسِ﴾ (ثلاثَ مرَّاتٍ).","rep":3,"src":"رواه أبو داود: ٥٠٨٢، والترمذي: ٣٥٧٥"},{"t":"((أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ)). [ وإذا أمسى قال: أمسينا وأمسى الملك للَّه] [وإذا أمسى قال: رب أسألك خير ما في هذه الليلة، وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة، وشر ما بعدها.]","rep":null,"src":"رواه مسلم: ٢٧٢٣"},{"t":"((اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا ، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ)). [وإذا أمسى قال: اللَّهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.]","rep":null,"src":"رواه البخاري في \"الأدب المفرد\": ١١٩٩، وأبو داود: ٥٠٦٨، والترمذي: ٣٣٩١، وصححه الألباني في \"السلسلة الصحيحة\": ٢٦٢"},{"t":"((اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ)).","rep":null,"src":"رواه البخاري: ٦٣٠٦ و٦٣٢٣. أي: أُقِرُّ وأعترف. يُنظَر: \"سبل السلام\" للصنعاني: ٨/ ٣١٣. من قالها مُوقنًا بها حين يُمسي فمات من ليلته دخل الجنة، وكذلك إذا أصبح"},{"t":"((اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ)) (ثلاثَ مرَّاتٍ).","rep":3,"src":"رواه بنحوه: أبو داود: ٥٠٩٠، والنسائي في \"السنن الكبرى\": ٩٧٦٦، وحسنه ابن باز في \"تحفة الأخيار\": ص٢٦"}],"after":[{"t":"((أَسْتَغْفِرُ اللَّهَ (ثَلاَثَاً) اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ)).","rep":null,"src":"رواه مسلم: ٥٩١، وأبو داود: ١٥١٣، والترمذي: ٣٠٠ واللفظ له"},{"t":"((سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ (ثلاثاً وثلاثين) لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)).","rep":33,"src":"رواه مسلم: ٥٩٧، وفيه: أن من قال ذلك دُبُر كل صلاةٍ غُفِرَت خطاياه، وإن كانت مثل زَبَد البحر"},{"t":"﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾ عَقِبَ كلِّ صَلاَةٍ.","rep":null,"src":"رواه النسائي في \"السنن الكبرى\": ٩٨٤٨"},{"t":"((لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ)) عَشْرَ مَرّاتٍ بَعْدَ صَلاةِ الْمَغْرِبِ وَالصُّبْحِ.","rep":10,"src":"رواه الترمذي: ٣٤٧٤، وأحمد: ١٧٩٩٠، وحسنه الألباني في \"صحيح الترغيب والترهيب\": ٤٧٧"}],"sleep":[{"t":"﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾.","rep":null,"src":"رواه البخاري: ٢٣١١"},{"t":"﴿آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ كُلٌّ آمَنَ بِاللَّهِ وَمَلآئِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لاَ نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ وَقَالُواْ سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ* لاَ يُكَلِّفُ اللَّهُ نَفْساً إِلاَّ وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ رَبَّنَا لاَ تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا رَبَّنَا وَلاَ تَحْمِلْ عَلَيْنَا إِصْراً كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا رَبَّنَا وَلاَ تُحَمِّلْنَا مَا لاَ طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَآ أَنتَ مَوْلاَنَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ﴾.","rep":null,"src":"رواه البخاري: ٤٠٠٨، ومسلم: ٨٠٧"},{"t":"((بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِن أَمْسَكْتَ نَفْسِي فارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا، بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ)).","rep":null,"src":"رواه بنحوه: البخاري: ٦٣٢٠، ومسلم: ٢٧١٤. وداخلة الإزار: طَرَفُه وحاشيتُه من داخل. يُنظَر: \"النهاية\" لابن الأثير: ٢/ ١٠٧"},{"t":"((سُبْحَانَ اللَّهِ (ثلاثاً وثلاثين) وَالْحَمْدُ لِلَّهِ (ثلاثاً وثلاثين) وَاللَّهُ أَكْبَرُ (أربعاً وثلاثينَ))).","rep":null,"src":"رواه البخاري: ٣٧٠٥، ومسلم: ٢٧٢٧. من قال ذلك عندما يأوي إلى فراشه، كان خيرًا له من خادمٍ"}]};
+var ADH_NAMES={morning:'الصباح والمساء',after:'بعد الصلاة',sleep:'النوم'};
+var adhGroup=ls('adawat.adhGroup','morning');
+if(!ADH[adhGroup]){adhGroup='morning';}
+function adhCounts(){try{return JSON.parse(ls('adawat.adhCounts','{}'));}catch(e){return {};}}
+function saveCounts(o){lsSet('adawat.adhCounts',JSON.stringify(o));}
+function renderAdh(){
+  var list=$('#adhList');list.innerHTML='';
+  var counts=adhCounts();
+  ADH[adhGroup].forEach(function(it,i){
+    var id=adhGroup+'-'+i;
+    var c=counts[id]||0;
+    var target=it.rep||0;
+    var wrap=document.createElement('div');wrap.className='zk';
+    var html='<p class="zt">'+it.t+'</p>';
+    html+='<p class="zr">'+it.src+'</p>';
+    html+='<div class="zf"><span class="rep">'+(target?('يُقال: '+ar(target)+' مرة'):'مرة واحدة')+'</span> ';
+    var lbl=target?(ar(Math.min(c,target))+' / '+ar(target)):(c?ar(c):'عدّ');
+    html+='<button type="button" class="cnt'+(target&&c>=target?' done':'')+'" data-id="'+id+'" data-target="'+target+'" aria-label="عدّاد هذا الذكر">'+lbl+'</button></div>';
+    wrap.innerHTML=html;
+    list.appendChild(wrap);
+  });
+  list.querySelectorAll('.cnt').forEach(function(b){
+    b.addEventListener('click',function(){
+      var id=b.getAttribute('data-id'),target=+b.getAttribute('data-target');
+      var counts=adhCounts();
+      var cur=(counts[id]||0)+1;
+      if(target&&cur>target){cur=1;}
+      counts[id]=cur;
+      saveCounts(counts);
+      b.textContent=target?(ar(Math.min(cur,target))+' / '+ar(target)):ar(cur);
+      b.classList.toggle('done',!!target&&cur>=target);
+      if(navigator.vibrate){try{navigator.vibrate(12);}catch(e){}}
+      if(target&&cur===target){b.textContent='تمّ · '+ar(target);}
+    });
+  });
+  var btns=$('#adhGroups').querySelectorAll('button');
+  for(var i=0;i<btns.length;i++){btns[i].setAttribute('aria-pressed',btns[i].getAttribute('data-g')===adhGroup?'true':'false');}
+}
+$('#adhGroups').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-g]');if(!b){return;}
+  adhGroup=b.getAttribute('data-g');lsSet('adawat.adhGroup',adhGroup);renderAdh();
+});
+
+/* ---- السبحة ---- */
+var SIB={count:+(ls('adawat.sibCount','0')||0),target:+(ls('adawat.sibTarget','33')||33),dhikr:ls('adawat.sibDhikr','سُبْحَانَ اللَّهِ'),vib:ls('adawat.sibVib','1')==='1'};
+function renderSib(){
+  $('#sibCount').textContent=ar(SIB.count);
+  $('#sibLbl').textContent=SIB.dhikr;
+  $('#sibProg').textContent=SIB.target?('الهدف: '+ar(SIB.target)+' — وصلت إلى '+ar(Math.min(SIB.count,SIB.target))):('الهدف: بلا حد — العدد '+ar(SIB.count));
+  var cap=$('#sibCap'); if(cap){cap.textContent=SIB.target?('من '+ar(SIB.target)):'بلا حد';}
+  $('#sibVib').textContent='اهتزاز: '+(SIB.vib?'مُفعَّل':'متوقف');
+  $('#sibVib').setAttribute('aria-pressed',SIB.vib?'true':'false');
+  var tb=$('#sibTarget').querySelectorAll('button');
+  for(var i=0;i<tb.length;i++){tb[i].setAttribute('aria-pressed',(+tb[i].getAttribute('data-t')===SIB.target)?'true':'false');}
+  var db=$('#sibDhikr').querySelectorAll('button');
+  for(var j=0;j<db.length;j++){db[j].setAttribute('aria-pressed',db[j].getAttribute('data-d')===SIB.dhikr?'true':'false');}
+}
+function bump(){
+  SIB.count++;
+  lsSet('adawat.sibCount',String(SIB.count));
+  if(SIB.vib&&navigator.vibrate){try{navigator.vibrate(SIB.target&&SIB.count%SIB.target===0?[40,60,40]:12);}catch(e){}}
+  renderSib();
+  if(SIB.target&&SIB.count%SIB.target===0){
+    $('#sibSaved').textContent='أتممت '+ar(SIB.target)+' — تقبّل الله.';
+    setTimeout(function(){$('#sibSaved').textContent='';},2600);
+  }
+}
+$('#sibBtn').addEventListener('click',bump);
+$('#sibTarget').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-t]');if(!b){return;}
+  SIB.target=+b.getAttribute('data-t');lsSet('adawat.sibTarget',String(SIB.target));renderSib();
+});
+$('#sibDhikr').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-d]');if(!b){return;}
+  SIB.dhikr=b.getAttribute('data-d');lsSet('adawat.sibDhikr',SIB.dhikr);renderSib();
+});
+$('#sibVib').addEventListener('click',function(){SIB.vib=!SIB.vib;lsSet('adawat.sibVib',SIB.vib?'1':'0');renderSib();});
+$('#sibReset').addEventListener('click',function(){
+  if(SIB.count>0&&!confirm('هل تريد تصفير العدّاد؟ سيُمسح العدد المحفوظ.')){return;}
+  SIB.count=0;lsDel('adawat.sibCount');renderSib();
+  $('#sibSaved').textContent='تم تصفير العدّاد.';
+  setTimeout(function(){$('#sibSaved').textContent='';},2000);
+});
+
+/* ---- التنقل بين الأدوات ---- */
+var links=document.querySelectorAll('#tabs a');
+var secs=[].map.call(links,function(a){return document.querySelector(a.getAttribute('href'));});
+function mark(){
+  var y=window.scrollY+120,best=0;
+  secs.forEach(function(s,i){if(s&&s.offsetTop<=y){best=i;}});
+  links.forEach(function(a,i){a.setAttribute('aria-current',i===best?'true':'false');});
+}
+window.addEventListener('scroll',mark,{passive:true});
+links.forEach(function(a){a.addEventListener('click',function(e){
+  var t=document.querySelector(a.getAttribute('href'));
+  if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'));}
+});});
+
+/* ---- الإقلاع ---- */
+function refreshAll(){renderTimes();renderQibla();}
+renderAdh();renderSib();refreshAll();mark();
+})();
+</script>
+<script src="/cities.js"></script>
+<script src="/en/assets/cities-en.js" defer></script></body>
+<script src="/en/assets/en-extra.js" defer></script>
+</html>

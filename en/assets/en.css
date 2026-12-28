@@ -11,3 +11,6 @@ html[lang="en"] .langs .lk{min-height:44px;padding:0 18px;border-radius:12px;bor
 html[lang="en"] .langs .lk:hover{border-color:var(--gold);color:var(--gold2)}
 /* keep Arabic snippets (Qur'anic text, language names) in an Arabic face */
 html[lang="en"] [dir="rtl"],html[lang="en"] .ar{font-family:"Amiri","Scheherazade New","Traditional Arabic",serif}
+
+/* the highlighted prayer row marks "next" in a CSS rule on the Arabic page */
+table.times tr.now .tn::after { content: " • Next" !important; }
