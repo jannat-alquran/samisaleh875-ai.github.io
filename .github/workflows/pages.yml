@@ -564,39 +564,26 @@ jobs:
                   sys.exit(0)
           PY
       - uses: actions/configure-pages@v6
-      - name: تعطيل تسجيل service worker (عطل حلقة reload)
+      - name: تنضيف سكربت تعطيل service worker القديم (بقى في fresh-check.js)
         id: swstub
         run: |
           set -euo pipefail
           python3 - <<'PY_SW'
-          import glob
-          STUB = ('<script>try{var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");'
-                  'if(d&&d.get){Object.defineProperty(Navigator.prototype,"serviceWorker",'
-                  '{configurable:true,enumerable:d.enumerable,get:function(){return undefined}});}}'
-                  'catch(e){}</script>')
+          import glob, re
+          MARK = 'getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker")'
+          pat = re.compile(r'<script[^>]*>(?:(?!</script>).)*?' + re.escape(MARK) + r'(?:(?!</script>).)*?</script>\s*', re.S)
           n = 0
           for p in glob.glob('**/*.html', recursive=True) + glob.glob('_site/**/*.html', recursive=True):
               if p.startswith(('.git', 'node_modules', '_shuyukh_src/')):
                   continue
-              # تطبيق القرآن محتاج الـservice worker الحقيقي: من غيره الصفحة مش بتفتح أوفلاين
-              norm = p.replace('\\', '/')
-              if norm.startswith('app/') or norm.startswith('_site/app/') or norm.startswith('_site/shuyukh/'):
-                  print('مسموح بالـsw:', norm)
-                  continue
               s = open(p, encoding='utf-8', errors='replace').read()
-              if 'sw disabled' in s:
+              if MARK not in s:
                   continue
-              low = s.lower()
-              i = low.find('<head')
-              if i < 0:
-                  continue
-              j = s.find('>', i)
-              if j < 0:
-                  continue
-              s2 = s[:j+1] + STUB + s[j+1:]
-              open(p, 'w', encoding='utf-8').write(s2)
-              n += 1
-          print('صفحات اتغطّت بـstub:', n)
+              s2, k = pat.subn('', s)
+              if k:
+                  open(p, 'w', encoding='utf-8').write(s2)
+                  n += k
+          print('نسخ الـstub اللي اتشالت:', n)
           PY_SW
 
       - name: بوابة الموقع (site-gate) — فحص وتبليغ، مش بتوقف النشر
