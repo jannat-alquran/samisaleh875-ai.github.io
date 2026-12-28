@@ -1,0 +1,52 @@
+diff --git a/index.html b/index.html
+index 09d49b7..305cd00 100644
+--- a/index.html
++++ b/index.html
+@@ -618,10 +618,10 @@ section.console{width:auto;max-width:100%;margin:14px 0 16px}
+    <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/seera.webp" alt="السيرة النبوية — محطاتٌ من سيرة النبي ﷺ" width="480" height="208" loading="lazy" decoding="async"></span>
+    <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/></svg></span><span class="tx"><b>السيرة النبوية</b><span class="dsc">حياة الرسول ﷺ وسير الصحابة</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
+   </a>
+-  <div class="card soon" data-g="marifa" data-name="التقويم الإسلامي">
++  <a class="card" data-g="marifa" data-name="التقويم الإسلامي" href="https://samisaleh875-ai.github.io/taqweem/" target="_blank" rel="noopener">
+    <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/calendar.webp" alt="التقويم الإسلامي — التاريخُ الهجريُّ والمناسبات" width="480" height="208" loading="lazy" decoding="async"></span>
+-   <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 6.2h14a1 1 0 0 1 1 1v12.6H4V7.2a1 1 0 0 1 1-1z"/><path d="M8.2 3.4v4M15.8 3.4v4M4 11h16"/><circle cx="12" cy="15" r="1.2"/></svg></span><span class="tx"><b>التقويم الإسلامي</b><span class="dsc">التواريخ الهجرية والمناسبات</span></span><span class="sp"></span><span class="tag">قريبًا</span></span>
+-  </div>
++   <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 6.2h14a1 1 0 0 1 1 1v12.6H4V7.2a1 1 0 0 1 1-1z"/><path d="M8.2 3.4v4M15.8 3.4v4M4 11h16"/><circle cx="12" cy="15" r="1.2"/></svg></span><span class="tx"><b>التقويم الإسلامي</b><span class="dsc">التواريخ الهجرية والمناسبات</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
++  </a>
+   <a class="card" data-g="marifa" data-name="المكتبة الإسلامية" href="https://samisaleh875-ai.github.io/maktaba/" target="_blank" rel="noopener">
+    <span class="shot"><img src="https://samisaleh875-ai.github.io/cards-img/maktaba.webp" alt="المكتبة الإسلامية — كتبٌ للتحميلِ المباشر" width="480" height="208" loading="lazy" decoding="async"></span>
+    <span class="cap"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4.6 19.4V6.4a1.8 1.8 0 0 1 1.8-1.8h2.4v14.8H6.4a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M10.6 19.4V4.6h3.6v14.8z"/><path d="M16 6.4l3.4 1-2.6 12.4-3.2-1z"/></svg></span><span class="tx"><b>المكتبة الإسلامية</b><span class="dsc">آلاف الكتب في مختلف العلوم</span></span><span class="sp"></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.4 6.6L9 12l5.4 5.4"/></svg></span></span>
+diff --git a/reports/allowlist.txt b/reports/allowlist.txt
+index 5748ee7..1954f87 100644
+--- a/reports/allowlist.txt
++++ b/reports/allowlist.txt
+@@ -477,3 +477,4 @@ prayer-adv.js
+ -ulama/tirmidhi (2).html
+ -ulama/umm-darda (2).html
+ -zakat/index (8).html
++taqweem/
+diff --git a/sections/index.html b/sections/index.html
+index edde690..ed46922 100644
+--- a/sections/index.html
++++ b/sections/index.html
+@@ -56,6 +56,7 @@
+   <p class="lead">مواقيت الصلاة والقبلة، الأذكار، الرقية، الإذاعة، والصيام والحج والزكاة.</p>
+   <div class="grid">
+     <a class="card" href="/prayer-times/"><b>مواقيت الصلاة والقبلة</b><span>مواقيت مدينتك واتجاه القبلة</span></a>
++    <a class="card" href="/taqweem/"><b>التقويم الإسلامي</b><span>التاريخ الهجري والمناسبات وتحويل التواريخ</span></a>
+     <a class="card" href="/adhkar/"><b>الأذكار والرقية</b><span>٢٦٧ ذكرًا بتخريجها</span></a>
+     <a class="card" href="/ruqya.html"><b>الرقية الشرعية</b><span>آيات وأدعية</span></a>
+     <a class="card" href="/radio"><b>الإذاعة الإسلامية</b><span>بث القرآن على مدار الساعة</span></a>
+diff --git a/sitemap.xml b/sitemap.xml
+index 0646773..afbf698 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -443,6 +443,8 @@
+ <url><loc>https://samisaleh875-ai.github.io/sites/</loc><lastmod>2026-12-24</lastmod></url>
+ <url><loc>https://samisaleh875-ai.github.io/stats.html</loc><lastmod>2026-12-24</lastmod></url>
+ <url><loc>https://samisaleh875-ai.github.io/surah/</loc><lastmod>2026-12-24</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/taqweem/</loc><lastmod>2026-12-28</lastmod></url>
++<url><loc>https://samisaleh875-ai.github.io/taqweem/sources.html</loc><lastmod>2026-12-28</lastmod></url>
+ <url><loc>https://samisaleh875-ai.github.io/tadabbur/</loc><lastmod>2026-12-24</lastmod></url>
+ <url><loc>https://samisaleh875-ai.github.io/tafsir-saadi/1</loc><lastmod>2026-12-24</lastmod></url>
+ <url><loc>https://samisaleh875-ai.github.io/tafsir-saadi/10</loc><lastmod>2026-12-24</lastmod></url>
