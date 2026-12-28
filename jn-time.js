@@ -314,14 +314,10 @@
       }, function () { cb(null); }, { timeout: 7000, maximumAge: 600000 });
     } catch (e) { cb(null); }
   }
-  function ipLookup(cb) {
-    try {
-      fetch('https://ipwho.is/', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
-        if (!j || j.success === false || !isFinite(j.latitude) || !isFinite(j.longitude)) return cb(null);
-        cb({ lat: +j.latitude, lng: +j.longitude, label: j.city || '' });
-      })['catch'](function () { cb(null); });
-    } catch (e) { cb(null); }
-  }
+  /* ٢٨ ديسمبر: اتشال نداء ipwho.is — الـCSP بيمنعه فكان بيفشل دايمًا،
+     ونداء خدمة خارجية بعنوان الزائر يخالف سطر الخصوصية في الموقع.
+     البديل الموجود أصلًا: موقع الجهاز بإذن الزائر، أو اختيار المدينة بيده. */
+  function ipLookup(cb) { try { cb(null); } catch (e) { } }
   function ensureCities(cb) {
     var fired = false;
     function go() { if (fired) return; fired = true; cb(); }
