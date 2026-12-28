@@ -1,12 +1,12 @@
 {
-  "schema": 1,
-  "app": "القرءان والقبلة",
-  "package": "com.samisaleh.quranqibla",
-  "versionCode": 83,
-  "versionName": "1.3.34",
-  "apk": "/app/quran-qibla.apk",
-  "bytes": 1389455,
-  "sha256": "3dfc2967aef8cc0033971570ff9b9c860fbc74ea7f2889893ca7b41dacfe7364",
-  "updated": "2026-12-27",
-  "notes": "تحديث جوّه التطبيق"
+ "schema": 1,
+ "app": "القرءان والقبلة",
+ "package": "com.samisaleh.quranqibla",
+ "versionCode": 85,
+ "versionName": "1.5.0-offline-alerts",
+ "apk": "/app/quran-qibla.apk",
+ "bytes": 9277150,
+ "sha256": "71cd41226f65cf4b65be0a51e6c5ccf45672848fbffcd71fdab3c79c608d4e09",
+ "updated": "2026-12-28",
+ "notes": "نسخة أوفلاين كاملة + تنبيهات صلاة نيتيف"
 }
