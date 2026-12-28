@@ -94,3 +94,12 @@ body.rd-hasmini{padding-bottom:76px}
 .rd-st-ext::before{width:10px;height:10px;border:0;border-top:2px solid #0b2035;border-inline-end:2px solid #0b2035;transform:rotate(45deg);margin:0}
 a.rd-station-main:hover .rd-st-ext{background:#f3f6f4}
 @media(max-width:520px){.rd-st-play{width:36px;height:36px;font-size:14px}}
+
+/* كارت القارئ: عرض كامل على الهاتف، والنجمة في الركن */
+.rd-ritem{position:relative}
+.rd-ritem .rd-fav{position:absolute;top:4px;inset-inline-end:4px;width:36px;height:36px;border:0;background:transparent;border-radius:8px}
+.rd-ritem .rd-fav:hover{background:#f3f6f4}
+.rd-ritem-main{padding-inline-end:46px}
+.rd-rn{line-height:1.45}
+.rd-rm{line-height:1.5}
+@media(max-width:520px){.rd-list{grid-template-columns:1fr}}

@@ -173,3 +173,12 @@
 @media(min-width:1000px) and (max-width:1120px){
   .wrap.tq-wrap{padding-inline:14px}
 }
+
+/* ===== ٢٨ ديسمبر: أيقونات الأبواب، تنبيه التعطل، سطر آخر تحديث ===== */
+.tq-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.tq-tabs button{display:inline-flex;align-items:center;gap:7px}
+.ti{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.tq-fail{margin:10px 0 14px;padding:12px 14px;border:1px solid #d9b38c;background:#fff8f1;color:#5c3a12;border-radius:14px;font-size:16px;line-height:1.8}
+.tq-fail b{color:#8a4b12}
+.tq-upd{display:block;margin-top:6px;font-size:15px;color:var(--rd-muted,#46617a)}
+@media(max-width:430px){.ti{width:16px;height:16px}.tq-tabs button{gap:5px}}

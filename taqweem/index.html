@@ -19,6 +19,17 @@
 <link rel="stylesheet" href="/taqweem/taqweem.css?v=20261228a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"></head>
 <body>
+<svg class="tq-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ti-cal" viewBox="0 0 24 24"><path d="M5 6.2h14a1 1 0 0 1 1 1v12.6H4V7.2a1 1 0 0 1 1-1z"/><path d="M8.2 3.4v4M15.8 3.4v4M4 11h16"/><circle cx="12" cy="15" r="1.2"/></symbol>
+  <symbol id="ti-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+  <symbol id="ti-year" viewBox="0 0 24 24"><path d="M19.4 12a7.4 7.4 0 1 1-2.2-5.2"/><path d="M19.6 4.4v4.2h-4.2"/></symbol>
+  <symbol id="ti-swap" viewBox="0 0 24 24"><path d="M4.5 8.5h13l-3-3M19.5 15.5h-13l3 3"/></symbol>
+  <symbol id="ti-star" viewBox="0 0 24 24"><path d="M12 3.2l1.9 4.6 4.6 1.9-4.6 1.9L12 16.2l-1.9-4.6L5.5 9.7l4.6-1.9z"/><circle cx="18" cy="17" r="1.7"/></symbol>
+  <symbol id="ti-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.6 8.6 0 1 0 20 14.2z"/></symbol>
+  <symbol id="ti-list" viewBox="0 0 24 24"><path d="M4.4 7h3M4.4 12h3M4.4 17h3M10.4 7h9M10.4 12h9M10.4 17h9"/><path d="M4 6.6l1.2 1.2 2-2.2" opacity=".9"/></symbol>
+  <symbol id="ti-book" viewBox="0 0 24 24"><path d="M5 5.4c2.6-1.2 4.7-.9 7 .7 2.3-1.6 4.4-1.9 7-.7v13c-2.6-1.2-4.7-.9-7 .7-2.3-1.6-4.4-1.9-7-.7z"/><path d="M12 6.1v13"/></symbol>
+  <symbol id="ti-gear" viewBox="0 0 24 24"><path d="M4.4 7.2h15.2M4.4 12h15.2M4.4 16.8h15.2"/><circle cx="9" cy="7.2" r="2"/><circle cx="15.4" cy="12" r="2"/><circle cx="8.2" cy="16.8" r="2"/></symbol>
+</svg>
 <div class="wrap tq-wrap"><main>
 
 <section class="tq-card">
@@ -28,20 +39,30 @@
   <div class="tq-note" id="tqMethodNote">
     <b>مصدر التاريخ:</b> الحساب على جدول <b>أم القرى</b>، وهو حسابٌ لا إعلانٌ رسمي؛ فقد يختلف يومًا عن ثبوت الهلال عندك.
     والمعتبر في بلدك هو إعلان الجهة الرسمية. <a href="/taqweem/sources.html">المصادر وحدود الدقة</a>
+    <span class="tq-upd">آخر تحديث للبيانات: <span id="tqUpdated">—</span></span>
   </div>
 </section>
 
 <nav class="tq-tabs" role="tablist" aria-label="أبواب التقويم">
-  <button type="button" role="tab" id="tab-today" aria-controls="p-today" aria-selected="true" data-tab="today">اليوم</button>
-  <button type="button" role="tab" id="tab-month" aria-controls="p-month" aria-selected="false" data-tab="month">الشهر</button>
-  <button type="button" role="tab" id="tab-year" aria-controls="p-year" aria-selected="false" data-tab="year">السنة</button>
-  <button type="button" role="tab" id="tab-convert" aria-controls="p-convert" aria-selected="false" data-tab="convert">التحويل</button>
-  <button type="button" role="tab" id="tab-events" aria-controls="p-events" aria-selected="false" data-tab="events">المناسبات</button>
-  <button type="button" role="tab" id="tab-seasons" aria-controls="p-seasons" aria-selected="false" data-tab="seasons">المواسم</button>
-  <button type="button" role="tab" id="tab-plan" aria-controls="p-plan" aria-selected="false" data-tab="plan">المخطط</button>
-  <button type="button" role="tab" id="tab-mine" aria-controls="p-mine" aria-selected="false" data-tab="mine">تقويمي</button>
-  <button type="button" role="tab" id="tab-settings" aria-controls="p-settings" aria-selected="false" data-tab="settings">الإعدادات</button>
+  <button type="button" role="tab" id="tab-today" aria-controls="p-today" aria-selected="true" data-tab="today"><svg class="ti" aria-hidden="true"><use href="#ti-cal"></use></svg>اليوم</button>
+  <button type="button" role="tab" id="tab-month" aria-controls="p-month" aria-selected="false" data-tab="month"><svg class="ti" aria-hidden="true"><use href="#ti-grid"></use></svg>الشهر</button>
+  <button type="button" role="tab" id="tab-year" aria-controls="p-year" aria-selected="false" data-tab="year"><svg class="ti" aria-hidden="true"><use href="#ti-year"></use></svg>السنة</button>
+  <button type="button" role="tab" id="tab-convert" aria-controls="p-convert" aria-selected="false" data-tab="convert"><svg class="ti" aria-hidden="true"><use href="#ti-swap"></use></svg>التحويل</button>
+  <button type="button" role="tab" id="tab-events" aria-controls="p-events" aria-selected="false" data-tab="events"><svg class="ti" aria-hidden="true"><use href="#ti-star"></use></svg>المناسبات</button>
+  <button type="button" role="tab" id="tab-seasons" aria-controls="p-seasons" aria-selected="false" data-tab="seasons"><svg class="ti" aria-hidden="true"><use href="#ti-moon"></use></svg>المواسم</button>
+  <button type="button" role="tab" id="tab-plan" aria-controls="p-plan" aria-selected="false" data-tab="plan"><svg class="ti" aria-hidden="true"><use href="#ti-list"></use></svg>المخطط</button>
+  <button type="button" role="tab" id="tab-mine" aria-controls="p-mine" aria-selected="false" data-tab="mine"><svg class="ti" aria-hidden="true"><use href="#ti-book"></use></svg>تقويمي</button>
+  <button type="button" role="tab" id="tab-settings" aria-controls="p-settings" aria-selected="false" data-tab="settings"><svg class="ti" aria-hidden="true"><use href="#ti-gear"></use></svg>الإعدادات</button>
 </nav>
+
+<noscript><div class="tq-fail" role="alert">
+  <b>أدوات التقويم تحتاج تشغيل جافاسكربت في متصفحك.</b>
+  الأرقام والتواريخ المكتوبة في الصفحة تظهر، لكن الشبكة والمحوّل والمناسبات تحتاج جافاسكربت. شغّله ثم أعد تحميل الصفحة.
+</div></noscript>
+<div class="tq-fail" id="tqFail" hidden role="alert">
+  <b>تعذّر تشغيل أدوات التقويم في متصفحك.</b>
+  الأرقام والتواريخ تظهر أعلاه، لكن الشبكة والمحوّل يحتاجان جافاسكربت. جرّب تحديث الصفحة أو متصفحًا آخر.
+</div>
 
 <section class="tq-panel" id="p-today" role="tabpanel" aria-labelledby="tab-today">
   <div class="tq-card">
@@ -255,6 +276,7 @@
     </div>
     <h3>التنبيهات</h3>
     <div class="tq-check"><input type="checkbox" id="stRemind"><label for="stRemind">إظهار المناسبة داخل الصفحة في يومها (بلا إشعارات خارجية)</label></div>
+    <div class="tq-field"><label for="stRemindTime">وقت ظهور التذكير في الصفحة</label><select id="stRemindTime"></select></div>
     <div class="tq-check"><input type="checkbox" id="stFast"><label for="stFast">إظهار مخطط الصيام والأيام المستحبة</label></div>
     <div class="tq-note">لا يرسل الموقع أي إشعار خارج المتصفح، ولا يطلب إذن إشعارات. إن أردت تنبيهًا على هاتفك فاستخدم تقويم هاتفك بعد إضافة الموعد.</div>
     <h3>الخصوصية</h3>

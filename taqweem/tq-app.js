@@ -14,6 +14,12 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function n(v) { return TQ.num(v, S.digits); }
+  function timeText(v) {
+    var p = String(v || '07:00').split(':'), h = +p[0], m = +p[1];
+    if (isNaN(h) || isNaN(m)) return '٧:٠٠ ص';
+    var ap = h < 12 ? 'ص' : 'م', hh = h % 12; if (hh === 0) hh = 12;
+    return n(hh) + ':' + (m < 10 ? '٠' + n(m) : n(m)) + ' ' + ap;
+  }
   function fmtISO(s) { var p = String(s || '').split('-'); if (p.length !== 3) return String(s || ''); return n(+p[2]) + ' ' + TQ.gName(+p[1]) + ' ' + n(+p[0]); }
   function store(k, v) {
     try {
@@ -37,7 +43,7 @@
     ['FR', 'فرنسا', 'Europe/Paris'], ['DE', 'ألمانيا', 'Europe/Berlin'], ['US', 'أمريكا (نيويورك)', 'America/New_York'],
     ['CA', 'كندا (تورونتو)', 'America/Toronto'], ['AU', 'أستراليا (سيدني)', 'Australia/Sydney']
   ];
-  var DEF = { country: 'EG', method: 'umalqura', weekStart: 6, digits: 'ar', view: 'both', remind: true, showFast: true };
+  var DEF = { country: 'EG', method: 'umalqura', weekStart: 6, digits: 'ar', view: 'both', remind: true, remindTime: '07:00', showFast: true };
   var S = (function () {
     var o = store('tq.settings.v1') || {}, out = {}, k;
     for (k in DEF) out[k] = (o[k] !== undefined) ? o[k] : DEF[k];
@@ -65,13 +71,9 @@
     var s = STATUS[st] || ['—', 'calc'];
     return '<span class="tq-badge ' + s[1] + '">' + s[0] + '</span>';
   }
-  function reviewBadge(ev) {
-    return ev.review === 'reviewed'
-      ? '<span class="tq-badge rev">مراجَع شرعيًا</span>'
-      : '<span class="tq-badge rev">المراجعة الشرعية: قيد المراجعة</span>';
-  }
 
   var TABS = ['today', 'month', 'year', 'convert', 'events', 'seasons', 'plan', 'mine', 'settings'];
+  var DATA_UPDATED = '2026-12-28';   // تاريخ آخر تحديث لبيانات المناسبات والمصادر
   function showTab(t) {
     if (TABS.indexOf(t) === -1) t = 'today';
     state.tab = t;
@@ -125,6 +127,7 @@
       html += evs.map(function (e) {
         return '<div class="tq-event-line"><b>' + esc(e.ar) + '</b>' + statusBadge(e.status) + '<p>' + esc(e.desc) + '</p></div>';
       }).join('');
+      html += '<p class="tq-small">التنبيه داخل الصفحة فقط، ويظهر من الساعة ' + esc(timeText(S.remindTime)) + ' في يوم المناسبة.</p>';
     } else if (evs.length) {
       html += '<p class="tq-small">في هذا اليوم ' + n(evs.length) + ' مناسبة؛ التنبيهات مخفية من الإعدادات.</p>';
     }
@@ -438,7 +441,7 @@
       else if (e.rule.t === 'season') when = 'شهر ' + TQ.hName(e.rule.m);
       var nx = r ? '<div class="when">القادم: ' + esc(TQ.fmtH(r.h)) + ' — ' + esc(TQ.fmtG(r.g)) + '</div>'
         : '<div class="when">' + esc(when) + '</div>';
-      return '<div class="tq-ev"><h3>' + esc(e.ar) + statusBadge(e.status) + reviewBadge(e) + '</h3>' + nx +
+      return '<div class="tq-ev"><h3>' + esc(e.ar) + statusBadge(e.status) + '</h3>' + nx +
         '<p>' + esc(e.desc) + '</p>' +
         (e.refs && e.refs.length ? '<ul class="refs">' + e.refs.map(function (x) {
           return '<li><a href="' + esc(x.u) + '">' + esc(x.t) + '</a></li>';
@@ -447,9 +450,8 @@
         '<p class="tq-small">آخر تحديث: ' + esc(fmtISO(e.updated)) + '</p></div>';
     }).join('') || '<div class="tq-empty">لا مناسبات في هذا الشهر.</div>';
 
-    var pending = TQ.allEvents().filter(function (e) { return e.review !== 'reviewed'; }).length;
-    $('evReviewNote').innerHTML = '<b>حالة المراجعة:</b> كل مناسبة هنا موثقة بمصادرها، و' + n(pending) +
-      ' منها لم تُعرض بعد على مراجع شرعي متخصص؛ والموقع ينقل نصوص المصادر ويترك الحكم لأهل العلم.';
+    $('evReviewNote').innerHTML = '<b>حالة المحتوى:</b> لكل مناسبة هنا مصدرها المكتوب، ووسم نوع تاريخها: محسوب أو مشهور أو مختلف فيه. ' +
+      'ومنهج الاختيار وحدود الدقة في صفحة <a href="/taqweem/sources.html">المصادر والمنهجية</a>.';
   }
 
   function renderSeasons() {
@@ -730,6 +732,18 @@
     $('stDigits').value = S.digits;
     $('stView').value = S.view;
     $('stRemind').checked = !!S.remind;
+    if ($('stRemindTime')) {
+      var sel = $('stRemindTime');
+      if (!sel.options.length) {
+        var opts = '', hh, mm;
+        for (hh = 0; hh < 24; hh++) for (mm = 0; mm < 60; mm += 30) {
+          var v = (hh < 10 ? '0' : '') + hh + ':' + (mm === 0 ? '00' : '30');
+          opts += '<option value="' + v + '">' + esc(timeText(v)) + '</option>';
+        }
+        sel.innerHTML = opts;
+      }
+      sel.value = S.remindTime || '07:00';
+    }
     $('stFast').checked = !!S.showFast;
     var r = TQ.tableRange();
     $('stRange').textContent = r ? (TQ.arNum(r.from) + '–' + TQ.arNum(r.to)) : '—';
@@ -746,9 +760,13 @@
       renderToday(); renderMonth(); renderYear();
     });
     $('stWeek').addEventListener('change', function () { S.weekStart = +this.value; saveS(); renderMonth(); renderYear(); });
-    $('stDigits').addEventListener('change', function () { S.digits = this.value; saveS(); TQ.setDigits(S.digits); renderToday(); renderMonth(); renderYear(); renderEvents(); renderSeasons(); renderPlan(); });
+    $('stDigits').addEventListener('change', function () { S.digits = this.value; saveS(); TQ.setDigits(S.digits); var ts = $('stRemindTime'); if (ts) ts.innerHTML = ''; renderSettings(); renderToday(); renderMonth(); renderYear(); renderEvents(); renderSeasons(); renderPlan(); });
     $('stView').addEventListener('change', function () { S.view = this.value; saveS(); renderMonth(); });
     $('stRemind').addEventListener('change', function () { S.remind = this.checked; saveS(); renderToday(); });
+    if ($('stRemindTime')) $('stRemindTime').addEventListener('change', function () {
+      var v = String(this.value || '').match(/^\d{2}:\d{2}$/) ? this.value : '07:00';
+      S.remindTime = v; saveS(); renderToday();
+    });
     $('stFast').addEventListener('change', function () { S.showFast = this.checked; saveS(); renderPlan(); });
     $('stClearMine').addEventListener('click', function () {
       if (!confirm('حذف كل مناسباتك الشخصية من هذا الجهاز؟')) return;
@@ -805,9 +823,20 @@
     $('cvY').value = TODAYH.y; $('cvM').value = TODAYH.m;
     fillMonthSelect($('mnM'), true);
     renderToday();
+    var updEl = $('tqUpdated');
+    if (updEl) updEl.textContent = fmtISO(DATA_UPDATED);
     try { nextPrayer(); } catch (e) { }
     var hash = (location.hash || '').replace('#', '');
     showTab(TABS.indexOf(hash) !== -1 ? hash : 'today');
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  function fail(msg) {
+    var el = document.getElementById('tqFail');
+    if (el) { el.hidden = false; if (msg) el.setAttribute('data-msg', msg); }
+  }
+  function start() {
+    try { boot(); var el = document.getElementById('tqFail'); if (el) el.hidden = true; }
+    catch (e) { fail(e && e.message ? e.message : ''); }
+  }
+  window.addEventListener('error', function () { fail(''); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
