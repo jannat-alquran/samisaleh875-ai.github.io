@@ -450,7 +450,7 @@ html[data-theme="midnight"]{
 
 /* ---------- أسماء مختصرة للمكوّنات ---------- */
 html[data-jn-ds]{
-  --jn-ff:'PlexArabic','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
+  --jn-ff:var(--jn-font-arabic,'PlexArabic','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif);
   --jn-ff-quran:'KFGQPC Hafs','AmiriJQ',serif;
 
   --jn-t1:14px; --jn-t2:16px; --jn-t3:18px; --jn-t4:21px;

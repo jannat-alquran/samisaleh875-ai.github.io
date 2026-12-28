@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-jn-theme="dark" data-mode="new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاينة نظام الخطوط العربية الموحّد — جَنَّةُ القُرءَانِ</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#04122b">
+<style>
+/* خط «قبل» — نفس خط الواجهة القديم (Cairo) عشان المقارنة تكون حقيقية */
+@font-face{font-family:'JNCairo';src:url('/fonts/cairo-arabic.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'JNaskh';src:url('/fonts/noto-naskh.woff2') format('woff2');font-weight:400 700;font-display:swap}
+
+:root{
+  --bg:#04122b;--ink:#f5f9ff;--muted:#b7c9e4;--gold:#e9c46f;--gold2:#ffeec0;
+  --line:rgba(233,196,111,.26);--card:#0a1c3a;--card2:#0d2244;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink)}
+body{margin:0;padding:0 0 40px;font-size:17px;line-height:1.9}
+header.jn{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:#071733}
+header.jn a{color:var(--gold2);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:15px}
+header.jn b{color:var(--gold);font-size:17px}
+main{max-width:920px;margin:0 auto;padding:18px 16px}
+h1{font-size:clamp(27px,7vw,34px);line-height:1.35;margin:8px 0 6px;color:var(--gold2);font-weight:700}
+h2{font-size:clamp(22px,5.5vw,27px);line-height:1.35;margin:26px 0 8px;color:var(--gold);font-weight:700}
+h3{font-size:20px;margin:18px 0 6px;color:var(--gold2);font-weight:600}
+p{margin:0 0 14px}
+.lead{color:var(--muted);font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.quran-text{font-size:24px;line-height:2.2;color:var(--gold2);text-align:center;padding:14px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card2);margin:0 0 6px}
+.ayah-ref{text-align:center;color:var(--muted);font-size:15px;margin:0 0 16px}
+table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:16px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:right}
+th{background:var(--card2);color:var(--gold2);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.btn{font-size:17px;font-weight:600;line-height:1.3;padding:11px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--gold);color:#04122b;border-color:var(--gold)}
+.btn:disabled{opacity:.5}
+label{display:block;font-size:15px;color:var(--gold2);margin:0 0 6px;font-weight:500}
+input[type=text],select,textarea{width:100%;font-size:17px;line-height:1.6;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#071733;color:var(--ink)}
+textarea{min-height:84px}
+.err{color:#ffb4a8;font-size:15px;margin:6px 0 0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 14px}
+.nums div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}
+.nums b{display:block;color:var(--gold2);font-size:15px;font-weight:600;margin-bottom:2px}
+.note{font-size:14px;color:var(--muted);line-height:1.8}
+.toggle{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#071733;border-bottom:1px solid var(--line)}
+.toggle button{font-size:15px;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--gold);color:#04122b;border-color:var(--gold)}
+.toggle span{font-size:14px;color:var(--muted)}
+audio{width:100%;margin:0 0 6px}
+
+/* ---------- وضع «قبل»: خط الواجهة القديم ---------- */
+html[data-mode="old"] body,
+html[data-mode="old"] button,
+html[data-mode="old"] input,
+html[data-mode="old"] select,
+html[data-mode="old"] textarea,
+html[data-mode="old"] table,
+html[data-mode="old"] .btn{
+  font-family:'JNCairo','Cairo',system-ui,'Segoe UI',Tahoma,Arial,sans-serif;
+}
+html[data-mode="old"] h1,
+html[data-mode="old"] h2,
+html[data-mode="old"] h3{font-family:'JNCairo','Cairo',system-ui,'Segoe UI',Tahoma,Arial,sans-serif}
+html[data-mode="old"] .quran-text{font-family:'JNCairo','Cairo','Noto Naskh Arabic',serif}
+</style>
+<link rel="stylesheet" href="/assets/css/jn-typography.css">
+</head>
+<body>
+<header class="jn">
+  <a href="/">الرئيسية</a>
+  <b>معاينة نظام الخطوط العربية الموحّد</b>
+</header>
+
+<div class="toggle">
+  <button id="bNew" aria-pressed="true" onclick="setMode('new')">بعد (النظام الجديد)</button>
+  <button id="bOld" aria-pressed="false" onclick="setMode('old')">قبل (الخط القديم)</button>
+  <span>نفس النص، نفس المقاسات — الخط بس اللي بيتغيّر.</span>
+</div>
+
+<main>
+  <h1>نظامُ الخطوطِ العربيّةِ الموحَّدُ لموقعِ جَنَّةُ القُرءانِ — صفحةُ معاينةٍ قبلَ النشر</h1>
+  <p class="lead">صفحةُ اختبارٍ واحدةٍ تجمعُ كلَّ الحالاتِ اللي بِنختبرُ بيها الخطَّ الجديد: فقرةٌ طويلةٌ بالهمزاتِ والتشكيلِ، وعنوانٌ طويلٌ جدًّا، وأرقامٌ وتواريخٌ ونِسَبٌ، وجدولٌ وأزرارٌ ونموذجٌ إدخال، وآيةٌ قرآنيّةٌ بالرسمِ العُثمانيِّ، ومشغّلُ صوت.</p>
+
+  <h2>١) فقرة عربية طويلة بالهمزات والتشكيل</h2>
+  <p>أَكَّدَ فريقُ التَّطويرِ أنَّ توحيدَ الخطِّ العربيّ في الموقعِ كلِّه يبدأُ بجَردٍ دقيقٍ لكلِّ مُحدِّداتِ الخطوطِ، ثُمَّ بإعدادِ رموزٍ مركزيّةٍ تُغطّي المقاساتَ والأوزانَ وارتفاعاتِ الأسطرِ، مع إبقاءِ خطِّ المصحفِ العُثمانيِّ مُستقلًّا تمامًا. ولا يَجوزُ أن يُؤدّي توحيدُ خطِّ الواجهةِ إلى تغييرِ شكلِ المصحفِ أو مواضعِ الوقفِ أو علاماتِ الآياتِ. والأهمُّ: ألّا يُستخدَمَ «!important» على مستوى الموقعِ؛ لأنَّهُ قد يَكسِرُ الأيقوناتِ والمكوّناتِ الخاصّةَ. ويُراعى في كلِّ صفحةٍ أن يكونَ حجمُ نصِّ المحتوى ١٧ بكسلًا على الأقلِّ، وأن يبقى ارتفاعُ السطرِ مريحًا للقراءةِ الطويلةِ، خاصّةً لِمَن نظرُه ضعيفٌ. والأولويّةُ دايمًا للوضوحِ: «إِنَّ مَعَ العُسْرِ يُسْرًا».</p>
+  <p>ويَحرِصُ الفريقُ على اختبارِ الألفِ الممدودةِ والمقصورةِ (آ ـ ى)، والتاءِ المربوطةِ والهاءِ (ة ـ ه)، والهمزاتِ على السطرِ وعلى النبرةِ (ء ـ ئ ـ ؤ ـ أ ـ إ)، والتطويلِ (ـ)، وعلاماتِ التشكيلِ المركّبةِ: فَتْحَتَيْن، ضَمَّتَيْن، كَسْرَتَيْن، شَدَّةً مع فتحةٍ، وسكونًا، ومَدَّةً. وكمان: الأرقامُ العربيّةُ الهنديّةُ (٠١٢٣٤٥٦٧٨٩) والغربيّةُ (0123456789).</p>
+
+  <h2>٢) أرقام وتواريخ ونسب</h2>
+  <div class="nums">
+    <div><b>أرقام هندية</b>٠١٢٣٤٥٦٧٨٩</div>
+    <div><b>أرقام غربية</b>0123456789</div>
+    <div><b>تاريخ هجري</b>١٩ رجب ١٤٤٨ هـ</div>
+    <div><b>تاريخ ميلادي</b>٢٨ ديسمبر ٢٠٢٦ م</div>
+    <div><b>تاريخ إنجليزي</b>28 December 2026</div>
+    <div><b>نسبة مئوية</b>٧٥٪ · 75%</div>
+    <div><b>رقم عشري</b>٣٬٢٥٠٫٧٥ · 3,250.75</div>
+    <div><b>وقت</b>٢:٥٧ صباحًا</div>
+  </div>
+
+  <h2>٣) نص مختلط عربي/إنجليزي وروابط</h2>
+  <p>الرابط الرسمي: <span dir="ltr">https://samisaleh875-ai.github.io/quran/1.html</span> — والبريد: <span dir="ltr">info@example.com</span>. والجملة دي فيها English words وسط النص العربي عشان نتأكد إن الاتجاه والتباعد مش بيتلخبطوا.</p>
+
+  <h2>٤) آية قرآنية بالرسم العثماني</h2>
+  <div class="quran-text">وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِنْ مُدَّكِرٍ ۞</div>
+  <p class="ayah-ref">سورة القمر — الآية ١٧ · النص ده بخط المصحف المعتمد ومش بيتغيّر مع نظام الخطوط العام</p>
+
+  <h2>٥) جدول</h2>
+  <table>
+    <thead><tr><th>السورة</th><th>عدد الآيات</th><th>النوع</th></tr></thead>
+    <tbody>
+      <tr><td>الفاتحة</td><td>٧</td><td>مكية</td></tr>
+      <tr><td>البقرة</td><td>٢٨٦</td><td>مدنية</td></tr>
+      <tr><td>الكهف</td><td>١١٠</td><td>مكية</td></tr>
+      <tr><td>الإخلاص</td><td>٤</td><td>مكية</td></tr>
+    </tbody>
+  </table>
+
+  <h2>٦) أزرار</h2>
+  <div class="btns">
+    <button class="btn primary">ابدأ من المصحف</button>
+    <button class="btn">تصفّح الأبواب</button>
+    <button class="btn" disabled>غير متاح الآن</button>
+  </div>
+
+  <h2>٧) نموذج إدخال ورسالة خطأ</h2>
+  <div class="card">
+    <label for="nm">الاسم</label>
+    <input id="nm" type="text" value="سامي صالح" style="margin-bottom:12px">
+    <label for="cty">المدينة</label>
+    <select id="cty" style="margin-bottom:12px">
+      <option>دسوق</option><option>القاهرة</option><option>الإسكندرية</option>
+    </select>
+    <label for="msg">ملاحظتك</label>
+    <textarea id="msg" style="margin-bottom:8px">الخط الجديد أوضح في القراءة الطويلة إن شاء الله.</textarea>
+    <p class="err">مثال رسالة خطأ: من فضلك اكتب بريدًا صحيحًا.</p>
+    <div class="btns" style="margin:12px 0 0"><button class="btn primary">إرسال</button></div>
+  </div>
+
+  <h2>٨) مشغّل صوت</h2>
+  <audio controls preload="none" src="/letters/l01.mp3"></audio>
+  <p class="note">مثال مشغّل الصوت داخل الصفحة — نفس شكل مشغّل التلاوة في الموقع.</p>
+
+  <h2>٩) عنوان فرعي وتفاصيل صغيرة</h2>
+  <h3>تعليق/مصدر بحجم صغير وتباين كافٍ</h3>
+  <p class="note">المصدر: «المواصفات التنفيذية لنظام الخطوط العربية الموحد لموقع جنة القرءان» — إصدار تنفيذي، ٢٨ ديسمبر ٢٠٢٦. الخط: Noto Sans Arabic Variable v2.012 — رخصة SIL Open Font License 1.1 — مستضاف محليًا.</p>
+</main>
+
+<script>
+function setMode(m){
+  document.documentElement.setAttribute('data-mode', m);
+  document.getElementById('bNew').setAttribute('aria-pressed', m === 'new');
+  document.getElementById('bOld').setAttribute('aria-pressed', m === 'old');
+}
+(function(){
+  var q = new URLSearchParams(location.search);
+  setMode(q.get('mode') === 'old' ? 'old' : 'new');
+})();
+</script>
+</body>
+</html>

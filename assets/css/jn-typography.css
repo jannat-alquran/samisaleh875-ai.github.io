@@ -1,0 +1,102 @@
+/* ==========================================================================
+   جَنَّةُ القُرءَانِ — نظام الخطوط العربية الموحّد
+   assets/css/jn-typography.css — الملف المركزي الوحيد للطباعة العربية
+   ٢٨ ديسمبر ٢٠٢٦ · حسب «المواصفات التنفيذية لنظام الخطوط العربية الموحد»
+
+   • الخط: Noto Sans Arabic Variable v2.012 (SIL Open Font License 1.1)
+     مستضاف محليًا في /assets/fonts/ — مفيش أي خدمة خطوط خارجية.
+   • مفيش !important على مستوى الموقع (قسم ١٤ من المواصفات).
+   • نص المصحف العثماني خارج النظام ده تمامًا — الاستثناء في القسم ٤ تحت.
+   • الملف بيتحمّل آخر حاجة في <head> عشان قواعده تغلب قواعد الصفحات
+     القديمة اللي بنفس الخصوصية، من غير !important.
+   ========================================================================== */
+
+/* ---------- ١) تحميل الخط محليًا ---------- */
+@font-face{
+  font-family:"Noto Sans Arabic";
+  src:url("/assets/fonts/noto-sans-arabic-variable.woff2") format("woff2");
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+}
+
+/* ---------- ٢) رموز النظام الطباعي (Design Tokens) ---------- */
+:root{
+  /* العائلة: الخيار الأساسي ثم بدائل تقنية فقط */
+  --jn-font-arabic:"Noto Sans Arabic","IBM Plex Sans Arabic","Tajawal",Tahoma,Arial,sans-serif;
+
+  /* المقاسات */
+  --jn-text-base:17px;        /* نص أساسي */
+  --jn-text-secondary:16px;   /* نص ثانوي */
+  --jn-text-small:15px;       /* نص صغير */
+  --jn-text-min:14px;         /* الحد الأدنى — ممنوع أصغر من كده */
+  --jn-h1:clamp(27px,7vw,38px);
+  --jn-h2:clamp(22px,5.5vw,28px);
+  --jn-h3:21px;
+  --jn-h4:19px;
+  --jn-card-title:19px;
+  --jn-btn:17px;
+
+  /* ارتفاع السطر */
+  --jn-line-body:1.9;
+  --jn-line-reading:1.95;
+  --jn-line-heading:1.35;
+  --jn-line-ui:1.3;
+
+  /* الأوزان المستخدمة فعليًا — ٤٠٠/٥٠٠/٦٠٠/٧٠٠ فقط */
+  --jn-w-regular:400;
+  --jn-w-medium:500;
+  --jn-w-semibold:600;
+  --jn-w-bold:700;
+
+  /* خط المصحف المعتمد — بيتغيّرش إلا بمراجعة مسؤول المصحف */
+  --jn-mushaf-font:"KFGQPC Hafs","Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
+
+  /* الخط الحالي المثبَّت لنص السور في صفحات /quran/N.html —
+     مقصود إنه يفضل زي ما هو وقت تعميم خط الواجهة. تغييره قرار منفصل. */
+  --jn-quran-page-font:"JNCairo","Cairo",system-ui,"Segoe UI",Tahoma,Arial,sans-serif;
+}
+
+/* ---------- ٣) القواعد الأساسية ---------- */
+html{
+  font-family:var(--jn-font-arabic);
+  font-synthesis:none;
+  text-rendering:optimizeLegibility;
+}
+body{font-family:var(--jn-font-arabic)}
+button,input,select,textarea,optgroup{font-family:var(--jn-font-arabic)}
+
+h1,h2,h3,h4,h5,h6{
+  line-height:var(--jn-line-heading);
+  font-weight:var(--jn-w-bold);
+  font-synthesis:weight;
+}
+p,li,dd,blockquote{line-height:var(--jn-line-reading)}
+
+/* عمود قراءة مريح على الشاشات الكبيرة (٦٥–٨٠ محرفًا) */
+@media (min-width:1024px){
+  .reading-column{max-width:72ch;margin-inline:auto}
+}
+
+/* ---------- ٤) استثناء المصحف: النص القرآني بخطه العثماني المعتمد ----------
+   النطاق ده محدد وقصير ومقصود. ممنوع يتوسّع لبقية الصفحة.
+   النص العثماني (KFGQPC Hafs) ملفه وإعداداته ما اتغيّرش. */
+.qf,
+.quran-text,.uthmani-text,[data-script="uthmani"],
+.mushaf,.aybox,.qt,.bsm,.mtq p,.mtitem .mtt,.tsmwords,
+.kay,.hzay,.qzt,.hayahline,.aAyahTxt,.asnm,.dtxt,.wqsym,.kname,
+.du_i,.ex,.zt,.zr,
+#jqHeroT,.tayt,.tayt *{
+  font-family:var(--jn-mushaf-font);
+  letter-spacing:0;
+  font-synthesis:weight style small-caps;
+}
+
+/* نص السور في صفحات /quran/N.html — مثبَّت حرفيًا على خطه الحالي.
+   هنا !important اضطرارية ومحدودة: قاعدة .a في reading.css بتفرض خط الواجهة
+   على كل فقرة آية بـ!important، ولازم نحمي نص القرءان منها. النطاق ده
+   هو فقرات الآيات بس (data-script="uthmani") — مش !important على مستوى الموقع. */
+[data-script="uthmani"],p[data-script="uthmani"],p.a[data-script="uthmani"]{
+  font-family:var(--jn-quran-page-font)!important;
+  font-synthesis:weight style small-caps;
+}

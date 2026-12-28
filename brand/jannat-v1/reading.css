@@ -29,7 +29,7 @@
 
 /* ---------- ١) الرموز (الفاتح = الافتراضي) ---------- */
 :root{
-  --rd-sans:'JNCairo','Cairo',system-ui,'Segoe UI',Tahoma,Arial,sans-serif;
+  --rd-sans:var(--jn-font-arabic,'JNCairo','Cairo',system-ui,'Segoe UI',Tahoma,Arial,sans-serif);
   --rd-bg:#e9f1f8;
   --rd-page:#ffffff;
   --rd-ink:#0b2035;
