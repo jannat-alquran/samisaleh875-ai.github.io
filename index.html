@@ -2,10 +2,13 @@
 <html lang="ar" dir="rtl" data-pal="gold">
 <head><meta name="build" content="20261227-223200-fixcw"><script>try{var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");if(d&&d.get){Object.defineProperty(Navigator.prototype,"serviceWorker",{configurable:true,enumerable:d.enumerable,get:function(){return undefined}});}}catch(e){}</script><script>try{var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");if(d&&d.get){Object.defineProperty(Navigator.prototype,"serviceWorker",{configurable:true,enumerable:d.enumerable,get:function(){return undefined}});}}catch(e){}</script><script>/* جَنَّة — تنضيف أي service worker أو كاش قديم قبل أي حاجة */
 try{
+  /* ٢٨ ديسمبر ٢٠٢٦: التنضيف ده على مستوى الأصل كله، فكان بيمسح كاش التطبيق (qapp5-…) ويسجّل
+     خروج الـSW بتاع /app/، فيتكسر الأوفلاين لأي حد فتح الرئيسية بعد ما ثبّت التطبيق.
+     بقى محدود: الـSW بتاع /app/ ما يتلمسش، والكاشات تتمسح بالبادئة janna- بس. */
   if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){
-    navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})});
+    navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{if(r.scope&&/\/app\/$/.test(r.scope))return;r.unregister()}catch(e){}})});
   }
-  if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){try{caches.delete(k)}catch(e){}})});}
+  if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){try{if(String(k).indexOf('janna-')!==0)return;caches.delete(k)}catch(e){}})});}
 }catch(e){}
 </script>
 

@@ -23,22 +23,38 @@
     b.setAttribute("title", night ? "الوضع النهاري" : "الوضع الليلي");
     b.innerHTML = night ? sun : moon;
   }
-  function toggleNight() {
-    if (typeof window.jqSetTheme === "function") {
-      if (jnIsNight()) {
-        var last = "bronze";
-        try { last = localStorage.getItem(LIGHTKEY) || "bronze"; } catch (e) {}
-        if (last === "night") last = "bronze";
-        window.jqSetTheme(last);
-      } else {
-        var cur = jnCurPalette() || "bronze";
-        try { localStorage.setItem(LIGHTKEY, cur); } catch (e) {}
-        window.jqSetTheme("night");
+  /* ٢٨ ديسمبر ٢٠٢٦: الرجوع للفاتح كان مستحيل. السبب: عند الدخول لليلي بنحفظ «آخر بالِتة فاتحة»
+     من jnCurPalette()، واللي بترجّع "" على أي صفحة مفيهاش data-jqt، فبتتحوّل لـ"bronze" —
+     والبرونزي غامقة. فالمستخدم كان بيدخل ليلي وبعدين يروح لبرونزي ويفضل غامق.
+     الحل: "light" بقت حالة معروفة بنرجّعها بإزالة كل آثار البالِتة الغامقة. */
+  function jnToLight() {
+    var h = document.documentElement;
+    try { localStorage.removeItem("jq_theme"); } catch (e) {}
+    h.removeAttribute("data-jqt");
+    h.removeAttribute("data-jn-dark");
+    h.setAttribute("data-jn-theme", "light");
+    var cls = (" " + h.className + " ").replace(/ jn-theme-[a-z]+ /g, " ").replace(/\s+/g, " ").replace(/^ | $/g, "");
+    h.className = (cls ? cls + " " : "") + "light";
+    var st = h.style, i, prop;
+    for (i = st.length - 1; i >= 0; i--) { prop = st[i]; if (prop.indexOf("--jn-") === 0) st.removeProperty(prop); }
+    try {
+      if (document.body) {
+        document.body.style.removeProperty("background-color");
+        document.body.style.removeProperty("color");
+        document.body.classList.remove("dark");
       }
-      paintThemeBtn();
-      return;
-    }
-    setTheme(getTheme() === "light" ? "dark" : "light");
+    } catch (e) {}
+    try { localStorage.setItem(KEY, "light"); } catch (e) {}
+  }
+  function jnToNight() {
+    var cur = jnCurPalette();
+    try { localStorage.setItem(LIGHTKEY, cur || "light"); } catch (e) {}
+    if (typeof window.jqSetTheme === "function") { window.jqSetTheme("night"); }
+    else { setTheme("dark"); }
+    try { localStorage.setItem(KEY, "dark"); } catch (e) {}
+  }
+  function toggleNight() {
+    if (jnIsNight()) { jnToLight(); } else { jnToNight(); }
     paintThemeBtn();
   }
   function setTheme(t) { try { localStorage.setItem(KEY, t); } catch (e) {} apply(t); }
@@ -251,7 +267,8 @@ var darkCss=''
       if (window.history && window.history.length > 1) window.history.back(); else location.href = "/";
     });
     document.getElementById("jnThemeBtn").addEventListener("click", toggleNight);
-    apply(getTheme());
+    /* الاختيار المحفوظ بيتقرأ أول تحميل: "dark" بس هي اللي بتتطبّق، والفاتح هو الافتراضي */
+    if (getTheme() === "dark") { jnToNight(); } else { apply("light"); }
     paintThemeBtn();
     [300, 1200].forEach(function (ms) { setTimeout(paintThemeBtn, ms); });
   }
