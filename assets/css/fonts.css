@@ -21,15 +21,15 @@
 @font-face{font-family:'Aref Ruqaa';src:url('/fonts/aref-ruqaa-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Aref Ruqaa';src:url('/fonts/aref-ruqaa-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 
-html[data-site-font="amiri"] body{font-family:'Amiri',"Segoe UI",Tahoma,system-ui,sans-serif}
-html[data-site-font="scheherazade"] body{font-family:'Scheherazade New',"Segoe UI",Tahoma,system-ui,sans-serif}
-html[data-site-font="lateef"] body{font-family:'Lateef',"Segoe UI",Tahoma,system-ui,sans-serif}
-html[data-site-font="cairo"] body{font-family:'Cairo',"Segoe UI",Tahoma,system-ui,sans-serif}
-html[data-site-font="tajawal"] body{font-family:'Tajawal',"Segoe UI",Tahoma,system-ui,sans-serif}
-html[data-site-font="almarai"] body{font-family:'Almarai',"Segoe UI",Tahoma,system-ui,sans-serif}
-html[data-site-font="noto-kufi"] body{font-family:'Noto Kufi Arabic',"Segoe UI",Tahoma,system-ui,sans-serif}
-html[data-site-font="reem-kufi"] body{font-family:'Reem Kufi',"Segoe UI",Tahoma,system-ui,sans-serif}
-html[data-site-font="aref-ruqaa"] body{font-family:'Aref Ruqaa',"Segoe UI",Tahoma,system-ui,sans-serif}
+html[data-site-font="amiri"] body{font-family:'Amiri',"Segoe UI",Tahoma,system-ui,sans-serif!important}
+html[data-site-font="scheherazade"] body{font-family:'Scheherazade New',"Segoe UI",Tahoma,system-ui,sans-serif!important}
+html[data-site-font="lateef"] body{font-family:'Lateef',"Segoe UI",Tahoma,system-ui,sans-serif!important}
+html[data-site-font="cairo"] body{font-family:'Cairo',"Segoe UI",Tahoma,system-ui,sans-serif!important}
+html[data-site-font="tajawal"] body{font-family:'Tajawal',"Segoe UI",Tahoma,system-ui,sans-serif!important}
+html[data-site-font="almarai"] body{font-family:'Almarai',"Segoe UI",Tahoma,system-ui,sans-serif!important}
+html[data-site-font="noto-kufi"] body{font-family:'Noto Kufi Arabic',"Segoe UI",Tahoma,system-ui,sans-serif!important}
+html[data-site-font="reem-kufi"] body{font-family:'Reem Kufi',"Segoe UI",Tahoma,system-ui,sans-serif!important}
+html[data-site-font="aref-ruqaa"] body{font-family:'Aref Ruqaa',"Segoe UI",Tahoma,system-ui,sans-serif!important}
 
 .jn-fontsheet{position:fixed;inset:0;z-index:10050;display:none;align-items:flex-end;justify-content:center;background:rgba(8,20,34,.45)}
 .jn-fontsheet.on{display:flex}
