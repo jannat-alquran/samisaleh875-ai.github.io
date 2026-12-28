@@ -182,3 +182,15 @@
 .tq-fail b{color:#8a4b12}
 .tq-upd{display:block;margin-top:6px;font-size:15px;color:var(--rd-muted,#46617a)}
 @media(max-width:430px){.ti{width:16px;height:16px}.tq-tabs button{gap:5px}}
+
+/* ===== ٢٨ ديسمبر: قائمة مناسبات السنة المخبوزة في HTML ===== */
+.tq-baked{margin:18px 0 10px;padding:14px 16px;border:1px solid var(--rd-line,#cfdeeb);border-radius:16px;background:#fffdf8}
+.tq-baked h2{margin:0 0 6px;font-size:22px;color:#6f4d12;text-align:start}
+.tq-baked-list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:7px}
+.tq-baked-list li{font-size:17px;line-height:1.8;color:#2b4257;border-bottom:1px dashed #e6dfcd;padding-bottom:6px}
+.tq-baked-list .d{display:block;font-size:19px;color:#3d5570;letter-spacing:.3px}
+.tq-baked-list .d b{color:#0b2035;font-weight:800}
+.tq-baked-list li:last-child{border-bottom:0}
+.tq-baked-list b{color:#0b2035}
+.tq-baked .st{display:inline-block;font-size:14px;font-weight:700;color:#6f4d12;background:#fdf5e5;border:1px solid #e3cf9f;border-radius:999px;padding:1px 9px;margin-inline-start:6px}
+@media(min-width:1000px){.tq-baked-list{grid-template-columns:1fr 1fr;column-gap:22px}}
