@@ -184,3 +184,35 @@
     document.body.appendChild(f);
   });
 })();
+
+/* ==========================================================================
+   علامات التجويد — تُحمّل على صفحات السور فقط (/quran/N)
+   إن غاب أي شيء (ملف ناقص، تحميل فاشل، متصفح قديم) تبقى الصفحة تُقرأ عادي بلا نقاط.
+   ========================================================================== */
+(function () {
+  try {
+    var m = location.pathname.match(/^\/quran\/(\d{1,3})(?:\.html)?\/?$/);
+    if (!m) return;
+    var n = parseInt(m[1], 10);
+    if (!(n >= 1 && n <= 114)) return;
+    function boot() {
+      try {
+        if (!document.querySelector('p.a')) return;
+        if (document.querySelector('script[data-tj-boot]')) return;
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = '/assets/css/tajweed-marks.css?v=20261228a';
+        document.head.appendChild(css);
+        window.__TJ_SURAH = n;
+        var sc = document.createElement('script');
+        sc.src = '/assets/js/tajweed-marks.js?v=20261228a';
+        sc.defer = true;
+        sc.setAttribute('data-tj-boot', '1');
+        sc.onerror = function () { };
+        document.head.appendChild(sc);
+      } catch (e) { }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  } catch (e) { }
+})();

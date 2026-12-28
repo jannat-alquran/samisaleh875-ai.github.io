@@ -1,0 +1,19 @@
+/* نقاط التجويد: طبقة منفصلة فوق النص، لا تلمس النص ولا تزيحه. */
+p.a{position:relative}
+.tj-layer{position:absolute;inset:0;pointer-events:none;z-index:1}
+.tj-d{position:absolute;width:5px;height:5px;margin:0;padding:0;border-radius:50%;background:#a9761f;opacity:.85;
+  transform:translate(-50%,0);pointer-events:auto;cursor:pointer;display:block}
+.tj-d:hover,.tj-d:focus{opacity:1;box-shadow:0 0 0 3px rgba(169,118,31,.18)}
+@media (max-width:520px){.tj-d{width:6px;height:6px;transform:translate(-50%,0)}}
+[data-jn-dark="1"] .tj-d{background:#e0b466;opacity:.9}
+.tj-panel{position:fixed;inset-inline:12px;bottom:14px;max-width:520px;margin-inline:auto;display:none;
+  background:#fffaf0;color:#3a2c12;border:1px solid #d9b877;border-radius:14px;padding:12px 40px 12px 14px;
+  font-size:15px;line-height:1.75;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:9999}
+.tj-panel.on{display:block}
+.tj-panel b{display:block;margin-bottom:4px;font-size:16px;color:#7a5312}
+.tj-close{position:absolute;inset-inline-end:8px;top:6px;border:0;background:transparent;font-size:22px;line-height:1;
+  color:#8a6a2a;cursor:pointer;padding:6px}
+[data-jn-dark="1"] .tj-panel{background:#241d10;color:#f2e6cd;border-color:#6b5222}
+[data-jn-dark="1"] .tj-panel b{color:#e0b466}
+.tj-legend{font-size:14px;line-height:1.7;color:#6f5a2c;margin:10px 0 6px}
+[data-jn-dark="1"] .tj-legend{color:#c9b489}
