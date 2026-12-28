@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-28T07:30:09+02:00",
+ "generated_at": "2026-12-28T08:09:14+02:00",
  "note": "Every English page that is complete and ready. The language button must read this file: show the English link only for pages listed here. Paths are absolute from the site root.",
- "count": 164,
+ "count": 175,
  "live_count": 126,
- "pending_publication": 38,
+ "pending_publication": 49,
  "pages": [
   {
    "en": "/en/ad3iya/",
@@ -13,6 +13,21 @@
   {
    "en": "/en/adhkar/safar.html",
    "ar": "/adhkar/safar.html",
+   "live": false
+  },
+  {
+   "en": "/en/alam/",
+   "ar": "/alam/",
+   "live": false
+  },
+  {
+   "en": "/en/asma/",
+   "ar": "/asma/",
+   "live": false
+  },
+  {
+   "en": "/en/asmaa/",
+   "ar": "/asmaa/",
    "live": false
   },
   {
@@ -66,6 +81,16 @@
    "live": true
   },
   {
+   "en": "/en/duaa/",
+   "ar": "/duaa/",
+   "live": false
+  },
+  {
+   "en": "/en/fatawa/",
+   "ar": "/fatawa/",
+   "live": false
+  },
+  {
    "en": "/en/fatwa/",
    "ar": "/fatwa/",
    "live": false
@@ -111,6 +136,11 @@
    "live": false
   },
   {
+   "en": "/en/m3jam/",
+   "ar": "/m3jam/",
+   "live": false
+  },
+  {
    "en": "/en/maktaba/catalog/",
    "ar": "/maktaba/catalog/",
    "live": false
@@ -123,6 +153,11 @@
   {
    "en": "/en/maktaba/sources/",
    "ar": "/maktaba/sources/",
+   "live": false
+  },
+  {
+   "en": "/en/masader/",
+   "ar": "/masader/",
    "live": false
   },
   {
@@ -176,6 +211,11 @@
    "live": false
   },
   {
+   "en": "/en/qiraat/",
+   "ar": "/qiraat/",
+   "live": false
+  },
+  {
    "en": "/en/quran/",
    "ar": "/quran.html",
    "live": true
@@ -203,6 +243,11 @@
   {
    "en": "/en/rijal/",
    "ar": "/rijal/",
+   "live": false
+  },
+  {
+   "en": "/en/salahayat/",
+   "ar": "/salahayat/",
    "live": false
   },
   {
@@ -788,6 +833,16 @@
   {
    "en": "/en/surah/",
    "ar": "/surah/",
+   "live": false
+  },
+  {
+   "en": "/en/tadabbur/",
+   "ar": "/tadabbur/",
+   "live": false
+  },
+  {
+   "en": "/en/tajweed/",
+   "ar": "/tajweed/",
    "live": false
   },
   {
