@@ -234,3 +234,19 @@ main .jn-reveal,main > section{opacity:1!important;transform:none!important;tran
 @media(min-width:700px){
   .hub-hero h1,html[data-rd="1"] section.card.hub-hero h1{font-size:36px!important;line-height:1.4!important}
 }
+
+/* أسئلة وأجوبة سريعة */
+#faq details.faq{
+  border:1px solid var(--rd-gold,#c8a24a);border-radius:12px;padding:0;margin:10px 0;
+  background:var(--card,#fff);overflow:hidden}
+#faq details.faq summary{
+  cursor:pointer;padding:12px 14px;font-weight:700;font-size:1rem;line-height:1.7;
+  list-style:none;color:inherit}
+#faq details.faq summary::-webkit-details-marker{display:none}
+#faq details.faq summary::before{content:"▾";color:var(--rd-gold,#c8a24a);margin-inline-end:8px;display:inline-block;transition:transform .2s}
+#faq details.faq[open] summary::before{transform:rotate(180deg)}
+#faq details.faq summary:focus-visible{outline:2px solid var(--rd-gold,#c8a24a);outline-offset:2px}
+#faq .faqbody{padding:0 14px 12px;font-size:1rem;line-height:1.9}
+#faq .faqbody p{margin:8px 0}
+#faq .faqmore a{color:var(--rd-gold,#b8912f);font-weight:700;text-decoration:none}
+html[data-theme="dark"] #faq details.faq{background:#1e1b16;border-color:#8a7434}
