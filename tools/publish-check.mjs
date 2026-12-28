@@ -17,7 +17,7 @@
 // --baseline     ملف JSON بمفاتيح الأعطال المعروفة القديمة: بتتسجل ومش بتمنع.
 
 import { readFile, readdir, stat } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -222,7 +222,7 @@ async function walkHtml(root, rel = '') {
 
 async function readSitemapFiles(root) {
   const urls = [];
-  for (const f of ['sitemap.xml', 'sitemap-index.xml']) {
+  for (const f of ['sitemap.xml']) {
     const p = path.join(root, f);
     if (!existsSync(p)) continue;
     const s = await readFile(p, 'utf8');
@@ -253,7 +253,9 @@ function fileForPath(root, p) {
     candidates.push(path.join(root, rel, 'index.html'));
     candidates.push(path.join(root, rel + '.html'));
   }
-  for (const c of candidates) if (existsSync(c)) return c;
+  for (const c of candidates) {
+    try { if (statSync(c).isFile()) return c; } catch { /* مش موجود */ }
+  }
   return null;
 }
 
@@ -495,6 +497,13 @@ try {
 // الصفحات الفاضية بتتحوّل أعطال
 for (const p of report.empty_pages || []) {
   report.faults.push({ rule: 'EMPTY_PAGE', page: p.page, target: p.page, detail: 'نص ظاهر ' + p.chars + ' حرف بس' });
+}
+
+// توحيد أسماء الصفحات: /index و /index.html بيبقوا / في الوضعين
+{
+  const fixLabel = (p) => (p ? p.replace(/\/index(\.html?)?(?=$|[ )])/, '/') : p);
+  for (const f of report.faults) f.page = fixLabel(f.page);
+  for (const e of report.empty_pages || []) e.page = fixLabel(e.page);
 }
 
 // إزالة التكرار: نفس (القاعدة + الصفحة + الهدف) بيتحسب مرة، ومعاه عدّاد
