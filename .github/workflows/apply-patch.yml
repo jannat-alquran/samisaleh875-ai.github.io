@@ -1,0 +1,57 @@
+name: apply-patch
+
+# تطبيق باتش جاهز من داخل المستودع ودفعه إلى main.
+# يُشغَّل يدويًا فقط، ويُستخدم لنشر حزم كبيرة (مثل نظام الخطوط: ١٠٤٧ ملفًا)
+# بدل رفع كل ملف من واجهة الويب. يُحذف بعد الانتهاء.
+on:
+  workflow_dispatch:
+    inputs:
+      patch_path:
+        description: "مسار ملف الباتش داخل المستودع (مثال: patches/jn-typography.patch)"
+        required: true
+        type: string
+      extract_path:
+        description: "اختياري: مسار ملف tar.gz يُفك في جذر المستودع قبل تطبيق الباتش"
+        required: false
+        type: string
+      message:
+        description: "رسالة الكوميت"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: فك الحزمة إن وُجدت
+        if: ${{ inputs.extract_path != '' }}
+        run: |
+          set -euo pipefail
+          test -f "${{ inputs.extract_path }}"
+          tar xzf "${{ inputs.extract_path }}" -C .
+          echo "تم فك ${{ inputs.extract_path }}"
+      - name: تطبيق الباتش
+        run: |
+          set -euo pipefail
+          test -f "${{ inputs.patch_path }}"
+          git apply --check "${{ inputs.patch_path }}"
+          git apply "${{ inputs.patch_path }}"
+          echo "تم تطبيق الباتش"
+      - name: الكوميت والدفع
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "لا تغييرات"
+            exit 0
+          fi
+          git commit -m "${{ inputs.message }}"
+          git push
