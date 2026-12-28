@@ -193,4 +193,45 @@
 <script src="/sami-header.js" data-site="jannat" data-apk="https://samisaleh875-ai.github.io/apps.html" data-globe="1" data-langclick="#lang" defer></script>
 <script src="/bigmode.js" defer></script><script src="/js/site-nav.js" defer></script><script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
 <link rel="stylesheet" href="/janna-theme.css?v=20261221b"><script src="/js/build-check.js?v=2" defer></script>
+<style>
+.rc-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.rc-bar button{font:inherit;font-size:15px;padding:6px 12px;border-radius:10px;border:1px solid #9cc7dc;background:#eef7fa;color:#0e7490;cursor:pointer}
+.rc-count{font-weight:700;color:#0e7490}
+</style>
+<script>
+(function(){
+  "use strict";
+  var CFG={"container":"main","selector":"li.bk","title":".bt","prefix":"k","label":"شارك الكتاب","countHost":"main h1","unit":"كتابًا","skipH1":true};
+  var D="٠١٢٣٤٥٦٧٨٩";
+  function ar(x){return String(x).replace(/[0-9]/g,function(c){return D[+c];});}
+  var box=document.querySelector(CFG.container)||document.body;
+  var items=Array.prototype.slice.call(document.querySelectorAll(CFG.selector));
+  items=items.filter(function(el){ if(CFG.skipH1&&el.querySelector('h1'))return false; return true;});
+  items.forEach(function(el,i){
+    if(!el.id) el.id=CFG.prefix+(i+1);
+    el.setAttribute("role","listitem");
+    var bar=document.createElement("div");
+    bar.className="rc-bar";
+    bar.innerHTML='<button type="button" class="rc-share" data-i="'+i+'">'+CFG.label+'</button>';
+    el.appendChild(bar);
+  });
+  if(box&&items.length) box.setAttribute("role","list");
+  document.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest(".rc-share"):null;
+    if(!b) return;
+    e.preventDefault();
+    var el=items[+b.getAttribute("data-i")]; if(!el) return;
+    var t=el.querySelector(CFG.title);
+    var head=t?t.textContent.trim():el.textContent.replace(/\s+/g," ").trim().slice(0,120);
+    var txt=head+" — جنة القرءان";
+    var url=location.origin+location.pathname+"#"+el.id;
+    if(navigator.share){ navigator.share({title:head,text:txt,url:url}).catch(function(){}); return; }
+    var done=function(){ b.textContent="تم النسخ"; setTimeout(function(){ b.textContent=CFG.label; },2000); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt+" "+url).then(done,function(){ window.prompt("انسخ",txt+" "+url); }); }
+    else window.prompt("انسخ",txt+" "+url);
+  });
+  var host=document.querySelector(CFG.countHost);
+  if(host&&items.length){ var c=document.createElement("span"); c.className="rc-count"; c.textContent=" · "+ar(items.length)+" "+CFG.unit; host.appendChild(c); }
+})();
+</script>
 </body></html>

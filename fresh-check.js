@@ -30,13 +30,25 @@
     if (/^\/(app|shuyukh)(\/|$)/.test(p)) return;
     var d = Object.getOwnPropertyDescriptor(Navigator.prototype, 'serviceWorker');
     if (d && d.get) {
+      /* بدل ما نرجّع undefined (اللي كان بيكسر أي صفحة بتعمل if(navigator.serviceWorker){...register...}),
+         نرجّع ستَب آمن: register بيرجّع وعد ما بيخلصش، فمفيش تسجيل ومفيش خطأ في الكونسول. */
+      var never = function () { return new Promise(function () {}); };
+      var stub = {
+        register: never,
+        getRegistration: function () { return Promise.resolve(undefined); },
+        getRegistrations: function () { return Promise.resolve([]); },
+        addEventListener: function () {},
+        removeEventListener: function () {},
+        dispatchEvent: function () { return true; },
+        controller: null,
+        ready: new Promise(function () {})
+      };
       Object.defineProperty(Navigator.prototype, 'serviceWorker', {
-        configurable: true, enumerable: d.enumerable, get: function () { return undefined; }
+        configurable: true, enumerable: d.enumerable, get: function () { return stub; }
       });
     }
   } catch (e) {}
 })();
-
 /* مبدّل اللغة: تحميل سكربت واحد على كل صفحة (٢٨ ديسمبر ٢٠٢٦) */
 (function () {
   try {

@@ -155,4 +155,16 @@ footer.jfoot a{color:var(--brand)}
 <script src="/js/site-nav.js" defer></script><script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
 <link rel="stylesheet" href="/janna-theme.css?v=20261221b"><script src="/js/ar-digits.js?v=1" defer></script>
 <script src="/js/build-check.js?v=2" defer></script>
+
+<script>
+/* jn-a11y-results: إعلان النتائج لقارئ الشاشة */
+(function(){
+  var out=document.getElementById("out"), cnt=document.getElementById("count");
+  if(out){ out.setAttribute("aria-live","polite"); out.setAttribute("aria-atomic","false"); }
+  if(cnt){ cnt.setAttribute("role","status"); }
+  var q=document.getElementById("q");
+  if(q){ q.setAttribute("aria-describedby","count"); }
+})();
+</script>
+
 </body></html>
