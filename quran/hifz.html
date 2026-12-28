@@ -38,6 +38,11 @@ footer{margin:18px 0 8px;font-size:15px;color:#4a6572;text-align:center}
       <input id="to" type="number" min="1" value="7" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:12px;border:1px solid #cfe0e6;font-size:17px">
     </label>
   </div>
+  <label style="display:block;margin-top:10px;font-size:15px;color:#5b7784">عدد مرات تكرار الآية عند الاستماع
+    <select id="rep" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:12px;border:1px solid #cfe0e6;font-size:16px;background:#fff;color:#12313a">
+      <option value="1">مرة واحدة</option><option value="3" selected>٣ مرات</option><option value="5">٥ مرات</option>
+    </select>
+  </label>
   <button id="go" style="width:100%;margin-top:12px;padding:13px;border:0;border-radius:14px;background:#8a6a2a;color:#fff;font-size:17px;font-weight:700;cursor:pointer">ابدأ</button>
 </div>
 <div id="prog" style="font-size:15px;color:#5b7784;margin:6px 0 12px"></div>
@@ -48,7 +53,7 @@ footer{margin:18px 0 8px;font-size:15px;color:#4a6572;text-align:center}
 "use strict";
 var NAMES=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 var SRC='/quran-uthmani.txt';
-var verses=null;
+var verses=null, audio=null, rep=3, playing=null;
 var KEY='jn_hifz_v1';
 function store(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
 function save(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
@@ -98,13 +103,31 @@ function render(){
         chk.style.borderColor=now?'#8a6a2a':'#cfe0e6';
         updateProg();
       });
-      head.appendChild(num); head.appendChild(btn); head.appendChild(chk);
+      var lst=el('button',null,'استمع'); lst.type='button';
+      lst.style.cssText='padding:8px 14px;border:1px solid #cfe0e6;border-radius:10px;background:#f6fbfc;color:#12313a;font-size:15px;cursor:pointer';
+      lst.addEventListener('click',function(){ playVerse(v.s,v.a,lst); });
+      head.appendChild(num); head.appendChild(lst); head.appendChild(btn); head.appendChild(chk);
       card.appendChild(head); card.appendChild(txt);
       out.appendChild(card);
     });
     window.__scope={s:s,f:f,t:t,n:list.length};
     updateProg();
   }).catch(function(){ document.getElementById('out').textContent='تعذّر تحميل النص. جرّب تحديث الصفحة.'; });
+}
+function pad3(n){ n=String(n); while(n.length<3) n='0'+n; return n; }
+function playVerse(s,a,btn){
+  try{
+    if(!audio) audio=new Audio();
+    audio.pause();
+    if(playing && playing!==btn){ playing.textContent='استمع'; playing.style.background='#f6fbfc'; }
+    if(playing===btn){ playing=null; return; }
+    playing=btn; btn.textContent='إيقاف'; btn.style.background='#eef5f7';
+    var left=rep;
+    audio.src='https://everyayah.com/data/Alafasy_128kbps/'+pad3(s)+pad3(a)+'.mp3';
+    audio.onended=function(){ left--; if(left>0){ audio.currentTime=0; audio.play(); } else { btn.textContent='استمع'; btn.style.background='#f6fbfc'; playing=null; } };
+    audio.onerror=function(){ btn.textContent='تعذّر الصوت'; btn.style.background='#fdf5e5'; playing=null; };
+    audio.play().catch(function(){ btn.textContent='تعذّر الصوت'; playing=null; });
+  }catch(e){ btn.textContent='تعذّر الصوت'; }
 }
 function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 function updateProg(){
@@ -120,6 +143,7 @@ function updateProg(){
   var inner=el('div'); inner.style.cssText='height:100%;width:'+pct+'%;background:#8a6a2a;border-radius:6px;transition:width .2s';
   outer.appendChild(inner); bar.appendChild(t); bar.appendChild(outer);
 }
+document.getElementById('rep').addEventListener('change',function(){ rep=parseInt(this.value,10)||1; });
 document.getElementById('go').addEventListener('click',render);
 sel.addEventListener('change',function(){
   load().then(function(vs){
