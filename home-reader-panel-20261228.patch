@@ -1,0 +1,21 @@
+--- a/index.html
++++ b/index.html
+@@ -276,6 +276,10 @@
+ .pal button[data-p="turquoise"]{background:linear-gradient(160deg,#8bf0e0,#2fa596)}
+ .pal button[data-p="sky"]{background:linear-gradient(160deg,#a6d2ff,#3f7fd6)}
+ .pal button[data-p="emerald"]{background:linear-gradient(160deg,#b2f0c2,#3f9f63)}
++.pal.on{flex-wrap:wrap}
++.pal .pal-reader{flex:0 0 100%;display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:12px;border:1.5px solid rgba(201,162,78,.55);background:rgba(201,162,78,.10);color:var(--jn-gold,#c9a24e);font:800 14px/1.4 inherit;text-decoration:none}
++.pal .pal-reader:hover{background:rgba(201,162,78,.18)}
++html[data-theme="light"] .pal .pal-reader{color:#8a6a1f;border-color:rgba(138,106,31,.5);background:rgba(201,162,78,.14)}
+ 
+ /* ===== الحركة ===== */
+ html.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+@@ -522,6 +526,7 @@
+   <button type="button" data-p="turquoise" aria-label="فيروزي"></button>
+   <button type="button" data-p="sky" aria-label="سماوي"></button>
+   <button type="button" data-p="emerald" aria-label="زمردي"></button>
++  <a class="pal-reader" href="/quran/reader/">أنماط القراءة</a>
+  </div>
+ 
+ <div class="langrow" id="langrow" role="group" aria-label="اللغة">
