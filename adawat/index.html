@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-rd="1" data-jn-theme="light">
-<head><meta name="build" content="20261228-101845-5138828">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأدوات الإسلامية — المواقيت والقبلة والأذكار والسبحة | جَنَّة القرءان</title>
@@ -123,15 +123,29 @@ html[data-jn-dark="1"] .siblbl,html[data-jn-theme="dark"] .siblbl{color:var(--gd
 footer.f{max-width:980px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:15px}
 footer.f a{text-decoration:none;border-bottom:1px dotted var(--gd)}
 @media(max-width:480px){
- nav.tabs{gap:6px}
- nav.tabs a{font-size:14px;padding:8px 10px;gap:5px}
- nav.tabs a svg{width:16px;height:16px}
+ nav.tabs{gap:5px;flex-wrap:wrap;overflow:visible;padding:8px 1px}
+ nav.tabs a{font-size:12.5px;padding:6px 7px;gap:3px}
+ nav.tabs a svg{width:14px;height:14px}
  .next .big{font-size:23px}.next .cd{font-size:20px}
  h1{font-size:26px}
 }
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(15,107,79,.12);color:var(--ok);border:1px solid rgba(15,107,79,.35);margin-inline-start:8px;vertical-align:middle}
+.badge.warn{background:rgba(200,162,74,.16);color:#8A6420;border-color:rgba(200,162,74,.5)}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:640px){.tools-grid{grid-template-columns:1fr}}
+.tcard{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg1)}
+.tcard b{display:block;font-size:17px;color:var(--nv);margin-bottom:2px}
+html[data-jn-dark="1"] .tcard b,html[data-jn-theme="dark"] .tcard b{color:var(--gd2)}
+.tcard span{display:block;font-size:14.5px;color:var(--muted);line-height:1.8}
+.setrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+.setrow:last-of-type{border-bottom:0}
+.setrow b{font-weight:700}
+.setrow .v{color:var(--muted)}
+.switch{display:flex;align-items:flex-start;gap:10px;margin:12px 0 0;font-size:16px}
+.switch input{width:22px;height:22px;margin-top:4px;accent-color:#0b2035}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="color-scheme" content="light"><style>:root{color-scheme:light}</style><style id="jn-palette-fix">.zk,.bab,.card,.panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.zk .zt,.zk .zr,.bab>summary,.bab>summary small{color:inherit}</style></head>
+</head>
 <body>
 <header class="top">
  <div class="in">
@@ -146,18 +160,19 @@ footer.f a{text-decoration:none;border-bottom:1px dotted var(--gd)}
 <main class="wrap">
  <p class="crumb"><a href="/">الرئيسية</a> › الأدوات الإسلامية</p>
  <h1>الأدوات الإسلامية</h1>
- <p class="lead">أربع أدواتٍ يومية في مكانٍ واحد: <b>مواقيت الصلاة</b> محسوبةً في جهازك، و<b>اتجاه القبلة</b> بالدرجات، و<b>أذكارٌ مختارة بتخريجها</b> مع عدّاد، و<b>سبحة إلكترونية</b>. لا حساب، ولا تسجيل، ولا تُرسل بياناتك إلى أي خادم.</p>
+ <p class="lead">أربع أدواتٍ يومية تعمل في جهازك: <b>مواقيت الصلاة</b> محسوبةً من إحداثيات مدينتك، و<b>اتجاه القبلة</b> بالدرجات، و<b>أذكارٌ مختارة بتخريجها</b> مع عدّاد، و<b>سبحة إلكترونية</b> — و<b>بقية أدوات الموقع</b> تُفتح من مكانٍ واحد. لا حساب، ولا تسجيل، ولا تُرسل بياناتك إلى أي خادم.</p>
 
  <nav class="tabs" id="tabs" aria-label="أدوات القسم">
   <a href="#mawaqit" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3 2"/></svg>المواقيت</a>
   <a href="#qibla"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.4 8.6l-2 4.4-4.4 2 2-4.4z"/></svg>القبلة</a>
   <a href="#adhkar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4a6.6 6.6 0 1 0 5.2 0"/><circle cx="9.4" cy="3.6" r="1.6"/><circle cx="14.6" cy="3.6" r="1.6"/></svg>الأذكار</a>
   <a href="#sibha"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v2M12 18.6v2M3.4 12h2M18.6 12h2"/><circle cx="12" cy="12" r="3.2"/></svg>السبحة</a>
+  <a href="#more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg>المزيد</a>
  </nav>
 
  <!-- ===== المواقيت ===== -->
  <section class="tool" id="mawaqit">
-  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3 2"/></svg>مواقيت الصلاة</h2>
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3 2"/></svg>مواقيت الصلاة<span class="badge">يعمل بلا إنترنت</span></h2>
   <p class="hint">تُحسب المواقيت في جهازك من إحداثيات المدينة، بلا اتصال بأي خدمة خارجية. اختر مدينتك أو اسمح بتحديد موقعك.</p>
 
   <div class="grid2">
@@ -229,7 +244,7 @@ footer.f a{text-decoration:none;border-bottom:1px dotted var(--gd)}
 
  <!-- ===== القبلة ===== -->
  <section class="tool" id="qibla">
-  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.4 8.6l-2 4.4-4.4 2 2-4.4z"/></svg>اتجاه القبلة</h2>
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.4 8.6l-2 4.4-4.4 2 2-4.4z"/></svg>اتجاه القبلة<span class="badge">يعمل بلا إنترنت</span></h2>
   <p class="hint">الاتجاه محسوب من إحداثيات مدينتك إلى الكعبة المشرفة (الدائرة الكبرى)، لا من حسّاس الهاتف وحده.</p>
 
   <div class="qwrap">
@@ -265,7 +280,7 @@ footer.f a{text-decoration:none;border-bottom:1px dotted var(--gd)}
 
  <!-- ===== الأذكار ===== -->
  <section class="tool" id="adhkar">
-  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4a6.6 6.6 0 1 0 5.2 0"/><circle cx="9.4" cy="3.6" r="1.6"/><circle cx="14.6" cy="3.6" r="1.6"/></svg>أذكار مختارة بعدّاد</h2>
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4a6.6 6.6 0 1 0 5.2 0"/><circle cx="9.4" cy="3.6" r="1.6"/><circle cx="14.6" cy="3.6" r="1.6"/></svg>أذكار مختارة بعدّاد<span class="badge">يعمل بلا إنترنت</span></h2>
   <p class="hint">نصوصٌ منقولةٌ كما هي من قسم الأذكار في الموقع، بتخريجها وعدد تكرارها إن ورد. العدّاد يحفظ عدده في متصفحك.</p>
 
   <div class="chips" role="group" aria-label="اختر مجموعة الأذكار" id="adhGroups">
@@ -284,7 +299,7 @@ footer.f a{text-decoration:none;border-bottom:1px dotted var(--gd)}
 
  <!-- ===== السبحة ===== -->
  <section class="tool" id="sibha">
-  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v2M12 18.6v2M3.4 12h2M18.6 12h2"/><circle cx="12" cy="12" r="3.2"/></svg>السبحة الإلكترونية</h2>
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v2M12 18.6v2M3.4 12h2M18.6 12h2"/><circle cx="12" cy="12" r="3.2"/></svg>السبحة الإلكترونية<span class="badge">يعمل بلا إنترنت</span></h2>
   <p class="hint">اضغط الدائرة للعدّ. يُحفظ العدد في متصفحك، ولك زر لمسحه.</p>
 
   <div class="sib">
@@ -320,11 +335,38 @@ footer.f a{text-decoration:none;border-bottom:1px dotted var(--gd)}
   </div>
  </section>
 
+ <!-- ===== المزيد + الإعدادات ===== -->
+ <section class="tool" id="more">
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg>بقية أدوات الموقع</h2>
+  <p class="hint">هذه أدوات قائمة في الموقع، ولكل واحدة صفحتها. لا نكرّرها هنا، بل نفتحها من مكان واحد.</p>
+  <div class="tools-grid">
+   <a class="tcard" href="/zakat/"><b>حاسبة الزكاة</b><span>النصاب والحول ومقدار الزكاة ٢٫٥٪، تُحسب على جهازك.</span></a>
+   <a class="tcard" href="/irth/"><b>حاسبة الميراث</b><span>الفروض والتعصيب والحجب، مع أمثلة محلولة بمصادرها.</span></a>
+   <a class="tcard" href="/taqweem/"><b>التقويم الإسلامي</b><span>هجري وميلادي، والمناسبات، ومخطط الصيام.</span></a>
+   <a class="tcard" href="/hifz/"><b>شجرة الحفظ</b><span>حالة كل سورة، ونسبة ما حفظته من المصحف.</span></a>
+  </div>
+  <p class="note">هذه الصفحات تُفتح بالشبكة أول مرة، ثم تعمل بما تحفظه في جهازك.</p>
+ </section>
+
+ <section class="tool" id="settings">
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><path d="M4 12h2.2M17.8 12H20M12 4v2.2M12 17.8V20"/><path d="M6.6 6.6l1.6 1.6M15.8 15.8l1.6 1.6M17.4 6.6l-1.6 1.6M8.2 15.8l-1.6 1.6"/></svg>الإعدادات</h2>
+  <p class="hint">كل ما تحفظه هذه الأدوات يبقى في متصفحك وحده، ولا يُرسل إلى أي جهة.</p>
+  <div id="setRows"></div>
+  <label class="switch" for="notifyChk">
+   <input type="checkbox" id="notifyChk">
+   <span>نبّهني عند دخول وقت الصلاة — <b>والصفحة مفتوحة فقط</b>، بعد إذن المتصفح. لا نَعِد بتنبيه والصفحة مغلقة.</span>
+  </label>
+  <p class="note" id="notifyNote" role="status" aria-live="polite"></p>
+  <div class="row" style="margin-top:10px">
+   <button type="button" class="btn ghost" id="wipeAll">مسح كل البيانات المحفوظة</button>
+  </div>
+ </section>
+
 </main>
 
 <footer class="f">
  <p><a href="/">الرئيسية</a> · <a href="/prayer-times/">مواقيت الصلاة</a> · <a href="/adhkar/">الأذكار</a> · <a href="/quran/">المصحف</a> · <a href="/sections/">أقسام الموقع</a></p>
-<style id="flinks-css">.flinks{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin:10px auto 4px;max-width:640px}.flinks a{color:var(--brand,#0b2035);font-weight:700;text-decoration:none;padding:6px 4px;font-size:16px}</style><nav class="flinks" aria-label="روابط الموقع"><a href="/">الرئيسية</a><a href="/about/">حول المشروع</a><a href="/sections/">الأقسام</a><a href="/favorites/">المفضلة</a><a href="/masader/">المصادر</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="/copyright.html">حقوق الملكية</a><a href="/contact.html">اتصل بنا</a><a href="https://samisaleh875-ai.github.io/rawabti/">روابطي</a><a href="/app/jannat-alquran.apk">تطبيق الأندرويد</a></nav></footer>
+</footer>
 
 <script>
 /* ============ ١. حساب المواقيت (فلكي محلي) ============ */
@@ -760,9 +802,19 @@ function renderTimes(){
    (CACHE.estimated?'<li>في هذا التاريخ لا تغيب الشمس بالقدر الكافي عند خط عرضك، فقُدِّرت مواقيت الفجر والعشاء بقاعدة <b>منتصف الليل</b>، وهي طريقة معروفة عند اختلاف المطالع.</li>':'')+
    '<li>طابقت هذه الحساباتُ نتائجَ المرجع المعتمد في صفحة المواقيت (Aladhan) في ٢١٣ قيمة من ٢١٦ لمدنٍ وتواريخَ مختلفة، بفارق دقيقة واحدة على الأكثر، والفروق الباقية في خطوط العرض العالية ويوم تغيير التوقيت.</li>';
   updateCountdown();
+  renderSettings();
 }
 function updateCountdown(){
   var nx=nextPrayer();
+  if(NOTIFY&&canNotify()){
+    var nn=cityNow();
+    PRAYERS.forEach(function(p){
+      var h=CACHE[p[0]];
+      if(h==null){return;}
+      var dm=(nn.h+nn.mi/60+nn.s/3600)-h;
+      if(dm>=0&&dm<1/60){fireNotice(p[1],fmt12(h));}
+    });
+  }
   var diff=Math.max(0,Math.floor((nx.target-Date.now())/1000));
   var hh=Math.floor(diff/3600),mm=Math.floor((diff%3600)/60),ss=diff%60;
   var txt=(hh>0?ar(hh)+' س ':'')+ar(pad(mm))+' د '+ar(pad(ss))+' ث';
@@ -894,19 +946,66 @@ $('#sibMinus').addEventListener('click',function(){
 });
 $('#sibTarget').addEventListener('click',function(e){
   var b=e.target.closest('button[data-t]');if(!b){return;}
-  SIB.target=+b.getAttribute('data-t');lsSet('adawat.sibTarget',String(SIB.target));renderSib();
+  SIB.target=+b.getAttribute('data-t');lsSet('adawat.sibTarget',String(SIB.target));renderSib();renderSettings();
 });
 $('#sibDhikr').addEventListener('click',function(e){
   var b=e.target.closest('button[data-d]');if(!b){return;}
   SIB.dhikr=b.getAttribute('data-d');lsSet('adawat.sibDhikr',SIB.dhikr);renderSib();
 });
-$('#sibVib').addEventListener('click',function(){SIB.vib=!SIB.vib;lsSet('adawat.sibVib',SIB.vib?'1':'0');renderSib();});
+$('#sibVib').addEventListener('click',function(){SIB.vib=!SIB.vib;lsSet('adawat.sibVib',SIB.vib?'1':'0');renderSib();renderSettings();});
 $('#sibReset').addEventListener('click',function(){
   if(SIB.count>0&&!confirm('هل تريد تصفير العدّاد؟ سيُمسح العدد المحفوظ.')){return;}
   SIB.count=0;lsDel('adawat.sibCount');renderSib();
   $('#sibSaved').textContent='تم تصفير العدّاد.';
   setTimeout(function(){$('#sibSaved').textContent='';},2000);
 });
+
+/* ---- الإعدادات الموحدة ---- */
+var NOTIFY=ls('adawat.notify','0')==='1';
+var FIRED={};
+function canNotify(){return ('Notification' in window)&&Notification.permission==='granted';}
+function renderSettings(){
+  var box=$('#setRows');if(!box){return;}
+  var rows=[
+   ['المدينة',ST.label],
+   ['طريقة الحساب',(PTCore.METHODS[ST.method]||{}).name||'—'],
+   ['العصر',ST.asr==='hanafi'?'الحنفي':'الجمهور'],
+   ['التعديل اليدوي',Object.keys(OFF).some(function(k){return +OFF[k];})?'مُفعَّل':'بدون تعديل'],
+   ['هدف السبحة',SIB.target?ar(SIB.target):'بلا حد'],
+   ['الاهتزاز',SIB.vib?'مُفعَّل':'متوقف']
+  ];
+  box.innerHTML=rows.map(function(r){return '<div class="setrow"><b>'+r[0]+'</b><span class="v">'+r[1]+'</span></div>';}).join('');
+  var chk=$('#notifyChk');if(chk){chk.checked=NOTIFY;}
+}
+function fireNotice(name,timeText){
+  var key=new Date().toDateString()+'|'+name;
+  if(FIRED[key]){return;}
+  FIRED[key]=1;
+  try{ if(NOTIFY&&canNotify()){ new Notification('جَنَّةُ القُرءَانِ — '+name,{body:'دخل وقت صلاة '+name+' · '+timeText}); } }catch(e){}
+  var n=$('#notifyNote');
+  if(n){n.textContent='دخل وقت صلاة '+name+' · '+timeText;}
+}
+var notifyChk=$('#notifyChk');
+if(notifyChk){
+  notifyChk.addEventListener('change',function(){
+    var n=$('#notifyNote');
+    if(!notifyChk.checked){NOTIFY=false;lsSet('adawat.notify','0');if(n){n.textContent='أُوقف التنبيه.';}return;}
+    if(!('Notification' in window)){notifyChk.checked=false;if(n){n.textContent='متصفحك لا يدعم التنبيهات.';}return;}
+    if(Notification.permission==='granted'){NOTIFY=true;lsSet('adawat.notify','1');if(n){n.textContent='التنبيه مُفعَّل، ويعمل والصفحة مفتوحة.';}return;}
+    Notification.requestPermission().then(function(p){
+      if(p==='granted'){NOTIFY=true;lsSet('adawat.notify','1');if(n){n.textContent='التنبيه مُفعَّل، ويعمل والصفحة مفتوحة.';}}
+      else{notifyChk.checked=false;NOTIFY=false;lsSet('adawat.notify','0');if(n){n.textContent='لم يُسمح بالتنبيه. الاختيار لك في إعدادات المتصفح.';}}
+    }).catch(function(){notifyChk.checked=false;NOTIFY=false;});
+  });
+}
+var wipe=$('#wipeAll');
+if(wipe){
+  wipe.addEventListener('click',function(){
+    if(!confirm('هل تريد مسح كل ما تحفظه هذه الأدوات في متصفحك؟ (المدينة، الإعدادات، عدّادات الأذكار، السبحة)')){return;}
+    try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('adawat.')===0){localStorage.removeItem(k);}});}catch(e){}
+    location.reload();
+  });
+}
 
 /* ---- التنقل بين الأدوات ---- */
 var links=document.querySelectorAll('#tabs a');
@@ -924,8 +1023,8 @@ links.forEach(function(a){a.addEventListener('click',function(e){
 
 /* ---- الإقلاع ---- */
 function refreshAll(){renderTimes();renderQibla();}
-renderAdh();renderSib();renderManual();refreshAll();mark();
+renderAdh();renderSib();renderManual();renderSettings();refreshAll();mark();
 })();
 </script>
-<script src="../fresh-check.js" defer></script></body>
+</body>
 </html>
