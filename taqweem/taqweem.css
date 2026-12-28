@@ -189,6 +189,7 @@
 .tq-baked-list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:7px}
 .tq-baked-list li{font-size:17px;line-height:1.8;color:#2b4257;border-bottom:1px dashed #e6dfcd;padding-bottom:6px}
 .tq-baked-list .d{display:block;font-size:19px;color:#3d5570;letter-spacing:.3px}
+.tq-baked-list .g{white-space:nowrap}
 .tq-baked-list .d b{color:#0b2035;font-weight:800}
 .tq-baked-list li:last-child{border-bottom:0}
 .tq-baked-list b{color:#0b2035}

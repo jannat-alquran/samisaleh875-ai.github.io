@@ -34,7 +34,7 @@ const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (v) => String(v).replace(/[0-9]/g, (d) => AR[+d]);
 const gDate = (g) => '<b>' + ar(g.d) + '</b> ' + TQ.gName(g.m) + ' ' + ar(g.y) + ' م';
 // اسم اليوم قبل التاريخ: يفرّق بين ٥ و٠ المتشابهتين في الأرقام العربية، ويسهّل التحقق
-const gFull = (g) => TQ.wName(TQ.weekdayOf(TQ.civilDay(g.y, g.m, g.d))) + ' ' + gDate(g);
+const gFull = (g) => '<span class="g">' + TQ.wName(TQ.weekdayOf(TQ.civilDay(g.y, g.m, g.d))) + ' ' + gDate(g) + '</span>';
 const hDate = (h) => ar(h.d) + ' ' + TQ.hName(h.m) + ' ' + ar(h.y) + ' هـ';
 const STATUS = { calculated: 'محسوب', famous: 'تاريخ مشهور', disputed: 'مختلف فيه', season: 'موسم', official: 'معلن رسميًا' };
 
