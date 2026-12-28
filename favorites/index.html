@@ -17,9 +17,9 @@
   <a class="home" href="/">&rarr; الرئيسية</a>
 </div></header>
 <main class="wrap">
-  <h2>أقسامك المفضّلة</h2>
+  <h2>أقسامك المفضّلة <span class="jqf-count" id="favSecCount"></span></h2>
   <p class="lead">تُحفظ المفضلة على جهازك وحده، بلا حساب ولا تسجيل. أضف قسمًا من <a href="/sections/" style="color:#e2c176;font-weight:700">فهرس الأقسام</a> بالضغط على النجمة بجواره.</p>
-  <div class="grid" id="favGrid"></div>
+  <div class="grid" id="favGrid" aria-live="polite"></div>
   <p class="lead" id="emptyMsg" style="display:none">لم تُضف شيئًا بعد. ابدأ من فهرس الأقسام واختر ما تحب أن تجده سريعًا.</p>
   <p class="lead" id="clearWrap" style="display:none"></p>
 
@@ -51,14 +51,14 @@
   <div class="jqf-wrap">
     <h2>آيات محفوظة <span class="jqf-count" id="favCount"></span></h2>
     <p class="lead jqf-lead">كل آية تضغط على ☆ تحتها في صفحة السورة. تُحفظ على جهازك وحده، وتفتح السورة على الآية بالضغط عليها.</p>
-    <div class="jqf-tools"><input type="search" id="qFav" placeholder="ابحث باسم السورة أو رقم الآية" aria-label="بحث في الآيات المحفوظة"></div>
-    <div class="jqf-list" id="favList"></div>
+    <div class="jqf-tools"><input type="search" id="qFav" placeholder="ابحث باسم السورة أو رقم الآية" aria-label="بحث في الآيات المحفوظة"><button type="button" class="jqf-btn" id="clrFav">امسح كل الآيات</button></div>
+    <div class="jqf-list" id="favList" aria-live="polite"></div>
     <p class="jqf-empty" id="favEmpty">لا توجد آيات محفوظة بعد. افتح أي سورة واضغط ☆ تحت الآية.</p>
 
     <h2>ملاحظاتي على الآيات <span class="jqf-count" id="noteCount"></span></h2>
     <p class="lead jqf-lead">الملاحظات التي كتبتها تحت الآيات في صفحة السورة.</p>
-    <div class="jqf-tools"><input type="search" id="qNote" placeholder="ابحث في الملاحظات" aria-label="بحث في الملاحظات"></div>
-    <div class="jqf-list" id="noteList"></div>
+    <div class="jqf-tools"><input type="search" id="qNote" placeholder="ابحث في الملاحظات" aria-label="بحث في الملاحظات"><button type="button" class="jqf-btn" id="clrNote">امسح كل الملاحظات</button></div>
+    <div class="jqf-list" id="noteList" aria-live="polite"></div>
     <p class="jqf-empty" id="noteEmpty">لا توجد ملاحظات بعد. اضغط «ملاحظة» تحت أي آية واكتب ما تريد.</p>
 
     <h2>نقل المحفوظ إلى جهاز آخر</h2>
@@ -100,6 +100,8 @@
   }
   function render(){
     var list = read();
+    var cnt = document.getElementById("favSecCount");
+    if (cnt) cnt.textContent = list.length ? "· " + String(list.length).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }) : "";
     grid.innerHTML = "";
     if (!list.length){
       empty.style.display = "block";
@@ -124,19 +126,40 @@
       grid.appendChild(a);
     }
   }
+  var undoStack = null, undoTimer = null;
+  function showUndo(prev){
+    clearWrap.style.display = "block";
+    clearWrap.innerHTML = '<span class="jqf-undo">تم المسح.</span> <button class="btn" id="undoFav" type="button">تراجع</button>';
+    var b = document.getElementById("undoFav");
+    if (b) b.onclick = function(ev){
+      ev.preventDefault();
+      if (undoStack){ write(undoStack); }
+      undoStack = null; clearTimeout(undoTimer); render();
+    };
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(function(){ undoStack = null; render(); }, 30000);
+  }
   function bindClear(){
     var cf = document.getElementById("clearFav");
     if (!cf){
       clearWrap.innerHTML = '<button class="btn" id="clearFav" type="button">امسح المفضلة</button>';
       cf = document.getElementById("clearFav");
     }
-    if (cf) cf.onclick = function(ev){ ev.preventDefault(); write([]); render(); };
+    if (cf) cf.onclick = function(ev){
+      ev.preventDefault();
+      var list = read();
+      if (!list.length){ render(); return; }
+      if (!window.confirm("هل تريد مسح " + list.length + " قسمًا من المفضلة؟ يمكنك التراجع بعد المسح.")) return;
+      undoStack = list.slice();
+      write([]); render(); showUndo(undoStack);
+    };
   }
   bindClear();
   render();
+  window.__jnSections = { read: read, write: write, render: render };
 })();
 </script>
-<link rel="stylesheet" href="/janna-theme.css?v=20261221b"><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script><script>if(navigator.serviceWorker){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(function(){})})}</script>
+<link rel="stylesheet" href="/janna-theme.css?v=20261221b"><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script><script>try{if(navigator.serviceWorker){addEventListener('load',function(){try{navigator.serviceWorker.register('/sw.js').catch(function(){})}catch(e){}})}}catch(e){}</script>
 <script src="/js/build-check.js?v=2" defer></script>
 
 <script>
@@ -192,7 +215,7 @@
   document.getElementById('qFav').addEventListener('input', renderFavs);
   document.getElementById('qNote').addEventListener('input', renderNotes);
 
-  function payload(){ return { v:1, app:'jannat-ayats', at:new Date().toISOString(), favs:rd(FK), notes:rd(NK) }; }
+  function payload(){ return { v:2, app:'jannat-favorites', at:new Date().toISOString(), sections:(window.__jnSections?__jnSections.read():[]), favs:rd(FK), notes:rd(NK) }; }
   document.getElementById('expFile').addEventListener('click', function(){
     var b=new Blob([JSON.stringify(payload(),null,1)],{type:'application/json'});
     var a=document.createElement('a'); a.href=URL.createObjectURL(b);
@@ -207,7 +230,7 @@
     else { try{document.execCommand('copy')}catch(e){} msg('الكود جاهز في الصندوق — انسخه يدويًا.'); }
   });
   function merge(data){
-    if(!data || (!data.favs && !data.notes)) throw new Error('bad');
+    if(!data || (!data.favs && !data.notes && !data.sections)) throw new Error('bad');
     var F=rd(FK), N=rd(NK);
     (data.favs||[]).forEach(function(x){ if(x&&x.s&&x.n && !F.some(function(y){return +y.s===+x.s && +y.n===+x.n})) F.push({s:+x.s,n:+x.n,t:x.t||Date.now()}); });
     (data.notes||[]).forEach(function(x){
@@ -217,7 +240,20 @@
       else if((x.t||0) > (N[i].t||0)) N[i]={s:+x.s,n:+x.n,x:String(x.x),t:x.t||Date.now()};
     });
     wr(FK,F); wr(NK,N); renderFavs(); renderNotes();
-    msg('تم الاستيراد: '+ar(F.length)+' آية محفوظة و'+ar(N.length)+' ملاحظة على الجهاز.');
+    var addSec = 0;
+    if (Array.isArray(data.sections) && window.__jnSections){
+      var S = __jnSections.read();
+      data.sections.forEach(function(x){
+        if (!x || !x.href) return;
+        if (!S.some(function(y){ return y.href === x.href; })){
+          S.push({ href: String(x.href), name: String(x.name || ""), desc: String(x.desc || "") });
+          addSec++;
+        }
+      });
+      __jnSections.write(S);
+      if (__jnSections.render) __jnSections.render();
+    }
+    msg('تم الاستيراد: '+ar(F.length)+' آية محفوظة و'+ar(N.length)+' ملاحظة و'+ar(addSec)+' قسمًا في المفضلة على الجهاز.');
   }
   document.getElementById('impGo').addEventListener('click', function(){
     var v=document.getElementById('impBox').value.trim();
@@ -230,6 +266,20 @@
     r.onload=function(){ try{ merge(JSON.parse(r.result)); }catch(e){ msg('الملف ليس ملف تصدير صحيحًا.'); } };
     r.readAsText(f);
   });
+  function clearList(key, what, after){
+    var cur = rd(key);
+    if (!cur.length){ after(); return; }
+    if (!window.confirm("هل تريد مسح " + cur.length + " " + what + "؟ يمكنك التراجع بعد المسح.")) return;
+    wr(key, []);
+    var prev = cur;
+    after();
+    var m = document.getElementById('impMsg');
+    m.innerHTML = '<span>تم المسح.</span> <button type="button" class="jqf-btn" id="undoList">تراجع</button>';
+    var b = document.getElementById('undoList');
+    if (b) b.onclick = function(){ wr(key, prev); after(); m.textContent = 'تم التراجع.'; };
+  }
+  document.getElementById('clrFav').addEventListener('click', function(){ clearList(FK, 'آية محفوظة', function(){ renderFavs(); }); });
+  document.getElementById('clrNote').addEventListener('click', function(){ clearList(NK, 'ملاحظة', function(){ renderNotes(); }); });
   renderFavs(); renderNotes();
 })();
 </script>

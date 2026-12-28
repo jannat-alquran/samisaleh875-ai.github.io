@@ -58,13 +58,13 @@ body[data-skin="night"] .target,body[data-skin="night"] .note{color:#b7d4da}
 <select id="d"><option value="0">سبحان الله</option><option value="1">الحمد لله</option><option value="2">الله أكبر</option><option value="3">لا إله إلا الله</option><option value="4">أستغفر الله</option><option value="5">لا حول ولا قوة إلا بالله</option></select>
 <div class="skins" id="skins" role="group" aria-label="شكل العدّاد"><button type="button" data-s="classic" aria-pressed="true">كلاسيكي</button><button type="button" data-s="wood" aria-pressed="false">خشبي</button><button type="button" data-s="stone" aria-pressed="false">رخام</button><button type="button" data-s="night" aria-pressed="false">ليلي</button></div>
 <div class="dhikr" id="dt"></div>
-<div class="bead" id="bead"><div class="count" id="c">٠</div></div>
+<div class="bead" id="bead" role="button" tabindex="0" aria-label="اضغط للتسبيح"><div class="count" id="c" aria-live="polite" aria-atomic="true">٠</div></div>
 <div class="target" id="tg"></div>
 <button class="tap" id="tap">اضغط للتسبيح</button>
 <div class="snd"><button type="button" id="sndBtn" aria-pressed="true">🔊 الصوت: مفتوح</button></div>
-<div class="row"><button id="rst">تصفير العدّ</button><button id="nxt">الذكر اللي بعده</button></div>
+<div class="row"><button id="undo">تراجع خطوة</button><button id="rst">تصفير العدّ</button><button id="nxt">الذكر اللي بعده</button></div>
 </div>
-<div class="note">الهدف ٣٣ لكل ذكر افتراضيًا، والعدّ بيحفظ تلقائيًا. المسبحة أداة عدّ فقط، والذكر نفسه هو العمل.</div>
+<div class="note">الهدف ٣٣ لكل ذكر افتراضيًا، والعدّ بيحفظ تلقائيًا. المسبحة أداة عدّ فقط، والذكر نفسه هو العمل.</div><p class="note" style="text-align:center"><a href="/adhkar/">تخريج الأذكار كاملًا في قسم الأذكار</a></p>
 </main>
 <footer>
 النص بالرسم العثماني كما في المصحف · جنة القرءان
@@ -81,15 +81,29 @@ function draw(){
   document.getElementById("c").textContent=ar(n);
   document.getElementById("tg").textContent="الهدف: "+ar(TARGET)+" · الباقي: "+ar(Math.max(0,TARGET-n));
 }
-document.getElementById("tap").onclick=function(){
+function inc(){
   var i=+document.getElementById("d").value, n=get(i)+1;
   try{localStorage.setItem(key(i),n)}catch(e){}
   if(navigator.vibrate){try{navigator.vibrate(n%TARGET===0?[40,40,120]:18)}catch(e){}}
   if(n%TARGET===0){ chime(); document.getElementById("bead").classList.add("full"); setTimeout(function(){document.getElementById("bead").classList.remove("full")},900); }
   else { clickSound(i); }
   draw();
+}
+document.getElementById("tap").onclick=inc;
+document.getElementById("bead").onclick=inc;
+document.getElementById("bead").addEventListener("keydown",function(e){
+  if(e.key===" "||e.key==="Enter"||e.key==="Spacebar"){ e.preventDefault(); inc(); }
+});
+document.getElementById("undo").onclick=function(){
+  var i=+document.getElementById("d").value, n=Math.max(0,get(i)-1);
+  try{localStorage.setItem(key(i),n)}catch(e){}
+  draw();
 };
-document.getElementById("rst").onclick=function(){try{localStorage.setItem(key(+document.getElementById("d").value),0)}catch(e){} draw()};
+document.getElementById("rst").onclick=function(){
+  var i=+document.getElementById("d").value;
+  if(get(i) && !window.confirm("هل تريد تصفير عدّ «"+D[i].l+"»؟ لا يمكن التراجع بعد التصفير.")) return;
+  try{localStorage.setItem(key(i),0)}catch(e){} draw();
+};
 document.getElementById("nxt").onclick=function(){var s=document.getElementById("d"); s.value=(+s.value+1)%D.length; draw()};
 
 /* ===== الصوت: نقرة لكل ذكر، وختام عند الهدف ===== */
@@ -126,7 +140,14 @@ document.getElementById("skins").addEventListener("click",function(e){
 });
 paintSkin(); paintSnd();
 
-document.getElementById("d").onchange=function(){draw();clickSound(+document.getElementById("d").value)};
+document.getElementById("d").onchange=function(){
+  try{localStorage.setItem("jq_tasbih_d",this.value)}catch(e){}
+  draw();clickSound(+this.value);
+};
+try{
+  var LAST=localStorage.getItem("jq_tasbih_d");
+  if(LAST!==null && D[+LAST]) document.getElementById("d").value=LAST;
+}catch(e){}
 draw();
 </script>
 <script>addEventListener('load',function(){try{var sw=navigator.serviceWorker;if(sw&&sw.register){sw.register('/sw.js').catch(function(){})}}catch(e){}})</script><script src="/js/site-nav.js" defer></script><script src="/js/jn-bar.js?v=20261223-nobar" defer></script>

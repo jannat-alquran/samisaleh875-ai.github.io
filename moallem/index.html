@@ -56,10 +56,10 @@ main{max-width:none;padding:0}
 <div><button id="go">جهّز الورقة</button></div>
 <div><button id="pr" class="ghost">اطبع</button></div>
 </div>
-<div class="sheet" id="sheet" style="display:none">
+<div class="sheet" id="sheet" style="display:none" aria-live="polite">
 <h2 id="ttl"></h2>
 <div class="meta" id="mt"></div>
-<div class="student">الاسم: <span></span> التاريخ: <span></span></div>
+<div class="student">الاسم: <span id="stName"></span> التاريخ: <span id="stDate"></span></div>
 <div id="body"></div>
 </div>
 <div class="note">النص من المصحف بالرسم العثماني. الورقة تُطبع على ورقة واحدة، والخط كبير ليسهل التصحيح.</div>
@@ -73,16 +73,38 @@ main{max-width:none;padding:0}
 var API="https://api.alquran.cloud/v1/surah/";
 function ar(x){return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
 var cache={};
+function fillHead(){
+  var nm=document.getElementById("nm").value.trim();
+  document.getElementById("stName").textContent = nm || "—";
+  var now=new Date();
+  document.getElementById("stDate").textContent = ar(now.getDate())+"/"+ar(now.getMonth()+1)+"/"+ar(now.getFullYear());
+}
+function saveLast(o){ try{ localStorage.setItem("jq_moallem_last", JSON.stringify(o)); }catch(e){} }
+function loadLast(){
+  try{
+    var v=JSON.parse(localStorage.getItem("jq_moallem_last")||"null");
+    if(!v) return;
+    if(v.s) document.getElementById("s").value=v.s;
+    if(v.f) document.getElementById("f").value=v.f;
+    if(v.t) document.getElementById("t").value=v.t;
+    if(v.nm) document.getElementById("nm").value=v.nm;
+  }catch(e){}
+}
 document.getElementById("go").onclick=async function(){
   var s=+document.getElementById("s").value, f=+document.getElementById("f").value||1, t=+document.getElementById("t").value||f;
   var name=document.getElementById("s").selectedOptions[0].textContent.replace(/\s*\([^)]*\)\s*$/,"");
   var maxAy=+document.getElementById("s").selectedOptions[0].dataset.ay;
-  if(f<1)f=1; if(t>maxAy)t=maxAy; if(t<f)t=f;
+  var clamped="";
+  if(f<1){f=1;clamped="صُحّح أول الآيات إلى ١. ";}
+  if(t>maxAy){t=maxAy;clamped+="صُحّح آخر الآيات إلى آخر السورة ("+ar(maxAy)+"). ";}
+  if(t<f){t=f;clamped+="آخر آية كانت قبل أولها فصُحّحت. ";}
   document.getElementById("f").value=f; document.getElementById("t").value=t;
+  saveLast({s:s,f:f,t:t,nm:document.getElementById("nm").value.trim()});
   var sheet=document.getElementById("sheet"), body=document.getElementById("body");
   body.innerHTML="جارٍ تحميل النص…"; sheet.style.display="block";
   document.getElementById("ttl").textContent="سورة "+name;
-  document.getElementById("mt").textContent="الآيات من "+ar(f)+" إلى "+ar(t)+" · عدد الآيات: "+ar(t-f+1);
+  document.getElementById("mt").textContent=clamped+"الآيات من "+ar(f)+" إلى "+ar(t)+" · عدد الآيات: "+ar(t-f+1);
+  fillHead();
   try{
     var data=cache[s]||(cache[s]=await (await fetch(API+s+"/quran-uthmani")).json());
     var ay=data.data.ayahs.filter(function(a){return a.numberInSurah>=f&&a.numberInSurah<=t});
@@ -91,10 +113,12 @@ document.getElementById("go").onclick=async function(){
     }).join("");
   }catch(e){ body.innerHTML="تعذر تحميل النص، جرّب تاني."; }
 };
-document.getElementById("pr").onclick=function(){window.print()};
+document.getElementById("pr").onclick=function(){ fillHead(); window.print(); };
+document.getElementById("nm").addEventListener("change", fillHead);
+loadLast();
 })();
 </script>
-<script>if(navigator.serviceWorker){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script><script src="/js/site-nav.js" defer></script><script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
+<script>try{if(navigator.serviceWorker){addEventListener('load',function(){try{navigator.serviceWorker.register('/sw.js').catch(function(){})}catch(e){}})}}catch(e){}</script><script src="/js/site-nav.js" defer></script><script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
 <link rel="stylesheet" href="/janna-theme.css?v=20261221b"><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script><footer class="foot">
   <div class="wrap">
     

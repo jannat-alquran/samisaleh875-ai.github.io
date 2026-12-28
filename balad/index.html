@@ -38,8 +38,8 @@ footer{text-align:center;font-size:13px;color:#5b7784;padding:18px 12px 26px}
 <h1>بوابة بلدك</h1>
 <p class="intro">اختر بلدك: تشوف جهة الفتوى الرسمية فيه، ومواقيت الصلاة اليوم في عاصمته.</p>
 <div class="panel"><label for="c">البلد</label><select id="c"><option value="0">مصر</option><option value="1">السعودية</option><option value="2">الأردن</option><option value="3">المغرب</option><option value="4">تركيا</option><option value="5">إندونيسيا</option><option value="6">الإمارات</option><option value="7">قطر</option></select></div>
-<div id="out"></div>
-<div class="note">جهات الفتوى المذكورة هي الجهات الرسمية في بلدها، والروابط مفحوصة. المواقيت من خدمة AlAdhan وتُحسب بطريقة البلد، وتظل تقديرية فالأفضل مطابقتها مع مسجدك.</div>
+<div id="out" aria-live="polite"></div>
+<div class="note">جهات الفتوى المذكورة هي الجهات الرسمية في بلدها، وكل رابط مفحوص بتاريخه الظاهر أعلى البطاقة. المواقيت من خدمة AlAdhan وتُحسب بطريقة البلد، وتظل تقديرية فالأفضل مطابقتها مع مسجدك.</div>
 </main>
 <footer>
 النص بالرسم العثماني كما في المصحف · جنة القرءان
@@ -48,24 +48,58 @@ footer{text-align:center;font-size:13px;color:#5b7784;padding:18px 12px 26px}
 <script>
 var D=[{"n":"مصر","a":"دار الإفتاء المصرية","u":"https://www.dar-alifta.org/ar","city":"Cairo","country":"Egypt","m":"5"},{"n":"السعودية","a":"الرئاسة العامة للبحوث العلمية والإفتاء","u":"https://www.alifta.gov.sa","city":"Riyadh","country":"Saudi Arabia","m":"4"},{"n":"الأردن","a":"دائرة الإفتاء العام","u":"https://www.aliftaa.jo","city":"Amman","country":"Jordan","m":"23"},{"n":"المغرب","a":"وزارة الأوقاف والشؤون الإسلامية","u":"https://www.habous.gov.ma","city":"Rabat","country":"Morocco","m":"21"},{"n":"تركيا","a":"رئاسة الشؤون الدينية (ديانت)","u":"https://www.diyanet.gov.tr","city":"Ankara","country":"Turkey","m":"13"},{"n":"إندونيسيا","a":"وزارة الشؤون الدينية","u":"https://kemenag.go.id","city":"Jakarta","country":"Indonesia","m":"20"},{"n":"الإمارات","a":"الهيئة العامة للشؤون الإسلامية والأوقاف","u":"https://www.awqaf.gov.ae","city":"Abu Dhabi","country":"United Arab Emirates","m":"16"},{"n":"قطر","a":"وزارة الأوقاف والشؤون الإسلامية","u":"https://www.awqaf.gov.qa","city":"Doha","country":"Qatar","m":"10"}];
 function ar(x){return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+/* آخر تحقق من روابط الجهات: ٢٨ ديسمبر ٢٠٢٦ (فحص آلي). الحالة: ok = ٢٠٠، redirect = تحويل، blocked = الموقع يمنع الفحص الآلي */
+var CHK={"0":"ok","1":"redirect","2":"ok","3":"ok","4":"blocked","5":"ok","6":"ok","7":"ok"};
+var ORDER=[["Fajr","الفجر"],["Sunrise","الشروق"],["Dhuhr","الظهر"],["Asr","العصر"],["Maghrib","المغرب"],["Isha","العشاء"]];
+function paint(i,t,hij){
+  document.getElementById("pt").innerHTML=ORDER.map(function(o){
+     var v=(t[o[0]]||"").split(" ")[0];
+     return '<div class="t"><b>'+o[1]+'</b><span>'+ar(v)+'</span></div>';
+  }).join("")+'<div class="t" style="grid-column:1/-1"><b>التاريخ الهجري</b><span style="font-size:17px">'+ar(hij)+'</span></div>';
+}
+function cached(i){ try{ var raw=localStorage.getItem("jq_balad_"+i); return raw?JSON.parse(raw):null; }catch(e){ return null; } }
+function save(i,t,hij){ try{ localStorage.setItem("jq_balad_"+i, JSON.stringify({t:t,h:hij,at:Date.now()})); }catch(e){} }
 function render(i){
   var c=D[i], out=document.getElementById("out");
-  out.innerHTML='<div class="card"><h2>'+c.n+'</h2><div>جهة الفتوى الرسمية: <a href="'+c.u+'" target="_blank" rel="noopener">'+c.a+'</a></div><div id="pt" class="times">جارٍ تحميل المواقيت…</div></div>';
-  fetch("https://api.aladhan.com/v1/timingsByCity?city="+encodeURIComponent(c.city)+"&country="+encodeURIComponent(c.country)+"&method="+c.m)
-   .then(function(r){return r.json()})
+  var chk=CHK[String(i)]||"ok";
+  var chkLine = chk==="ok" ? "آخر تحقق من الرابط: ٢٨ ديسمبر ٢٠٢٦"
+    : chk==="redirect" ? "الرابط يحوّل إلى صفحة أخرى — آخر تحقق: ٢٨ ديسمبر ٢٠٢٦"
+    : "الموقع يمنع الفحص الآلي، والرابط يعمل من المتصفح — آخر تحقق: ٢٨ ديسمبر ٢٠٢٦";
+  out.innerHTML='<div class="card"><h2>'+c.n+'</h2>'
+    +'<div>جهة الفتوى الرسمية: <a href="'+c.u+'" target="_blank" rel="noopener">'+c.a+'</a></div>'
+    +'<div class="chk">'+chkLine+'</div>'
+    +'<div id="pt" class="times" aria-live="polite">جارٍ تحميل المواقيت…</div>'
+    +'<div class="times-src">المصدر: AlAdhan (طريقة حساب البلد رقم '+c.m+') · المواقيت تقديرية، طابقها مع مسجدك.</div>'
+    +'<button type="button" class="again" id="again">حدّث المواقيت</button></div>';
+  document.getElementById("again").onclick=function(){ render(i); };
+  var old=cached(i);
+  var ctrl = window.AbortController ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 9000) : null;
+  fetch("https://api.aladhan.com/v1/timingsByCity?city="+encodeURIComponent(c.city)+"&country="+encodeURIComponent(c.country)+"&method="+c.m, ctrl?{signal:ctrl.signal}:undefined)
+   .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
    .then(function(d){
-     var t=d.data.timings, order=[["Fajr","الفجر"],["Sunrise","الشروق"],["Dhuhr","الظهر"],["Asr","العصر"],["Maghrib","المغرب"],["Isha","العشاء"]];
-     document.getElementById("pt").innerHTML=order.map(function(o){
-        var v=(t[o[0]]||"").split(" ")[0];
-        return '<div class="t"><b>'+o[1]+'</b><span>'+ar(v)+'</span></div>';
-     }).join("")+'<div class="t" style="grid-column:1/-1;background:#e6f4f6"><b>التاريخ الهجري</b><span style="font-size:17px">'+ar(d.data.date.hijri.day+" "+d.data.date.hijri.month.ar+" "+d.data.date.hijri.year)+'</span></div>';
+     if(timer) clearTimeout(timer);
+     var t=d.data.timings;
+     var hij=d.data.date.hijri.day+" "+d.data.date.hijri.month.ar+" "+d.data.date.hijri.year;
+     paint(i,t,hij); save(i,t,hij);
+     var n=document.getElementById("pt"); if(n) n.setAttribute("data-fresh","1");
    })
-   .catch(function(){document.getElementById("pt").textContent="تعذر تحميل المواقيت الآن.";});
+   .catch(function(){
+     if(timer) clearTimeout(timer);
+     var n=document.getElementById("pt"); if(!n) return;
+     if(old && old.t){
+       paint(i,old.t,old.h);
+       var d=new Date(old.at);
+       n.insertAdjacentHTML("afterend",'<div class="times-old">تعذّر التحديث الآن — هذه مواقيت محفوظة من آخر زيارة ('+ar(d.getDate())+'/'+ar(d.getMonth()+1)+').</div>');
+     } else {
+       n.textContent="تعذّر تحميل المواقيت الآن. تحقق من الاتصال ثم اضغط «حدّث المواقيت».";
+     }
+   });
 }
 document.getElementById("c").onchange=function(){render(+this.value)};
 render(0);
 </script>
-<script>if(navigator.serviceWorker){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script><script src="/js/site-nav.js" defer></script><script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
+<script>try{if(navigator.serviceWorker){addEventListener('load',function(){try{navigator.serviceWorker.register('/sw.js').catch(function(){})}catch(e){}})}}catch(e){}</script><script src="/js/site-nav.js" defer></script><script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
 <link rel="stylesheet" href="/janna-theme.css?v=20261221b"><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script><script src="/js/build-check.js?v=2" defer></script>
 </body>
 </html>
