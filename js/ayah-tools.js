@@ -2,7 +2,7 @@
    ayah-tools.js — أدوات الآية في صفحات السور · جَنَّة القُرءَان
    --------------------------------------------------------------------------
    ١) تفسير لكل آية: الميسر · السعدي · ابن كثير · الطبري · القرطبي.
-      النصوص ملفات ثابتة في /tafsir/m/ (ملف لكل سورة) — مفيش أي طلب لخدمة خارجية وقت التصفح،
+      النصوص ملفات ثابتة في /tafsir-data/ (شرائح ٢٠ آية) — مفيش أي طلب لخدمة خارجية وقت التصفح،
       والتفسير الفاضي ما بيتعرضش أبدًا (قايمة المتاح لكل تفسير في index.json).
    ٢) مشغّل آية بآية: تشغيل/إيقاف بزرار واحد · تظليل الآية · انتقال تلقائي ·
       تكرار الآية ١–٩٩ · تكرار مقطع · سرعة · مؤقت نوم · اختيار القارئ.
@@ -176,14 +176,12 @@
     }
     return Math.floor((n - 1) / 20) * 20 + 1;
   }
-  var CHUNKS = {};        // k|sura -> promise
+  var CHUNKS = {};        // k|sura|from -> promise
   function chunk(k, from) {
-    var key = k + '|' + S;
+    var key = k + '|' + S + '|' + from;
     if (!CHUNKS[key]) {
-      var pad = ('000' + S).slice(-3);
-      CHUNKS[key] = fetch('/tafsir/m/' + pad + '.json?v=20261229b', { cache: 'force-cache' })
+      CHUNKS[key] = fetch('/tafsir-data/' + k + '/' + S + '-' + from + '.json?v=20261229c', { cache: 'force-cache' })
         .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-        .then(function (j) { return { x: j }; })
         .catch(function (e) { CHUNKS[key] = null; throw e; });
     }
     return CHUNKS[key];
