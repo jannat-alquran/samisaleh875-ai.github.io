@@ -69,15 +69,29 @@
     a.setAttribute('hreflang', want);
     a.setAttribute('lang', want);
     a.setAttribute('aria-label', isEn ? 'التبديل إلى العربية' : 'Switch to English');
-    a.style.cssText = 'position:fixed;top:7px;inset-inline-start:10px;z-index:2147483000;' +
-      'display:inline-flex;align-items:center;justify-content:center;' +
-      'height:38px;min-width:74px;padding:0 14px;border-radius:999px;' +
+    a.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;' +
+      'height:34px;padding:0 12px;border-radius:999px;' +
       'border:1.5px solid rgba(201,162,78,.6);background:#0b1c2c;' +
-      'color:#e9c46f;text-decoration:none;font:700 15px/1 Tahoma,Arial,sans-serif;' +
-      'white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.35)';
-    a.addEventListener('mouseenter', function () { a.style.background = '#12293c'; });
-    a.addEventListener('mouseleave', function () { a.style.background = '#0b1c2c'; });
-    (document.body || document.documentElement).appendChild(a);
+      'color:#e9c46f;text-decoration:none;font:700 14px/1 Tahoma,Arial,sans-serif;' +
+      'white-space:nowrap;flex:0 0 auto';
+
+    /* المكان: جوّه شريط الأيقونات لو موجود، وإلا جوّه الهيدر، وإلا ثابت فوق.
+       الهدف إنه يبقى مع الأيقونات ومش فوق أي نص أو زر. */
+    var bar = document.getElementById('jnBar');
+    var head = document.querySelector('header');
+    if (bar) {
+      a.style.marginInline = '4px';
+      bar.insertBefore(a, bar.firstChild);
+    } else if (head) {
+      a.style.marginInline = '8px';
+      head.insertBefore(a, head.firstChild);
+    } else {
+      a.style.position = 'fixed';
+      a.style.top = '7px';
+      a.style.insetInlineStart = '10px';
+      a.style.zIndex = '2147483000';
+      (document.body || document.documentElement).appendChild(a);
+    }
     resolve(function (u) { if (u) a.href = u; });
   }
 
