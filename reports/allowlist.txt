@@ -481,3 +481,7 @@ taqweem/
 radio/
 radio.html
 privacy.html
+quran-stage/
+js/quran-nav.js
+assets/css/quran-nav.css
+data/quran-positions.json
