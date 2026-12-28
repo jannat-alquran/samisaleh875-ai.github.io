@@ -75,3 +75,111 @@
     document.body.classList.add('jnav-on');
   });
 })();
+
+/* فوتر موحّد للصفحات الداخلية: روابط شغّالة + شريط «شبكة المعرفة».
+   الرئيسية مستثناة: ليها فوترها اللي فيه الصدقة الجارية وسطر الحقوق. */
+(function () {
+  if (window.__jnFooter) return;
+  window.__jnFooter = true;
+  var path = location.pathname.replace(/index\.html$/, '');
+  if (path === '/' || path === '') return;
+
+  var LINKS = [
+    ['/', 'الرئيسية'],
+    ['/quran/', 'المصحف'],
+    ['/adhkar/', 'الأذكار'],
+    ['/maktaba/', 'المكتبة'],
+    ['/prayer-times/', 'المواقيت'],
+    ['/sections/', 'الأقسام'],
+    ['/masader/', 'المصادر'],
+    ['/about/', 'عن الموقع'],
+    ['/privacy/', 'الخصوصية'],
+    ['/terms/', 'الشروط'],
+    ['/contact/', 'اتصل بنا']
+  ];
+  var NET = [
+    ['https://miraj-7ng.pages.dev/', 'مِعراج'],
+    ['https://samisaleh875-ai.github.io/shuyukh/', 'موسوعة الشيوخ'],
+    ['https://mawso3at-alshatranj.pages.dev/', 'موسوعة الشطرنج'],
+    ['https://samisaleh875-ai.github.io/apps.html', 'تطبيقاتي']
+  ];
+
+  var CSS =
+    '.jnf{margin:26px 0 0;padding:18px 12px 26px;border-top:1px solid rgba(138,100,32,.28);' +
+    'font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",Tahoma,sans-serif;text-align:center}' +
+    '.jnf *{box-sizing:border-box}' +
+    '.jnf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:0 0 14px;padding:0;list-style:none}' +
+    '.jnf-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border-radius:12px;' +
+    'font-size:17px;font-weight:700;line-height:1.6;text-decoration:none;color:#0b2035;background:rgba(255,252,244,.9);' +
+    'border:1px solid rgba(138,100,32,.3)}' +
+    '.jnf-links a:hover,.jnf-links a:focus-visible{background:#fdf3e2;border-color:#8A6420}' +
+    '.jnf-net{border-top:1px dashed rgba(138,100,32,.3);padding-top:12px}' +
+    '.jnf-net-t{display:block;font-size:15px;font-weight:800;color:#6E6152;margin:0 0 8px}' +
+    '.jnf-net ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:0;padding:0;list-style:none}' +
+    '.jnf-net a{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border-radius:12px;' +
+    'font-size:16px;font-weight:700;text-decoration:none;color:#8A6420;border:1px solid transparent}' +
+    '.jnf-net a:hover,.jnf-net a:focus-visible{border-color:rgba(138,100,32,.45);background:#fdf6e6}' +
+    'html[data-jn-theme="dark"] .jnf-links a,html.dark .jnf-links a{color:#f1e7cf;background:rgba(255,255,255,.06);' +
+    'border-color:rgba(226,193,118,.35)}' +
+    'html[data-jn-theme="dark"] .jnf-net-t,html.dark .jnf-net-t{color:#c9bda6}' +
+    'html[data-jn-theme="dark"] .jnf-net a,html.dark .jnf-net a{color:#e2c176}';
+
+  function ready(fn) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+    else fn();
+  }
+
+  ready(function () {
+    if (document.querySelector('.jnf')) return;
+    var st = document.createElement('style');
+    st.id = 'jnf-css';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+
+    /* الفوتر الموحّد بيحل محل أي فوتر قديم على الصفحات الداخلية
+       (ومنها جملة الصدقة الجارية وسطر الحقوق: دول للرئيسية بس) */
+    var olds = document.querySelectorAll('footer, .jfoot');
+    Array.prototype.forEach.call(olds, function (el) {
+      if (!el || el.classList.contains('jnf')) return;
+      el.style.display = 'none';
+      el.setAttribute('aria-hidden', 'true');
+    });
+
+    var f = document.createElement('footer');
+    f.className = 'jnf';
+    f.setAttribute('role', 'contentinfo');
+
+    var ul = document.createElement('ul');
+    ul.className = 'jnf-links';
+    LINKS.forEach(function (pair) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = pair[0];
+      a.textContent = pair[1];
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+
+    var net = document.createElement('div');
+    net.className = 'jnf-net';
+    var t = document.createElement('span');
+    t.className = 'jnf-net-t';
+    t.textContent = 'شبكة المعرفة';
+    var nul = document.createElement('ul');
+    NET.forEach(function (pair) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = pair[0];
+      a.textContent = pair[1];
+      a.rel = 'noopener';
+      li.appendChild(a);
+      nul.appendChild(li);
+    });
+    net.appendChild(t);
+    net.appendChild(nul);
+
+    f.appendChild(ul);
+    f.appendChild(net);
+    document.body.appendChild(f);
+  });
+})();
