@@ -51,3 +51,7 @@ html[dir="ltr"] .ayah,html[dir="ltr"] [lang="ar"],html[dir="ltr"] .q,html[dir="l
   font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic","Segoe UI",Tahoma,sans-serif}
 /* verse reference sits on its own line under the verse */
 html[dir="ltr"] span.src.qf{display:block;text-align:right}
+
+/* dhikr cards: Arabic text and its source line read right-to-left */
+html[dir="ltr"] .zk .zt,html[dir="ltr"] .zk .zr{direction:rtl;text-align:right}
+html[dir="ltr"] .zre{direction:ltr;text-align:left;font-style:italic;opacity:.85;margin:2px 0 0}
