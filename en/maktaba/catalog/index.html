@@ -52,23 +52,23 @@ table.sr{width:100%;border-collapse:collapse;font-size:15.5px}
 table.sr td,table.sr th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:right;vertical-align:top}
 </style>
 <link rel="stylesheet" href="/assets/css/jn-typography.css">
-</head>
+<link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/maktaba/catalog/index.html"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/en/maktaba/catalog/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/maktaba/catalog/index.html"></head>
 <body><div class="wrap"><main>
 
-<section class="card"><div class="crumb"><a href="https://samisaleh875-ai.github.io/en/">Jannat Al-Qur'an</a> › <a href="/maktaba/">Library</a> › Catalogue</div>
+<section class="card"><div class="crumb"><a href="https://samisaleh875-ai.github.io/en/">Jannat Al-Qur'an</a> › <a href="https://samisaleh875-ai.github.io/en/maktaba/">Library</a> › Catalogue</div>
 <h1>Library catalogue</h1>
 <p>172 titles in tafsir, hadith, fiqh, creed, the Prophet's life, history, language, literature and the sciences. Every title carries its source record and the state of its rights: <b>Read externally</b> at the official source, or <b>Under review</b> until the record of its specific copy is opened. This page hosts no PDF file.</p>
 <p class="count" id="tally"></p>
 <div class="toolbar">
-  <input id="q" type="search" placeholder="ابحث في العنوان أو المؤلف…" aria-label="Search">
-  <select id="cat" aria-label="التصنيف"><option value="">All categories</option></select>
-  <select id="auth" aria-label="المؤلف"><option value="">All authors</option></select>
-  <select id="acc" aria-label="نوع الإتاحة">
+  <input id="q" type="search" placeholder="Search…" aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="auth" aria-label="Author"><option value="">All authors</option></select>
+  <select id="acc" aria-label="Availability">
     <option value="">All availability states</option>
     <option value="verified">Verified record — read externally</option>
     <option value="pending">Under review</option>
   </select>
-  <select id="sort" aria-label="الترتيب">
+  <select id="sort" aria-label="Sort">
     <option value="n">The catalogue's original order</option>
     <option value="az">Alphabetical by title</option>
     <option value="year">Oldest edition first</option>
@@ -80,7 +80,7 @@ table.sr td,table.sr th{border-bottom:1px solid var(--line);padding:7px 6px;text
 </section>
 <section class="card"><h2>How to read a card</h2>
 <p class="meta"><span class="badge b-ok">Verified</span> The record of a specific copy was opened and its title and author confirmed, and its edition came out before 1929 or is documented as public domain. <span class="badge b-link">Read externally</span> The record is sound, but the rights of the edition or of the critical editing are not settled, so the link is for reading at the source only. <span class="badge b-wait">Under review</span> The record of a specific copy has not yet been matched, so there is no file link and no claim about rights.</p>
-<p>To browse the rights and sources in full: <a href="/maktaba/sources/">The sources and rights page</a>.</p></section>
+<p>To browse the rights and sources in full: <a href="https://samisaleh875-ai.github.io/en/maktaba/sources/">The sources and rights page</a>.</p></section>
 <script>
 const DATA_URL='/maktaba/catalog/books.json';
 const PER=24;
@@ -156,7 +156,7 @@ fetch(DATA_URL,{cache:'no-cache'}).then(r=>r.json()).then(d=>{
 <script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
 <link rel="stylesheet" href="/janna-theme.css?v=20261221b">
 <link rel="stylesheet" href="/sami-colors.css?v=h3">
-<script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" defer></script>
-<script src="/sami-header.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script>
+<script src="/sami-colors.js?v=h2" data-site="jannat" data-name="Jannat Al-Qur'an" data-icon="/brand/jannat-v1/header.webp" defer></script>
+<script src="/sami-header.js?v=h2" data-site="jannat" data-name="Jannat Al-Qur'an" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script>
 <script src="/js/ar-digits.js?v=1" defer></script>
 </body></html>
