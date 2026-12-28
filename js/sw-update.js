@@ -29,8 +29,29 @@
       }
       watch(reg.installing);
       reg.addEventListener("updatefound", function () { watch(reg.installing); });
-      function check() { try { reg.update(); } catch (e) {} }
-      check();
+      /* ٢٨ ديسمبر: reg.update() ترجّع Promise، ولما تُنادى والتسجيل لسه بيتثبّت بترفض
+         بـInvalidStateError — والرفض ده كان بيطلع خطأ غير معالج في الكونسول على كل صفحة.
+         الحل: مانطلبش تحديث غير لما يكون فيه worker نشط، ونمسك الرفض صريح، ونعيد محاولة
+         واحدة بعد ما التثبيت يستقر، ولو فشل تاني نسجّل تحذير بدل ما نبلعه. */
+      var updating = false;
+      function check() {
+        if (updating || !reg.active) return;
+        updating = true;
+        var pr = null;
+        try { pr = reg.update(); } catch (e) { updating = false; return; }
+        if (!pr || typeof pr.then !== 'function') { updating = false; return; }
+        pr.then(function () { updating = false; }, function (err) {
+          updating = false;
+          if (err && err.name === 'InvalidStateError') {
+            setTimeout(function () {
+              try { var p2 = reg.update(); if (p2 && p2.catch) p2.catch(function () {}); } catch (x) {}
+            }, 5000);
+            return;
+          }
+          try { console.warn('sw update failed: ' + (err && err.name ? err.name : err)); } catch (x) {}
+        });
+      }
+      setTimeout(check, 1500);
       try { setInterval(check, 60000); } catch (e) {}
       document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
     }).catch(function () {});

@@ -304,8 +304,10 @@ var darkCss=''
   /* تسجيل موحّد: أي صفحة بتحمّل jn-bar.js بتسجّل العامل بنفسها،
      فمش لازم الزائر يبدأ من الرئيسية عشان يشتغل عنده أوفلاين. */
   try {
+    /* ٢٨ ديسمبر: register() بيعمل فحص تحديث بنفسه، ونداء r.update() بعده فورًا
+       كان بيرفض بـInvalidStateError (التسجيل لسه بيتثبّت) وبيطلع خطأ غير معالج
+       في الكونسول على كل صفحة داخلية. اتشال النداء الزيادة. */
     navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" })
-      .then(function (r) { try { r.update(); } catch (e) {} })
       .catch(function () {});
   } catch (e) {}
   var sawController = !!navigator.serviceWorker.controller;
@@ -335,8 +337,21 @@ var darkCss=''
       }
       watch(reg.installing);
       reg.addEventListener("updatefound", function () { watch(reg.installing); });
-      function check() { try { reg.update(); } catch (e) {} }
-      check();
+      /* نفس السبب: update() ترجّع Promise، لازم نمسك رفضه ونطلبش تحديث
+         غير لما يكون فيه عامل نشط. لو فشل غير كده بنسجّل تحذير بدل ما نبلعه. */
+      var updating = false;
+      function check() {
+        if (updating || !reg.active) return;
+        updating = true;
+        var pr = null;
+        try { pr = reg.update(); } catch (e) { updating = false; return; }
+        if (!pr || typeof pr.then !== 'function') { updating = false; return; }
+        pr.then(function () { updating = false; }, function (err) {
+          updating = false;
+          try { console.warn('sw update failed: ' + (err && err.name ? err.name : err)); } catch (x) {}
+        });
+      }
+      setTimeout(check, 1500);
       /* الصفحة المفتوحة تسأل عن نسخة جديدة كل دقيقة، وبعد ما ترجع من الخلفية */
       try { setInterval(check, 60000); } catch (e) {}
       document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
