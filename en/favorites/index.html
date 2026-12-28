@@ -1,0 +1,237 @@
+<!doctype html>
+<html data-jn-dark="0" data-jn-theme="light" data-rd="1" lang="en" dir="ltr">
+<head><meta name="jn-build" content="20261224-0055">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Favorites | Jannat Al-Qur'an</title>
+<meta name="description" content="Your favorite sections in Jannat Al-Qur'an, saved on your device and ready any time.">
+<link rel="icon" href="/brand/jannat-v1/icon-192.png">
+<link rel="stylesheet" href="/brand/jannat-live/sub.css">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/en/favorites/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/en/favorites/"><link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/favorites/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/favorites/"><meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="ar_AR"><link rel="stylesheet" href="/en/assets/en.css"><script src="/en/assets/lang.js" defer></script>
+<link rel="stylesheet" href="/brand/jannat-v1/reading.css?v=20261224a">
+<style id="fav-contrast">#favGrid .card b{color:#0b2035!important}#favGrid .card span{color:#41566b!important}a.home{color:#7a5a1c!important}html[data-jn-dark="1"] #favGrid .card b,body.dark #favGrid .card b{color:#e8f0f8!important}html[data-jn-dark="1"] #favGrid .card span,body.dark #favGrid .card span{color:#a9bcd4!important}html[data-jn-dark="1"] a.home,body.dark a.home{color:#e2c176!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="/assets/css/jn-typography.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap bar">
+  <h1>Favorites</h1>
+  <a class="home" href="https://samisaleh875-ai.github.io/en/">→ Home</a>
+</div></header>
+<main class="wrap">
+  <h2>Your favorite sections</h2>
+  <p class="lead">Favorites are saved on your device alone, with no account and no sign-up. Add a section from <a href="/sections/" style="color:#e2c176;font-weight:700">the section index</a> by tapping the star next to it.</p>
+  <div class="grid" id="favGrid"></div>
+  <p class="lead" id="emptyMsg" style="display:none">Nothing added yet. Start from the section index and pick what you want to find quickly.</p>
+  <p class="lead" id="clearWrap" style="display:none"></p>
+
+  <style id="jqf-css">
+  .jqf-wrap{--jqf-ink:#0b2035;--jqf-muted:#41586d;--jqf-line:#c6d7e6;--jqf-page:#fff;--jqf-soft:#eef4fa;--jqf-gold:#7d5510;--jqf-goldbg:#fdf4e0}
+  html[data-jn-dark="1"] .jqf-wrap,html[data-jn-theme="dark"] .jqf-wrap{--jqf-ink:#e8f0f8;--jqf-muted:#a8bacd;--jqf-line:#2f3f4f;--jqf-page:#131f2c;--jqf-soft:#182535;--jqf-gold:#e4c778;--jqf-goldbg:#1c2734}
+  .jqf-wrap h2{color:var(--jqf-ink)}
+  .jqf-wrap .jqf-lead{color:var(--jqf-muted)}
+  .jqf-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .jqf-tools input[type=search]{flex:1 1 220px;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--jqf-line);border-radius:11px;background:var(--jqf-page);color:var(--jqf-ink);font:inherit;font-size:16px}
+  .jqf-btn{min-height:44px;padding:8px 14px;border:1px solid var(--jqf-line);border-radius:11px;background:var(--jqf-page);color:var(--jqf-ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+  .jqf-btn.pri{background:var(--jqf-gold);border-color:var(--jqf-gold);color:#fff}
+  html[data-jn-dark="1"] .jqf-btn.pri,html[data-jn-theme="dark"] .jqf-btn.pri{color:#131f2c}
+  .jqf-btn:focus-visible,.jqf-tools input:focus-visible,.jqf-wrap textarea:focus-visible{outline:3px solid var(--jqf-gold);outline-offset:2px}
+  .jqf-list{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 22px}
+  .jqf-i{position:relative;display:block;padding:11px 46px 11px 14px;border:1px solid var(--jqf-line);border-radius:12px;background:var(--jqf-page);color:var(--jqf-ink);text-decoration:none;overflow-wrap:break-word}
+  .jqf-i:hover{border-color:var(--jqf-gold)}
+  .jqf-t{display:block;font-size:17px;font-weight:700;color:var(--jqf-ink)}
+  .jqf-s{display:block;margin-top:4px;font-size:15.5px;line-height:1.8;color:var(--jqf-muted)}
+  .jqf-del{position:absolute;inset-inline-start:6px;top:6px;width:36px;height:36px;border:1px solid var(--jqf-line);border-radius:9px;background:var(--jqf-page);color:var(--jqf-muted);font:inherit;font-size:19px;line-height:1;cursor:pointer}
+  .jqf-del:hover{border-color:#b4232a;color:#b4232a}
+  .jqf-empty{margin:0 0 22px;color:var(--jqf-muted);font-size:16.5px;line-height:1.9}
+  .jqf-wrap textarea{display:block;width:100%;box-sizing:border-box;min-height:88px;margin:0 0 10px;padding:10px;border:1px solid var(--jqf-line);border-radius:11px;background:var(--jqf-page);color:var(--jqf-ink);font:inherit;font-size:16px;line-height:1.8;resize:vertical}
+  .jqf-msg{margin:8px 0 0;font-size:16px;font-weight:600;color:var(--jqf-gold)}
+  .jqf-count{font-size:15px;font-weight:600;color:var(--jqf-muted);margin-inline-start:8px}
+  @media(min-width:760px){.jqf-list{grid-template-columns:1fr 1fr}}
+  </style>
+
+  <div class="jqf-wrap">
+    <h2>Saved verses <span class="jqf-count" id="favCount"></span></h2>
+    <p class="lead jqf-lead">Every verse where you tap ☆ under it on the surah page. Saved on your device alone; tap one to open the surah at that verse.</p>
+    <div class="jqf-tools"><input type="search" id="qFav" placeholder="Search by surah name or verse number" aria-label="Search saved verses"></div>
+    <div class="jqf-list" id="favList"></div>
+    <p class="jqf-empty" id="favEmpty">No saved verses yet. Open any surah and tap ☆ under a verse.</p>
+
+    <h2>My notes on verses <span class="jqf-count" id="noteCount"></span></h2>
+    <p class="lead jqf-lead">The notes you wrote under verses on the surah page.</p>
+    <div class="jqf-tools"><input type="search" id="qNote" placeholder="Search the notes" aria-label="Search notes"></div>
+    <div class="jqf-list" id="noteList"></div>
+    <p class="jqf-empty" id="noteEmpty">No notes yet. Tap "Note" under any verse and write what you like.</p>
+
+    <h2>Move your saves to another device</h2>
+    <p class="lead jqf-lead">No account, no sign-up: download a file or copy a code, then on the other device paste the code or pick the file.</p>
+    <div class="jqf-tools">
+      <button type="button" class="jqf-btn pri" id="expFile">Download a file</button>
+      <button type="button" class="jqf-btn" id="expCode">Copy a code</button>
+      <button type="button" class="jqf-btn" id="impGo">Import from a code</button>
+      <label class="jqf-btn" for="impFile" style="display:inline-flex;align-items:center">Import from a file</label>
+      <input type="file" id="impFile" accept=".json,application/json" style="display:none">
+    </div>
+    <textarea id="impBox" rows="3" placeholder="Paste the code here" aria-label="Your saves code"></textarea>
+    <p class="jqf-msg" id="impMsg" role="status"></p>
+  </div>
+</main>
+<div class="en-note" role="note">Some sections are still being translated. A section without an English version opens in Arabic.</div><footer class="foot"><div class="wrap">
+  <a href="https://samisaleh875-ai.github.io/en/">Home</a> · <a href="/sections/">the section index</a> · · 
+</div></footer>
+<script>
+(function(){
+  var KEY = "jq_portal_favs";
+  var DESCS = {"/quran/": "The full mushaf — 114 surahs", "/tafsir/": "Tafsir of the verses from trusted books", "/qiraat/": "Hafs · Warsh · Qalun · al-Duri", "/qurra/": "Listen to any surah in the reciters' voices", "/tajweed/": "The rules of recitation, made simple", "/ulum/": "Meccan and Medinan, and the occasions of revelation", "/asma/": "The ninety-nine names with their meanings", "/m3jam/": "The meanings of the Qur'an's words", "/hadith": "Hadiths from trusted sources", "/ulama/": "Biographies and notable figures of the ummah", "/alam/": "Every name and place, with its verses", "/seera/": "The life of the Prophet, peace be upon him", "/sira/": "Events and incidents", "/fatawa/": "Documented fatwas", "/learn/": "Lessons and classical texts", "/cards/": "Cards and short articles", "/tadabbur/": "Write your reflection; it is saved on your device", "/prayer-times/": "Your city's prayer times and the qibla direction", "/adhkar/": "267 remembrances with their sources", "/ruqya/": "Verses and supplications", "/radio": "The Qur'an streaming around the clock", "/ramadan/": "30 days to follow your worship through", "/manasik/": "Step by step", "/zakat/": "The threshold, the year and the amount", "/hifz/": "Memorising the Qur'an step by step", "/muraja3a/": "Spaced review of what you have memorised", "/khatma/": "Share out the parts and follow the completion together", "/lib": "Books for direct download", "/maktaba/": "24 Islamic books", "/apps": "The encyclopedia's apps", "/sites/": "Selected sites we recommend", "/langs/": "The Qur'an in fourteen languages", "/kids": "Teaching the Qur'an to children"};
+  var grid = document.getElementById("favGrid");
+  var empty = document.getElementById("emptyMsg");
+  var clearWrap = document.getElementById("clearWrap");
+  function read(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      return arr && arr.length ? arr : [];
+    } catch (e) { return []; }
+  }
+  function write(arr){
+    try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+  function esc(s){
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function render(){
+    var list = read();
+    grid.innerHTML = "";
+    if (!list.length){
+      empty.style.display = "block";
+      clearWrap.style.display = "none";
+      return;
+    }
+    empty.style.display = "none";
+    clearWrap.style.display = "block";
+    var i, a, b, s;
+    for (i = 0; i < list.length; i++){
+      a = document.createElement("a");
+      a.className = "card";
+      a.href = list[i].href;
+      b = document.createElement("b");
+      b.textContent = list[i].name;
+      s = document.createElement("span");
+      var d = list[i].desc || DESCS[list[i].href] || "";
+      s.textContent = d;
+      if (!d) s.style.display = "none";
+      a.appendChild(b);
+      a.appendChild(s);
+      grid.appendChild(a);
+    }
+  }
+  function bindClear(){
+    var cf = document.getElementById("clearFav");
+    if (!cf){
+      clearWrap.innerHTML = '<button class="btn" id="clearFav" type="button">Clear favorites</button>';
+      cf = document.getElementById("clearFav");
+    }
+    if (cf) cf.onclick = function(ev){ ev.preventDefault(); write([]); render(); };
+  }
+  bindClear();
+  render();
+})();
+</script>
+<link rel="stylesheet" href="/janna-theme.css?v=20261221b"><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="Jannat Al-Qur'an" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=h2" data-site="jannat" data-name="Jannat Al-Qur'an" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script><script>if(navigator.serviceWorker){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(function(){})})}</script>
+<script src="/js/build-check.js?v=2" defer></script>
+
+<script>
+(function(){
+  var SURAHS = ["Al-Fatihah", "Al-Baqarah", "Aal-Imran", "An-Nisa", "Al-Ma'idah", "Al-An'am", "Al-A'raf", "Al-Anfal", "At-Tawbah", "Yunus", "Hud", "Yusuf", "Ar-Ra'd", "Ibrahim", "Al-Hijr", "An-Nahl", "Al-Isra", "Al-Kahf", "Maryam", "Ta-Ha", "Al-Anbiya", "Al-Hajj", "Al-Mu'minun", "An-Nur", "Al-Furqan", "Ash-Shu'ara", "An-Naml", "Al-Qasas", "Al-Ankabut", "Ar-Rum", "Luqman", "As-Sajdah", "Al-Ahzab", "Saba", "Fatir", "Ya-Sin", "As-Saffat", "Sad", "Az-Zumar", "Ghafir", "Fussilat", "Ash-Shura", "Az-Zukhruf", "Ad-Dukhan", "Al-Jathiyah", "Al-Ahqaf", "Muhammad", "Al-Fath", "Al-Hujurat", "Qaf", "Adh-Dhariyat", "At-Tur", "An-Najm", "Al-Qamar", "Ar-Rahman", "Al-Waqi'ah", "Al-Hadid", "Al-Mujadilah", "Al-Hashr", "Al-Mumtahanah", "As-Saff", "Al-Jumu'ah", "Al-Munafiqun", "At-Taghabun", "At-Talaq", "At-Tahrim", "Al-Mulk", "Al-Qalam", "Al-Haqqah", "Al-Ma'arij", "Nuh", "Al-Jinn", "Al-Muzzammil", "Al-Muddaththir", "Al-Qiyamah", "Al-Insan", "Al-Mursalat", "An-Naba", "An-Nazi'at", "Abasa", "At-Takwir", "Al-Infitar", "Al-Mutaffifin", "Al-Inshiqaq", "Al-Buruj", "At-Tariq", "Al-A'la", "Al-Ghashiyah", "Al-Fajr", "Al-Balad", "Ash-Shams", "Al-Layl", "Ad-Duha", "Ash-Sharh", "At-Tin", "Al-Alaq", "Al-Qadr", "Al-Bayyinah", "Az-Zalzalah", "Al-Adiyat", "Al-Qari'ah", "At-Takathur", "Al-Asr", "Al-Humazah", "Al-Fil", "Quraysh", "Al-Ma'un", "Al-Kawthar", "Al-Kafirun", "An-Nasr", "Al-Masad", "Al-Ikhlas", "Al-Falaq", "An-Nas"];
+  var FK='jq_ayah_favs', NK='jq_ayah_notes';
+  var D='0123456789';
+  function ar(x){return String(x).replace(/[0-9]/g,function(c){return D[+c]})}
+  function rd(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+  function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function nameOf(s){return SURAHS[s-1]||('Surah '+ar(s))}
+  function b64(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_')}
+  function unb64(t){t=String(t).trim().replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return JSON.parse(decodeURIComponent(escape(atob(t))))}
+  function msg(t){var e=document.getElementById('impMsg');e.textContent=t;}
+
+  function renderFavs(){
+    var q=(document.getElementById('qFav').value||'').trim();
+    var L=rd(FK).filter(function(x){return x&&x.s&&x.n}).sort(function(a,b){return a.s-b.s||a.n-b.n});
+    var box=document.getElementById('favList'), em=document.getElementById('favEmpty');
+    document.getElementById('favCount').textContent = L.length? '· '+ar(L.length) : '';
+    var rows=L.filter(function(x){return !q || nameOf(x.s).indexOf(q)>-1 || String(x.n)===q || ar(x.n).indexOf(q)>-1});
+    box.innerHTML = rows.map(function(x){
+      return '<a class="jqf-i" href="/quran/'+x.s+'#a'+x.n+'"><span class="jqf-t">Surah '+esc(nameOf(x.s))+' · verse '+ar(x.n)+'</span><span class="jqf-s">Open the verse in the mushaf</span></a>'+
+             '<button type="button" class="jqf-del" data-k="f:'+x.s+':'+x.n+'" aria-label="Remove verse '+ar(x.n)+' from favorites">×</button>';
+    }).join('');
+    em.style.display = (L.length && rows.length) ? 'none' : 'block';
+    em.textContent = L.length ? 'No result for that search.' : 'No saved verses yet. Open any surah and tap ☆ under a verse.';
+  }
+  function renderNotes(){
+    var q=(document.getElementById('qNote').value||'').trim();
+    var L=rd(NK).filter(function(x){return x&&x.s&&x.n&&x.x}).sort(function(a,b){return b.t-a.t});
+    var box=document.getElementById('noteList'), em=document.getElementById('noteEmpty');
+    document.getElementById('noteCount').textContent = L.length? '· '+ar(L.length) : '';
+    var rows=L.filter(function(x){return !q || x.x.indexOf(q)>-1 || nameOf(x.s).indexOf(q)>-1});
+    box.innerHTML = rows.map(function(x){
+      return '<a class="jqf-i" href="/quran/'+x.s+'#a'+x.n+'"><span class="jqf-t">Surah '+esc(nameOf(x.s))+' · verse '+ar(x.n)+'</span><span class="jqf-s">'+esc(x.x)+'</span></a>'+
+             '<button type="button" class="jqf-del" data-k="n:'+x.s+':'+x.n+'" aria-label="Remove the note">×</button>';
+    }).join('');
+    em.style.display = (L.length && rows.length) ? 'none' : 'block';
+    em.textContent = L.length ? 'No result for that search.' : 'No notes yet. Tap "Note" under any verse and write what you like.';
+  }
+  function del(k){
+    var p=k.split(':'), t=p[0], s=+p[1], n=+p[2];
+    if(t==='f') wr(FK, rd(FK).filter(function(x){return !(+x.s===s && +x.n===n)}));
+    else wr(NK, rd(NK).filter(function(x){return !(+x.s===s && +x.n===n)}));
+    renderFavs(); renderNotes();
+  }
+  document.addEventListener('click', function(e){
+    var b=e.target.closest ? e.target.closest('.jqf-del') : null;
+    if(b){ e.preventDefault(); del(b.getAttribute('data-k')); }
+  });
+  document.getElementById('qFav').addEventListener('input', renderFavs);
+  document.getElementById('qNote').addEventListener('input', renderNotes);
+
+  function payload(){ return { v:1, app:'jannat-ayats', at:new Date().toISOString(), favs:rd(FK), notes:rd(NK) }; }
+  document.getElementById('expFile').addEventListener('click', function(){
+    var b=new Blob([JSON.stringify(payload(),null,1)],{type:'application/json'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(b);
+    a.download='jannat-ayats-'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    msg('Download the file. Move it to the other device and import it with "Import from a file".');
+  });
+  document.getElementById('expCode').addEventListener('click', function(){
+    var code=b64(payload());
+    var ta=document.getElementById('impBox'); ta.value=code; ta.select();
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(function(){msg('The code is copied. Paste it on the other device.')},function(){msg('The code is ready in the box — copy it by hand.')}); }
+    else { try{document.execCommand('copy')}catch(e){} msg('The code is ready in the box — copy it by hand.'); }
+  });
+  function merge(data){
+    if(!data || (!data.favs && !data.notes)) throw new Error('bad');
+    var F=rd(FK), N=rd(NK);
+    (data.favs||[]).forEach(function(x){ if(x&&x.s&&x.n && !F.some(function(y){return +y.s===+x.s && +y.n===+x.n})) F.push({s:+x.s,n:+x.n,t:x.t||Date.now()}); });
+    (data.notes||[]).forEach(function(x){
+      if(!x||!x.s||!x.n||!x.x) return;
+      var i=-1; N.forEach(function(y,j){ if(+y.s===+x.s && +y.n===+x.n) i=j; });
+      if(i<0) N.push({s:+x.s,n:+x.n,x:String(x.x),t:x.t||Date.now()});
+      else if((x.t||0) > (N[i].t||0)) N[i]={s:+x.s,n:+x.n,x:String(x.x),t:x.t||Date.now()};
+    });
+    wr(FK,F); wr(NK,N); renderFavs(); renderNotes();
+    msg('Imported: '+ar(F.length)+' saved verses and '+ar(N.length)+' notes on this device.');
+  }
+  document.getElementById('impGo').addEventListener('click', function(){
+    var v=document.getElementById('impBox').value.trim();
+    if(!v){ msg('Paste the code first.'); return; }
+    try{ merge(unb64(v)); }catch(e){ try{ merge(JSON.parse(v)); }catch(e2){ msg('The code cannot be read. Try the export file instead.'); } }
+  });
+  document.getElementById('impFile').addEventListener('change', function(){
+    var f=this.files && this.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){ try{ merge(JSON.parse(r.result)); }catch(e){ msg('This is not a valid export file.'); } };
+    r.readAsText(f);
+  });
+  renderFavs(); renderNotes();
+})();
+</script>
+</body>
+</html>

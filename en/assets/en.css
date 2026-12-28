@@ -22,3 +22,18 @@ table.times tr.now .tn::after { content: " • Next" !important; }
 
 /* LTR: forward chevron must point right */
 html[dir="ltr"] .jn-dr-fwd .jn-ico{transform:scaleX(-1)}
+
+/* English prose reads left-aligned; the Arabic source centres its text for RTL */
+html[dir="ltr"] body{text-align:left}
+html[dir="ltr"] p,html[dir="ltr"] li,html[dir="ltr"] dd,html[dir="ltr"] dt,html[dir="ltr"] td,html[dir="ltr"] th{text-align:left}
+html[dir="ltr"] .hero p,html[dir="ltr"] header p{text-align:left}
+/* inline text-align:right/center from the Arabic source, overridden for LTR prose */
+html[dir="ltr"] .src,html[dir="ltr"] .bk,html[dir="ltr"] .card p,html[dir="ltr"] .card li,html[dir="ltr"] .card dd,html[dir="ltr"] .card td{text-align:left!important}
+html[dir="ltr"] [style*="text-align:right"]{text-align:left!important}
+html[dir="ltr"] [style*="text-align:center"]{text-align:center}
+/* pages whose source layout has no card wrapper (favorites and friends) */
+html[dir="ltr"] header.topbar{padding:14px 16px 0}
+html[dir="ltr"] header.topbar .wrap{padding:0}
+html[dir="ltr"] main.wrap{max-width:860px;margin:14px auto 30px;padding:18px 16px 22px;background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border:1px solid var(--t-line,#E5D8BC);border-radius:16px;box-sizing:border-box}
+html[dir="ltr"] main.wrap h2{margin:18px 0 8px}
+html[dir="ltr"] main.wrap .lead{margin:0 0 14px}
