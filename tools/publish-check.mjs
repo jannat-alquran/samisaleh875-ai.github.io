@@ -42,6 +42,7 @@ function parseArgs(argv) {
     else if (a === '--min-font') out.minFont = parseFloat(val());
     else if (a === '--min-text') out.minText = parseInt(val(), 10);
     else if (a === '--quiet') out.quiet = true;
+    else if (a === '--allow-prefix') { (out.allowPrefixes ||= []).push(val()); }
     else if (a === '-h' || a === '--help') { console.log('node publish-check.mjs --dir _site | --base URL [--json out.json] [--report-only] [--baseline f.json]'); process.exit(0); }
     else { console.error('وسيط غير معروف: ' + a); process.exit(2); }
   }
@@ -194,6 +195,12 @@ function scanCssFonts(cssText, label, minFont, sink) {
 }
 
 // ---------- نص الصفحة الظاهر ----------
+function isRedirectStub(html) {
+  return /http-equiv\s*=\s*["']?refresh/i.test(html)
+    || /location\.(replace|href)\s*[=(]/i.test(html)
+    || /<meta[^>]+url=/i.test(html);
+}
+
 function visibleText(html) {
   let s = html
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -295,6 +302,7 @@ async function runDirMode(opts, report) {
     for (const ref of extractRefs(html)) {
       const t = internalTarget(ref.raw, pageUrl, origins);
       if (!t) continue;
+      if (allowed(t.path)) continue;
       if (t.path.match(/\.(css|js|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|mp4|webm|mp3|json|xml|txt|webmanifest)$/i)) {
         if (!assetSet.has(t.path)) assetSet.set(t.path, rel);
       } else if (ref.kind === 'link') {
@@ -306,7 +314,7 @@ async function runDirMode(opts, report) {
       scanCssFonts(m[1], label + ' (style مضمّن)', opts.minFont, fontSink);
     }
     const txt = visibleText(html);
-    if (txt.length < opts.minText) textShort.push({ page: label, chars: txt.length });
+    if (txt.length < opts.minText && !isRedirectStub(html)) textShort.push({ page: label, chars: txt.length });
   }
 
   // الأصول
@@ -429,6 +437,7 @@ async function runLiveMode(opts, report) {
       const t = internalTarget(ref.raw, p.url, origins);
       if (!t) continue;
       const u = t.origin + t.path;
+      if (allowed(t.path)) continue;
       if (/\.(css|js|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|mp4|webm|mp3|json|xml|txt|webmanifest)$/i.test(t.path)) {
         if (!assetTargets.has(u)) assetTargets.set(u, p.url);
       } else if (ref.kind === 'link') {
@@ -437,7 +446,7 @@ async function runLiveMode(opts, report) {
     }
     for (const m of p.body.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)) scanCssFonts(m[1], (p.url.replace(origin, '') || '/') + ' (style مضمّن)', opts.minFont, fontSink);
     const txt = visibleText(p.body);
-    if (txt.length < opts.minText) textShort.push({ page: p.url.replace(origin, '') || '/', chars: txt.length });
+    if (txt.length < opts.minText && !isRedirectStub(p.body)) textShort.push({ page: p.url.replace(origin, '') || '/', chars: txt.length });
   }
 
   // ٣) فحص اللينكات والأصول (بدون تحميل الجسم)
@@ -476,6 +485,7 @@ async function runLiveMode(opts, report) {
 
 // ---------- التشغيل ----------
 const opts = parseArgs(process.argv.slice(2));
+const allowed = (p) => (opts.allowPrefixes || []).some((pre) => p === pre || p.startsWith(pre.endsWith('/') ? pre : pre + '/'));
 const report = {
   checked_at: new Date().toISOString(),
   mode: opts.dir ? 'dir' : 'live',
