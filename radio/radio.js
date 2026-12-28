@@ -30,7 +30,9 @@
   function showAlts() {
     hideAlts();
     var list = document.querySelectorAll('.rd-station[data-kind="live"]');
+    var shownAlts = 0;
     for (var i = 0; i < list.length; i++) {
+      if (shownAlts >= 6) { break; }
       if (cur && list[i].getAttribute('data-id') === cur.id) { continue; }
       (function (el) {
         var b = document.createElement('button');
@@ -41,7 +43,7 @@
                    sub: el.getAttribute('data-entity') || '', src: el.getAttribute('data-src'),
                    official: el.getAttribute('data-official') || '' });
         });
-        altsEl.appendChild(b);
+        altsEl.appendChild(b); shownAlts++;
       })(list[i]);
     }
     if (cur && cur.official) {
@@ -519,4 +521,34 @@
   renderFav();
   /* تحميل أسماء السور من الملف نفسه عند الحاجة */
   window.rdSetSurahNames = function (arr) { surahNames = arr || []; };
+  /* ---- تصفية المحطات ---- */
+  var sChips = document.querySelectorAll('.rd-chip[data-scat]');
+  if (sChips.length) {
+    var applyStationCat = function (cat) {
+      var cards = document.querySelectorAll('.rd-station[data-kind="live"]');
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].style.display = (cat === 'all' || cards[i].getAttribute('data-cat') === cat) ? '' : 'none';
+      }
+    };
+    for (var sc = 0; sc < sChips.length; sc++) {
+      (function (chip) {
+        chip.addEventListener('click', function () {
+          for (var k = 0; k < sChips.length; k++) { sChips[k].classList.remove('is-on'); }
+          chip.classList.add('is-on');
+          applyStationCat(chip.getAttribute('data-scat'));
+        });
+      })(sChips[sc]);
+    }
+  }
+  /* ---- زر الاستماع بجانب بوابة الحرمين ---- */
+  var gatePlay = document.querySelector('.rd-gate-play');
+  if (gatePlay) {
+    gatePlay.addEventListener('click', function () {
+      var el = document.querySelector('.rd-station[data-id="station-saudi"]');
+      if (!el) { return; }
+      choose({ kind: 'live', id: 'station-saudi', name: el.getAttribute('data-name'),
+               sub: el.getAttribute('data-entity') || '', src: el.getAttribute('data-src'),
+               official: el.getAttribute('data-official') || '' });
+    });
+  }
 })();

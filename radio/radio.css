@@ -81,3 +81,6 @@ body.rd-hasmini{padding-bottom:76px}
 @media(min-width:900px){.rd-hero h1{font-size:33px}}
 /* إخفاء فعلي للعناصر المخفية رغم display:inline-flex */
 .rd-btn[hidden],.rd-alts[hidden],.rd-panel[hidden],.rd-surah[hidden],.rd-empty[hidden],.rd-more[hidden],.rd-src[hidden]{display:none!important}
+
+.rd-gate-play{flex:none;width:56px;border:0;border-inline-start:1px solid var(--line);background:#0b2035;color:#fff;font-size:18px;cursor:pointer;font-family:inherit}
+.rd-gate-play:hover{background:#14314f}
