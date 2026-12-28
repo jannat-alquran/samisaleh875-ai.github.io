@@ -1,0 +1,65 @@
+name: apply-batch
+
+# تطبيق حزمة نشر كبيرة داخل المستودع: فك tar.gz + باتش اختياري + حذف مسارات.
+# يُشغَّل يدويًا فقط. يُستخدم للحزم اللي فيها مئات الملفات بدل رفعها من الواجهة.
+on:
+  workflow_dispatch:
+    inputs:
+      extract_path:
+        description: "مسار tar.gz داخل المستودع (اتركه فارغًا لو مش محتاج)"
+        required: false
+        type: string
+      patch_path:
+        description: "مسار باتش داخل المستودع (اتركه فارغًا لو مش محتاج)"
+        required: false
+        type: string
+      remove_paths:
+        description: "مسارات تُحذف، مفصولة بمسافة"
+        required: false
+        type: string
+      message:
+        description: "رسالة الكوميت"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: فك الحزمة
+        if: ${{ inputs.extract_path != '' }}
+        run: |
+          set -euo pipefail
+          test -f "${{ inputs.extract_path }}"
+          tar xzf "${{ inputs.extract_path }}" -C .
+          echo "تم فك ${{ inputs.extract_path }}"
+      - name: تطبيق الباتش
+        if: ${{ inputs.patch_path != '' }}
+        run: |
+          set -euo pipefail
+          test -f "${{ inputs.patch_path }}"
+          git apply --check "${{ inputs.patch_path }}"
+          git apply "${{ inputs.patch_path }}"
+          echo "تم تطبيق الباتش"
+      - name: حذف مسارات
+        if: ${{ inputs.remove_paths != '' }}
+        run: |
+          set -euo pipefail
+          for p in ${{ inputs.remove_paths }}; do
+            if [ -e "$p" ]; then rm -rf "$p"; echo "حُذف $p"; fi
+          done
+      - name: الكوميت والدفع
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "لا تغييرات"; exit 0; fi
+          git commit -m "${{ inputs.message }}"
+          git push
