@@ -507,5 +507,55 @@ input,select,textarea{border-radius:10px}
 <script defer src="/js/counters-static.js"></script>
 <script src="/js/site-nav.js" defer></script><script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
 <script src="/js/palette.js?v=20261222b" defer></script><link rel="stylesheet" href="/janna-theme.css?v=20261221b"><script src="/js/build-check.js?v=3" defer></script>
+
+<style>
+.jn-sf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.jn-sf input{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:1px solid #9cc7dc;min-width:240px;flex:1}
+.jn-sf span{font-weight:700;color:#0e7490}
+.jn-sf-empty{display:none;font-weight:700;color:#0e7490;margin:10px 0}
+</style>
+<script>
+/* jn-surah-filter: بحث في فهرس السور بالاسم أو الرقم — على أسماء السور فقط، مفيش أي مساس بنص المصحف */
+(function(){
+  "use strict";
+  var D="٠١٢٣٤٥٦٧٨٩";
+  function ar(x){return String(x).replace(/[0-9]/g,function(c){return D[+c];});}
+  function norm(t){
+    return String(t)
+      .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,"")
+      .replace(/[\u0622\u0623\u0625\u0671]/g,"\u0627")
+      .replace(/\u0649/g,"\u064A")
+      .replace(/\u0629/g,"\u0647")
+      .replace(/\s+/g," ");
+  }
+  var rows=Array.prototype.slice.call(document.querySelectorAll(".srow"));
+  if(!rows.length) return;
+  var host=rows[0].parentNode;
+  var wrap=document.createElement("div");
+  wrap.className="jn-sf";
+  wrap.innerHTML='<input type="search" id="jnSfQ" aria-label="ابحث باسم السورة أو رقمها" placeholder="ابحث باسم السورة أو رقمها"><span id="jnSfN"></span>';
+  host.parentNode.insertBefore(wrap, host);
+  var empty=document.createElement("p");
+  empty.className="jn-sf-empty";
+  empty.id="jnSfEmpty";
+  empty.textContent="مفيش سورة بالاسم أو الرقم ده.";
+  host.parentNode.insertBefore(empty, host.nextSibling);
+  host.setAttribute("aria-live","polite");
+  function paint(){
+    var q=norm((document.getElementById("jnSfQ").value||"").trim());
+    var shown=0;
+    rows.forEach(function(r){
+      var hit=!q||norm(r.textContent).indexOf(q)>-1;
+      r.style.display=hit?"":"none";
+      if(hit) shown++;
+    });
+    document.getElementById("jnSfN").textContent="· "+ar(shown)+" من "+ar(rows.length);
+    document.getElementById("jnSfEmpty").style.display=shown?"none":"block";
+  }
+  document.getElementById("jnSfQ").addEventListener("input",paint);
+  paint();
+})();
+</script>
+
 </body>
 </html>

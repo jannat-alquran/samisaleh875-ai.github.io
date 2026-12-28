@@ -132,5 +132,25 @@
 <script src="/bigmode.js" defer></script>
 <script src="/js/build-check.js?v=2" defer></script>
 <script src="/fiqh/fiqh.js?v=4" defer></script>
+
+<script>
+/* jn-fiqh-a11y: إعلان نتائج البحث + معرّف ثابت لكل باب */
+(function(){
+  "use strict";
+  var q=document.getElementById("fiqh-q");
+  var list=document.getElementById("tlist")||document.getElementById("fiqh-index");
+  var cnt=document.getElementById("fiqh-count");
+  var emp=document.getElementById("fiqh-empty");
+  if(list){ list.setAttribute("aria-live","polite"); list.setAttribute("aria-atomic","false"); }
+  if(cnt){ cnt.setAttribute("role","status"); cnt.setAttribute("aria-live","polite"); }
+  if(emp){ emp.setAttribute("role","status"); }
+  if(q&&cnt){ q.setAttribute("aria-describedby","fiqh-count"); }
+  var hs=document.querySelectorAll("main h2");
+  Array.prototype.forEach.call(hs,function(h,i){
+    if(!h.id) h.id="bab-"+(i+1);
+  });
+})();
+</script>
+
 </body>
 </html>

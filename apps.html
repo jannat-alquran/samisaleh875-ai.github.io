@@ -43,5 +43,54 @@ h1{font-size:26px;margin:10px 0 6px;color:#0e7490}
 <script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
 <script src="/sami-header.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script>
 <script src="/js/build-check.js?v=2" defer></script>
+
+<style>
+.jn-app-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.jn-app-bar button{font:inherit;font-size:14px;padding:5px 10px;border-radius:9px;border:1px solid #9cc7dc;background:#eef7fa;color:#0e7490;cursor:pointer}
+.rc-count{font-weight:700;color:#0e7490}
+</style>
+<script>
+/* jn-app-share: معرّف ثابت + مشاركة لكل تطبيق */
+(function(){
+  "use strict";
+  var D="٠١٢٣٤٥٦٧٨٩";
+  function ar(x){return String(x).replace(/[0-9]/g,function(c){return D[+c];});}
+  var apps=Array.prototype.slice.call(document.querySelectorAll(".app"));
+  apps.forEach(function(el,i){
+    if(!el.id) el.id="app-"+(i+1);
+    el.setAttribute("role","listitem");
+    var bar=document.createElement("div");
+    bar.className="jn-app-bar";
+    var b=document.createElement("button");
+    b.type="button"; b.className="jn-app-share"; b.setAttribute("data-i",String(i));
+    b.textContent="شارك التطبيق";
+    bar.appendChild(b);
+    el.appendChild(bar);
+  });
+  var grid=document.querySelector(".grid");
+  if(grid&&apps.length) grid.setAttribute("role","list");
+  document.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest(".jn-app-share"):null;
+    if(!b) return;
+    e.preventDefault();
+    var el=apps[+b.getAttribute("data-i")]; if(!el) return;
+    var head=(el.textContent||"").replace(/\s+/g," ").trim().slice(0,90);
+    var url=location.origin+location.pathname+"#"+el.id;
+    var txt=head+" — تطبيقات جنة القرءان";
+    if(navigator.share){ navigator.share({title:head,text:txt,url:url}).catch(function(){}); return; }
+    var done=function(){ b.textContent="تم النسخ"; setTimeout(function(){ b.textContent="شارك التطبيق"; },2000); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt+" "+url).then(done,function(){ window.prompt("انسخ",url); }); }
+    else window.prompt("انسخ",url);
+  });
+  var lead=document.querySelector(".lead");
+  if(lead&&apps.length){
+    var c=document.createElement("span");
+    c.className="rc-count";
+    c.textContent=" · "+ar(apps.length)+" تطبيقًا";
+    lead.appendChild(c);
+  }
+})();
+</script>
+
 </body>
 </html>

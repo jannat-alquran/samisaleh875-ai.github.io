@@ -280,5 +280,37 @@ p.src a,.src a{text-decoration:underline!important;text-underline-offset:3px}
 </div>
 
 <script src="/js/tafsir-app.js?v=20261228b" defer></script>
+
+<style>.jn-ts-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.jn-ts-bar button{font:inherit;font-size:15px;padding:7px 12px;border-radius:10px;border:1px solid #9cc7dc;background:#eef7fa;color:#0e7490;cursor:pointer}</style>
+<script>
+/* jn-tafsir-a11y: إعلان النتائج + مشاركة الآية المعروضة */
+(function(){
+  "use strict";
+  var res=document.getElementById("results");
+  var stat=document.getElementById("rstat");
+  var sq=document.getElementById("sq"), sed=document.getElementById("sed"), js=document.getElementById("jsura"), ja=document.getElementById("jaya");
+  if(res){ res.setAttribute("aria-live","polite"); res.setAttribute("aria-atomic","false"); }
+  if(stat){ stat.setAttribute("role","status"); stat.setAttribute("aria-live","polite"); }
+  if(sq&&stat){ sq.setAttribute("aria-describedby","rstat"); }
+  if(sed&&stat){ sed.setAttribute("aria-describedby","rstat"); }
+  if(js&&stat){ js.setAttribute("aria-describedby","rstat"); }
+  if(ja&&stat){ ja.setAttribute("aria-describedby","rstat"); }
+  var bar=document.createElement("div");
+  bar.className="jn-ts-bar";
+  var b=document.createElement("button");
+  b.type="button"; b.id="jn-ts-share"; b.textContent="شارك الآية والتفسير";
+  bar.appendChild(b);
+  if(res&&res.parentNode) res.parentNode.insertBefore(bar, res);
+  b.addEventListener("click",function(){
+    var url=location.href;
+    var head=document.title;
+    if(navigator.share){ navigator.share({title:head,url:url}).catch(function(){}); return; }
+    var done=function(){ b.textContent="تم النسخ"; setTimeout(function(){ b.textContent="شارك الآية والتفسير"; },2000); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done,function(){ window.prompt("انسخ الرابط",url); }); }
+    else window.prompt("انسخ الرابط",url);
+  });
+})();
+</script>
+
 </body>
 </html>
