@@ -17,7 +17,7 @@
 
   var MAIN = document.querySelector('main');
   if (!MAIN) return;
-  var m = location.pathname.match(/\/quran\/(\d{1,3})(?:\.html)?\/?$/);
+  var m = location.pathname.match(/\/quran(?:-stage)?\/(\d{1,3})(?:\.html)?\/?$/);
   var S = m ? parseInt(m[1], 10) : 0;
   if (!(S >= 1 && S <= 114)) return;
 
@@ -341,6 +341,20 @@
   audio.addEventListener('ended', next);
   audio.addEventListener('error', function () { if (audio.src) { stopAll('تعذّر تحميل التلاوة — جرّب قارئًا آخر'); } });
   audio.addEventListener('playing', function () { state.playing = true; paint(); setStatus(''); });
+
+  /* دوسة على الآية تسمعها (مع تظليل الآية اللي بتتقرأ) */
+  AY.forEach(function (o) {
+    o.el.style.cursor = 'pointer';
+    o.el.setAttribute('title', 'اضغط لسماع الآية');
+    o.el.addEventListener('click', function (ev) {
+      var sel = window.getSelection ? String(window.getSelection()) : '';
+      if (sel && sel.trim()) return;
+      if (ev && ev.target && ev.target.closest && ev.target.closest('a,button,input,select')) return;
+      if (state.playing && state.i === o.n) { stopAll(''); return; }
+      state.range = null; if (rangeOn) rangeOn.checked = false;
+      play(o.n);
+    });
+  });
 
   playBtn.addEventListener('click', function () {
     if (state.playing) { audio.pause(); state.playing = false; paint(); setStatus('موقوف مؤقتًا'); }
