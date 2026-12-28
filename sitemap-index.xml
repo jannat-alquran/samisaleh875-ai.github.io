@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap><loc>https://samisaleh875-ai.github.io/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://samisaleh875-ai.github.io/sitemap-surahs.xml</loc></sitemap>
+  <sitemap><loc>https://samisaleh875-ai.github.io/sitemap-en.xml</loc></sitemap>
   <sitemap><loc>https://samisaleh875-ai.github.io/shuyukh/sitemap.xml</loc></sitemap>
-  <sitemap><loc>https://samisaleh875-ai.github.io/miraj/sitemap-books-001.xml</loc></sitemap>
-  <sitemap><loc>https://samisaleh875-ai.github.io/miraj/sitemap-books-002.xml</loc></sitemap>
-  <sitemap><loc>https://samisaleh875-ai.github.io/miraj/sitemap-pages.xml</loc></sitemap>
   <sitemap><loc>https://samisaleh875-ai.github.io/rawafed/sitemap.xml</loc></sitemap>
   <sitemap><loc>https://samisaleh875-ai.github.io/shatranj/sitemap.xml</loc></sitemap>
   <sitemap><loc>https://samisaleh875-ai.github.io/sanad/sitemap.xml</loc></sitemap>
   <sitemap><loc>https://samisaleh875-ai.github.io/rawabti/sitemap.xml</loc></sitemap>
-  <sitemap><loc>https://samisaleh875-ai.github.io/sitemap-surahs.xml</loc></sitemap>
-  <sitemap><loc>https://samisaleh875-ai.github.io/sitemap-en.xml</loc></sitemap>
+  <sitemap><loc>https://samisaleh875-ai.github.io/withaq/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://samisaleh875-ai.github.io/bawsala-tools/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://samisaleh875-ai.github.io/sami-apps/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://samisaleh875-ai.github.io/mashro3ak/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://samisaleh875-ai.github.io/eshtaghal-min-elbait/sitemap.xml</loc></sitemap>
 </sitemapindex>
