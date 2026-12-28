@@ -70,6 +70,8 @@
     + '.jn-bar .jn-ico{width:19px;height:19px;display:block}'
     + '.jn-bar #jnThemeBtn{padding:0;width:44px;justify-content:center}'
     + '@media(max-width:420px){.jn-bar #jnThemeBtn{width:40px}}'
+    + '.jn-bar #jnFontBtn{padding:0;width:44px;justify-content:center;font-family:\'Cairo\',system-ui,Tahoma,sans-serif;font-size:20px;font-weight:700;line-height:1}'
+    + '@media(max-width:420px){.jn-bar #jnFontBtn{width:40px}}'
     + '.jn-bar .jn-back span{font-size:15px}'
     + 'body{padding-top:56px!important}'
     + 'body>header,body>div>header,header.sticky{top:56px!important}'
@@ -168,6 +170,7 @@ var darkCss=''
       + '<a class="jn-home" id="jnHomeBtn" href="/">' + home + '<span>الرئيسية</span></a>'
       + '<button class="jn-back" id="jnBackBtn" type="button">' + arrow + '<span>رجوع</span></button>'
       + '<button id="jnThemeBtn" type="button"></button>'
+      + '<button id="jnFontBtn" type="button" aria-label="الخطوط" title="الخطوط" aria-haspopup="dialog"><span aria-hidden="true">أ</span></button>'
       + '<button class="jn-menu" id="jnMenuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="jnDrawer">' + menu + '</button>';
     document.body.insertBefore(bar, document.body.firstChild);
     var dr = document.createElement("div");
@@ -617,6 +620,105 @@ var darkCss=''
     var menu = document.getElementById('jnMenuBtn');
     if (menu && menu.parentNode === bar) bar.insertBefore(wrap, menu); else bar.appendChild(wrap);
   }
+
+  /* ===== نظام الخطوط: اختيار خط عربي للموقع كله (اختياري، محفوظ للزائر) ===== */
+  (function () {
+    var FONTS = [
+      { id: '', name: 'خط الموقع الأصلي', note: '' },
+      { id: 'amiri', name: 'أميري', note: 'نسخي كلاسيكي' },
+      { id: 'scheherazade', name: 'شهارزاد', note: 'نسخي للمتون' },
+      { id: 'lateef', name: 'لطيف', note: 'نسخي خفيف' },
+      { id: 'cairo', name: 'القاهرة', note: 'حديث واضح' },
+      { id: 'tajawal', name: 'تجوال', note: 'حديث رشيق' },
+      { id: 'almarai', name: 'المراعي', note: 'حديث مريح' },
+      { id: 'noto-kufi', name: 'نوتو كوفي', note: 'كوفي هندسي' },
+      { id: 'reem-kufi', name: 'ريم كوفي', note: 'كوفي أنيق' },
+      { id: 'aref-ruqaa', name: 'عارف رقعة', note: 'رقعة تحريرية' }
+    ];
+    var KEY = 'jn-font';
+    var STYLE_ID = 'jnFontsCss';
+
+    function loadCss() {
+      if (document.getElementById(STYLE_ID)) return;
+      var l = document.createElement('link');
+      l.id = STYLE_ID; l.rel = 'stylesheet'; l.href = '/assets/css/fonts.css?v=20261228a';
+      document.head.appendChild(l);
+    }
+    function saved() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    function applyFont(id) {
+      var h = document.documentElement;
+      if (id) h.setAttribute('data-site-font', id); else h.removeAttribute('data-site-font');
+      try { if (id) localStorage.setItem(KEY, id); else localStorage.removeItem(KEY); } catch (e) {}
+      var rows = document.querySelectorAll('.jn-fontrow');
+      for (var i = 0; i < rows.length; i++) {
+        rows[i].setAttribute('aria-pressed', rows[i].getAttribute('data-font') === (id || '') ? 'true' : 'false');
+      }
+    }
+    function sheet() {
+      var el = document.getElementById('jnFontSheet');
+      if (el) return el;
+      el = document.createElement('div');
+      el.className = 'jn-fontsheet'; el.id = 'jnFontSheet';
+      el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+      el.setAttribute('aria-label', 'اختيار الخط');
+      var box = document.createElement('div');
+      box.className = 'jn-fontbox';
+      var h3 = document.createElement('h3');
+      h3.textContent = 'خط الموقع';
+      box.appendChild(h3);
+      for (var i = 0; i < FONTS.length; i++) {
+        (function (f) {
+          var row = document.createElement('button');
+          row.type = 'button'; row.className = 'jn-fontrow';
+          row.setAttribute('data-font', f.id);
+          row.setAttribute('aria-pressed', 'false');
+          var nm = document.createElement('span');
+          nm.className = 'jn-fname';
+          nm.textContent = 'جنة القرءان';
+          if (f.id) nm.style.fontFamily = "'" + ({ amiri: 'Amiri', scheherazade: 'Scheherazade New', lateef: 'Lateef', cairo: 'Cairo', tajawal: 'Tajawal', almarai: 'Almarai', 'noto-kufi': 'Noto Kufi Arabic', 'reem-kufi': 'Reem Kufi', 'aref-ruqaa': 'Aref Ruqaa' }[f.id] || '') + "'";
+          var lb = document.createElement('span');
+          lb.className = 'jn-flabel';
+          lb.textContent = f.name + (f.note ? ' · ' + f.note : '');
+          row.appendChild(nm); row.appendChild(lb);
+          row.addEventListener('click', function () {
+            applyFont(f.id);
+            var box2 = row.parentNode;
+            box2.setAttribute('data-picked', f.id);
+          });
+          box.appendChild(row);
+        })(FONTS[i]);
+      }
+      var x = document.createElement('button');
+      x.type = 'button'; x.className = 'jn-fontx'; x.textContent = 'إغلاق';
+      x.addEventListener('click', function () { el.classList.remove('on'); });
+      box.appendChild(x);
+      el.appendChild(box);
+      el.addEventListener('click', function (e) { if (e.target === el) el.classList.remove('on'); });
+      document.body.appendChild(el);
+      return el;
+    }
+    function ensure() {
+      loadCss();
+      var btn = document.getElementById('jnFontBtn');
+      if (btn && !btn.getAttribute('data-wired')) {
+        btn.setAttribute('data-wired', '1');
+        btn.addEventListener('click', function () {
+          var el = sheet();
+          var cur = document.documentElement.getAttribute('data-site-font') || '';
+          var rows = el.querySelectorAll('.jn-fontrow');
+          for (var i = 0; i < rows.length; i++) rows[i].setAttribute('aria-pressed', rows[i].getAttribute('data-font') === cur ? 'true' : 'false');
+          el.classList.add('on');
+        });
+      }
+    }
+    var s = saved();
+    if (s) { loadCss(); document.documentElement.setAttribute('data-site-font', s); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensure);
+    else ensure();
+    setTimeout(ensure, 700);
+    setTimeout(ensure, 1800);
+  })();
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
   setTimeout(mount, 700);
