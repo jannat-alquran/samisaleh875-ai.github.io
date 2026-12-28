@@ -89,10 +89,10 @@ html.bm .ex{font-size:27px}
 
   <section class="card">
     <h2>التوزيع</h2>
-    <div class="out" id="out"></div>
+    <div class="out" id="out" aria-live="polite"></div>
     <p class="sum" id="sum"></p>
-    <p class="note" id="status">لسه مفيش أرقام.</p>
-    <div class="btns"><button class="btn" type="button" id="reset">تصفير</button></div>
+    <p class="note" id="status" role="status">لسه مفيش أرقام.</p>
+    <div class="btns"><button class="btn" type="button" id="reset">تصفير</button><button class="btn ghost" type="button" id="copyRes">انسخ النتيجة</button><button class="btn ghost" type="button" id="printRes">اطبع النتيجة</button></div>
   </section>
 
   <p class="note">الحاسبة دي للحالات الشائعة: الزوج/الزوجة، الأب، الأم، الأبناء والبنات، ومعالجة العول والتعصيب. الحالات المركّبة (جد، إخوة، أولاد الابن، الحجب المعقّد) محتاجة فتوى أو محامي مواريث.</p>
@@ -233,8 +233,23 @@ function wire(){
     });
   });
   document.getElementById("reset").addEventListener("click",function(){
+    if(!window.confirm("هل تريد تصفير كل الأرقام؟ لا يمكن التراجع.")) return;
     F.forEach(function(k){S[k]=0;});save();sync();
   });
+  function resultText(){
+    var o=document.getElementById("out"), s=document.getElementById("sum");
+    return ((o?o.innerText.trim():"")+"\n"+(s?s.innerText.trim():"")).trim();
+  }
+  var cp=document.getElementById("copyRes");
+  if(cp) cp.addEventListener("click",function(){
+    var t=resultText();
+    if(!t){ document.getElementById("status").textContent="مفيش نتيجة تنسخها بعد."; return; }
+    var done=function(){ cp.textContent="تم النسخ"; setTimeout(function(){ cp.textContent="انسخ النتيجة"; },2000); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t+" — حاسبة الميراث، جنة القرءان").then(done,function(){ window.prompt("انسخ النتيجة",t); }); }
+    else window.prompt("انسخ النتيجة",t);
+  });
+  var pr=document.getElementById("printRes");
+  if(pr) pr.addEventListener("click",function(){ window.print(); });
 }
 load();sync();wire();
 })();
