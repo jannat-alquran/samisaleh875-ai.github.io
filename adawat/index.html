@@ -143,6 +143,20 @@ html[data-jn-dark="1"] .tcard b,html[data-jn-theme="dark"] .tcard b{color:var(--
 .setrow .v{color:var(--muted)}
 .switch{display:flex;align-items:flex-start;gap:10px;margin:12px 0 0;font-size:16px}
 .switch input{width:22px;height:22px;margin-top:4px;accent-color:#0b2035}
+.mtable{width:100%;border-collapse:collapse;margin:8px 0 0;font-size:15px}
+.mtable th{background:var(--nv);color:#FFF8E7;font-weight:700;padding:7px 4px;font-size:13.5px}
+.mtable td{padding:6px 2px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap;font-size:13.5px}
+.mtable td:first-child{font-weight:700}
+.mtable tr.today{background:rgba(200,162,74,.16)}
+.mnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0}
+.mnav b{font-size:16px}
+.mnav button{min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--gd);background:var(--card);color:var(--nv);font-weight:700;font-size:15px}
+html[data-jn-dark="1"] .mnav button,html[data-jn-theme="dark"] .mnav button{color:var(--gd2)}
+@media print{
+ header.top,nav.tabs,footer.f,.mnav,#manualBox,#coordBox,#more,#settings{display:none!important}
+ section.tool{box-shadow:none;border:0;page-break-inside:auto}
+ .mtable th{background:#0b2035!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
@@ -239,6 +253,23 @@ html[data-jn-dark="1"] .tcard b,html[data-jn-theme="dark"] .tcard b{color:var(--
    <b>أساس الحساب:</b> حساب فلكي محلي لموضع الشمس، لا يعتمد على أي واجهة خارجية.
    <ul id="basisList"></ul>
   </div>
+  <details class="manual" id="monthlyBox">
+   <summary>جدول الصلاة الشهري</summary>
+   <p class="hint">مواقيت الشهر كله بنفس المدينة وطريقة الحساب والتعديلات المختارة أعلاه.</p>
+   <div class="mnav">
+    <button type="button" id="mPrev" aria-label="الشهر السابق">‹ السابق</button>
+    <b id="mLabel">—</b>
+    <button type="button" id="mNext" aria-label="الشهر التالي">التالي ›</button>
+   </div>
+   <div style="overflow-x:auto">
+    <table class="mtable" id="mTable">
+     <thead><tr><th>اليوم</th><th>الفجر</th><th>الشروق</th><th>الظهر</th><th>العصر</th><th>المغرب</th><th>العشاء</th></tr></thead>
+     <tbody></tbody>
+    </table>
+   </div>
+   <button type="button" class="btn ghost" id="mPrint" style="margin-top:10px">طباعة الجدول</button>
+  </details>
+
   <a class="linkmore" href="/prayer-times/">صفحة المواقيت الكاملة — العدّاد والتقويم ←</a>
  </section>
 
@@ -344,6 +375,7 @@ html[data-jn-dark="1"] .tcard b,html[data-jn-theme="dark"] .tcard b{color:var(--
    <a class="tcard" href="/irth/"><b>حاسبة الميراث</b><span>الفروض والتعصيب والحجب، مع أمثلة محلولة بمصادرها.</span></a>
    <a class="tcard" href="/taqweem/"><b>التقويم الإسلامي</b><span>هجري وميلادي، والمناسبات، ومخطط الصيام.</span></a>
    <a class="tcard" href="/hifz/"><b>شجرة الحفظ</b><span>حالة كل سورة، ونسبة ما حفظته من المصحف.</span></a>
+   <a class="tcard" href="/khatma/"><b>ختمة العائلة</b><span>وزّع أجزاء القرآن الثلاثين على أهل البيت وتابعوا الختمة.</span></a>
   </div>
   <p class="note">هذه الصفحات تُفتح بالشبكة أول مرة، ثم تعمل بما تحفظه في جهازك.</p>
  </section>
@@ -803,6 +835,7 @@ function renderTimes(){
    '<li>طابقت هذه الحساباتُ نتائجَ المرجع المعتمد في صفحة المواقيت (Aladhan) في ٢١٣ قيمة من ٢١٦ لمدنٍ وتواريخَ مختلفة، بفارق دقيقة واحدة على الأكثر، والفروق الباقية في خطوط العرض العالية ويوم تغيير التوقيت.</li>';
   updateCountdown();
   renderSettings();
+  if($('#monthlyBox')&&$('#monthlyBox').open){MT.y=0;renderMonth();}
 }
 function updateCountdown(){
   var nx=nextPrayer();
@@ -823,6 +856,36 @@ function updateCountdown(){
   if(diff===0){renderTimes();}
 }
 setInterval(updateCountdown,1000);
+
+/* ---- جدول الشهر ---- */
+var MT={y:0,m:0};
+function monthName(y,m){
+  try{return new Intl.DateTimeFormat('ar-EG-u-nu-arab',{month:'long',year:'numeric'}).format(new Date(Date.UTC(y,m-1,15)));}
+  catch(e){return m+'/'+y;}
+}
+function renderMonth(){
+  if(!MT.y){var n=cityNow();MT.y=n.y;MT.m=n.m;}
+  var days=new Date(Date.UTC(MT.y,MT.m,0)).getUTCDate();
+  var tb=$('#mTable tbody');if(!tb){return;}
+  var today=cityNow();
+  var rows='';
+  for(var d=1;d<=days;d++){
+    var t=computeDay(MT.y,MT.m,d);
+    var cls=(MT.y===today.y&&MT.m===today.m&&d===today.d)?' class="today"':'';
+    rows+='<tr'+cls+'><td>'+ar(d)+'</td>';
+    ['fajr','sunrise','dhuhr','asr','maghrib','isha'].forEach(function(k){
+      var v=adjH(k,t[k]);
+      rows+='<td>'+((v==null||isNaN(v))?'—':fmt12(v))+'</td>';
+    });
+    rows+='</tr>';
+  }
+  tb.innerHTML=rows;
+  $('#mLabel').textContent=monthName(MT.y,MT.m);
+}
+$('#mPrev').addEventListener('click',function(){MT.m--;if(MT.m<1){MT.m=12;MT.y--;}renderMonth();});
+$('#mNext').addEventListener('click',function(){MT.m++;if(MT.m>12){MT.m=1;MT.y++;}renderMonth();});
+$('#mPrint').addEventListener('click',function(){window.print();});
+$('#monthlyBox').addEventListener('toggle',function(){if($('#monthlyBox').open){MT.y=0;renderMonth();}});
 
 /* ---- القبلة ---- */
 var heading=null;
