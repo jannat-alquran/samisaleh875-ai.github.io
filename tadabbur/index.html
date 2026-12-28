@@ -53,8 +53,10 @@ footer.jfoot a{color:var(--brand)}
 <section class="tj-card" style="margin-bottom:14px">
   <h2>١) اختر آية</h2>
   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 12px">
-    <select id="pick" style="font:inherit;font-size:19px;padding:12px 14px;border-radius:12px;border:2px solid #0e7490;background:#fff;color:#0a5b73;min-width:min(100%,420px)"></select>
+    <label for="pick" style="display:block;font-size:17px;font-weight:700;color:#0a5b73;margin:0 0 6px">اختر الآية</label>
+    <select id="pick" aria-describedby="pickHelp" style="font:inherit;font-size:19px;padding:12px 14px;border-radius:12px;border:2px solid #0e7490;background:#fff;color:#0a5b73;min-width:min(100%,420px)"></select>
   </div>
+  <p id="pickHelp" style="margin:0 0 10px;font-size:15px;color:#4a6570">قائمة الآيات المختارة للتدبر، كل آية بتفسيرها.</p>
   <div class="tj-ayah" id="ayahText" style="font-size:28px;line-height:2.3">…</div>
   <div class="tj-ref" id="ayahRef"></div>
 </section>
