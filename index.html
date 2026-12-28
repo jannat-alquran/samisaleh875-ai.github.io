@@ -594,7 +594,7 @@ section.console{width:auto;max-width:100%;margin:14px 0 16px}
    <div class="jnd-t" data-k="Isha"><div class="n">العشاء</div><div class="h">٦:٢٧</div><div class="p">م</div></div>
   </div>
   <div class="ptimes-city">بتوقيت <b id="jndCity">دسوق</b> · <a href="https://samisaleh875-ai.github.io/prayer-times/">عرض الكل</a></div>
-  <div class="psrc" id="jndSrc">الطريقة: الهيئة المصرية العامة للمساحة (method 5) · دسوق ٣١٫١٣° شمالًا، ٣٠٫٦٥° شرقًا · تُحسب لحظيًا من aladhan.com</div>
+  <div class="psrc" id="jndSrc">الطريقة: الهيئة المصرية العامة للمساحة</div>
   <div class="pcity">
    <label for="pCitySel">المدينة</label>
    <select id="pCitySel"></select>
@@ -1403,10 +1403,7 @@ b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='ligh
  }
  function paintSrc(pl){
   var e=el('jndSrc');if(!e)return;
-  var lat=Math.abs(pl.lat).toFixed(2),lng=Math.abs(pl.lng).toFixed(2);
-  e.textContent='الطريقة: الهيئة المصرية العامة للمساحة (method 5) · '+pl.label+' '+
-   ar(lat)+'° '+(pl.lat>=0?'شمالًا':'جنوبًا')+'، '+ar(lng)+'° '+(pl.lng>=0?'شرقًا':'غربًا')+
-   ' · تُحسب لحظيًا من aladhan.com';
+  e.textContent='الطريقة: الهيئة المصرية العامة للمساحة';
  }
  function paintCity(pl){var e=el('jndCity');if(e)e.textContent=pl.label;}
  function get(lat,lng,cb){
