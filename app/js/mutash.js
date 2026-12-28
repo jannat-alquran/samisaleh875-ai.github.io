@@ -84,10 +84,11 @@
     var g = su.start + a - 1;
     listEl.innerHTML = '<p class="hznone">' + L('جارٍ البحث عن المتشابهات…', 'Looking for similar ayahs…') + '</p>';
     setTimeout(function () {
+      if (!AY().length) { listEl.innerHTML = '<p class="hznone">' + L('بيانات الآيات قيد التحميل…', 'Ayah data is still loading…') + '</p>'; return; }
       var res = similar(g, 12);
       var baseW = norm(AY()[g]).split(' ').filter(Boolean);
       var html = (cameFrom && backG !== null ? '<button class="mtback" id="mtBack">↩ ' + L('ارجع لمكاني', 'Back to my place') + '</button>' : '');
-      html += '<div class="mtq"><b>' + L('الآية المختارة', 'Selected ayah') + '</b><p>' + AY()[g] + ' <span class="num">' + L('الآية ', 'Ayah ') + arn(a) + '</span></p></div>';
+      html += '<div class="mtq"><b>' + L('الآية المختارة', 'Selected ayah') + '</b><p>' + (AY()[g] || '') + ' <span class="num">' + L('الآية ', 'Ayah ') + arn(a) + '</span></p></div>';
       if (!res.length) {
         html += '<p class="hznone">' + L('لا توجد آيات متشابهة معها في اللفظ.', 'No similar ayahs found.') + '</p>';
       } else {

@@ -69,10 +69,16 @@ function fmt(n){try{return Number(n).toLocaleString('en-US')}catch(e){return Str
 function set(id,v){var e=document.getElementById(id);if(e)e.textContent=fmt(v)}
 function stamp(){try{return new Date().toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}catch(e){return ''}}
 document.getElementById('upd').textContent='آخر تحديث: '+stamp();
-fetch('https://jannat-counter.samisaleh875.workers.dev/stats?t='+encodeURIComponent(key),{cache:'no-store'})
+function notAvailable(){['today','total','dl'].forEach(function(i){var e=document.getElementById(i);if(e&&/^[\u2014-]$/.test(e.textContent.trim()))e.textContent='غير متاح'});}
+fetch('https://sami-counters.samisaleh875.workers.dev/api/count?site=quran',{cache:'no-store'})
  .then(function(r){if(!r.ok)throw 0;return r.json()})
- .then(function(d){set('today',d.today||0);set('total',(d.views!==undefined?d.views:d.total)||0)})
- .catch(function(){document.getElementById('upd').textContent='تعذّر قراءة العدّاد.'});
+ .then(function(d){
+   if(!d||(d.views===undefined&&d.total===undefined))throw 0;
+   set('today',d.today||0);
+   set('total',d.views!==undefined?d.views:(d.total||0));
+   if(d.dlTotal!==undefined)set('dl',d.dlTotal||0);
+ })
+ .catch(function(){document.getElementById('upd').textContent='تعذّر قراءة العدّاد الآن';notAvailable()});
 fetch('https://api.github.com/repos/samisaleh875-ai/samisaleh875-ai.github.io/releases?per_page=100',{cache:'no-store'})
  .then(function(r){return r.json()})
  .then(function(ls){
@@ -81,7 +87,7 @@ fetch('https://api.github.com/repos/samisaleh875-ai/samisaleh875-ai.github.io/re
      if(!/\.(apk|zip|aab)$/i.test(a.name||''))return;
      var c=+a.download_count||0;tot+=c;items.push({n:a.name,c:c});
    })});
-   set('dl',tot);
+   if(items.length)set('dl',tot);
    var ul=document.getElementById('files');ul.innerHTML='';
    if(!items.length){ul.innerHTML='<li>لا إصدار منشور في المستودع بعد — التحميل من صفحة التطبيق.</li>';return}
    items.sort(function(a,b){return b.c-a.c});
