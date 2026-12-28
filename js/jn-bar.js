@@ -534,53 +534,87 @@ var darkCss=''
   else start();
 })();
 
-/* ===== جَنَّة — زر اللغة في الشريط الموحّد =====
-   يُلحق في آخر js/jn-bar.js. يضيف زرًا واحدًا بجانب «رجوع» يفتح النسخة الإنجليزية
-   من نفس الصفحة إن وُجدت، وإلا الصفحة الإنجليزية الرئيسية. لا يغيّر أي عنصر موجود. */
+/* ===== جَنَّة — مبدّل اللغة في الشريط الموحّد =====
+   يضيف مبدّلًا واحدًا (العربية | English) بجانب زر القائمة: اللغة الحالية معلَّمة،
+   والأخرى لينك يفتح مقابل الصفحة نفسها في اللغة الأخرى، وإلا الصفحة الرئيسية لتلك اللغة.
+   لا يغيّر أي عنصر موجود في الشريط. */
 (function () {
   'use strict';
   if (window.__jnLangBtn) return; window.__jnLangBtn = 1;
 
-  var EN = {
+  var AR2EN = {
     '/': '/en/', '/about/': '/en/about/', '/contact/': '/en/contact/',
-    '/privacy/': '/en/privacy/', '/terms/': '/en/terms/', '/copyright/': '/en/copyright/'
+    '/privacy/': '/en/privacy/', '/terms/': '/en/terms/', '/copyright/': '/en/copyright/',
+    '/apps/': '/en/apps/', '/charity/': '/en/charity/', '/heritage/': '/en/heritage/',
+    '/kids/': '/en/kids/', '/prayer-times/': '/en/prayer-times/', '/quran/': '/en/quran/',
+    '/tools/': '/en/tools/'
   };
+  var EN2AR = {};
+  for (var k in AR2EN) { if (AR2EN.hasOwnProperty(k)) { EN2AR[AR2EN[k]] = k; } }
   var RE_SURAH = /^\/surah\/(\d+)\.html$/;
-  function mapFor(p) {
-    var m = p.match(RE_SURAH);
-    if (m) return '/en/surah/' + m[1] + '.html';
-    if (p === '/quran/' || p === '/quran') return '/en/quran/';
-    return EN[p] || '/en/';
-  }
+
   function here() {
     var p = location.pathname.replace(/index\.html$/, '');
     if (p.charAt(p.length - 1) !== '/') p += '/';
     return p;
   }
-  var TARGET = mapFor(here());
+  function isEnPath(p) { return p === '/en/' || p.indexOf('/en/') === 0; }
+  function arFor(p) {
+    var m = p.match(/^\/en\/surah\/(\d+)\.html\/?$/);
+    if (m) return '/surah/' + m[1] + '.html';
+    if (EN2AR[p]) return EN2AR[p];
+    var bare = p.replace(/^\/en/, '') || '/';
+    if (EN2AR[bare]) return EN2AR[bare];
+    return '/';
+  }
+  function enFor(p) {
+    var m = p.replace(/\/$/, '').match(RE_SURAH);
+    if (m) return '/en/surah/' + m[1] + '.html';
+    return AR2EN[p] || '/en/';
+  }
 
-  var CSS = '.jn-lang-btn{white-space:nowrap}'
-          + '.jn-lang-btn .jn-ico{width:20px;height:20px}'
-          + '@media(max-width:520px){.jn-lang-btn span{display:none}.jn-lang-btn{padding:0 10px!important}}';
+  var CSS = '.jn-lang-sw{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;'
+          + 'background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);direction:ltr;'
+          + 'font:700 13px/1 "Segoe UI",Tahoma,Arial,sans-serif;vertical-align:middle;white-space:nowrap}'
+          + '.jn-lang-sw .jn-la{display:inline-block;padding:7px 12px;border-radius:999px;text-decoration:none;'
+          + 'color:#FFF8E7;opacity:.78;cursor:pointer}'
+          + '.jn-lang-sw .jn-la:hover{opacity:1}'
+          + '.jn-lang-sw .jn-la.on{background:#E9C46F;color:#0b2035;opacity:1;cursor:default}'
+          + '@media(max-width:520px){.jn-lang-sw .jn-la{padding:6px 9px;font-size:12px}}';
 
   function mount() {
     var bar = document.getElementById('jnBar');
-    if (!bar || bar.querySelector('.jn-lang-btn')) return;
-    var st = document.createElement('style'); st.id = 'jn-lang-css'; st.textContent = CSS;
-    document.head.appendChild(st);
-    var a = document.createElement('a');
-    a.className = 'jn-back jn-lang-btn';
-    a.href = TARGET;
-    a.setAttribute('aria-label', 'English — النسخة الإنجليزية');
-    a.title = 'English';
-    a.innerHTML = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" '
-      + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-      + '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/>'
-      + '<path d="M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg>'
-      + '<span>English</span>';
-    a.addEventListener('click', function () { try { localStorage.setItem('jq_lang', 'en'); } catch (e) {} });
+    if (!bar || bar.querySelector('.jn-lang-sw')) return;
+    if (!document.getElementById('jn-lang-css')) {
+      var st = document.createElement('style'); st.id = 'jn-lang-css'; st.textContent = CSS;
+      document.head.appendChild(st);
+    }
+    var p = here(), onEn = isEnPath(p);
+    var wrap = document.createElement('span');
+    wrap.className = 'jn-lang-sw';
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', 'Language / اللغة');
+
+    var ar = document.createElement(onEn ? 'a' : 'span');
+    ar.className = 'jn-la' + (onEn ? '' : ' on');
+    ar.textContent = 'العربية';
+    if (onEn) { ar.href = arFor(p); } else { ar.setAttribute('aria-current', 'true'); }
+
+    var en = document.createElement(onEn ? 'span' : 'a');
+    en.className = 'jn-la' + (onEn ? ' on' : '');
+    en.textContent = 'English';
+    if (onEn) { en.setAttribute('aria-current', 'true'); } else { en.href = enFor(p); }
+
+    wrap.appendChild(ar);
+    wrap.appendChild(en);
+    wrap.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.tagName === 'A') {
+        try { localStorage.setItem('jq_lang', onEn ? 'ar' : 'en'); } catch (err) {}
+      }
+    });
     var menu = document.getElementById('jnMenuBtn');
-    if (menu && menu.parentNode === bar) bar.insertBefore(a, menu); else bar.appendChild(a);
+    if (menu && menu.parentNode === bar) bar.insertBefore(wrap, menu); else bar.appendChild(wrap);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
