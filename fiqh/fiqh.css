@@ -211,3 +211,20 @@ html.bm .def{background:#fdf5e5!important;border-color:#e3cf9f!important}
 html.bm .crumb,html.bm .crumb a,html.bm .meta{background:transparent!important;color:#26424e!important}
 /* أمان الظهور: لا يُترك أي محتوى مخفيًا إن تأخر السكربت أو لم يعمل */
 main .jn-reveal,main > section{opacity:1!important;transform:none!important;transition:none!important}
+
+/* ---------- ٢٨ ديسمبر ٢٠٢٦: منع تقطيع اسم القسم داخل الكلمة على الهاتف ---------- */
+.hub-hero h1,html[data-rd="1"] section.card.hub-hero h1{
+  letter-spacing:0!important;
+  overflow-wrap:normal!important;
+  word-break:keep-all!important;
+  hyphens:none!important;
+  font-size:27px!important;
+  line-height:1.45!important;
+  max-width:100%;
+}
+@media(min-width:430px){
+  .hub-hero h1,html[data-rd="1"] section.card.hub-hero h1{font-size:31px!important}
+}
+@media(min-width:700px){
+  .hub-hero h1,html[data-rd="1"] section.card.hub-hero h1{font-size:36px!important;line-height:1.4!important}
+}
