@@ -470,7 +470,7 @@ input,select,textarea{border-radius:10px}
 </div>
 
 <div class="drawer-ov" id="dov"></div>
-<aside class="drawer" id="drawer" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-hidden="true" inert>
   <div class="drawer-h">
     <span>القائمة</span>
     <button id="dclose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -495,7 +495,7 @@ input,select,textarea{border-radius:10px}
 <script>
 (function(){
   var b=document.getElementById('burger'),d=document.getElementById('drawer'),o=document.getElementById('dov'),c=document.getElementById('dclose');
-  function open(x){d.classList.toggle('open',x);o.classList.toggle('open',x);d.setAttribute('aria-hidden',x?'false':'true');b.setAttribute('aria-expanded',x?'true':'false')}
+  function open(x){d.classList.toggle('open',x);o.classList.toggle('open',x);d.setAttribute('aria-hidden',x?'false':'true');b.setAttribute('aria-expanded',x?'true':'false');try{if(x)d.removeAttribute('inert');else d.setAttribute('inert','')}catch(e){}}
   if(b){b.addEventListener('click',function(){open(!d.classList.contains('open'))});o.addEventListener('click',function(){open(false)});c.addEventListener('click',function(){open(false)})}
 })();
 </script>
