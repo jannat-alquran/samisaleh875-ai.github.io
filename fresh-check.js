@@ -36,3 +36,17 @@
     }
   } catch (e) {}
 })();
+
+/* مبدّل اللغة: تحميل سكربت واحد على كل صفحة (٢٨ ديسمبر ٢٠٢٦) */
+(function () {
+  try {
+    var me = document.currentScript || document.querySelector('script[src*="fresh-check.js"]');
+    if (!me || !me.src) return;
+    if (window.__jnLangSwitch) return;
+    var root = me.src.replace(/fresh-check\.js(\?.*)?$/, '');
+    var el = document.createElement('script');
+    el.src = root + 'js/lang-switch.js?v=20261229a';
+    el.defer = true;
+    (document.head || document.documentElement).appendChild(el);
+  } catch (e) {}
+})();
