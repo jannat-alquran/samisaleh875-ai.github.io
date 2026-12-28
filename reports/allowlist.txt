@@ -477,3 +477,4 @@ prayer-adv.js
 -ulama/tirmidhi (2).html
 -ulama/umm-darda (2).html
 -zakat/index (8).html
+taqweem/

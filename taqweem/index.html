@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-jn-dark="0" data-jn-theme="light" data-rd="1">
+<head><meta name="jn-build" content="20261228-0300">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التقويم الإسلامي | جنة القرءان</title>
+<meta name="description" content="تقويم هجري وميلادي مع تحويل التواريخ والمناسبات والمواسم ومخطط الصيام والأيام المستحبة وتقويم شخصي يُحفظ في جهازك، مع بيان مصدر التاريخ وحالته.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/taqweem/">
+<meta property="og:title" content="التقويم الإسلامي | جنة القرءان">
+<meta property="og:description" content="التاريخ الهجري والميلادي، تحويل التواريخ، المناسبات والمواسم، مخطط الصيام، وتقويم شخصي محلي — مع بيان مصدر التاريخ وحالته.">
+<meta property="og:url" content="https://samisaleh875-ai.github.io/taqweem/">
+<meta property="og:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="جنة القرءان">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+<link rel="stylesheet" href="/brand/jannat-v1/reading.css?v=20261224a">
+<link rel="stylesheet" href="/taqweem/taqweem.css?v=20261228a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"></head>
+<body>
+<div class="wrap tq-wrap"><main>
+
+<section class="tq-card">
+  <div class="tq-crumb"><a href="https://samisaleh875-ai.github.io/">جنة القرءان</a> › التقويم الإسلامي</div>
+  <h1 class="tq-h1">التقويم الإسلامي</h1>
+  <p class="tq-lead">التاريخ الهجري والميلادي معًا، وتقويم شهري وسنوي، وتحويل بين التاريخين، والمناسبات والمواسم الشرعية، ومخطط للصيام والأيام المستحبة، وتقويم شخصي يُحفظ في جهازك وحده.</p>
+  <div class="tq-note" id="tqMethodNote">
+    <b>مصدر التاريخ:</b> الحساب على جدول <b>أم القرى</b>، وهو حسابٌ لا إعلانٌ رسمي؛ فقد يختلف يومًا عن ثبوت الهلال عندك.
+    والمعتبر في بلدك هو إعلان الجهة الرسمية. <a href="/taqweem/sources.html">المصادر وحدود الدقة</a>
+  </div>
+</section>
+
+<nav class="tq-tabs" role="tablist" aria-label="أبواب التقويم">
+  <button type="button" role="tab" id="tab-today" aria-controls="p-today" aria-selected="true" data-tab="today">اليوم</button>
+  <button type="button" role="tab" id="tab-month" aria-controls="p-month" aria-selected="false" data-tab="month">الشهر</button>
+  <button type="button" role="tab" id="tab-year" aria-controls="p-year" aria-selected="false" data-tab="year">السنة</button>
+  <button type="button" role="tab" id="tab-convert" aria-controls="p-convert" aria-selected="false" data-tab="convert">التحويل</button>
+  <button type="button" role="tab" id="tab-events" aria-controls="p-events" aria-selected="false" data-tab="events">المناسبات</button>
+  <button type="button" role="tab" id="tab-seasons" aria-controls="p-seasons" aria-selected="false" data-tab="seasons">المواسم</button>
+  <button type="button" role="tab" id="tab-plan" aria-controls="p-plan" aria-selected="false" data-tab="plan">المخطط</button>
+  <button type="button" role="tab" id="tab-mine" aria-controls="p-mine" aria-selected="false" data-tab="mine">تقويمي</button>
+  <button type="button" role="tab" id="tab-settings" aria-controls="p-settings" aria-selected="false" data-tab="settings">الإعدادات</button>
+</nav>
+
+<section class="tq-panel" id="p-today" role="tabpanel" aria-labelledby="tab-today">
+  <div class="tq-card">
+    <div id="tqToday" class="tq-today"></div>
+    <div class="tq-btnrow">
+      <button type="button" class="tq-btn solid" id="goMonth">اعرض الشهر الحالي</button>
+      <button type="button" class="tq-btn" id="goConvert">حوّل تاريخًا</button>
+    </div>
+  </div>
+  <div class="tq-card">
+    <h2>مواقيت الصلاة اليوم</h2>
+    <p class="tq-lead">المواقيت تُحسب على مدينتك أنت لا على مدينة مفترضة؛ افتح صفحة المواقيت لتحديد مدينتك ومعرفة اتجاه القبلة.</p>
+    <div class="tq-btnrow"><a class="tq-btn solid" href="/prayer-times/">مواقيت الصلاة والقبلة</a></div>
+    <div id="tqPrayerNext"></div>
+  </div>
+  <div class="tq-card">
+    <h2>أقرب المناسبات</h2>
+    <p class="tq-lead">المناسبات القادمة موثقة بمصادرها، ولكل واحدة حالتها: محسوبة أو مشهورة أو مختلف فيها.</p>
+    <div id="tqSoon" class="tq-evlist"></div>
+    <p class="tq-small">لا تُرسل أي إشعارات من الموقع. التنبيهات داخل الصفحة فقط، وتظهر حين تفتحها.</p>
+  </div>
+</section>
+
+<section class="tq-panel" id="p-month" role="tabpanel" aria-labelledby="tab-month" hidden>
+  <div class="tq-card">
+    <div class="tq-mhead">
+      <div class="tq-nav">
+        <button type="button" id="mPrev" aria-label="الشهر السابق">›</button>
+        <button type="button" id="mNext" aria-label="الشهر التالي">‹</button>
+      </div>
+      <div class="tq-mtitle" id="mTitle">—</div>
+      <div class="tq-nav">
+        <button type="button" id="mToday">اليوم</button>
+        <button type="button" id="mPrint">طباعة</button>
+      </div>
+    </div>
+    <div id="mGrid" class="tq-grid" role="grid" aria-labelledby="mTitle"></div>
+    <div id="mDay" class="tq-daybox"></div>
+    <p class="tq-small">اضغط على أي يوم لتفاصيله. ولمن لا يستخدم الشبكة: قائمة مناسبات الشهر أسفل الصفحة.</p>
+  </div>
+  <div class="tq-card">
+    <h2>مناسبات الشهر</h2>
+    <div id="mList" class="tq-evlist"></div>
+  </div>
+</section>
+
+<section class="tq-panel" id="p-year" role="tabpanel" aria-labelledby="tab-year" hidden>
+  <div class="tq-card">
+    <div class="tq-mhead">
+      <div class="tq-nav">
+        <button type="button" id="yPrev" aria-label="السنة السابقة">›</button>
+        <button type="button" id="yNext" aria-label="السنة التالية">‹</button>
+      </div>
+      <div class="tq-mtitle" id="yTitle">—</div>
+      <div class="tq-nav"><button type="button" id="yToday">السنة الحالية</button></div>
+    </div>
+    <div id="yGrid" class="tq-yeargrid"></div>
+  </div>
+  <div class="tq-card">
+    <h2>المناسبات المتوقعة في هذه السنة</h2>
+    <p class="tq-lead">التواريخ الميلادية محسوبة من التقويم الهجري، وهي تقديرية حتى يثبت الإعلان الرسمي في بلدك.</p>
+    <div class="tq-scroll"><table class="tq-table" id="yTable"></table></div>
+  </div>
+</section>
+
+<section class="tq-panel" id="p-convert" role="tabpanel" aria-labelledby="tab-convert" hidden>
+  <div class="tq-card">
+    <h2>محول التاريخ</h2>
+    <p class="tq-lead">التحويل حسابي، وقد يختلف يومًا عن التاريخ المعتمد بالرؤية أو الإعلان الرسمي.</p>
+    <form class="tq-form" id="cvForm" novalidate>
+      <div class="tq-field">
+        <label for="cvDir">نوع التحويل</label>
+        <select id="cvDir">
+          <option value="h2g">من هجري إلى ميلادي</option>
+          <option value="g2h">من ميلادي إلى هجري</option>
+        </select>
+      </div>
+      <div class="tq-row">
+        <div class="tq-field"><label for="cvD">اليوم</label><input id="cvD" type="number" inputmode="numeric" min="1" max="31" value="1"></div>
+        <div class="tq-field"><label for="cvM">الشهر</label><select id="cvM"></select></div>
+        <div class="tq-field"><label for="cvY">السنة</label><input id="cvY" type="number" inputmode="numeric" value="1448"></div>
+      </div>
+      <div class="tq-btnrow"><button type="submit" class="tq-btn solid">حوّل التاريخ</button></div>
+    </form>
+    <div id="cvOut" aria-live="polite"></div>
+  </div>
+  <div class="tq-card">
+    <h2>مقارنة طرق التقويم</h2>
+    <p class="tq-lead">نعرض هنا نتيجتين: جدول أم القرى، والتقويم الحسابي الجدولي. والفرق بينهما يوم أو يومان في بعض الشهور.</p>
+    <div class="tq-scroll"><table class="tq-table" id="cvCmp"></table></div>
+    <h3>الطرق المتاحة وما تعنيه</h3>
+    <div class="tq-scroll"><table class="tq-table">
+      <thead><tr><th>الطريقة</th><th>الاستخدام</th><th>ملاحظة</th></tr></thead>
+      <tbody>
+        <tr><td>أم القرى (جدول)</td><td>الحساب والتحويل والتوقع</td><td>حسابٌ لا إعلانًا رسميًا عن ثبوت الهلال</td></tr>
+        <tr><td>حسابي جدولي</td><td>مقارنة وتقدير</td><td>دورة ٣٠ سنة؛ يخالف الواقع يومًا أو يومين</td></tr>
+        <tr><td>إعلان رسمي محلي</td><td>تواريخ المناسبات في بلدك</td><td>يُسجَّل في ملف الإعلانات عند صدوره، ويُعرض بجانب المحسوب</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="tq-panel" id="p-events" role="tabpanel" aria-labelledby="tab-events" hidden>
+  <div class="tq-card">
+    <h2>المناسبات والمواسم</h2>
+    <p class="tq-lead">لكل مناسبة: تاريخها الهجري، وتاريخها الميلادي المحسوب، ونوع تاريخها، ووصف موجز، والمصدر، وملاحظة فقهية عند الحاجة.</p>
+    <div class="tq-field" style="max-width:280px">
+      <label for="evFilter">تصفية بالشهر الهجري</label>
+      <select id="evFilter"></select>
+    </div>
+    <div class="tq-btnrow"><button type="button" class="tq-btn" id="evIcs">نزّل مناسبات السنة ملف تقويم (.ics)</button></div>
+    <p class="tq-small">الملف يُستورد في تقويم هاتفك كمناسبات يوم كامل، بلا تنبيهات مضبوطة مسبقًا. والتواريخ فيه محسوبة، فتأكد منها قبل الاعتماد عليها.</p>
+    <div class="tq-note" id="evReviewNote"></div>
+    <div id="evList" class="tq-evlist"></div>
+  </div>
+</section>
+
+<section class="tq-panel" id="p-seasons" role="tabpanel" aria-labelledby="tab-seasons" hidden>
+  <div class="tq-card">
+    <h2>مواسم السنة الهجرية</h2>
+    <p class="tq-lead">اثنا عشر شهرًا: ما ثبت فيه من مواسم، وما لم يثبت، وما اختُلف فيه — بلا اختلاق مناسبة.</p>
+    <div id="seasonList" class="tq-evlist"></div>
+  </div>
+</section>
+
+<section class="tq-panel" id="p-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+  <div class="tq-card" id="planFasting">
+    <h2>مخطط الصيام والأيام المستحبة</h2>
+    <p class="tq-lead">أيام يُستحب صيامها في الفترة القادمة. الصيام مستحب لا واجب، والأحكام تختلف بحسب حال الإنسان: المرض والسفر والحمل والإرضاع وغيرها؛ ومسائل كل شخص تُسأل لأهل العلم.</p>
+    <div id="fastList" class="tq-evlist"></div>
+    <div class="tq-btnrow"><button type="button" class="tq-btn ghost" id="hideFasting">إخفاء هذا القسم</button></div>
+  </div>
+  <div class="tq-card">
+    <h2>مخطط العبادات الموسمية</h2>
+    <p class="tq-lead">قوائم متابعة اختيارية، تُحفظ في جهازك وحده. المقصود التنظيم لا المنافسة ولا الضغط.</p>
+    <h3>رمضان</h3>
+    <div id="planRamadan"></div>
+    <h3>العشر الأوائل من ذي الحجة</h3>
+    <div id="planTen"></div>
+    <h3>العشر الأواخر وليلة القدر</h3>
+    <div id="planLast"></div>
+    <div class="tq-note"><b>ليلة القدر:</b> لا تُجزم بليلة معيّنة؛ تُلتمس في أوتار العشر الأواخر. والاجتهاد فيها بالقيام والدعاء ثابت.</div>
+    <h3>الحج</h3>
+    <p class="tq-small">أعمال الحج ومناسكه وتفاصيله العملية في دليل مستقل: <a href="/manasik/">دليل الحج والعمرة</a>.</p>
+    <h3>الصدقة والزكاة</h3>
+    <p class="tq-small">مواعيد الصدقة يحددها المستخدم لنفسه. وحسابات الزكاة في أداة مستقلة: <a href="/zakat/">حاسبة الزكاة</a>.</p>
+  </div>
+</section>
+
+<section class="tq-panel" id="p-mine" role="tabpanel" aria-labelledby="tab-mine" hidden>
+  <div class="tq-card">
+    <h2>تقويم شخصي</h2>
+    <p class="tq-lead">أضف مناسبتك الخاصة: ذكرى، موعد، أو يوم تريد متابعته. كل شيء يُحفظ في جهازك فقط، ولا يُرسل إلى أي خادم.</p>
+    <div class="tq-note">الحدث الشخصي ليس مناسبة شرعية عامة، ولا يُعرض على أحد غيرك.</div>
+    <form class="tq-form" id="mnForm" novalidate>
+      <div class="tq-field"><label for="mnTitle">عنوان المناسبة</label><input id="mnTitle" type="text" maxlength="80" placeholder="مثال: صلة رحم، أو مراجعة حفظ"></div>
+      <div class="tq-row">
+        <div class="tq-field"><label for="mnCal">التقويم</label>
+          <select id="mnCal"><option value="h">هجري</option><option value="g">ميلادي</option></select>
+        </div>
+        <div class="tq-field"><label for="mnD">اليوم</label><input id="mnD" type="number" inputmode="numeric" min="1" max="31" value="1"></div>
+        <div class="tq-field"><label for="mnM">الشهر</label><select id="mnM"></select></div>
+        <div class="tq-field"><label for="mnY">السنة (اختياري)</label><input id="mnY" type="number" inputmode="numeric" placeholder="—"></div>
+      </div>
+      <div class="tq-field"><label for="mnRep">التكرار</label>
+        <select id="mnRep">
+          <option value="year">كل سنة</option>
+          <option value="none">مرة واحدة</option>
+        </select>
+      </div>
+      <p class="tq-small">التكرار السنوي في التقويم الهجري يتحرك في الفصول الميلادية نحو ١١ يومًا كل سنة؛ وفي الميلادي يبقى على نفس اليوم.</p>
+      <div class="tq-btnrow"><button type="submit" class="tq-btn solid">أضف المناسبة</button></div>
+    </form>
+    <div id="mnOut" aria-live="polite"></div>
+    <h3>مناسباتي</h3>
+    <div id="mnList" class="tq-list"></div>
+    <div class="tq-btnrow">
+      <button type="button" class="tq-btn ghost" id="mnExport">تصدير نسخة احتياطية</button>
+      <label class="tq-btn ghost" for="mnImport" style="cursor:pointer">استيراد نسخة</label>
+      <input id="mnImport" type="file" accept="application/json,.json" hidden>
+      <button type="button" class="tq-btn ghost" id="mnClear">مسح كل مناسباتي</button>
+    </div>
+    <div id="mnMsg" class="tq-small" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="tq-panel" id="p-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+  <div class="tq-card">
+    <h2>الإعدادات والتخصيص</h2>
+    <p class="tq-lead">كل الإعدادات تُحفظ في جهازك. لا نطلب موقعك الجغرافي، ولا نرسل بياناتك إلى أي جهة.</p>
+    <div class="tq-settings">
+      <div class="tq-field"><label for="stCountry">البلد (لتحديد التوقيت المحلي)</label><select id="stCountry"></select></div>
+      <div class="tq-field"><label for="stMethod">طريقة التقويم</label>
+        <select id="stMethod">
+          <option value="umalqura">أم القرى (جدول)</option>
+          <option value="tabular">حسابي جدولي</option>
+        </select>
+      </div>
+      <div class="tq-field"><label for="stWeek">بداية الأسبوع</label>
+        <select id="stWeek"><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الاثنين</option></select>
+      </div>
+      <div class="tq-field"><label for="stDigits">الأرقام</label>
+        <select id="stDigits"><option value="ar">عربية هندية (١٢٣)</option><option value="latn">غربية (123)</option></select>
+      </div>
+      <div class="tq-field"><label for="stView">طريقة العرض في شبكة الشهر</label>
+        <select id="stView"><option value="both">مزدوج (هجري وميلادي)</option><option value="h">هجري فقط</option><option value="g">ميلادي فقط</option></select>
+      </div>
+      <div class="tq-field"><label for="stLang">اللغة</label>
+        <select id="stLang"><option value="ar">العربية</option></select>
+      </div>
+    </div>
+    <h3>التنبيهات</h3>
+    <div class="tq-check"><input type="checkbox" id="stRemind"><label for="stRemind">إظهار المناسبة داخل الصفحة في يومها (بلا إشعارات خارجية)</label></div>
+    <div class="tq-check"><input type="checkbox" id="stFast"><label for="stFast">إظهار مخطط الصيام والأيام المستحبة</label></div>
+    <div class="tq-note">لا يرسل الموقع أي إشعار خارج المتصفح، ولا يطلب إذن إشعارات. إن أردت تنبيهًا على هاتفك فاستخدم تقويم هاتفك بعد إضافة الموعد.</div>
+    <h3>الخصوصية</h3>
+    <p class="tq-small">مناسباتك الشخصية وإعداداتك محفوظة في هذا الجهاز فقط (تخزين المتصفح المحلي). مسحها من هنا يحذفها نهائيًا.</p>
+    <div class="tq-btnrow">
+      <button type="button" class="tq-btn ghost" id="stClearMine">امسح مناسباتي الشخصية</button>
+      <button type="button" class="tq-btn ghost" id="stClearAll">امسح كل بيانات التقويم من جهازي</button>
+    </div>
+    <div id="stMsg" class="tq-small" aria-live="polite"></div>
+  </div>
+  <div class="tq-card">
+    <h2>عن المصدر والدقة</h2>
+    <p class="tq-small">الجدول المخزَّن يغطي السنوات <span id="stRange">—</span> هـ. وخارج هذا النطاق يعمل الموقع بالحساب الجدولي ويُعلِم بذلك. وتفاصيل الطريقة والتحقق في <a href="/taqweem/sources.html">صفحة المصادر والمنهجية</a>.</p>
+  </div>
+</section>
+
+<section class="tq-card tq-noprint">
+  <h2>أقسام قريبة</h2>
+  <div class="tq-btnrow">
+    <a class="tq-btn ghost" href="/prayer-times/">مواقيت الصلاة</a>
+    <a class="tq-btn ghost" href="/ramadan/">مخطط رمضان</a>
+    <a class="tq-btn ghost" href="/manasik/">دليل الحج والعمرة</a>
+    <a class="tq-btn ghost" href="/zakat/">حاسبة الزكاة</a>
+    <a class="tq-btn ghost" href="/hifz/">شجرة الحفظ</a>
+    <a class="tq-btn ghost" href="/taqweem/sources.html">المصادر والمنهجية</a>
+  </div>
+</section>
+
+</main></div>
+
+<script src="/taqweem/data/uq.js?v=20261228a"></script>
+<script src="/taqweem/data/events.js?v=20261228a"></script>
+<script src="/taqweem/data/announcements.js?v=20261228a"></script>
+<script src="/taqweem/tq-engine.js?v=20261228a"></script>
+<script src="/taqweem/tq-app.js?v=20261228a"></script>
+<script src="/bigmode.js" defer></script>
+<script src="/js/site-nav.js" defer></script><script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
+<link rel="stylesheet" href="/janna-theme.css?v=20261221b">
+<link rel="stylesheet" href="/sami-colors.css?v=h3">
+<script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" defer></script>
+<script src="/sami-header.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script>
+<script src="/js/build-check.js?v=2" defer></script>
+</body>
+</html>

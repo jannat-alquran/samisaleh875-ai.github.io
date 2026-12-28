@@ -1,0 +1,175 @@
+/* ============================================================================
+   قسم التقويم الإسلامي — تنسيقات — جَنَّة القُرءان
+   يُحمَّل بعد reading.css، ويستخدم رموزه (--rd-gold, --rd-ink, --rd-line…).
+   الألوان: كحلي وذهبي وخلفيات فاتحة، بلا تدرّجات صاخبة.
+   الخطوط: لا يقل أي نص عن ١٦px، وشبكة الشهر تتقلص بلا تمرير أفقي.
+   ========================================================================== */
+.tq-wrap{max-width:960px;margin:0 auto}
+.tq-card{background:#fffdf8;border:1px solid var(--rd-line,#cfdeeb);border-radius:16px;padding:14px 14px;margin:0 0 14px;box-shadow:0 4px 14px rgba(15,36,56,.05)}
+.tq-card p,.tq-lead,.tq-small,.tq-note,.tq-ev p,.tq-ev .when{text-align:start}
+.tq-card>h2{margin:2px 0 10px;font-size:22px;color:var(--rd-ink,#0b2035)}
+.tq-card>h3{margin:14px 0 8px;font-size:19px;color:var(--rd-ink,#0b2035)}
+.tq-lead{margin:0 0 10px;color:var(--rd-ink-2,#2b4257);font-size:17px;line-height:1.9}
+.tq-small{font-size:16px;line-height:1.85;color:var(--rd-muted,#46617a)}
+.tq-note{border:1px solid #e7d3a8;background:#fdf7ea;border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.85;color:#4a3510;margin:10px 0}
+.tq-note b{color:#6f4d12}
+.tq-crumb{font-size:16px;color:var(--rd-muted,#46617a);margin:0 0 6px}
+.tq-crumb a{color:var(--rd-link,#0b3f63);text-decoration:none}
+.tq-h1{font-size:26px;margin:2px 0 6px;color:var(--rd-ink,#0b2035);line-height:1.5}
+
+/* ---------- التبويبات ---------- */
+.tq-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:6px 0 14px}
+.tq-tabs button{
+  font:inherit;font-size:17px;font-weight:700;min-height:46px;padding:8px 8px;
+  border:2px solid var(--rd-line,#cfdeeb);border-radius:12px;background:#fff;color:var(--rd-ink,#0b2035);
+  cursor:pointer;touch-action:manipulation
+}
+.tq-tabs button[aria-selected="true"]{background:#0b1a2b;color:#f0d9a0;border-color:#c9a227}
+.tq-tabs button:focus-visible,.tq-btn:focus-visible,.tq-cell:focus-visible{outline:3px solid #c9a227;outline-offset:2px}
+.tq-panel[hidden]{display:none}
+
+/* ---------- أزرار ---------- */
+.tq-btn{font:inherit;font-size:17px;font-weight:700;min-height:46px;padding:8px 16px;border-radius:12px;
+  border:2px solid #c9a227;background:#fff;color:#5c420f;cursor:pointer;touch-action:manipulation}
+.tq-btn.solid{background:#c9a227;color:#1b1408;border-color:#a9761f}
+.tq-btn.ghost{border-color:var(--rd-line,#cfdeeb);color:var(--rd-ink,#0b2035)}
+.tq-btn:active{transform:translateY(1px)}
+.tq-btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.tq-btnrow.center{justify-content:center}
+
+/* ---------- لوحة اليوم ---------- */
+.tq-today{display:grid;gap:10px}
+.tq-big{background:#0b1a2b;color:#f6ecd2;border-radius:16px;padding:16px 14px;text-align:center}
+.tq-big .d1{font-size:18px;color:#c9a227;font-weight:700;letter-spacing:.2px}
+.tq-big .d2{font-size:30px;line-height:1.4;font-weight:700;margin:4px 0 2px;color:#fff8e6}
+.tq-big .d3{font-size:18px;color:#dfe9f3}
+.tq-big .d4{font-size:16px;color:#b9c9da;margin-top:6px}
+.tq-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tq-fact{border:1px solid var(--rd-line,#cfdeeb);border-radius:12px;padding:9px 11px;background:#fff}
+.tq-fact b{display:block;font-size:16px;color:var(--rd-muted,#46617a);font-weight:700}
+.tq-fact span{font-size:18px;color:var(--rd-ink,#0b2035);font-weight:700}
+.tq-event-line{border-inline-start:4px solid #c9a227;background:#fdf9ef;border-radius:10px;padding:8px 10px;margin:8px 0}
+.tq-event-line b{font-size:18px;color:#5c420f}
+.tq-event-line p{margin:4px 0 0;font-size:16px;line-height:1.8;color:#3c2f14}
+
+/* ---------- شبكة الشهر ---------- */
+.tq-mhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:2px 0 10px}
+.tq-mtitle{font-size:20px;font-weight:700;color:var(--rd-ink,#0b2035);text-align:center;flex:1 1 180px;min-width:0}
+.tq-mtitle small{display:block;font-size:16px;font-weight:400;color:var(--rd-muted,#46617a);margin-top:2px}
+.tq-nav{display:flex;gap:6px}
+.tq-nav button{font:inherit;font-size:18px;min-width:46px;min-height:46px;border-radius:12px;border:2px solid var(--rd-line,#cfdeeb);background:#fff;color:var(--rd-ink,#0b2035);cursor:pointer}
+.tq-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;border:1px solid var(--rd-line,#cfdeeb);border-radius:14px;padding:6px;background:#fff}
+.tq-wd{font-size:14px;font-weight:700;color:var(--rd-muted,#46617a);text-align:center;padding:4px 0;border-bottom:1px solid var(--rd-line,#cfdeeb)}
+.tq-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:52px;min-width:0;padding:3px 2px;border:1px solid #eef3f7;border-radius:10px;background:#fff;cursor:pointer;font:inherit;color:inherit;overflow:hidden}
+.tq-cell .hn{font-size:18px;font-weight:700;line-height:1.2;color:var(--rd-ink,#0b2035)}
+.tq-cell .gn{font-size:13px;line-height:1.3;color:var(--rd-muted,#46617a)}
+.tq-cell .ev{font-size:11px;line-height:1.2;color:#6f4d12;margin-top:1px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tq-cell.other{background:#f6f8fa;color:#93a3b1}
+.tq-cell.today{border:2px solid #0b1a2b;box-shadow:inset 0 0 0 2px #f0d9a0}
+.tq-cell .tdl{font-size:9px;line-height:1.1;font-weight:700;color:#6f4d12;white-space:nowrap}
+.tq-cell.today{background:#fffdf3}
+.tq-cell.has-ev{background:#fffcf2}
+.tq-cell.sel{background:#fff3d6;border-color:#c9a227}
+.tq-cell.off{background:#fbfcfd;cursor:default}
+@media(max-width:430px){
+  .tq-cell{min-height:46px}
+  .tq-cell .hn{font-size:16px}
+  .tq-cell .gn{font-size:12px}
+  .tq-cell .ev{display:none}
+  .tq-wd{font-size:12px}
+}
+@media(min-width:620px){ .tq-cell{min-height:64px} .tq-cell .hn{font-size:20px} }
+
+.tq-daybox{margin-top:12px;border:1px solid var(--rd-line,#cfdeeb);border-radius:14px;padding:12px;background:#fff}
+.tq-daybox h3{margin:0 0 6px;font-size:19px;color:var(--rd-ink,#0b2035)}
+.tq-daybox .dates{font-size:17px;color:var(--rd-ink-2,#2b4257);line-height:1.8}
+.tq-tag{display:inline-block;font-size:14px;font-weight:700;padding:2px 8px;border-radius:8px;border:1px solid #c9a227;background:#fdf5e5;color:#6f4d12;margin:2px 2px 2px 0}
+.tq-tag.calc{border-color:#9fb6c6;background:#eef4f8;color:#26445a}
+.tq-tag.warn{border-color:#d9a05b;background:#fdf0e0;color:#6b4210}
+
+/* ---------- السنة ---------- */
+.tq-yeargrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.tq-mini{border:1px solid var(--rd-line,#cfdeeb);border-radius:12px;padding:8px;background:#fff}
+.tq-mini h4{margin:0 0 6px;font-size:17px;color:var(--rd-ink,#0b2035);display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.tq-mini h4 small{font-size:14px;font-weight:400;color:var(--rd-muted,#46617a)}
+.tq-minigrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.tq-minigrid span{font-size:12px;text-align:center;color:var(--rd-muted,#46617a)}
+.tq-minigrid i{font-style:normal;font-size:13px;text-align:center;padding:2px 0;border-radius:5px;color:var(--rd-ink,#0b2035)}
+.tq-minigrid i.ev{background:#fdf0cf;font-weight:700;color:#6b4210}
+.tq-minigrid i.td{outline:2px solid #0b1a2b}
+
+/* ---------- التحويل ---------- */
+.tq-form{display:grid;gap:10px}
+.tq-row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.tq-field{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 110px}
+.tq-field label{font-size:16px;font-weight:700;color:var(--rd-ink-2,#2b4257)}
+.tq-field input,.tq-field select{font:inherit;font-size:18px;min-height:46px;padding:6px 10px;border:2px solid var(--rd-line,#cfdeeb);border-radius:10px;background:#fff;color:var(--rd-ink,#0b2035);width:100%;min-width:0;box-sizing:border-box}
+.tq-out{border:2px solid #c9a227;border-radius:14px;background:#fffdf5;padding:12px;margin-top:10px}
+.tq-out .big{font-size:24px;font-weight:700;color:#4a3510;line-height:1.5}
+.tq-out .sub{font-size:17px;color:var(--rd-ink-2,#2b4257);margin-top:4px}
+.tq-err{border:2px solid #b4543f;background:#fdf1ee;color:#6d2618;border-radius:12px;padding:10px 12px;font-size:17px;margin-top:10px}
+.tq-table{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
+.tq-table th,.tq-table td{border:1px solid var(--rd-line,#cfdeeb);padding:6px 8px;text-align:start;vertical-align:top}
+.tq-table th{background:#f4f7fa;font-weight:700}
+.tq-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ---------- المناسبات ---------- */
+.tq-evlist{display:grid;gap:10px}
+.tq-ev{border:1px solid var(--rd-line,#cfdeeb);border-radius:14px;padding:11px 12px;background:#fff}
+.tq-ev h3{margin:0 0 4px;font-size:19px;color:var(--rd-ink,#0b2035)}
+.tq-ev .when{font-size:17px;font-weight:700;color:#5c420f;margin:2px 0 6px}
+.tq-ev p{margin:4px 0;font-size:16px;line-height:1.85;color:var(--rd-ink-2,#2b4257)}
+.tq-ev .refs{margin:6px 0 0;padding-inline-start:18px;font-size:15px;line-height:1.8;color:var(--rd-muted,#46617a)}
+.tq-ev .refs a{color:var(--rd-link,#0b3f63)}
+.tq-ev .fiqh{border-top:1px dashed var(--rd-line,#cfdeeb);margin-top:8px;padding-top:6px;font-size:16px;color:#3c2f14;line-height:1.85}
+.tq-badge{display:inline-block;font-size:13px;font-weight:700;border-radius:7px;padding:2px 7px;margin-inline-start:6px;border:1px solid}
+.tq-badge.calc{border-color:#9fb6c6;background:#eef4f8;color:#26445a}
+.tq-badge.famous{border-color:#d9a05b;background:#fdf0e0;color:#6b4210}
+.tq-badge.disputed{border-color:#b4543f;background:#fdf1ee;color:#6d2618}
+.tq-badge.season{border-color:#a9bfa2;background:#f1f7ee;color:#3a5230}
+.tq-badge.rev{border-color:#c9a227;background:#fdf5e5;color:#6f4d12}
+
+/* ---------- المخطط ---------- */
+.tq-check{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid #eef3f7}
+.tq-check input{width:22px;height:22px;margin-top:4px;flex:0 0 auto;accent-color:#a9761f}
+.tq-check label{font-size:17px;line-height:1.8;color:var(--rd-ink-2,#2b4257)}
+.tq-check.done label{color:#7a8b98;text-decoration:line-through}
+
+/* ---------- التقويم الشخصي ---------- */
+.tq-list{display:grid;gap:8px;margin-top:10px}
+.tq-item{border:1px solid var(--rd-line,#cfdeeb);border-radius:12px;padding:9px 11px;background:#fff;display:flex;gap:8px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.tq-item b{font-size:17px;color:var(--rd-ink,#0b2035)}
+.tq-item .meta{font-size:15px;color:var(--rd-muted,#46617a)}
+.tq-item .acts{display:flex;gap:6px}
+.tq-mini-btn{font:inherit;font-size:15px;padding:4px 10px;border-radius:9px;border:1px solid var(--rd-line,#cfdeeb);background:#fff;color:var(--rd-ink,#0b2035);cursor:pointer}
+.tq-mini-btn.del{border-color:#d9a99e;color:#7d2f1f}
+.tq-empty{font-size:16px;color:var(--rd-muted,#46617a);padding:10px;border:1px dashed var(--rd-line,#cfdeeb);border-radius:12px}
+
+/* ---------- الإعدادات ---------- */
+.tq-settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.tq-ok{font-size:16px;color:#2f6b3c;font-weight:700}
+
+/* ---------- الطباعة ---------- */
+@media print{
+  .tq-tabs,.tq-btn,.tq-btnrow,.tq-nav,.tq-card.tq-noprint{display:none!important}
+  .tq-card{border:0;box-shadow:none;margin:0 0 8px;padding:0}
+  body{background:#fff!important}
+  .tq-panel[hidden]{display:none!important}
+  .tq-cell{min-height:44px}
+}
+@media(max-width:430px){.tq-big{padding:14px 10px}.tq-big .d2{font-size:23px;line-height:1.45}.tq-big .d1{font-size:17px}.tq-big .d3{font-size:17px}}
+
+/* ===== ٢٨ ديسمبر: شبكة سطح المكتب — بلا فراغات جانبية ===== */
+@media(min-width:1000px){
+  .wrap.tq-wrap{max-width:1120px}
+  #p-month>.tq-card:first-child{max-width:none}
+  #p-month .tq-facts{grid-template-columns:repeat(4,1fr)}
+  .tq-evlist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tq-list{grid-template-columns:1fr 1fr}
+  #p-events .tq-evlist{grid-template-columns:1fr 1fr}
+  .tq-facts{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:1000px) and (max-width:1120px){
+  .wrap.tq-wrap{padding-inline:14px}
+}
