@@ -31,6 +31,8 @@
       + '#jnPalBox{background:var(--jn-card,#0b1726);border:1px solid rgba(201,162,78,.55);border-radius:18px;padding:18px;width:min(92vw,420px);max-height:86vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}'
       + '#jnPalBox h3{margin:0 0 4px;color:var(--jn-gold,#c9a24e);font:800 19px/1.4 inherit}'
       + '#jnPalBox p{margin:0 0 12px;color:var(--jn-muted,#9fb0c4);font:600 14px/1.6 inherit}'
+      + '#jnPalReader{display:flex;align-items:center;justify-content:center;min-height:46px;margin:12px 0 6px;border-radius:12px;border:1.5px solid rgba(201,162,78,.55);background:rgba(201,162,78,.10);color:var(--jn-gold,#c9a24e);font:800 15px/1.4 inherit;text-decoration:none}'
+      + '#jnPalReader:hover{background:rgba(201,162,78,.18)}'
       + '#jnPalGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}'
       + '.jnPalB{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px;border-radius:12px;border:1.5px solid rgba(201,162,78,.3);background:rgba(255,255,255,.04);color:var(--jn-ink,#e8f0f8);font-family:inherit;font-size:14px;font-weight:700;line-height:1.4;cursor:pointer}'
       + '.jnPalB[aria-pressed="true"]{border-color:var(--jn-gold,#c9a24e);box-shadow:0 0 0 2px rgba(201,162,78,.45)}'
@@ -80,7 +82,7 @@
     s = document.createElement('div'); s.id = 'jnPalSheet';
     var opts = '', k;
     for (k in P) if (P.hasOwnProperty(k) && k !== 'bronze') opts += '<button class="jnPalB" type="button" data-k="' + k + '" aria-pressed="false"><i style="background:' + P[k][4] + '"></i><span>' + NAMES[k] + '</span></button>';
-    s.innerHTML = '<div id="jnPalBox" role="dialog" aria-modal="true" aria-label="لون الموقع"><h3>لون الموقع</h3><p>اختر ما يريح عينك. يُحفظ اختيارك على جهازك.</p><div id="jnPalGrid">' + opts + '</div><button id="jnPalX" type="button">إغلاق</button></div>';
+    s.innerHTML = '<div id="jnPalBox" role="dialog" aria-modal="true" aria-label="لون الموقع"><h3>لون الموقع</h3><p>اختر ما يريح عينك. يُحفظ اختيارك على جهازك.</p><div id="jnPalGrid">' + opts + '</div><a id="jnPalReader" href="/quran/reader/">أنماط القراءة</a><button id="jnPalX" type="button">إغلاق</button></div>';
     document.body.appendChild(s);
     function closeSheet(){
       s.classList.remove('on');
