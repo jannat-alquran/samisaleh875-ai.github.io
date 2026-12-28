@@ -157,5 +157,55 @@ footer{text-align:center;font-size:13px;color:#5b7784;padding:18px 12px 26px}
 <style id="flinks-css">.flinks{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin:10px auto 4px;max-width:640px}.flinks a{color:var(--brand,#0b2035);font-weight:700;text-decoration:none;padding:6px 4px;font-size:16px}</style><nav class="flinks" aria-label="روابط الموقع"><a href="/">الرئيسية</a><a href="/about/">حول المشروع</a><a href="/sections/">الأقسام</a><a href="/favorites/">المفضلة</a><a href="/masader/">المصادر</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="/copyright.html">حقوق الملكية</a><a href="/contact.html">اتصل بنا</a><a href="https://samisaleh875-ai.github.io/rawabti/">روابطي</a><a href="/app/jannat-alquran.apk">تطبيق الأندرويد</a></nav></footer>
 <script>if(navigator.serviceWorker){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script><script src="/js/site-nav.js" defer></script><script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
 <link rel="stylesheet" href="/janna-theme.css?v=20261221b"><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script><script src="/js/build-check.js?v=2" defer></script>
+<style>
+.rc-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.rc-bar button{font:inherit;font-size:15px;padding:6px 12px;border-radius:10px;border:1px solid #9cc7dc;background:#eef7fa;color:#0e7490;cursor:pointer}
+.rc-count{font-weight:700;color:#0e7490}
+.jm-filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.jm-filter input{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:1px solid #9cc7dc;min-width:240px;flex:1}
+.jm-empty{display:none;font-weight:700;color:#0e7490;margin:10px 0}
+</style>
+<script>
+(function(){
+  "use strict";
+  var D="٠١٢٣٤٥٦٧٨٩";
+  function ar(x){return String(x).replace(/[0-9]/g,function(c){return D[+c];});}
+  var links=Array.prototype.slice.call(document.querySelectorAll('main a[href*="/quran/"]'));
+  if(!links.length) return;
+  var host=links[0].parentNode.parentNode;
+  var wrap=document.createElement("div");
+  wrap.className="jm-filter";
+  wrap.innerHTML='<input type="search" id="jmQ" aria-label="ابحث باسم السورة أو رقمها" placeholder="ابحث باسم السورة أو رقمها">'
+    +'<span class="rc-count" id="jmN"></span>';
+  host.parentNode.insertBefore(wrap,host);
+  var empty=document.createElement("p");
+  empty.className="jm-empty";
+  empty.textContent="مفيش سورة بالاسم أو الرقم ده.";
+  host.parentNode.insertBefore(empty,host.nextSibling);
+  host.setAttribute("aria-live","polite");
+  function norm(t){
+    return String(t)
+      .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,"")
+      .replace(/[\u0622\u0623\u0625\u0671]/g,"\u0627")
+      .replace(/\u0649/g,"\u064A")
+      .replace(/\u0629/g,"\u0647")
+      .replace(/\s+/g," ");
+  }
+  function paint(){
+    var q=norm((document.getElementById("jmQ").value||"").trim());
+    var shown=0;
+    links.forEach(function(a){
+      var row=a.closest("li")||a;
+      var hit=!q||norm(a.textContent).indexOf(q)>-1;
+      row.style.display=hit?"":"none";
+      if(hit) shown++;
+    });
+    document.getElementById("jmN").textContent="· "+ar(shown)+" من "+ar(links.length);
+    empty.style.display=shown?"none":"block";
+  }
+  document.getElementById("jmQ").addEventListener("input",paint);
+  paint();
+})();
+</script>
 </body>
 </html>
