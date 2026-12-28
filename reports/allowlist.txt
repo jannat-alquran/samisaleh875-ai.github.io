@@ -490,3 +490,6 @@ data/quran-positions.json
 fiqh/
 index.html
 fatawa/index.html
+
+# 28 ديسمبر 2026 — قسم الحديث الشريف
+hadith/

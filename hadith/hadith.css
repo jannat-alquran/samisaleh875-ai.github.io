@@ -1,0 +1,228 @@
+/* ==========================================================================
+   hadith.css — طبقة قسم الحديث الشريف · جَنَّة القُرءان
+   ٢٨ ديسمبر ٢٠٢٦ · كحلي/ذهبي، نصوص كبيرة داكنة، بلا صور ولا أيقونات
+   تُحمَّل بعد reading.css — بتورّث متغيّراته (--rd-*) وتضيف مكوّنات hx-*
+   ========================================================================== */
+
+:root{
+  --hx-navy:#0b1a2b;
+  --hx-navy-2:#122c49;
+  --hx-ink:#0f2233;
+  --hx-ink-2:#2b4257;
+  --hx-muted:#4a6076;
+  --hx-gold:#a9761f;
+  --hx-gold-2:#c9a24a;
+  --hx-gold-soft:#faf1dc;
+  --hx-page:#f4efe3;
+  --hx-card:#fffdf7;
+  --hx-line:#e3d7bd;
+  --hx-line-2:#efe6d3;
+}
+
+html{background:var(--hx-page)!important}
+body.hx{
+  background:var(--hx-page)!important;
+  color:var(--hx-ink)!important;
+  font-size:21px;
+  line-height:1.95;
+  -webkit-text-size-adjust:100%;
+}
+body.hx .wrap{max-width:860px;padding:14px 16px 26px}
+body.hx *{box-sizing:border-box;min-width:0}
+body.hx img,body.hx svg{max-width:100%;height:auto}
+
+/* ---------- العناوين والفتات ---------- */
+body.hx nav{font-size:16px;color:var(--hx-muted)}
+body.hx nav a{color:#0b3f63;text-decoration:none;border-bottom:1px solid transparent}
+body.hx nav a:hover{border-bottom-color:var(--hx-gold)}
+body.hx h1{color:var(--hx-navy);font-size:28px;line-height:1.5;margin:10px 0 4px}
+body.hx .meta{color:var(--hx-muted);font-size:17px;margin:0 0 16px}
+
+/* ---------- غلاف علوي (كحلي/ذهبي) ---------- */
+.hx-hero{
+  background:linear-gradient(160deg,var(--hx-navy) 0%,var(--hx-navy-2) 100%);
+  color:#f3ead8;border:1px solid #1d3550;border-radius:16px;
+  padding:20px 18px 18px;margin:12px 0 20px;
+  box-shadow:0 10px 26px rgba(11,26,43,.18);
+}
+.hx-hero .hx-h1{
+  color:#f2d79a;font-size:30px;line-height:1.45;margin:0 0 8px;
+  font-weight:700;letter-spacing:0;
+}
+.hx-hero p{margin:0 0 6px;font-size:18px;line-height:1.85;color:#e8e0cf}
+.hx-hero .hx-hero-src{font-size:16px;color:#c8d6e4;margin-top:10px;padding-top:10px;border-top:1px solid rgba(242,215,154,.28)}
+.hx-hero a{color:#f2d79a;text-decoration:none;border-bottom:1px dotted rgba(242,215,154,.7)}
+
+/* ---------- البحث ---------- */
+.hx-search{background:var(--hx-card);border:1px solid var(--hx-line);border-radius:16px;padding:16px;margin:0 0 22px}
+.hx-search label{display:block;font-size:17px;color:var(--hx-gold);font-weight:700;margin:0 0 8px}
+.hx-searchbox{display:flex;gap:8px;flex-wrap:wrap}
+.hx-searchbox input{
+  flex:1 1 220px;min-width:0;font:inherit;font-size:20px;padding:12px 14px;
+  border:1.5px solid var(--hx-line);border-radius:12px;background:#fff;color:var(--hx-ink);
+}
+.hx-searchbox input:focus{outline:3px solid rgba(169,118,31,.25);border-color:var(--hx-gold)}
+.hx-btn{
+  font:inherit;font-size:17px;padding:11px 18px;border-radius:12px;cursor:pointer;
+  border:1px solid var(--hx-line);background:#fff;color:var(--hx-ink);line-height:1.4;
+}
+.hx-btn-gold{background:var(--hx-gold);border-color:var(--hx-gold);color:#fff;font-weight:700}
+.hx-btn:hover{filter:brightness(1.04)}
+.hx-filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hx-filters select{
+  font:inherit;font-size:17px;padding:9px 12px;border-radius:10px;background:#fff;
+  border:1px solid var(--hx-line);color:var(--hx-ink);max-width:100%;
+}
+.hx-hint{font-size:15px;color:var(--hx-muted);margin:8px 0 0;line-height:1.7}
+.hx-stat{font-size:16px;color:var(--hx-ink-2);margin:10px 0 0;min-height:1px}
+
+/* ---------- نتائج البحث ---------- */
+.hx-results{margin:10px 0 0}
+.hx-res{border-top:1px solid var(--hx-line-2);padding:12px 0}
+.hx-res:first-child{border-top:0}
+.hx-res-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:15px;color:var(--hx-muted);margin-bottom:4px}
+.hx-badge{background:var(--hx-gold-soft);color:#6f4d12;border:1px solid #e8d5a8;border-radius:999px;padding:1px 10px;font-size:14px}
+.hx-res-num{font-weight:700;color:var(--hx-gold);font-size:15px}
+.hx-res a{display:block;color:var(--hx-ink);text-decoration:none;font-size:19px;line-height:1.9;
+  font-family:'JNaskh','Noto Naskh Arabic',Amiri,'Traditional Arabic',serif;overflow-wrap:anywhere}
+.hx-res a:hover{color:#0b3f63;text-decoration:underline;text-decoration-color:var(--hx-gold-2)}
+.hx-pager{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:14px 0 0}
+.hx-pager .hx-page-info{font-size:16px;color:var(--hx-muted)}
+
+/* ---------- شبكة المجموعات ---------- */
+.hx-h2{font-size:23px;color:var(--hx-navy);margin:26px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--hx-gold-2)}
+.hx-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:620px){.hx-grid{grid-template-columns:1fr 1fr}}
+.hx-coll{
+  display:block;text-decoration:none;background:var(--hx-card);border:1px solid var(--hx-line);
+  border-right:4px solid var(--hx-gold);border-radius:14px;padding:13px 15px;color:var(--hx-ink);
+}
+.hx-coll:hover{background:#fffaf0;border-color:var(--hx-gold-2)}
+.hx-coll b{display:block;font-size:21px;color:var(--hx-navy);margin-bottom:2px}
+.hx-coll span{font-size:16px;color:var(--hx-muted);line-height:1.7}
+
+/* ---------- قائمة الكتب ---------- */
+.hx-books{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:620px){.hx-books{grid-template-columns:1fr 1fr}}
+.hx-book{
+  display:flex;justify-content:space-between;gap:10px;align-items:baseline;text-decoration:none;
+  background:var(--hx-card);border:1px solid var(--hx-line);border-radius:12px;padding:11px 13px;color:var(--hx-ink);
+}
+.hx-book:hover{border-color:var(--hx-gold-2);background:#fffaf0}
+.hx-book b{font-size:18px;font-weight:700;line-height:1.7}
+.hx-book span{font-size:15px;color:var(--hx-gold);white-space:nowrap}
+
+/* ---------- بطاقة الحديث ---------- */
+.hx-card{
+  background:var(--hx-card);border:1px solid var(--hx-line);border-right:4px solid var(--hx-gold-2);
+  border-radius:14px;padding:14px 16px 12px;margin:0 0 14px;
+  scroll-margin-top:78px;
+}
+.hx-card:target,.hx-card.hx-hit{background:#fffaf0;box-shadow:0 0 0 3px rgba(201,162,74,.28)}
+.hx-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
+.hx-num{
+  background:var(--hx-gold-soft);color:#6f4d12;border:1px solid #e8d5a8;border-radius:8px;
+  padding:0 10px;font-size:16px;font-weight:700;line-height:1.9;
+}
+.hx-bookname{font-size:15px;color:var(--hx-muted);line-height:1.7}
+.hx-matn{
+  font-family:'JNaskh','Noto Naskh Arabic',Amiri,'Traditional Arabic',serif;
+  font-size:22px;line-height:2.15;color:var(--hx-ink);margin:0 0 8px;text-align:justify;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+.hx-matn br{line-height:2.15}
+.hx-meta{margin:8px 0 0;padding:8px 0 0;border-top:1px dashed var(--hx-line);display:grid;gap:4px;font-size:16px;line-height:1.8}
+.hx-meta div{display:flex;gap:6px;flex-wrap:wrap}
+.hx-meta dt{color:var(--hx-gold);font-weight:700;white-space:nowrap}
+.hx-meta dd{margin:0;color:var(--hx-ink-2);overflow-wrap:anywhere}
+.hx-meta a{color:#0b3f63}
+.hx-acts{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.hx-acts button{
+  font:inherit;font-size:14px;padding:5px 11px;border-radius:9px;border:1px solid var(--hx-line);
+  background:#fff;color:var(--hx-ink-2);cursor:pointer;line-height:1.6;
+}
+.hx-acts button:hover{border-color:var(--hx-gold-2);color:var(--hx-gold)}
+.hx-acts button[aria-pressed="true"]{background:var(--hx-gold-soft);border-color:var(--hx-gold-2);color:#6f4d12}
+
+/* ---------- ملاحظات ومنهجية ---------- */
+.hx-note{
+  background:var(--hx-gold-soft);border:1px solid #e8d5a8;border-radius:12px;
+  padding:12px 14px;font-size:17px;line-height:1.9;color:#4a3a15;margin:14px 0;
+}
+.hx-note b{color:#6f4d12}
+.hx-links{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.hx-links a{
+  display:inline-block;text-decoration:none;font-size:16px;padding:8px 13px;border-radius:10px;
+  border:1px solid var(--hx-line);background:#fff;color:#0b3f63;
+}
+.hx-links a:hover{border-color:var(--hx-gold-2);color:var(--hx-gold)}
+
+/* ---------- صفحة المنهجية ---------- */
+.hx-prose{font-size:19px;line-height:2;color:var(--hx-ink)}
+.hx-prose h2{font-size:22px;color:var(--hx-navy);margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--hx-gold-2)}
+.hx-prose h3{font-size:19px;color:var(--hx-gold);margin:18px 0 6px}
+.hx-prose p{margin:0 0 10px}
+.hx-prose ul,.hx-prose ol{margin:0 0 12px;padding-inline-start:22px}
+.hx-prose li{margin:0 0 6px}
+.hx-prose a{color:#0b3f63}
+.hx-prose code{font-family:ui-monospace,Consolas,monospace;font-size:15px;background:#f3ead6;padding:1px 5px;border-radius:5px;direction:ltr;display:inline-block}
+.hx-table{width:100%;border-collapse:collapse;font-size:16px;margin:0 0 14px}
+.hx-table th,.hx-table td{border:1px solid var(--hx-line);padding:7px 9px;text-align:right;vertical-align:top;line-height:1.8}
+.hx-table th{background:var(--hx-gold-soft);color:#6f4d12}
+.hx-wrap-table{overflow-x:auto;max-width:100%}
+
+/* ---------- تذييل ---------- */
+body.hx footer{font-size:15px;color:var(--hx-muted);margin:22px 0 8px;text-align:center;line-height:1.9}
+body.hx footer a{color:#0b3f63}
+
+/* ---------- الهاتف ---------- */
+@media(max-width:520px){
+  body.hx{font-size:20px}
+  body.hx .wrap{padding:10px 11px 22px}
+  body.hx h1{font-size:24px}
+  .hx-hero{padding:16px 14px}
+  .hx-hero .hx-h1{font-size:25px}
+  .hx-hero p{font-size:17px}
+  .hx-matn{font-size:21px;line-height:2.1}
+  .hx-search{padding:13px}
+  .hx-searchbox input{font-size:19px;padding:11px 12px}
+  .hx-res a{font-size:18px}
+  .hx-card{padding:12px 13px 10px}
+}
+@media(min-width:900px){
+  .hx-matn{font-size:23px}
+}
+
+/* ---------- الطباعة ---------- */
+@media print{
+  body.hx{background:#fff!important}
+  .hx-acts,.hx-search,.hx-pager,.hx-hero{display:none!important}
+  .hx-card{border:1px solid #ccc;page-break-inside:avoid}
+}
+
+
+/* ---------- تغطية قواعد reading.css ذات !important ---------- */
+body.hx .hx-hero p,body.hx .hx-hero .hx-hero-src{color:#efe7d6!important}
+body.hx .hx-hero .hx-h1{color:#f2d79a!important}
+body.hx .hx-hero a{color:#f2d79a!important;white-space:nowrap}
+body.hx .hx-coll{color:var(--hx-ink)!important}
+body.hx .hx-coll b{color:var(--hx-navy)!important}
+body.hx .hx-coll span{color:var(--hx-muted)!important}
+body.hx .hx-book{color:var(--hx-ink)!important}
+body.hx .hx-book b{color:var(--hx-navy)!important}
+body.hx .hx-book span{color:var(--hx-gold)!important}
+body.hx .hx-res a{color:var(--hx-ink)!important}
+body.hx .hx-links a{color:#0b3f63!important}
+body.hx .hx-note,body.hx .hx-note b{color:#4a3a15!important}
+body.hx .hx-meta dd{color:var(--hx-ink-2)!important}
+body.hx .hx-meta dt{color:var(--hx-gold)!important}
+body.hx .hx-matn{color:var(--hx-ink)!important}
+body.hx .hx-prose,body.hx .hx-prose p,body.hx .hx-prose li,body.hx .hx-prose ul,body.hx .hx-prose ol{color:var(--hx-ink)!important}
+body.hx .hx-prose a{color:#0b3f63!important}
+body.hx h2.hx-h2{color:var(--hx-navy)!important}
+body.hx .hx-prose h2{color:var(--hx-navy)!important}
+body.hx .hx-prose h3{color:var(--hx-gold)!important}
+body.hx .hx-table th{color:#6f4d12!important}
+body.hx .hx-table td{color:var(--hx-ink)!important}
+body.hx footer,body.hx footer div{color:var(--hx-muted)!important}
+body.hx nav a{color:#0b3f63!important}
