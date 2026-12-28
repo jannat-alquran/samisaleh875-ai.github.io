@@ -72,6 +72,12 @@ main > section.card h2{
 .notice a{color:var(--rd-gold-ink)}
 /* شرائح */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.fiqh-srcwrap{display:flex;align-items:center;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+.fiqh-srcwrap label{font-size:.95rem;color:var(--ink,#2b2b2b)}
+.fiqh-srcwrap select{
+  font:inherit;font-size:1rem;padding:8px 10px;border-radius:10px;max-width:100%;
+  border:1px solid var(--rd-gold,#c8a24a);background:var(--card,#fff);color:inherit}
+html[data-theme="dark"] .fiqh-srcwrap select{background:#1e1b16;color:#f2e8d5}
 .chips a{
   font-size:16px;padding:9px 13px;border-radius:11px;border:1px solid var(--rd-line);
   background:#fff;color:var(--rd-link);text-decoration:none;line-height:1.5;
