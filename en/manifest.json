@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-28T08:10:29+02:00",
+ "generated_at": "2026-12-28T08:13:48+02:00",
  "note": "Every English page that is complete and ready. The language button must read this file: show the English link only for pages listed here. Paths are absolute from the site root.",
- "count": 176,
- "live_count": 126,
- "pending_publication": 50,
+ "count": 196,
+ "live_count": 164,
+ "pending_publication": 32,
  "pages": [
   {
    "en": "/en/ad3iya/",
    "ar": "/ad3iya/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/adhkar/safar.html",
    "ar": "/adhkar/safar.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/alam/",
@@ -33,32 +33,32 @@
   {
    "en": "/en/ayah-week/2026-12-18.html",
    "ar": "/ayah-week/2026-12-18.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/ayah-week/",
    "ar": "/ayah-week/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/ayah/",
    "ar": "/ayah/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/balad/",
    "ar": "/balad/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/books/",
    "ar": "/books/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/cards/copyright.html",
    "ar": "/cards/copyright.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/contact/",
@@ -93,12 +93,12 @@
   {
    "en": "/en/fatwa/",
    "ar": "/fatwa/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/hifz/",
    "ar": "/hifz/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/",
@@ -108,17 +108,17 @@
   {
    "en": "/en/irth/",
    "ar": "/irth/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/khaled-mohamed-khaled/",
    "ar": "/khaled-mohamed-khaled/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/khatma/",
    "ar": "/khatma/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/kids/",
@@ -128,12 +128,12 @@
   {
    "en": "/en/learn/",
    "ar": "/learn/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/lugha/",
    "ar": "/lugha/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/m3jam/",
@@ -143,17 +143,17 @@
   {
    "en": "/en/maktaba/catalog/",
    "ar": "/maktaba/catalog/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/maktaba/",
    "ar": "/maktaba/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/maktaba/sources/",
    "ar": "/maktaba/sources/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/masader/",
@@ -163,37 +163,37 @@
   {
    "en": "/en/mawsu/alam.html",
    "ar": "/mawsu/alam.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/mawsu/hadith.html",
    "ar": "/mawsu/hadith.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/mawsu/",
    "ar": "/mawsu/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/mawsu/places.html",
    "ar": "/mawsu/places.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/mawsu/quran.html",
    "ar": "/mawsu/quran.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/moallem/",
    "ar": "/moallem/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/muhtadi/",
    "ar": "/muhtadi/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/privacy/",
@@ -208,7 +208,7 @@
   {
    "en": "/en/problems/",
    "ar": "/problems/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/qaall/",
@@ -233,22 +233,22 @@
   {
    "en": "/en/qurra/",
    "ar": "/qurra/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/rights-new/",
    "ar": "/rights-new/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/rights/",
    "ar": "/rights/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/rijal/",
    "ar": "/rijal/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/salahayat/",
@@ -258,12 +258,12 @@
   {
    "en": "/en/search.html",
    "ar": "/search.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/sites/",
    "ar": "/sites/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/surah/1.html",
@@ -838,11 +838,111 @@
   {
    "en": "/en/surah/",
    "ar": "/surah/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tadabbur/",
    "ar": "/tadabbur/",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/1.html",
+   "ar": "/tafsir/1.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/10.html",
+   "ar": "/tafsir/10.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/11.html",
+   "ar": "/tafsir/11.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/12.html",
+   "ar": "/tafsir/12.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/13.html",
+   "ar": "/tafsir/13.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/14.html",
+   "ar": "/tafsir/14.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/15.html",
+   "ar": "/tafsir/15.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/16.html",
+   "ar": "/tafsir/16.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/17.html",
+   "ar": "/tafsir/17.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/18.html",
+   "ar": "/tafsir/18.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/19.html",
+   "ar": "/tafsir/19.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/2.html",
+   "ar": "/tafsir/2.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/20.html",
+   "ar": "/tafsir/20.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/3.html",
+   "ar": "/tafsir/3.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/4.html",
+   "ar": "/tafsir/4.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/5.html",
+   "ar": "/tafsir/5.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/6.html",
+   "ar": "/tafsir/6.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/7.html",
+   "ar": "/tafsir/7.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/8.html",
+   "ar": "/tafsir/8.html",
+   "live": false
+  },
+  {
+   "en": "/en/tafsir/9.html",
+   "ar": "/tafsir/9.html",
    "live": false
   },
   {
@@ -853,12 +953,12 @@
   {
    "en": "/en/tasbeeh.html",
    "ar": "/tasbeeh.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tasbih/",
    "ar": "/tasbih/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/terms/",
@@ -873,17 +973,17 @@
   {
    "en": "/en/ulum/",
    "ar": "/ulum/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/wasaya/",
    "ar": "/wasaya/",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/zakat/",
    "ar": "/zakat/",
-   "live": false
+   "live": true
   }
  ]
 }
