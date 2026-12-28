@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-28T08:09:14+02:00",
+ "generated_at": "2026-12-28T08:10:29+02:00",
  "note": "Every English page that is complete and ready. The language button must read this file: show the English link only for pages listed here. Paths are absolute from the site root.",
- "count": 175,
+ "count": 176,
  "live_count": 126,
- "pending_publication": 49,
+ "pending_publication": 50,
  "pages": [
   {
    "en": "/en/ad3iya/",
@@ -208,6 +208,11 @@
   {
    "en": "/en/problems/",
    "ar": "/problems/",
+   "live": false
+  },
+  {
+   "en": "/en/qaall/",
+   "ar": "/qaall/",
    "live": false
   },
   {
