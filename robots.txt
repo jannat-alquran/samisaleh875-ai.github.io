@@ -4,3 +4,4 @@ Allow: /
 
 Sitemap: https://samisaleh875-ai.github.io/sitemap-index.xml
 Sitemap: https://samisaleh875-ai.github.io/sitemap-surahs.xml
+Sitemap: https://samisaleh875-ai.github.io/sitemap-en.xml
