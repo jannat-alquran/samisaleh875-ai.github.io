@@ -1,0 +1,24 @@
+{
+ "id": "about",
+ "ar_file": "about/index.html",
+ "ar_path": "/about/",
+ "en_path": "/en/about/",
+ "status": "in_progress",
+ "title": "About the project | Jannat Al-Qur'an",
+ "description": "Jannat Al-Qur'an is a wide-ranging Islamic encyclopedia built to serve a Muslim anywhere in the world, in one place and in a language they understand.",
+ "blocks": {
+  "حول المشروع": "About the project",
+  "جنة القرءان — موسوعة إسلامية جامعة تخدم المسلمين في كل أنحاء العالم.": "Jannat Al-Qur'an is a wide-ranging Islamic encyclopedia that serves Muslims everywhere in the world.",
+  "جنة القرءان موسوعة إسلامية جامعة، بُنيت لتخدم المسلم في أي مكان في العالم، في مكان واحد وبلغة يفهمها.": "Jannat Al-Qur'an is a wide-ranging Islamic encyclopedia, built to serve a Muslim anywhere in the world, in one place and in a language they understand.",
+  "المصحف الشريف كاملًا بالرسم العثماني، ومعه التفاسير والتلاوات والبحث في القرآن والتسميع.": "The complete Noble Qur'an in Uthmani script, together with the tafsirs, the recitations, Qur'an search and the recitation check.",
+  "والأذكار كاملة، والرقية الشرعية، وأسماء الله الحسنى، ومواقيت الصلاة والقبلة.": "The adhkar in full, the ruqya, the Most Beautiful Names of Allah, prayer times and the Qibla.",
+  "ومعها موسوعة للعلماء والأئمة، وقسم للبرامج الدينية، ومكتبة حرة للقراءة والتحميل، ومخطط لمتابعة الختمة.": "With them, an encyclopedia of scholars and imams, a section for religious programmes, a free library to read and download, and a plan for following a full khatmah.",
+  "وكل ذلك موجود على الموقع، وعلى تطبيق أندرويد بنفس المحتوى.": "All of this is on the website, and in an Android app with the same content.",
+  "التطبيق بخط كبير يناسب العين، ويفتح دائمًا على أحدث نسخة من الموقع، ويمكنك تحميله مرة واحدة والقراءة فيه في أي وقت.": "The app uses a large typeface that is easy on the eye, always opens the newest version of the site, and can be downloaded once and read at any time.",
+  "مجانًا، بلا إعلانات، ومن دون الحاجة إلى إنشاء حساب.": "Free, with no ads and no account to create.",
+  "تطبيق جنة القرءان هو نفس الموسوعة في جيبك، على أندرويد.": "The Jannat Al-Qur'an app is the same encyclopedia in your pocket, on Android.",
+  "بخط كبير يناسب العين، ويفتح دائمًا على أحدث نسخة من الموقع.": "A large typeface that is easy on the eye, and it always opens the newest version of the site.",
+  "حمّله مرة واحدة، واقرأ واستمع في أي وقت.": "Download it once, then read and listen at any time.",
+  "روابط تخص المشروع": "Project links"
+ }
+}

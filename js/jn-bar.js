@@ -533,3 +533,57 @@ var darkCss=''
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();
 })();
+
+/* ===== جَنَّة — زر اللغة في الشريط الموحّد =====
+   يُلحق في آخر js/jn-bar.js. يضيف زرًا واحدًا بجانب «رجوع» يفتح النسخة الإنجليزية
+   من نفس الصفحة إن وُجدت، وإلا الصفحة الإنجليزية الرئيسية. لا يغيّر أي عنصر موجود. */
+(function () {
+  'use strict';
+  if (window.__jnLangBtn) return; window.__jnLangBtn = 1;
+
+  var EN = {
+    '/': '/en/', '/about/': '/en/about/', '/contact/': '/en/contact/',
+    '/privacy/': '/en/privacy/', '/terms/': '/en/terms/', '/copyright/': '/en/copyright/'
+  };
+  var RE_SURAH = /^\/surah\/(\d+)\.html$/;
+  function mapFor(p) {
+    var m = p.match(RE_SURAH);
+    if (m) return '/en/surah/' + m[1] + '.html';
+    if (p === '/quran/' || p === '/quran') return '/en/quran/';
+    return EN[p] || '/en/';
+  }
+  function here() {
+    var p = location.pathname.replace(/index\.html$/, '');
+    if (p.charAt(p.length - 1) !== '/') p += '/';
+    return p;
+  }
+  var TARGET = mapFor(here());
+
+  var CSS = '.jn-lang-btn{white-space:nowrap}'
+          + '.jn-lang-btn .jn-ico{width:20px;height:20px}'
+          + '@media(max-width:520px){.jn-lang-btn span{display:none}.jn-lang-btn{padding:0 10px!important}}';
+
+  function mount() {
+    var bar = document.getElementById('jnBar');
+    if (!bar || bar.querySelector('.jn-lang-btn')) return;
+    var st = document.createElement('style'); st.id = 'jn-lang-css'; st.textContent = CSS;
+    document.head.appendChild(st);
+    var a = document.createElement('a');
+    a.className = 'jn-back jn-lang-btn';
+    a.href = TARGET;
+    a.setAttribute('aria-label', 'English — النسخة الإنجليزية');
+    a.title = 'English';
+    a.innerHTML = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" '
+      + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      + '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/>'
+      + '<path d="M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg>'
+      + '<span>English</span>';
+    a.addEventListener('click', function () { try { localStorage.setItem('jq_lang', 'en'); } catch (e) {} });
+    var menu = document.getElementById('jnMenuBtn');
+    if (menu && menu.parentNode === bar) bar.insertBefore(a, menu); else bar.appendChild(a);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+  setTimeout(mount, 700);
+  setTimeout(mount, 1800);
+})();

@@ -325,6 +325,9 @@ html.js .rv.on{opacity:1;transform:none}
 .langs button.on{border-color:var(--gold);color:var(--gold2);background:rgba(233,196,111,.13)}
 .langs button[disabled]{opacity:.6;cursor:default}
 .langs small{font-size:.72rem;color:#9fb3d2}
+.langs a.lk{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:rgba(9,24,48,.6);color:var(--muted);font:inherit;font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.langs a.lk:hover{border-color:var(--gold);color:var(--gold2)}
+
 
 
 /* ===== سطر العدّاد في الفوتر ===== */
@@ -472,7 +475,7 @@ section.console{width:auto;max-width:100%;margin:14px 0 16px}
 <div class="langrow" id="langrow" role="group" aria-label="اللغة">
  <div class="langs">
   <button type="button" class="on" aria-pressed="true">العربية</button>
-  <button type="button" disabled>English <small>قريبًا</small></button>
+  <a class="lk" href="/en/">English</a>
  </div>
 </div>
 

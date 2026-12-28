@@ -1,0 +1,27 @@
+{
+ "id": "contact",
+ "ar_file": "contact.html",
+ "ar_path": "/contact/",
+ "en_path": "/en/contact/",
+ "status": "translated",
+ "title": "Contact us | Jannat Al-Qur'an",
+ "description": "Contact Jannat Al-Qur'an: report a mistake in a text or a tafsir, comment on the audio or the download, suggest a section, or send a copyright request.",
+ "blocks": {
+  "اتصل بنا": "Contact us",
+  "يسعدنا أن نسمع منك: خطأ في نص أو تفسير، ملاحظة على الصوت أو التحميل، اقتراح قسم جديد، أو طلب حذف محتوى بحقوق.": "We are glad to hear from you: a mistake in a text or a tafsir, a note on the audio or the download, a suggestion for a new section, or a request to remove material on copyright grounds.",
+  "البريد": "Email",
+  "نقرأ كل رسالة، والرد عادة خلال أيام قليلة. اكتب بريدك في الرسالة إن أردت الرد عليك.": "We read every message, and a reply usually comes within a few days. Include your email in the message if you would like a reply.",
+  "أسرع طريقة": "The quickest way",
+  "كارت «شاركنا رأيك» أسفل صفحات الموقع يصلنا مباشرة، ويصلح للتصحيح السريع والاقتراحات القصيرة.": "The “Share your view” card at the bottom of the site's pages reaches us directly, and suits quick corrections and short suggestions.",
+  "ما لا نستطيع تقديمه": "What we cannot provide",
+  "لا نقدّم فتاوى شخصية ولا استشارات طبية أو قانونية. لحالتك الخاصة اسأل عالمًا موثوقًا أو دار الإفتاء في بلدك.": "We do not give personal fatwas or medical or legal advice. For your own case, ask a trusted scholar or the fatwa body in your country.",
+  "الخصوصية": "Privacy",
+  "لا ترسل بيانات حساسة. ما ترسله يُستخدم للرد فقط، كما هو موضح في <a href=\"privacy.html\">صفحة الخصوصية</a>.": "Do not send sensitive data. Anything you send is used only to reply, as explained on the <a href=\"privacy.html\">privacy page</a>."
+ },
+ "source": "existing_en",
+ "post": {
+  "Quran": "Qur'an",
+  "the Quran": "the Qur'an",
+  "Qur&#39;an": "Qur'an"
+ }
+}

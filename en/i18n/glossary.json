@@ -1,0 +1,157 @@
+{
+ "brand": {
+  "ar": "جَنَّةُ القُرءَانِ",
+  "en": "Jannat Al-Qur'an",
+  "note": "one spelling everywhere"
+ },
+ "quran": {
+  "ar": "القرءان الكريم",
+  "en": "the Noble Qur'an",
+  "note": "'Qur'an' with a straight apostrophe"
+ },
+ "meanings": {
+  "ar": "ترجمة معاني القرآن",
+  "en": "translation of the meanings of the Qur'an",
+  "note": "never 'Qur'an translation' alone"
+ },
+ "mushaf": {
+  "ar": "المصحف",
+  "en": "the mushaf",
+  "note": "capital M only as a section name"
+ },
+ "tafsir": {
+  "ar": "التفسير",
+  "en": "tafsir",
+  "note": "capital as a section name"
+ },
+ "hadith": {
+  "ar": "الحديث",
+  "en": "hadith",
+  "note": "plural: hadiths"
+ },
+ "sunnah": {
+  "ar": "السنة",
+  "en": "the Sunnah",
+  "note": ""
+ },
+ "seerah": {
+  "ar": "السيرة",
+  "en": "the Seerah",
+  "note": ""
+ },
+ "adhkar": {
+  "ar": "الأذكار",
+  "en": "adhkar",
+  "note": "gloss once: adhkar (remembrances)"
+ },
+ "dua": {
+  "ar": "الدعاء",
+  "en": "du'a",
+  "note": ""
+ },
+ "ruqya": {
+  "ar": "الرقية الشرعية",
+  "en": "ruqya",
+  "note": "gloss once: ruqya (Qur'anic healing recitation)"
+ },
+ "asma": {
+  "ar": "أسماء الله الحسنى",
+  "en": "the Most Beautiful Names of Allah",
+  "note": ""
+ },
+ "prayerTimes": {
+  "ar": "مواقيت الصلاة",
+  "en": "prayer times",
+  "note": "Title Case as a section name"
+ },
+ "qibla": {
+  "ar": "القبلة",
+  "en": "the Qibla",
+  "note": ""
+ },
+ "khatmah": {
+  "ar": "الختمة",
+  "en": "khatmah",
+  "note": "gloss once: khatmah (a full reading of the Qur'an)"
+ },
+ "wird": {
+  "ar": "الورد",
+  "en": "daily portion",
+  "note": "'wird' only with a gloss"
+ },
+ "kids": {
+  "ar": "ركن الأطفال",
+  "en": "Children's Corner",
+  "note": "fixed name"
+ },
+ "family": {
+  "ar": "الأسرة والمجتمع",
+  "en": "Family and Community",
+  "note": ""
+ },
+ "library": {
+  "ar": "المكتبة الإسلامية",
+  "en": "Islamic Library",
+  "note": ""
+ },
+ "preachers": {
+  "ar": "موسوعة الشيوخ",
+  "en": "Preachers Encyclopedia",
+  "note": ""
+ },
+ "scholars": {
+  "ar": "موسوعة العلماء",
+  "en": "Scholars Encyclopedia",
+  "note": ""
+ },
+ "ruqyaSection": {
+  "ar": "الرقية",
+  "en": "Ruqya",
+  "note": ""
+ },
+ "radio": {
+  "ar": "الإذاعة",
+  "en": "Radio",
+  "note": ""
+ },
+ "zakat": {
+  "ar": "الزكاة",
+  "en": "zakat",
+  "note": "lower case in prose"
+ },
+ "nisab": {
+  "ar": "النصاب",
+  "en": "nisab",
+  "note": "gloss once: nisab (the minimum liable to zakat)"
+ },
+ "hawl": {
+  "ar": "الحول",
+  "en": "hawl",
+  "note": "gloss once: hawl (one lunar year)"
+ },
+ "inheritance": {
+  "ar": "الميراث",
+  "en": "inheritance",
+  "note": ""
+ },
+ "tajweed": {
+  "ar": "التجويد",
+  "en": "tajwid",
+  "note": ""
+ },
+ "qiraat": {
+  "ar": "القراءات",
+  "en": "qira'at",
+  "note": ""
+ },
+ "sadaqa": {
+  "ar": "صدقة جارية",
+  "en": "an ongoing charity",
+  "note": "the dedication line stays one sentence"
+ },
+ "fusha": {
+  "ar": "الفصحى",
+  "en": "Modern Standard Arabic",
+  "note": "applies to Arabic copy, not English"
+ }
+}

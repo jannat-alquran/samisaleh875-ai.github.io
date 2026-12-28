@@ -1,0 +1,30 @@
+{
+ "id": "terms",
+ "ar_file": "terms.html",
+ "ar_path": "/terms/",
+ "en_path": "/en/terms/",
+ "status": "translated",
+ "title": "Terms of use | Jannat Al-Qur'an",
+ "description": "Terms of use for Jannat Al-Qur'an: ownership and use, limits of responsibility, acceptable use, changes to the service and how to contact us.",
+ "blocks": {
+  "شروط الاستخدام": "Terms of use",
+  "باستخدامك هذا الموقع فإنك توافق على هذه الشروط. الموقع مجاني بالكامل، بلا إعلانات ولا اشتراكات ولا مقابل مادي.": "By using this site you agree to these terms. The site is entirely free, with no ads, no subscriptions and no payment.",
+  "الملكية والاستخدام": "Ownership and use",
+  "الكود البرمجي والتصميم والمحتوى الأصلي في هذا الموقع ملك لـ<b>سامي صالح</b>، ولا يجوز نسخها أو إعادة نشرها أو بيعها أو استخدامها تجاريًا إلا بإذن مسبق. النص القرآني من مشروع تنزيل برخصة CC-BY ويُعرض كما هو دون تغيير، وخط المصحف من مجمع الملك فهد ويُستخدم دون تعديل. تفاصيل المصادر في <a href=\"copyright.html\">صفحة حقوق الملكية</a>.": "The code, the design and the original content of this site belong to <b>Sami Saleh</b>. They may not be copied, republished, sold or used commercially without prior permission. The Qur'anic text comes from the Tanzil project under the CC-BY licence and is shown unchanged; the mushaf font comes from the King Fahd Complex and is used without modification. The details of the sources are on the <a href=\"copyright.html\">copyright page</a>.",
+  "حدود المسؤولية": "Limits of responsibility",
+  "نحرص على الدقة، لكن قد يظهر خطأ في نص أو تفسير أو حساب. مواقيت الصلاة حسابية وقد تختلف عن الرؤية أو عن مسجدك بدقائق؛ تحقق من مسجدك عند الشك. وحاسبات الزكاة والمواريث للاسترشاد وليست فتوى، ولا نقدّم استشارات طبية أو قانونية.": "We take care over accuracy, but an error may appear in a text, a tafsir or a calculation. Prayer times are calculated and may differ from sighting, or from your mosque, by a few minutes; check with your mosque if in doubt. The zakat and inheritance calculators are for guidance and are not a fatwa, and we do not give medical or legal advice.",
+  "الاستخدام المقبول": "Acceptable use",
+  "لا يجوز تعطيل الموقع أو محاولة اختراقه أو إثقاله بسحب آلي مكثف يضر بالخدمة أو يمنع غيرك من الاستفادة.": "You may not disable the site, attempt to break into it, or overload it with intensive automated requests that harm the service or stop others from using it.",
+  "تغيير الخدمة": "Changes to the service",
+  "قد نضيف أقسامًا أو نعدّل ما نعرضه أو نوقف خدمةً في أي وقت. الموقع لا ينشئ أي التزام مالي على أي طرف.": "We may add sections, change what we show, or stop a service at any time. The site creates no financial obligation on any party.",
+  "التواصل": "Contact",
+  "أي سؤال عن هذه الشروط: <a href=\"mailto:samisaleh875@gmail.com\">samisaleh875@gmail.com</a>.": "Any question about these terms: <a href=\"mailto:samisaleh875@gmail.com\">samisaleh875@gmail.com</a>.",
+  "آخر تحديث: ديسمبر ٢٠٢٦.": "Last updated: December 2026."
+ },
+ "source": "existing_en",
+ "post": {
+  "Quran": "Qur'an",
+  "the Quran": "the Qur'an",
+  "Qur&#39;an": "Qur'an"
+ }
+}

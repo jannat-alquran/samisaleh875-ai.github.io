@@ -1,0 +1,13 @@
+/* Jannat Al-Qur'an — English (LTR) layer. Loaded only by /en/ pages. */
+html[lang="en"] body{font-family:"Segoe UI","Helvetica Neue",Helvetica,Arial,"Noto Sans",sans-serif}
+html[lang="en"] .wrap,html[lang="en"] .card,html[lang="en"] main{text-align:start}
+html[lang="en"] .crumb{direction:ltr;text-align:start}
+html[lang="en"] .crumb a{unicode-bidi:isolate}
+html[lang="en"] .en-note{max-width:1100px;margin:26px auto 0;padding:12px 18px;border:1px solid rgba(233,196,111,.35);
+ border-radius:12px;color:#e9c46f;background:rgba(9,24,48,.55);font-size:.92rem;line-height:1.6}
+html[lang="en"] .langs .lk{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);
+ background:rgba(9,24,48,.6);color:var(--muted);font:inherit;font-size:.95rem;cursor:pointer;
+ display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+html[lang="en"] .langs .lk:hover{border-color:var(--gold);color:var(--gold2)}
+/* keep Arabic snippets (Qur'anic text, language names) in an Arabic face */
+html[lang="en"] [dir="rtl"],html[lang="en"] .ar{font-family:"Amiri","Scheherazade New","Traditional Arabic",serif}

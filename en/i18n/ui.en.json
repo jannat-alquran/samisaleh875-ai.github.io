@@ -1,0 +1,158 @@
+{
+ "brand.name": {
+  "ar": "جنة القرءان",
+  "en": "Jannat Al-Qur'an"
+ },
+ "brand.name.full": {
+  "ar": "جَنَّةُ القُرءَانِ",
+  "en": "Jannat Al-Qur'an"
+ },
+ "nav.home": {
+  "ar": "الرئيسية",
+  "en": "Home"
+ },
+ "nav.quran": {
+  "ar": "المصحف",
+  "en": "Mushaf"
+ },
+ "nav.tafsir": {
+  "ar": "التفسير",
+  "en": "Tafsir"
+ },
+ "nav.contact": {
+  "ar": "اتصل بنا",
+  "en": "Contact"
+ },
+ "nav.about": {
+  "ar": "حول المشروع",
+  "en": "About"
+ },
+ "nav.privacy": {
+  "ar": "سياسة الخصوصية",
+  "en": "Privacy policy"
+ },
+ "nav.terms": {
+  "ar": "الشروط والأحكام",
+  "en": "Terms and conditions"
+ },
+ "nav.copyright": {
+  "ar": "حقوق الملكية",
+  "en": "Copyright"
+ },
+ "nav.sitelinks": {
+  "ar": "روابط الموقع",
+  "en": "Site links"
+ },
+ "nav.projectlinks": {
+  "ar": "روابط تخص المشروع",
+  "en": "Project links"
+ },
+ "nav.sources": {
+  "ar": "المصادر",
+  "en": "Sources"
+ },
+ "nav.favourites": {
+  "ar": "المفضلة",
+  "en": "Favourites"
+ },
+ "nav.sections": {
+  "ar": "الأقسام",
+  "en": "Sections"
+ },
+ "nav.mylinks": {
+  "ar": "روابطي",
+  "en": "My links"
+ },
+ "nav.app": {
+  "ar": "التطبيق",
+  "en": "App"
+ },
+ "nav.footer": {
+  "ar": "روابط الفوتر",
+  "en": "Footer links"
+ },
+ "app.download": {
+  "ar": "⬇ تحميل تطبيق جنة القرءان (APK)",
+  "en": "⬇ Download the Jannat Al-Qur'an app (APK)"
+ },
+ "label.privacy.short": {
+  "ar": "الخصوصية",
+  "en": "Privacy"
+ },
+ "label.terms.short": {
+  "ar": "الشروط",
+  "en": "Terms"
+ },
+ "status.updated": {
+  "ar": "آخر تحديث: ديسمبر ٢٠٢٦.",
+  "en": "Last updated: December 2026."
+ },
+ "action.language": {
+  "ar": "اللغة",
+  "en": "Language"
+ },
+ "action.search": {
+  "ar": "بحث",
+  "en": "Search"
+ },
+ "action.share": {
+  "ar": "مشاركة",
+  "en": "Share"
+ },
+ "action.copy": {
+  "ar": "نسخ",
+  "en": "Copy"
+ },
+ "action.close": {
+  "ar": "إغلاق",
+  "en": "Close"
+ },
+ "action.back": {
+  "ar": "رجوع",
+  "en": "Back"
+ },
+ "action.next": {
+  "ar": "التالي",
+  "en": "Next"
+ },
+ "action.prev": {
+  "ar": "السابق",
+  "en": "Previous"
+ },
+ "action.top": {
+  "ar": "أعلى الصفحة",
+  "en": "Back to top"
+ },
+ "action.fontDown": {
+  "ar": "تصغير الخط",
+  "en": "Decrease text size"
+ },
+ "action.fontUp": {
+  "ar": "تكبير الخط",
+  "en": "Increase text size"
+ },
+ "status.soon": {
+  "ar": "قريبًا",
+  "en": "Coming soon"
+ },
+ "crumb.sep": {
+  "ar": "›",
+  "en": "›"
+ },
+ "app.tagline": {
+  "ar": "تطبيق جنة القرءان هو نفس الموسوعة في جيبك، على أندرويد.",
+  "en": "The Jannat Al-Qur'an app is the same encyclopedia in your pocket, on Android."
+ },
+ "app.font": {
+  "ar": "بخط كبير يناسب العين، ويفتح دائمًا على أحدث نسخة من الموقع.",
+  "en": "A large typeface that is easy on the eye, and it always opens the newest version of the site."
+ },
+ "app.once": {
+  "ar": "حمّله مرة واحدة، واقرأ واستمع في أي وقت.",
+  "en": "Download it once, then read and listen at any time."
+ },
+ "nav.allLinks": {
+  "ar": "كل روابطي",
+  "en": "All my links"
+ }
+}
