@@ -533,5 +533,68 @@ function draw(){
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",draw);}else{draw();}
 })();
 </script>
+
+<style>
+.jn-pt-upd{font-size:15px;opacity:.85;margin:8px 0 0}
+.jn-pt-old{font-size:15px;color:#9a5b00;font-weight:700;margin:6px 0 0}
+</style>
+<script>
+/* jn-pt-a11y: إعلان المواقيت لقارئ الشاشة + آخر تحديث + نسخة محفوظة من آخر زيارة */
+(function(){
+  "use strict";
+  var D="٠١٢٣٤٥٦٧٨٩";
+  function ar(x){return String(x).replace(/[0-9]/g,function(c){return D[+c];});}
+  var plist=document.getElementById("plist");
+  var where=document.getElementById("where");
+  if(where){ where.setAttribute("aria-live","polite"); }
+  if(plist){ plist.setAttribute("aria-live","polite"); plist.setAttribute("aria-atomic","false"); }
+  var cd=document.getElementById("cd");
+  if(cd){ cd.setAttribute("role","timer"); }
+  var KEY="jn_pt_last";
+  function save(){
+    try{
+      if(!plist) return;
+      var t=(plist.innerText||"").trim();
+      if(t.length<10) return;
+      localStorage.setItem(KEY, JSON.stringify({t:t,at:Date.now()}));
+      paint(new Date());
+    }catch(e){}
+  }
+  var lbl=null;
+  function ensureLabel(){
+    if(lbl&&document.body.contains(lbl)) return lbl;
+    lbl=document.createElement("p");
+    lbl.className="jn-pt-upd";
+    lbl.setAttribute("aria-live","polite");
+    if(plist&&plist.parentNode) plist.parentNode.insertBefore(lbl, plist.nextSibling);
+    return lbl;
+  }
+  function paint(d){
+    var l=ensureLabel(); if(!l) return;
+    l.className="jn-pt-upd";
+    l.textContent="آخر تحديث للمواقيت: "+ar(d.getHours())+":"+ar(("0"+d.getMinutes()).slice(-2))+" — المواقيت تقديرية، طابقها مع مسجدك.";
+  }
+  function showCache(){
+    try{
+      var raw=localStorage.getItem(KEY); if(!raw) return false;
+      var o=JSON.parse(raw); if(!o||!o.t) return false;
+      var l=ensureLabel(); if(!l) return false;
+      l.className="jn-pt-old";
+      var d=new Date(o.at);
+      l.textContent="تعذّر تحديث المواقيت الآن — دي مواقيت محفوظة من آخر زيارة ("+ar(d.getDate())+"/"+ar(d.getMonth()+1)+").";
+      if(plist && (plist.innerText||"").trim().length<10){ plist.textContent=o.t; }
+      return true;
+    }catch(e){ return false; }
+  }
+  if(plist && window.MutationObserver){
+    var mo=new MutationObserver(function(){ save(); });
+    mo.observe(plist,{childList:true,subtree:true,characterData:true});
+  }
+  setTimeout(function(){
+    if(plist && (plist.innerText||"").trim().length<10) showCache();
+  }, 9000);
+})();
+</script>
+
 </body>
 </html>
