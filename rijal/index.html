@@ -55,5 +55,52 @@ html.bm .ex{font-size:27px}
 <script src="/bigmode.js" defer></script>
 <script src="/js/site-nav.js" defer></script><script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
 <link rel="stylesheet" href="/janna-theme.css?v=20261221b"><div style="text-align:center;padding:16px 8px;font-size:15px"></div><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script><script src="/js/build-check.js?v=2" defer></script>
-<div class="jfoot-lite" style="text-align:center"><style id="flinks-css">.flinks{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin:10px auto 4px;max-width:640px}.flinks a{color:var(--brand,#0b2035);font-weight:700;text-decoration:none;padding:6px 4px;font-size:16px}</style><nav class="flinks" aria-label="روابط الموقع"><a href="/">الرئيسية</a><a href="/about/">حول المشروع</a><a href="/sections/">الأقسام</a><a href="/favorites/">المفضلة</a><a href="/masader/">المصادر</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="/copyright.html">حقوق الملكية</a><a href="/contact.html">اتصل بنا</a><a href="https://samisaleh875-ai.github.io/rawabti/">روابطي</a><a href="/app/jannat-alquran.apk">تطبيق الأندرويد</a></nav></div></body>
+<div class="jfoot-lite" style="text-align:center"><style id="flinks-css">.flinks{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin:10px auto 4px;max-width:640px}.flinks a{color:var(--brand,#0b2035);font-weight:700;text-decoration:none;padding:6px 4px;font-size:16px}</style><nav class="flinks" aria-label="روابط الموقع"><a href="/">الرئيسية</a><a href="/about/">حول المشروع</a><a href="/sections/">الأقسام</a><a href="/favorites/">المفضلة</a><a href="/masader/">المصادر</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="/copyright.html">حقوق الملكية</a><a href="/contact.html">اتصل بنا</a><a href="https://samisaleh875-ai.github.io/rawabti/">روابطي</a><a href="/app/jannat-alquran.apk">تطبيق الأندرويد</a></nav></div>
+<style>
+.jn-ep-bar{display:inline-flex;gap:6px;margin:6px 4px 10px}
+.jn-ep-bar button{font:inherit;font-size:14px;padding:5px 10px;border-radius:9px;border:1px solid #9cc7dc;background:#eef7fa;color:#0e7490;cursor:pointer}
+.rc-count{font-weight:700;color:#0e7490}
+</style>
+<script>
+/* jn-ep-share: معرّف ثابت + مشاركة لكل حلقة في «رجال حول الرسول» */
+(function(){
+  "use strict";
+  var D="٠١٢٣٤٥٦٧٨٩";
+  function ar(x){return String(x).replace(/[0-9]/g,function(c){return D[+c];});}
+  var links=Array.prototype.slice.call(document.querySelectorAll('main a[href*="youtu"]'));
+  links.forEach(function(a,i){
+    if(!a.id) a.id="ep"+(i+1);
+    var bar=document.createElement("span");
+    bar.className="jn-ep-bar";
+    var b=document.createElement("button");
+    b.type="button"; b.className="jn-ep-share"; b.setAttribute("data-i",String(i));
+    b.textContent="شارك الحلقة";
+    bar.appendChild(b);
+    if(a.parentNode) a.parentNode.insertBefore(bar, a.nextSibling);
+  });
+  document.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest(".jn-ep-share"):null;
+    if(!b) return;
+    e.preventDefault();
+    var a=links[+b.getAttribute("data-i")]; if(!a) return;
+    var head=(a.getAttribute("aria-label")||a.getAttribute("title")||a.textContent||"").replace(/\s+/g," ").trim()||"حلقة رجال حول الرسول";
+    var url=a.href||location.href;
+    var txt=head+" — رجال حول الرسول — جنة القرءان";
+    if(navigator.share){ navigator.share({title:head,text:txt,url:url}).catch(function(){}); return; }
+    var done=function(){ b.textContent="تم النسخ"; setTimeout(function(){ b.textContent="شارك الحلقة"; },2000); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt+" "+url).then(done,function(){ window.prompt("انسخ",url); }); }
+    else window.prompt("انسخ",url);
+  });
+  var host=document.querySelectorAll("main section.card")[1];
+  if(host&&links.length){
+    var c=document.createElement("span");
+    c.className="rc-count";
+    c.textContent=" · "+ar(links.length)+" حلقة";
+    var t=host.querySelector("p")||host;
+    t.appendChild(c);
+  }
+})();
+</script>
+
+</body>
 </html>
