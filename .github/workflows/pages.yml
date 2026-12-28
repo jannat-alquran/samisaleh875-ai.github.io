@@ -4,6 +4,9 @@ name: pages
 # كل بوابات الحارس (قايمة الملفات، اختبار الحارس، HTML، البوابات الرخيصة، التدرّجات، خريطة الموقع)
 # وبوابة العرض وخطوة site-gate بتشتغل وبتسجّل نتيجتها (continue-on-error)،
 # لكن مفيش حاجة منهم بتوقف الـbuild أو الـdeploy: أي push لـmain بينزل للموقع.
+# الاستثناء الوحيد: بوابة نص المصحف (quran-text). دي بوابة مانعة — أي فرق حرف
+# واحد بين نص أي آية في صفحات السور والنص المرجعي quran-uthmani.txt بيوقف الـbuild
+# والـdeploy خالص. النص القرآني خط أحمر، والباقي بيراقب وبيبلّغ.
 
 on:
   push:
@@ -99,6 +102,20 @@ jobs:
           else
             echo "### ✅ كل البوابات عدّت" >> "$GITHUB_STEP_SUMMARY"
           fi
+
+  # بوابة نص المصحف — مانعة للنشر. بتقارن كل آية في كل صفحة سورة مع المرجع
+  # quran-uthmani.txt حرفًا بحرف، وبتتحقق من ١١٤ سورة و٦٢٣٦ آية والترتيب
+  # وعدم التكرار أو السقوط. أي فرق = النشر بيتوقف.
+  quran-text:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: بوابة نص المصحف — كل آية حرفًا بحرف
+        run: node tools/quran-text-check.mjs
 
   # بوابة العرض بتشتغل على كل push لـmain، مستقلة عن الحارس — بتفحص وبتسجّل، ومش بتوقف النشر.
   render:
@@ -299,8 +316,10 @@ jobs:
           if-no-files-found: warn
 
   build:
-    # النشر المباشر: build بيمشي على كل push لـmain من غير أي شرط بوابة.
-    if: ${{ !cancelled() && !inputs.dry_run }}
+    # النشر المباشر: build بيمشي على كل push لـmain، إلا بوابة واحدة مانعة:
+    # بوابة نص المصحف. لو فيها أي فرق، build ما بيبدأش خالص.
+    needs: [quran-text]
+    if: ${{ !cancelled() && !inputs.dry_run && needs.quran-text.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
