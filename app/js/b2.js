@@ -1778,6 +1778,14 @@
     var g = su.start + a - 1;
     listEl.innerHTML = '<p class="hznone">' + L('جارٍ البحث عن المتشابهات…', 'Looking for similar ayahs…') + '</p>';
     setTimeout(function () {
+      if (!AY().length) {
+        var w0 = window.__mtWait || (window.__mtWait = Date.now());
+        if (Date.now() - w0 < 12000) { setTimeout(render, 350); return; }
+        window.__mtWait = 0;
+        listEl.innerHTML = '<p class="hznone">' + L('بيانات الآيات قيد التحميل…', 'Ayah data is still loading…') + '</p>';
+        return;
+      }
+      window.__mtWait = 0;
       var res = similar(g, 12);
       var baseW = norm(AY()[g]).split(' ').filter(Boolean);
       var html = (cameFrom && backG !== null ? '<button class="mtback" id="mtBack">↩ ' + L('ارجع لمكاني', 'Back to my place') + '</button>' : '');
