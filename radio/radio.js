@@ -2,6 +2,10 @@
 (function () {
   'use strict';
   var LS_FAV = 'jannat.radio.fav.v1', LS_LAST = 'jannat.radio.last.v1', LS_VOL = 'jannat.radio.vol.v1';
+  var S = window.RD_STRINGS || {};
+  var EN = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
+  function TT(k, d) { return (S[k] !== undefined && S[k] !== null) ? S[k] : d; }
+  function recName(r) { return (EN && r.e) ? r.e : r.n; }
   var audio = document.getElementById('rdAudio');
   if (!audio) { return; }
   var playBtn = document.getElementById('rdPlay'), stopBtn = document.getElementById('rdStop'),
@@ -49,7 +53,7 @@
     if (cur && cur.official) {
       var a = document.createElement('a');
       a.className = 'rd-btn'; a.href = cur.official; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = 'المصدر الرسمي ↗';
+      a.textContent = TT('official','المصدر الرسمي ↗');
       altsEl.appendChild(a);
     }
     altsEl.hidden = false;
@@ -76,14 +80,14 @@
     if (userStopped) { return; }
     if (tries < MAX_TRIES) {
       var n = tries + 1;
-      setState('connecting', 'إعادة المحاولة (' + n + ' من ' + MAX_TRIES + ')');
-      setMsg(reason === 'stalled' ? 'انقطع البث فجأة، وجارٍ إعادة الاتصال بالمصدر نفسه.' : 'تعذّر الاتصال بالمصدر، وجارٍ إعادة المحاولة.', 'warn');
+      setState('connecting', TT('retrying','إعادة المحاولة') + ' (' + n + ' / ' + MAX_TRIES + ')');
+      setMsg(reason === 'stalled' ? TT('stalledRetry','انقطع البث فجأة، وجارٍ إعادة الاتصال بالمصدر نفسه.') : TT('connRetry','تعذّر الاتصال بالمصدر، وجارٍ إعادة المحاولة.'), 'warn');
       clearRetry();
       retryTimer = setTimeout(function () { tries = n; attempt(); }, BACKOFF[tries] || 4000);
       return;
     }
-    setState('error', 'تعذّر تشغيل المصدر');
-    setMsg('لم يستجب هذا المصدر. جرّب مصدرًا بديلًا من الأزرار التالية، أو افتح المشغّل الرسمي.', 'err');
+    setState('error', TT('failed','تعذّر تشغيل المصدر'));
+    setMsg(TT('failedMsg','لم يستجب هذا المصدر. جرّب مصدرًا بديلًا من الأزرار التالية، أو افتح المشغّل الرسمي.'), 'err');
     setPlaying(false);
     showAlts();
   }
@@ -91,19 +95,19 @@
   function attempt() {
     if (!cur) { return; }
     clearRetry();
-    setState('connecting', 'جارٍ الاتصال…');
+    setState('connecting', TT('connecting','جارٍ الاتصال…'));
     var p;
     try { p = audio.play(); } catch (e) { fail('error'); return; }
     if (p && typeof p.then === 'function') {
       p.then(function () {
-        setState('playing', 'يعمل الآن');
+        setState('playing', TT('playing','يعمل الآن'));
         setMsg('');
         hideAlts();
       })['catch'](function (err) {
         var name = (err && err.name) || '';
         if (name === 'NotAllowedError') {
-          setState('blocked', 'بانتظار ضغطة التشغيل');
-          setMsg('منع المتصفح بدء الصوت تلقائيًا. اضغط زر التشغيل ▶ للسماح به.', 'warn');
+          setState('blocked', TT('blocked','بانتظار ضغطة التشغيل'));
+          setMsg(TT('blockedMsg','منع المتصفح بدء الصوت تلقائيًا. اضغط زر التشغيل ▶ للسماح به.'), 'warn');
           setPlaying(false);
           return;
         }
@@ -118,7 +122,7 @@
     try { audio.pause(); } catch (e) {}
     try { audio.removeAttribute('src'); audio.load(); } catch (e) {}
     setPlaying(false);
-    setState('idle', 'متوقف');
+    setState('idle', TT('stopped','متوقف'));
   }
 
   function choose(item) {
@@ -130,8 +134,8 @@
     hideAlts();
     paintNow();
     remember();
-    setState('connecting', 'جارٍ الاتصال…');
-    setMsg('جارٍ الاتصال بالمصدر…');
+    setState('connecting', TT('connecting','جارٍ الاتصال…'));
+    setMsg(TT('connectingMsg','جارٍ الاتصال بالمصدر…'));
     audio.src = item.src;
     audio.load();
     attempt();
@@ -139,15 +143,15 @@
 
   /* ---- أحداث عنصر الصوت ---- */
   audio.addEventListener('playing', function () {
-    setPlaying(true); setState('playing', 'يعمل الآن'); setMsg(''); hideAlts();
+    setPlaying(true); setState('playing', TT('playing','يعمل الآن')); setMsg(''); hideAlts();
     lastTime = audio.currentTime; stalledFor = 0;
   });
   audio.addEventListener('pause', function () {
     if (userStopped) { return; }
     setPlaying(false);
-    if (audio.currentTime > 0 && !audio.ended) { setState('idle', 'متوقف مؤقتًا'); }
+    if (audio.currentTime > 0 && !audio.ended) { setState('idle', TT('paused','متوقف مؤقتًا')); }
   });
-  audio.addEventListener('ended', function () { setPlaying(false); setState('idle', 'انتهت التلاوة'); });
+  audio.addEventListener('ended', function () { setPlaying(false); setState('idle', TT('ended','انتهت التلاوة')); });
   audio.addEventListener('error', function () { if (!userStopped) { fail('error'); } });
   audio.addEventListener('timeupdate', function () { lastTime = audio.currentTime; stalledFor = 0; });
 
@@ -160,7 +164,7 @@
   }, 2000);
 
   playBtn.addEventListener('click', function () {
-    if (!cur) { setMsg('اختر محطة أو قارئًا أولًا.', 'warn'); return; }
+    if (!cur) { setMsg(TT('pickFirst','اختر محطة أو قارئًا أولًا.'), 'warn'); return; }
     userStopped = false;
     if (audio.paused) {
       if (!audio.getAttribute('src')) { audio.src = cur.src; audio.load(); }
@@ -169,7 +173,7 @@
       audio.pause();
     }
   });
-  stopBtn.addEventListener('click', function () { stopAll(); setMsg('أوقف التشغيل.'); });
+  stopBtn.addEventListener('click', function () { stopAll(); setMsg(TT('stoppedMsg','أوقف التشغيل.')); });
 
   function setVol(v) {
     v = Math.max(0, Math.min(100, parseInt(v, 10) || 0));
@@ -183,7 +187,7 @@
     var on = muteBtn.getAttribute('aria-pressed') === 'true';
     audio.muted = !on;
     muteBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
-    muteBtn.textContent = on ? 'كتم الصوت' : 'إلغاء الكتم';
+    muteBtn.textContent = on ? TT('mute','كتم الصوت') : TT('unmute','إلغاء الكتم');
   });
 
   /* ---- المحطات ---- */
@@ -269,11 +273,11 @@
     if (!favs.length) {
       var p = document.createElement('p');
       p.className = 'rd-empty';
-      p.textContent = 'لا توجد عناصر في المفضلة بعد. اضغط النجمة ☆ بجانب أي محطة أو قارئ لإضافته.';
+      p.textContent = TT('noFav','لا توجد عناصر في المفضلة بعد. اضغط النجمة ☆ بجانب أي محطة أو قارئ لإضافته.');
       box.appendChild(p);
       return;
     }
-    var h3s = document.createElement('h3'); h3s.textContent = 'المحطات'; box.appendChild(h3s);
+    var h3s = document.createElement('h3'); h3s.textContent = TT('stationsH','المحطات'); box.appendChild(h3s);
     var madeS = false;
     for (var i = 0; i < favs.length; i++) {
       if (favs[i].t !== 'station') { continue; }
@@ -282,8 +286,8 @@
         choose({ kind: 'live', id: it.id, name: it.n, sub: it.sub || '', src: it.src, official: it.official || '' });
       }));
     }
-    if (!madeS) { var e1 = document.createElement('p'); e1.className = 'rd-hint'; e1.textContent = 'لا محطات في المفضلة.'; box.appendChild(e1); }
-    var h3r = document.createElement('h3'); h3r.textContent = 'القراء'; box.appendChild(h3r);
+    if (!madeS) { var e1 = document.createElement('p'); e1.className = 'rd-hint'; e1.textContent = TT('noFavStations','لا محطات في المفضلة.'); box.appendChild(e1); }
+    var h3r = document.createElement('h3'); h3r.textContent = TT('recitersH','القراء'); box.appendChild(h3r);
     var madeR = false;
     for (var j = 0; j < favs.length; j++) {
       if (favs[j].t !== 'reciter') { continue; }
@@ -291,20 +295,20 @@
       box.appendChild(favRow(favs[j], function (it) {
         var rec = findReciter(it.id);
         if (rec) { selectReciter(rec); showTab(1); }
-        else { setMsg('هذا القارئ غير موجود في القائمة الحالية.', 'warn'); }
+        else { setMsg(TT('recMissing','هذا القارئ غير موجود في القائمة الحالية.'), 'warn'); }
       }));
     }
-    if (!madeR) { var e2 = document.createElement('p'); e2.className = 'rd-hint'; e2.textContent = 'لا قراء في المفضلة.'; box.appendChild(e2); }
+    if (!madeR) { var e2 = document.createElement('p'); e2.className = 'rd-hint'; e2.textContent = TT('noFavReciters','لا قراء في المفضلة.'); box.appendChild(e2); }
   }
   function favRow(item, onOpen) {
     var row = document.createElement('div'); row.className = 'rd-ritem';
     var b = document.createElement('button'); b.type = 'button'; b.className = 'rd-ritem-main';
     var n = document.createElement('span'); n.className = 'rd-rn'; n.textContent = item.n;
-    var s = document.createElement('span'); s.className = 'rd-rm'; s.textContent = item.t === 'station' ? 'محطة' : 'قارئ';
+    var s = document.createElement('span'); s.className = 'rd-rm'; s.textContent = item.t === 'station' ? TT('stationWord','محطة') : TT('reciterWord','قارئ');
     b.appendChild(n); b.appendChild(s);
     b.addEventListener('click', function () { onOpen(item); });
     var x = document.createElement('button'); x.type = 'button'; x.className = 'rd-fav';
-    x.setAttribute('aria-pressed', 'true'); x.setAttribute('aria-label', 'إزالة من المفضلة'); x.textContent = '★';
+    x.setAttribute('aria-pressed', 'true'); x.setAttribute('aria-label', TT('removeFav','إزالة من المفضلة')); x.textContent = '★';
     x.addEventListener('click', function () { toggleFav(item.t, item.id, item.n); });
     row.appendChild(b); row.appendChild(x);
     return row;
@@ -328,23 +332,23 @@
     if (reciters || recLoading) { return; }
     recLoading = true;
     var xhr = new XMLHttpRequest();
-    xhr.open('GET', 'radio/reciters.json', true);
+    xhr.open('GET', '/radio/reciters.json', true);
     xhr.onload = function () {
       recLoading = false;
-      if (xhr.status < 200 || xhr.status >= 300) { setMsg('تعذّر تحميل قائمة القراء. أعد تحميل الصفحة.', 'err'); return; }
+      if (xhr.status < 200 || xhr.status >= 300) { setMsg(TT('loadFail','تعذّر تحميل قائمة القراء. أعد تحميل الصفحة.'), 'err'); return; }
       try {
         var data = JSON.parse(xhr.responseText);
         reciters = data.reciters || [];
-        if (data.surahs) { surahNames = data.surahs; }
-      } catch (e) { setMsg('تعذّر قراءة قائمة القراء.', 'err'); return; }
+        if (EN && data.surahs_en) { surahNames = data.surahs_en; } else if (data.surahs) { surahNames = data.surahs; }
+      } catch (e) { setMsg(TT('parseFail','تعذّر قراءة قائمة القراء.'), 'err'); return; }
       var tot = document.getElementById('rdRecTotal'), cnt = document.getElementById('rdRecCount');
-      var ar = toArabicDigits(reciters.length);
+      var ar = EN ? String(reciters.length) : toArabicDigits(reciters.length);
       if (tot) { tot.textContent = ar; }
       if (cnt) { cnt.textContent = '(' + ar + ')'; }
       applyFilter();
       restoreIfReciter();
     };
-    xhr.onerror = function () { recLoading = false; setMsg('تعذّر تحميل قائمة القراء. تحقّق من الاتصال.', 'err'); };
+    xhr.onerror = function () { recLoading = false; setMsg(TT('netFail','تعذّر تحميل قائمة القراء. تحقّق من الاتصال.'), 'err'); };
     xhr.send();
   }
   function toArabicDigits(n) {
@@ -362,7 +366,7 @@
     filtered = reciters.filter(function (r) {
       if (cat !== 'all' && categoryOf(r) !== cat) { return false; }
       if (!q) { return true; }
-      return norm(r.n).indexOf(q) >= 0 || norm(r.m).indexOf(q) >= 0;
+      return norm(r.n).indexOf(q) >= 0 || norm(r.m).indexOf(q) >= 0 || norm(r.e || '').indexOf(q) >= 0;
     });
     shown = 0;
     document.getElementById('rdRecList').innerHTML = '';
@@ -383,7 +387,7 @@
     row.setAttribute('data-id', String(r.id));
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'rd-ritem-main';
-    var n = document.createElement('span'); n.className = 'rd-rn'; n.textContent = r.n;
+    var n = document.createElement('span'); n.className = 'rd-rn'; n.textContent = recName(r);
     var m = document.createElement('span'); m.className = 'rd-rm'; m.textContent = r.m || '';
     b.appendChild(n); b.appendChild(m);
     b.addEventListener('click', function () { selectReciter(r); });
@@ -391,9 +395,9 @@
     x.type = 'button'; x.className = 'rd-fav'; x.setAttribute('data-fav', 'reciter:' + r.id);
     var on = isFav('reciter', String(r.id));
     x.setAttribute('aria-pressed', on ? 'true' : 'false');
-    x.setAttribute('aria-label', on ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة');
+    x.setAttribute('aria-label', on ? TT('removeFav','إزالة من المفضلة') : TT('addFav','إضافة إلى المفضلة'));
     x.textContent = on ? '★' : '☆';
-    x.addEventListener('click', function () { toggleFav('reciter', String(r.id), r.n, { m: r.m }); });
+    x.addEventListener('click', function () { toggleFav('reciter', String(r.id), recName(r), { m: r.m }); });
     row.appendChild(b); row.appendChild(x);
     return row;
   }
@@ -429,17 +433,17 @@
     selectedRec = r;
     var box = document.getElementById('rdSurahBox');
     box.hidden = false;
-    document.getElementById('rdSurahTitle').textContent = r.n;
-    document.getElementById('rdSurahSub').textContent = (r.m || '') + ' — اختر سورة للاستماع. التلاوة المسجَّلة تختلف عن البث الإذاعي.';
+    document.getElementById('rdSurahTitle').textContent = recName(r);
+    document.getElementById('rdSurahSub').textContent = (r.m || '') + TT('surahPick',' — اختر سورة للاستماع. التلاوة المسجَّلة تختلف عن البث الإذاعي.');
     var grid = document.getElementById('rdSurahGrid');
     grid.innerHTML = '';
     for (var i = 1; i <= 114; i++) {
       var btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'rd-sbtn';
       btn.setAttribute('data-surah', String(i));
-      var nm = surahNames[i - 1] || ('سورة ' + i);
-      btn.textContent = toArabicDigits(i) + '. ' + nm;
-      if (!available(r, i)) { btn.disabled = true; btn.title = 'غير متاحة لهذا القارئ'; }
+      var nm = surahNames[i - 1] || ((EN ? 'Surah ' : 'سورة ') + i);
+      btn.textContent = (EN ? String(i) : toArabicDigits(i)) + '. ' + nm;
+      if (!available(r, i)) { btn.disabled = true; btn.title = TT('unavailable','غير متاحة لهذا القارئ'); }
       (function (num, el) {
         el.addEventListener('click', function () { playSurah(r, num, el); });
       })(i, btn);
@@ -453,11 +457,11 @@
   }
   function playSurah(r, num, el) {
     var url = r.s + pad3(num) + '.mp3';
-    var nm = surahNames[num - 1] || ('سورة ' + num);
+    var nm = surahNames[num - 1] || ((EN ? 'Surah ' : 'سورة ') + num);
     var btns = document.querySelectorAll('.rd-sbtn');
     for (var i = 0; i < btns.length; i++) { btns[i].classList.remove('is-on'); }
     if (el) { el.classList.add('is-on'); }
-    choose({ kind: 'reciter', id: 'reciter:' + r.id, name: 'سورة ' + nm + ' — ' + r.n,
+    choose({ kind: 'reciter', id: 'reciter:' + r.id, name: (EN ? 'Surah ' : 'سورة ') + nm + ' — ' + recName(r),
              sub: r.m || 'تلاوة مسجَّلة', src: url, official: 'https://www.mp3quran.net/ar/reciters' });
   }
 
@@ -479,7 +483,7 @@
     cur = it;
     paintNow();
     setState('idle', 'جاهز');
-    setMsg('آخر ما اخترته: ' + it.name + '. اضغط ▶ للاستماع.', '');
+    setMsg(TT('lastPrefix','آخر ما اخترته: ') + it.name + TT('lastSuffix','. اضغط ▶ للاستماع.'), '');
     if (it.kind === 'reciter') { pendingLast = it; }
   }
 
