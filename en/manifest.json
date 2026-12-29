@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-28T08:18:41+02:00",
+ "generated_at": "2026-12-28T08:41:00+02:00",
  "note": "Every English page that is complete and ready. The language button must read this file: show the English link only for pages listed here. Paths are absolute from the site root.",
- "count": 264,
- "live_count": 184,
- "pending_publication": 80,
+ "count": 297,
+ "live_count": 290,
+ "pending_publication": 7,
  "pages": [
   {
    "en": "/en/ad3iya/",
@@ -96,6 +96,11 @@
    "live": true
   },
   {
+   "en": "/en/favorites/",
+   "ar": "/favorites/",
+   "live": false
+  },
+  {
    "en": "/en/hifz/",
    "ar": "/hifz/",
    "live": true
@@ -121,9 +126,19 @@
    "live": true
   },
   {
+   "en": "/en/kids/al3ab/",
+   "ar": "/kids/al3ab/",
+   "live": false
+  },
+  {
    "en": "/en/kids/",
    "ar": "/kids/",
    "live": true
+  },
+  {
+   "en": "/en/kids/qisas/",
+   "ar": "/kids/qisas/",
+   "live": false
   },
   {
    "en": "/en/learn/",
@@ -154,6 +169,11 @@
    "en": "/en/maktaba/sources/",
    "ar": "/maktaba/sources/",
    "live": true
+  },
+  {
+   "en": "/en/manasik/",
+   "ar": "/manasik/",
+   "live": false
   },
   {
    "en": "/en/masader/",
@@ -216,6 +236,11 @@
    "live": true
   },
   {
+   "en": "/en/qasas/",
+   "ar": "/qasas/",
+   "live": false
+  },
+  {
    "en": "/en/qiraat/",
    "ar": "/qiraat/",
    "live": true
@@ -249,6 +274,11 @@
    "en": "/en/rijal/",
    "ar": "/rijal/",
    "live": true
+  },
+  {
+   "en": "/en/ruqya/",
+   "ar": "/ruqya/",
+   "live": false
   },
   {
    "en": "/en/salahayat/",
@@ -848,402 +878,572 @@
   {
    "en": "/en/tafsir/1.html",
    "ar": "/tafsir/1.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/10.html",
    "ar": "/tafsir/10.html",
-   "live": false
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/100.html",
+   "ar": "/tafsir/100.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/101.html",
+   "ar": "/tafsir/101.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/102.html",
+   "ar": "/tafsir/102.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/103.html",
+   "ar": "/tafsir/103.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/104.html",
+   "ar": "/tafsir/104.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/105.html",
+   "ar": "/tafsir/105.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/106.html",
+   "ar": "/tafsir/106.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/107.html",
+   "ar": "/tafsir/107.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/108.html",
+   "ar": "/tafsir/108.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/109.html",
+   "ar": "/tafsir/109.html",
+   "live": true
   },
   {
    "en": "/en/tafsir/11.html",
    "ar": "/tafsir/11.html",
-   "live": false
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/110.html",
+   "ar": "/tafsir/110.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/111.html",
+   "ar": "/tafsir/111.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/112.html",
+   "ar": "/tafsir/112.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/113.html",
+   "ar": "/tafsir/113.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/114.html",
+   "ar": "/tafsir/114.html",
+   "live": true
   },
   {
    "en": "/en/tafsir/12.html",
    "ar": "/tafsir/12.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/13.html",
    "ar": "/tafsir/13.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/14.html",
    "ar": "/tafsir/14.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/15.html",
    "ar": "/tafsir/15.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/16.html",
    "ar": "/tafsir/16.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/17.html",
    "ar": "/tafsir/17.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/18.html",
    "ar": "/tafsir/18.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/19.html",
    "ar": "/tafsir/19.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/2.html",
    "ar": "/tafsir/2.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/20.html",
    "ar": "/tafsir/20.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/21.html",
    "ar": "/tafsir/21.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/22.html",
    "ar": "/tafsir/22.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/23.html",
    "ar": "/tafsir/23.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/24.html",
    "ar": "/tafsir/24.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/25.html",
    "ar": "/tafsir/25.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/26.html",
    "ar": "/tafsir/26.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/27.html",
    "ar": "/tafsir/27.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/28.html",
    "ar": "/tafsir/28.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/29.html",
    "ar": "/tafsir/29.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/3.html",
    "ar": "/tafsir/3.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/30.html",
    "ar": "/tafsir/30.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/31.html",
    "ar": "/tafsir/31.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/32.html",
    "ar": "/tafsir/32.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/33.html",
    "ar": "/tafsir/33.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/34.html",
    "ar": "/tafsir/34.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/35.html",
    "ar": "/tafsir/35.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/36.html",
    "ar": "/tafsir/36.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/37.html",
    "ar": "/tafsir/37.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/38.html",
    "ar": "/tafsir/38.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/39.html",
    "ar": "/tafsir/39.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/4.html",
    "ar": "/tafsir/4.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/40.html",
    "ar": "/tafsir/40.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/41.html",
    "ar": "/tafsir/41.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/42.html",
    "ar": "/tafsir/42.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/43.html",
    "ar": "/tafsir/43.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/44.html",
    "ar": "/tafsir/44.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/45.html",
    "ar": "/tafsir/45.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/46.html",
    "ar": "/tafsir/46.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/47.html",
    "ar": "/tafsir/47.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/48.html",
    "ar": "/tafsir/48.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/49.html",
    "ar": "/tafsir/49.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/5.html",
    "ar": "/tafsir/5.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/50.html",
    "ar": "/tafsir/50.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/51.html",
    "ar": "/tafsir/51.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/52.html",
    "ar": "/tafsir/52.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/53.html",
    "ar": "/tafsir/53.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/54.html",
    "ar": "/tafsir/54.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/55.html",
    "ar": "/tafsir/55.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/56.html",
    "ar": "/tafsir/56.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/57.html",
    "ar": "/tafsir/57.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/58.html",
    "ar": "/tafsir/58.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/59.html",
    "ar": "/tafsir/59.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/6.html",
    "ar": "/tafsir/6.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/60.html",
    "ar": "/tafsir/60.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/61.html",
    "ar": "/tafsir/61.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/62.html",
    "ar": "/tafsir/62.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/63.html",
    "ar": "/tafsir/63.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/64.html",
    "ar": "/tafsir/64.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/65.html",
    "ar": "/tafsir/65.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/66.html",
    "ar": "/tafsir/66.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/67.html",
    "ar": "/tafsir/67.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/68.html",
    "ar": "/tafsir/68.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/69.html",
    "ar": "/tafsir/69.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/7.html",
    "ar": "/tafsir/7.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/70.html",
    "ar": "/tafsir/70.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/71.html",
    "ar": "/tafsir/71.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/72.html",
    "ar": "/tafsir/72.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/73.html",
    "ar": "/tafsir/73.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/74.html",
    "ar": "/tafsir/74.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/75.html",
    "ar": "/tafsir/75.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/76.html",
    "ar": "/tafsir/76.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/77.html",
    "ar": "/tafsir/77.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/78.html",
    "ar": "/tafsir/78.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/79.html",
    "ar": "/tafsir/79.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/8.html",
    "ar": "/tafsir/8.html",
-   "live": false
+   "live": true
   },
   {
    "en": "/en/tafsir/80.html",
    "ar": "/tafsir/80.html",
-   "live": false
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/81.html",
+   "ar": "/tafsir/81.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/82.html",
+   "ar": "/tafsir/82.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/83.html",
+   "ar": "/tafsir/83.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/84.html",
+   "ar": "/tafsir/84.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/85.html",
+   "ar": "/tafsir/85.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/86.html",
+   "ar": "/tafsir/86.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/87.html",
+   "ar": "/tafsir/87.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/88.html",
+   "ar": "/tafsir/88.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/89.html",
+   "ar": "/tafsir/89.html",
+   "live": true
   },
   {
    "en": "/en/tafsir/9.html",
    "ar": "/tafsir/9.html",
-   "live": false
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/90.html",
+   "ar": "/tafsir/90.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/91.html",
+   "ar": "/tafsir/91.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/92.html",
+   "ar": "/tafsir/92.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/93.html",
+   "ar": "/tafsir/93.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/94.html",
+   "ar": "/tafsir/94.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/95.html",
+   "ar": "/tafsir/95.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/96.html",
+   "ar": "/tafsir/96.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/97.html",
+   "ar": "/tafsir/97.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/98.html",
+   "ar": "/tafsir/98.html",
+   "live": true
+  },
+  {
+   "en": "/en/tafsir/99.html",
+   "ar": "/tafsir/99.html",
+   "live": true
   },
   {
    "en": "/en/tajweed/",
@@ -1286,44 +1486,9 @@
    "live": true
   },
   {
-   "en": "/en/about/",
-   "ar": null,
-   "live": true
-  },
-  {
-   "en": "/en/apps/",
-   "ar": null,
-   "live": true
-  },
-  {
-   "en": "/en/charity/",
-   "ar": null,
-   "live": true
-  },
-  {
-   "en": "/en/favorites/",
-   "ar": null,
-   "live": true
-  },
-  {
-   "en": "/en/heritage/",
-   "ar": null,
-   "live": true
-  },
-  {
-   "en": "/en/manasik/",
-   "ar": null,
-   "live": true
-  },
-  {
-   "en": "/en/prayer-times/",
-   "ar": null,
-   "live": true
-  },
-  {
-   "en": "/en/radio/",
-   "ar": null,
-   "live": true
+   "en": "/en/tafsir/sources.html",
+   "ar": "/tafsir/sources.html",
+   "live": false
   }
  ]
 }
