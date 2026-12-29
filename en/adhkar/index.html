@@ -546,34 +546,5 @@ html[data-jn-dark="1"] details.bab>summary small{color:#9FB0BF!important}
 b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.classList.remove('on')});x.classList.add('on');
 var k=x.dataset.kind;e.forEach(function(n){n.style.display=(k==='all'||n.dataset.kind===k)?'':'none'})})})})();
 </script>
-
-<script src="/js/jn-theme-restore.js" defer></script>
-<script src="/js/site-nav.js" defer></script>
-
-<script src="/js/jn-bar.js?v=20261222t" defer></script>
-<link rel="stylesheet" href="/janna-theme.css?v=20261221b"><div style="text-align:center;padding:16px 8px;font-size:15px"></div><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="Jannat Al-Qur'an" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=h2" data-site="jannat" data-name="Jannat Al-Qur'an" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script><p class="sami-counts" dir="rtl" style="margin:10px 0 0;font-size:14px;color:#9fb3c8;display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap"><b style="color:#6f5210;font-size:15px">0</b><span>visitors</span><span aria-hidden="true">·</span><b style="color:#6f5210;font-size:15px">0</b><span>today</span><span aria-hidden="true">·</span><b style="color:#6f5210;font-size:15px">0</b><span>downloads</span></p>
-<script>/* عداد الزوار: الأرقام الحقيقية من sami-stats مباشرة (no-store) + وقت آخر تحديث */
-(function(){var V=null,T=null,D=null,UPD=null,EL=null;
-function stamp(){var d=new Date();return (('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)).replace(/[0-9]/g,function(x){return '0123456789'[+x]})}
-function find(){return document.getElementById('sami-counter')||document.querySelector('.sami-counts')}
-function A(n){return String(n).replace(/[0-9]/g,function(d){return '0123456789'[+d]})}
-function apply(){var el=find();if(!el)return;
- if(el!==EL){EL=el;try{new MutationObserver(apply).observe(el,{childList:true,subtree:true,characterData:true})}catch(e){}}
- if(V===null&&T===null&&D===null)return;
- var bs=el.querySelectorAll('b');
- if(bs[0]&&V!==null&&bs[0].textContent!==A(V))bs[0].textContent=A(V);
- if(bs[1]&&T!==null&&bs[1].textContent!==A(T))bs[1].textContent=A(T);
- if(bs[1]){var showT=(typeof T==='number'&&T>0);bs[1].style.display=showT?'':'none';var tl=bs[1].nextElementSibling;if(tl)tl.style.display=showT?'':'none';var sp2=bs[1].previousElementSibling;if(sp2&&sp2.getAttribute('aria-hidden')==='true')sp2.style.display=showT?'':'none';}
- if(bs[2]&&D!==null&&bs[2].textContent!==A(D))bs[2].textContent=A(D);
- if(bs[2]){var showD=(typeof D==='number'&&D>0);bs[2].style.display=showD?'':'none';var dl=bs[2].nextElementSibling;if(dl)dl.style.display=showD?'':'none';var sp=bs[2].previousElementSibling;if(sp&&sp.getAttribute('aria-hidden')==='true')sp.style.display=showD?'':'none';}
- var tx='· آخر تحديث '+UPD,s=el.querySelector('.sami-upd');
- if(!s){s=document.createElement('span');s.className='sep sami-upd';s.setAttribute('dir','rtl');s.textContent=tx;el.appendChild(s)}
- else if(s.textContent!==tx)s.textContent=tx}
-function wait(n){if(find()){apply();return}if(n>0)setTimeout(function(){wait(n-1)},300)}
-try{fetch('https://sami-counters.samisaleh875.workers.dev/?site=quran&t='+Date.now(),{cache:'no-store',mode:'cors'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||d.ok===false)return;if(typeof d.total==='number')V=d.total;if(typeof d.today==='number')T=d.today;if(typeof d.downloads==='number')D=d.downloads;else if(typeof d.dlTotal==='number')D=d.dlTotal;else if(typeof d.dl==='number')D=d.dl;UPD=stamp();apply()}).catch(function(){})}catch(e){}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){wait(120)});else wait(120);
-window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(apply,5000)});
-})();</script>
-<script src="/js/build-check.js?v=2" defer></script>
 </body>
 </html>
