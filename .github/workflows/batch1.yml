@@ -76,7 +76,6 @@ jobs:
           left = sum(1 for p in pages if 'pages.dev' in open(p,encoding='utf-8',errors='ignore').read())
           print('صفحات لسه فيها pages.dev:', left)
           PYPY
-          sed -i 's/^          //' /tmp/batch1.py
           python3 /tmp/batch1.py
       - name: كوميت واحد
         run: |
