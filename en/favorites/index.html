@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://samisaleh875-ai.github.io/en/favorites/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/en/favorites/"><link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/favorites/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/favorites/"><meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="ar_AR"><link rel="stylesheet" href="/en/assets/en.css"><script src="/en/assets/lang.js" defer></script>
 <link rel="stylesheet" href="/brand/jannat-v1/reading.css?v=20261224a">
 <style id="fav-contrast">#favGrid .card b{color:#0b2035!important}#favGrid .card span{color:#41566b!important}a.home{color:#7a5a1c!important}html[data-jn-dark="1"] #favGrid .card b,body.dark #favGrid .card b{color:#e8f0f8!important}html[data-jn-dark="1"] #favGrid .card span,body.dark #favGrid .card span{color:#a9bcd4!important}html[data-jn-dark="1"] a.home,body.dark a.home{color:#e2c176!important}</style><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="/assets/css/jn-typography.css">
-</head>
+<style>.in-ar{font-size:12px;opacity:.75;white-space:nowrap}</style></head>
 <body>
 <header class="topbar"><div class="wrap bar">
   <h1>Favorites</h1>
@@ -18,7 +18,7 @@
 </div></header>
 <main class="wrap">
   <h2>Your favorite sections</h2>
-  <p class="lead">Favorites are saved on your device alone, with no account and no sign-up. Add a section from <a href="/sections/" style="color:#e2c176;font-weight:700">the section index</a> by tapping the star next to it.</p>
+  <p class="lead">Favorites are saved on your device alone, with no account and no sign-up. Add a section from <a  href="/sections/" style="color:#e2c176;font-weight:700">the section index</a> <span class="in-ar">(in Arabic)</span> by tapping the star next to it.</p>
   <div class="grid" id="favGrid"></div>
   <p class="lead" id="emptyMsg" style="display:none">Nothing added yet. Start from the section index and pick what you want to find quickly.</p>
   <p class="lead" id="clearWrap" style="display:none"></p>
@@ -51,7 +51,7 @@
   <div class="jqf-wrap">
     <h2>Saved verses <span class="jqf-count" id="favCount"></span></h2>
     <p class="lead jqf-lead">Every verse where you tap ☆ under it on the surah page. Saved on your device alone; tap one to open the surah at that verse.</p>
-    <div class="jqf-tools"><input type="search" id="qFav" placeholder="Search by surah name or verse number" aria-label="Search saved verses"></div>
+    <div class="jqf-tools"><input type="search" id="qFav" placeholder="Search names…" aria-label="Search saved verses"></div>
     <div class="jqf-list" id="favList"></div>
     <p class="jqf-empty" id="favEmpty">No saved verses yet. Open any surah and tap ☆ under a verse.</p>
 
@@ -75,7 +75,7 @@
   </div>
 </main>
 <div class="en-note" role="note">Some sections are still being translated. A section without an English version opens in Arabic.</div><footer class="foot"><div class="wrap">
-  <a href="https://samisaleh875-ai.github.io/en/">Home</a> · <a href="/sections/">the section index</a> · · 
+  <a href="https://samisaleh875-ai.github.io/en/">Home</a> · <a  href="/sections/">the section index</a> <span class="in-ar">(in Arabic)</span> · · 
 </div></footer>
 <script>
 (function(){
@@ -160,7 +160,7 @@
     document.getElementById('favCount').textContent = L.length? '· '+ar(L.length) : '';
     var rows=L.filter(function(x){return !q || nameOf(x.s).indexOf(q)>-1 || String(x.n)===q || ar(x.n).indexOf(q)>-1});
     box.innerHTML = rows.map(function(x){
-      return '<a class="jqf-i" href="/quran/'+x.s+'#a'+x.n+'"><span class="jqf-t">Surah '+esc(nameOf(x.s))+' · verse '+ar(x.n)+'</span><span class="jqf-s">Open the verse in the mushaf</span></a>'+
+      return '<a class="jqf-i"  href="/quran/'+x.s+'#a'+x.n+'"><span class="jqf-t">Surah '+esc(nameOf(x.s))+' · verse '+ar(x.n)+'</span><span class="jqf-s">Open the verse in the mushaf</span></a> <span class="in-ar">(in Arabic)</span>'+
              '<button type="button" class="jqf-del" data-k="f:'+x.s+':'+x.n+'" aria-label="Remove verse '+ar(x.n)+' from favorites">×</button>';
     }).join('');
     em.style.display = (L.length && rows.length) ? 'none' : 'block';
@@ -173,7 +173,7 @@
     document.getElementById('noteCount').textContent = L.length? '· '+ar(L.length) : '';
     var rows=L.filter(function(x){return !q || x.x.indexOf(q)>-1 || nameOf(x.s).indexOf(q)>-1});
     box.innerHTML = rows.map(function(x){
-      return '<a class="jqf-i" href="/quran/'+x.s+'#a'+x.n+'"><span class="jqf-t">Surah '+esc(nameOf(x.s))+' · verse '+ar(x.n)+'</span><span class="jqf-s">'+esc(x.x)+'</span></a>'+
+      return '<a class="jqf-i"  href="/quran/'+x.s+'#a'+x.n+'"><span class="jqf-t">Surah '+esc(nameOf(x.s))+' · verse '+ar(x.n)+'</span><span class="jqf-s">'+esc(x.x)+'</span></a> <span class="in-ar">(in Arabic)</span>'+
              '<button type="button" class="jqf-del" data-k="n:'+x.s+':'+x.n+'" aria-label="Remove the note">×</button>';
     }).join('');
     em.style.display = (L.length && rows.length) ? 'none' : 'block';
