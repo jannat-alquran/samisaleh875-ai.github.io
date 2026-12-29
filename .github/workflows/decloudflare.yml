@@ -1,0 +1,48 @@
+name: decloudflare
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: قياس قبل
+        run: |
+          set -euo pipefail
+          echo "BEFORE_FILES=$(grep -rlE 'pages\.dev|miraj-7ng' --include='*.html' --include='*.js' --include='*.json' --include='*.md' --include='*.xml' --include='*.yml' --include='*.css' . | wc -l)" >> $GITHUB_ENV
+          echo "BEFORE_OCC=$(grep -roE 'pages\.dev|miraj-7ng' --include='*.html' --include='*.js' --include='*.json' --include='*.md' --include='*.xml' --include='*.yml' --include='*.css' . | wc -l)" >> $GITHUB_ENV
+      - name: تحويل روابط كلاودفلير إلى جيت هاب
+        run: |
+          set -euo pipefail
+          sedexpr=''
+          for pair in \
+            "https://miraj-7ng.pages.dev|https://samisaleh875-ai.github.io/miraj" \
+            "https://rawabti.pages.dev|https://samisaleh875-ai.github.io/rawabti" \
+            "https://mawso3at-alshatranj.pages.dev|https://samisaleh875-ai.github.io/mawso3at-alshatranj" \
+            "https://withaq-ez4.pages.dev|https://samisaleh875-ai.github.io/withaq" \
+            "https://rawafed-dio.pages.dev|https://samisaleh875-ai.github.io/rawafed" \
+            "https://sanad-c19.pages.dev|https://samisaleh875-ai.github.io/sanad" \
+            "https://mashro3ak.pages.dev|https://samisaleh875-ai.github.io/mashro3ak" \
+            "https://eshtaghal-min-elbait.pages.dev|https://samisaleh875-ai.github.io/eshtaghal-min-elbait" \
+            "https://bawsala-tools.pages.dev|https://samisaleh875-ai.github.io/bawsala-tools" \
+            "https://quran-qibla.pages.dev|https://samisaleh875-ai.github.io/quran-qibla" ; do
+            f="${pair%%|*}"; t="${pair##*|}"
+            sedexpr="$sedexpr -e s|$f|$t|g"
+          done
+          grep -rlZ -E 'pages\.dev' --include='*.html' --include='*.js' --include='*.json' --include='*.md' --include='*.xml' --include='*.yml' --include='*.css' . \
+            | xargs -0 -r sed -i $sedexpr
+      - name: قياس بعد + رفع
+        run: |
+          set -euo pipefail
+          A=$(grep -rlE 'pages\.dev|miraj-7ng' --include='*.html' --include='*.js' --include='*.json' --include='*.md' --include='*.xml' --include='*.yml' --include='*.css' . | wc -l)
+          O=$(grep -roE 'pages\.dev|miraj-7ng' --include='*.html' --include='*.js' --include='*.json' --include='*.md' --include='*.xml' --include='*.yml' --include='*.css' . | wc -l)
+          echo "AFTER_FILES=$A AFTER_OCC=$O"
+          echo "قبل: $BEFORE_FILES ملف / $BEFORE_OCC ذكر — بعد: $A ملف / $O ذكر"
+          git config user.name "sami-bot"; git config user.email "sami-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "إزالة كلاودفلير: تحويل روابط pages.dev إلى جيت هاب ($BEFORE_FILES إلى $A ملف)" || echo "لا تغيير"
+          git push
+          echo "--- الباقي ---"
+          grep -rlE 'pages\.dev|miraj-7ng' --include='*.html' --include='*.js' --include='*.json' --include='*.md' --include='*.xml' --include='*.yml' --include='*.css' . || echo "صفر"
