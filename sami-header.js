@@ -157,3 +157,28 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
   window.__samiHeaderInfo = INFO;
 })();
+
+/* زر «رجوع» لموقع جنة: يرجع لكارت القسم في الرئيسية */
+(function(){
+  'use strict';
+  try{
+    if(location.hostname!=='samisaleh875-ai.github.io') return;
+    var seg=location.pathname.split('/').filter(Boolean);
+    if(!seg.length) return;
+    var id=seg[0].replace(/\.html$/,'');
+    var st=document.createElement('style');
+    st.textContent='.sh-back{display:inline-flex!important;align-items:center!important;gap:6px!important;height:44px!important;padding:0 14px!important;margin:0 8px 0 0!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.55)!important;background:rgba(255,255,255,.2)!important;color:#fff!important;font:700 17px/1 "Noto Naskh Arabic",Tahoma,sans-serif!important;text-decoration:none!important;white-space:nowrap!important}';
+    (document.head||document.documentElement).appendChild(st);
+    function put(){
+      if(document.querySelector('.sh-back')) return;
+      var host=document.querySelector('.sh-tools')||document.querySelector('header .wrap')||document.querySelector('header');
+      if(!host) return;
+      var a=document.createElement('a');
+      a.className='sh-back'; a.href='https://samisaleh875-ai.github.io/#'+id;
+      a.textContent='→ رجوع'; a.setAttribute('aria-label','رجوع إلى الرئيسية');
+      if(host.classList.contains('sh-tools')) host.appendChild(a); else host.insertBefore(a,host.firstChild);
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',put); else put();
+    setTimeout(put,600);
+  }catch(e){}
+})();
