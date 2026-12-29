@@ -216,3 +216,52 @@
     else boot();
   } catch (e) { }
 })();
+
+/* ==========================================================================
+   رابط الآية: كل آية ليها رابط دائم يُنسخ بالضغط على علامة الرابط جنب رقمها.
+   لو النسخ مش متاح، الرابط نفسه بيفتح الآية عادي.
+   ========================================================================== */
+(function () {
+  try {
+    var m = location.pathname.match(/^\/quran\/(\d{1,3})(?:\.html)?\/?$/);
+    if (!m) return;
+    var surah = parseInt(m[1], 10);
+    if (!(surah >= 1 && surah <= 114)) return;
+    function toast(txt) {
+      var t = document.createElement('div');
+      t.textContent = txt;
+      t.style.cssText = 'position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:90%;' +
+        'background:#0b1524;color:#f3e3b6;padding:10px 18px;border-radius:12px;font-size:15px;z-index:2147483000;' +
+        'box-shadow:0 8px 24px rgba(0,0,0,.25)';
+      document.body.appendChild(t);
+      setTimeout(function () { t.remove(); }, 2200);
+    }
+    function add() {
+      var ps = document.querySelectorAll('p.a[id^="a"]');
+      for (var i = 0; i < ps.length; i++) {
+        var p = ps[i];
+        if (p.querySelector('.jn-ayah-link')) continue;
+        var n = p.id.slice(1);
+        var a = document.createElement('a');
+        a.className = 'jn-ayah-link';
+        a.href = '/quran/' + surah + '.html#a' + n;
+        a.setAttribute('aria-label', 'رابط الآية ' + n);
+        a.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>';
+        a.style.cssText = 'color:#8a6a2a;text-decoration:none;margin-inline-start:6px;opacity:.6;vertical-align:middle;display:inline-block;line-height:0';
+        a.addEventListener('click', function (ev) {
+          var url = location.origin + this.getAttribute('href');
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url);
+              ev.preventDefault();
+              toast('تم نسخ رابط الآية');
+            }
+          } catch (e) { }
+        });
+        p.appendChild(a);
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add);
+    else add();
+  } catch (e) { }
+})();
