@@ -1,0 +1,126 @@
+/* المكتبة الإسلامية — /maktaba/ — على طبقة القراءة الفاتحة نفسها التي على صفحات الموقع الداخلية */
+:root{
+  --m-bg:#e9f1f8; --m-page:#ffffff; --m-ink:#0b2035; --m-ink2:#2b4257; --m-muted:#46617a;
+  --m-line:#cfdeeb; --m-gold:#C9A24E; --m-gold-d:#8a6420; --m-gold-ink:#6f4d12; --m-gold-soft:#fdf5e5;
+  --m-navy:#0b2035; --m-shadow:0 10px 30px rgba(15,36,56,.07);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:88px}
+section[id]{scroll-margin-top:88px}
+body{line-height:1.85}
+.wrap{max-width:1120px;padding-top:18px}
+.phead{margin:6px 0 14px;text-align:center}
+.phead h1{margin:0;font-size:31px;line-height:1.5;font-weight:800;color:#0b2035}
+.phead .psub{margin:6px 0 0;font-size:18px;line-height:1.8;color:#46617a}
+@media(min-width:900px){.phead h1{font-size:36px}}
+
+/* البلوك الكحلي: نفس شكل المقدمة في صفحات الموقع الداخلية */
+.intro{background:#0b2035!important;border:1px solid #1d3550;border-radius:18px;padding:18px 20px;margin:18px 0 16px;text-align:center;box-shadow:var(--m-shadow)}
+.intro p{margin:0 0 12px;font-size:18.5px;line-height:1.95}
+.intro p:last-child{margin-bottom:0}
+.intro .hint{font-size:17px}
+html body .wrap section.intro a.miraj-cta{
+  display:block;width:100%;max-width:600px;margin:6px auto 14px;min-height:66px;padding:13px 22px;
+  border-radius:16px;border:0!important;text-align:center;text-decoration:none!important;
+  background:linear-gradient(180deg,#E4C778,#C9A24E)!important;color:#0B1524!important;
+  font-size:20.5px;font-weight:800;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.32)
+}
+html body .wrap section.intro a.miraj-cta:hover{background:linear-gradient(180deg,#FFD777,#E4C778)!important}
+html body .wrap section.intro a.miraj-cta span{display:block;font-size:16px;font-weight:700;color:#3a2b0d!important;background:none!important}
+html body .wrap section.intro a.jump{
+  display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;margin:2px 0 2px;
+  border-radius:14px;border:2px solid #C9A24E!important;color:#FFD777!important;font-weight:800;font-size:17.5px;
+  text-decoration:none!important;background:rgba(255,255,255,.04)!important
+}
+html body .wrap section.intro a.jump:hover{border-color:#FFD777!important}
+
+.sec{margin:26px 0 10px}
+.sec h2{margin:0 0 4px;font-size:26px;font-weight:800;color:#0b2035;text-align:right}
+.sec .lead{margin:0 0 14px;font-size:17px;line-height:1.9;color:#46617a}
+.sec .lead a{color:#8a6420;font-weight:700}
+@media(min-width:900px){.sec h2{font-size:29px}}
+
+/* ٢٤ كتاب التحميل المباشر */
+.dgrid{display:grid;gap:14px;margin:0 0 10px}
+@media(min-width:760px){.dgrid{grid-template-columns:1fr 1fr}}
+.dcard{background:#fff;border:1px solid var(--m-line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;box-shadow:var(--m-shadow)}
+.dcard h3{margin:0 0 6px;font-size:20px;line-height:1.6;font-weight:800;color:#0b2035!important}
+.dcard .src{margin:0 0 8px;font-size:15.5px;line-height:1.8;color:#46617a!important}
+.dcard p{margin:0 0 10px;font-size:17px;line-height:1.85;color:#1f3448}
+.dcard .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.dcard .links a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 20px;border-radius:14px;
+  background:#C9A24E!important;color:#0B1524!important;border:1px solid #b8903c!important;
+  font-weight:800;font-size:17.5px;text-decoration:none!important
+}
+.dcard .links a:hover{background:#E4C778!important}
+
+/* البحث والتصفية */
+.srch{display:grid;gap:8px;margin:0 0 12px}
+.srch label{font-size:17.5px;font-weight:800;color:#6f4d12}
+.srch input{
+  width:100%;min-height:62px;padding:12px 18px!important;border-radius:15px!important;
+  border:2px solid #C9A24E!important;background:#fff!important;color:#0b2035!important;
+  font-size:19px!important;line-height:1.4
+}
+.srch input::placeholder{color:#6b7f92}
+.srch input:focus{outline:3px solid #8a6420!important;outline-offset:2px;border-color:#8a6420!important}
+.frow{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 10px;align-items:center}
+.chip{
+  font-family:inherit;font-size:17.5px;font-weight:800;min-height:54px;padding:0 20px;border-radius:999px;
+  border:2px solid #c9b183;background:#fff;color:#0b2035;cursor:pointer
+}
+.chip:hover{border-color:#C9A24E}
+html:not([data-jn-dark="1"]) .chip[aria-pressed="true"]{background:#C9A24E!important;color:#0B1524!important;border-color:#b8903c!important;box-shadow:0 2px 8px rgba(138,100,32,.28)}
+.chip:focus-visible{outline:3px solid #8a6420;outline-offset:3px}
+.sel{
+  min-height:56px;padding:0 14px;border-radius:14px;border:2px solid #c9b183!important;background:#fff!important;
+  color:#0b2035!important;font-family:inherit;font-size:17.5px;font-weight:700;max-width:100%
+}
+.btn-reset{
+  font-family:inherit;min-height:56px;padding:0 18px;border-radius:14px;border:2px solid #b9cde0;
+  background:#fff;color:#2b4257;font-size:17px;font-weight:800;cursor:pointer
+}
+.btn-reset:hover{border-color:#8a6420;color:#6f4d12}
+.cnt{margin:4px 0 12px;font-size:17.5px;line-height:1.8;color:#2b4257}
+.cnt b{color:#6f4d12}
+
+/* كارت الكتاب */
+.list{display:grid;gap:14px;margin:0 0 18px}
+@media(min-width:820px){.list{grid-template-columns:1fr 1fr}}
+.bk{background:#fff;border:1px solid var(--m-line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;min-width:0;box-shadow:var(--m-shadow)}
+.bk h3{margin:0 0 6px;font-size:20px;line-height:1.6;font-weight:800;color:#0b2035!important;overflow-wrap:anywhere}
+.bk .au{margin:0 0 8px;font-size:17px;line-height:1.75;color:#1f3448!important}
+.bk .au span{color:#6b7f92;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tag{font-size:15.5px;line-height:1.7;border:1px solid #d9c69a;background:#fdf5e5;color:#6f4d12;border-radius:999px;padding:3px 12px}
+.tag.r{border-color:#cfdeeb;background:#f3f8fc;color:#46617a}
+.bk .ft{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.bk .ft a.go{
+  display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 20px;border-radius:14px;
+  background:#C9A24E!important;color:#0B1524!important;border:1px solid #b8903c!important;
+  font-weight:800;font-size:17.5px;text-decoration:none!important;white-space:nowrap
+}
+.bk .ft a.go:hover{background:#E4C778!important}
+.bk .sn{font-size:15.5px;line-height:1.7;color:#46617a!important;max-width:100%;overflow-wrap:anywhere}
+.bk .sn b{color:#6f4d12;font-weight:700}
+
+/* الترقيم */
+.pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:6px 0 30px}
+.pager button{
+  font-family:inherit;min-width:54px;min-height:54px;padding:0 14px;border-radius:13px;
+  border:2px solid #c9b183;background:#fff;color:#0b2035;font-size:17.5px;font-weight:800;cursor:pointer
+}
+.pager button:hover:not(:disabled){border-color:#C9A24E;background:#fdf5e5}
+.pager button[aria-current="page"]{background:#C9A24E;color:#0B1524;border-color:#b8903c}
+.pager button:disabled{opacity:.45;cursor:default}
+.pager .dots{color:#6b7f92;font-size:18px;padding:0 4px}
+.pager-info{text-align:center;font-size:16.5px;line-height:1.8;color:#46617a;margin:0 0 8px}
+.empty{display:none;background:#fff;border:1px dashed #c9b183;border-radius:16px;padding:20px;text-align:center;font-size:18px;color:#0b2035;margin:0 0 24px}
+.empty.on{display:block}
+.status{font-size:16px;line-height:1.7;color:#8a6420;text-align:center;margin:0 0 10px;min-height:22px}
+.note{margin:22px 0 6px;font-size:16px;line-height:1.9;color:#46617a;text-align:center}
+.note a{color:#8a6420}
+[hidden]{display:none!important}
+html.bm .bk h3,html.bm .dcard h3{font-size:22px}
+html.bm .bk .au,html.bm .dcard p{font-size:19px}
