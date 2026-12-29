@@ -12,8 +12,12 @@ try{
   if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){try{if(String(k).indexOf('janna-')!==0)return;caches.delete(k)}catch(e){}})});}
 }catch(e){}
 </script>
+<script>addEventListener("pageshow",function(e){if(e.persisted){try{location.reload()}catch(err){}}});</script>
 
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>جَنَّةُ القُرءَانِ — الموسوعة الإسلامية الشاملة</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="جَنَّةُ القُرءَانِ: موسوعة إسلامية شاملة — المصحف والتفسير وعلوم القرءان والحديث والسيرة والأذكار والرقية والمكتبة والدروس، أربعة وعشرون بابًا في منظومة واحدة، مجانًا وبلا إعلانات.">
@@ -433,7 +437,7 @@ section.console{width:auto;max-width:100%;margin:14px 0 16px}
 
 @media(max-width:760px){.quick-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quick-strip a{justify-content:flex-start;padding:12px 10px;font-size:.88rem}section.console{width:auto;margin:14px 0 16px}}
 </style>
-<link rel="stylesheet" href="/assets/css/jn-typography.css">
+<link rel="stylesheet" href="/assets/css/jn-typography.css?v=20261229-0228">
 <link rel="preload" href="/assets/fonts/noto-sans-arabic-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/">
 <style id="jn-hero-clean">
