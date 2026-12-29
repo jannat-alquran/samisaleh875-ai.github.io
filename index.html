@@ -1316,7 +1316,7 @@ b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='ligh
    var r=box.querySelector('[data-k="'+k+'"]'); if(!r) return;
    var h=r.querySelector('.h'), p=r.querySelector('.p');
    if(!h||!p) return;
-   var t=h.textContent.replace(/[^0-9٠-٩]/g,'');
+   var t=h.textContent.replace(/[^0-9٠-٩:]/g,'');
    var ar2en={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
    t=t.replace(/[٠-٩]/g,function(c){return ar2en[c];});
    var q=t.split(':'); if(q.length<2) return;
