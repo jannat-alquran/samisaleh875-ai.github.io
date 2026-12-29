@@ -1,0 +1,575 @@
+{
+ "id": "adhkar-marid-mayyit",
+ "ar_file": "adhkar/marid-mayyit.html",
+ "ar_path": "/adhkar/marid-mayyit.html",
+ "en_path": "/en/adhkar/marid-mayyit.html",
+ "status": "translated",
+ "original_content": true,
+ "lift": [
+  "div.zk"
+ ],
+ "orig_regions": [
+  "<div class=\"zk\"[^>]*>"
+ ],
+ "orig_script": true,
+ "strings": {
+  "جنة القرءان": "Jannat Al-Qur'an",
+  "الأذكار": "Remembrances",
+  "المصدر:": "Source:",
+  "حصن المسلم من أذكار الكتاب والسنة": "Hisn al-Muslim: remembrances from the Book and the Sunnah",
+  "سعيد بن علي بن وهف القحطاني. وتخريج كل ذكر مذكور معه كما في الأصل.": "Sa'id ibn Ali ibn Wahf al-Qahtani. Each remembrance is given with its grading exactly as in the original.",
+  "أذكار وأدعية بتخريجها": "Remembrances and supplications with their gradings",
+  "→ كل الأبواب": "→ All chapters",
+  "المصدر: حصن المسلم — سعيد بن علي بن وهف القحطاني · جنة القرءان": "Source: Hisn al-Muslim — Sa'id ibn Ali ibn Wahf al-Qahtani · Jannat Al-Qur'an",
+  "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة": "© 2026 Sami Saleh — all rights reserved",
+  "الأبواب": "The chapters",
+  "→ الرئيسية": "→ Home"
+ },
+ "post_regex": [
+  [
+   "<h3 class=\"sub\">أذكار الآذان</h3>",
+   "<h3 class=\"sub\">The adhan and the iqamah</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">أذكار الاستيقاظ من النوم</h3>",
+   "<h3 class=\"sub\">On waking from sleep</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">أذكار الصباح والمساء</h3>",
+   "<h3 class=\"sub\">Morning and evening</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">أذكار النوم</h3>",
+   "<h3 class=\"sub\">Before sleep</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">إفشاء السلام</h3>",
+   "<h3 class=\"sub\">Spreading the greeting of peace</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الأذكار بعد السلام من الصلاة</h3>",
+   "<h3 class=\"sub\">After the prayer</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الاستغفار و التوبة</h3>",
+   "<h3 class=\"sub\">Seeking forgiveness and repenting</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">التشهد</h3>",
+   "<h3 class=\"sub\">The tashahhud</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">التعريض بالدعاء لطلب الطعام أو الشراب</h3>",
+   "<h3 class=\"sub\">Hinting a request for food or drink</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">التكبير إذا أتى الركن الأسود</h3>",
+   "<h3 class=\"sub\">The takbir at the Black Stone</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">التكبير عند رمي الجمار مع كل حصاة</h3>",
+   "<h3 class=\"sub\">The takbir with each pebble at the stoning</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">التكبير و التسبيح في سير السفر</h3>",
+   "<h3 class=\"sub\">Takbir and tasbih while travelling</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء إذا أفطر عند أهل بيت</h3>",
+   "<h3 class=\"sub\">Breaking the fast as a guest</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء إذا تعس المركوب</h3>",
+   "<h3 class=\"sub\">When the mount stumbles</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء إذا تقلب ليلا</h3>",
+   "<h3 class=\"sub\">When turning over at night</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء إذا نزل المطر</h3>",
+   "<h3 class=\"sub\">When the rain falls</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء إذا نزل مترلا في سفر أو غيره</h3>",
+   "<h3 class=\"sub\">When alighting at a place on a journey</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء بعد التشهد الأخير قبل السلام</h3>",
+   "<h3 class=\"sub\">After the last tashahhud, before the salaam</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء بعد دفن الميت</h3>",
+   "<h3 class=\"sub\">After burying the dead</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء بين الركن اليماني والحجر الأسود</h3>",
+   "<h3 class=\"sub\">Between the Yemeni corner and the Black Stone</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء حينما يقع ما لا يرضاه أو ُ غلب على أمره</h3>",
+   "<h3 class=\"sub\">When something disliked happens or one is overcome</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء على العدو</h3>",
+   "<h3 class=\"sub\">Against an enemy</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء عند إدخال الميت القبر</h3>",
+   "<h3 class=\"sub\">When placing the dead in the grave</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء عند إغماض الميت</h3>",
+   "<h3 class=\"sub\">When closing the eyes of the dead</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء عند إفطار الصائم</h3>",
+   "<h3 class=\"sub\">At the breaking of the faster's fast</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء عند الفراغ من الطعام</h3>",
+   "<h3 class=\"sub\">When finishing food</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء عند رؤية باكورة الثمر</h3>",
+   "<h3 class=\"sub\">On seeing the first fruit of the season</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء قبل إتيان الزوجة</h3>",
+   "<h3 class=\"sub\">Before intimacy with one's spouse</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء قبل الطعام</h3>",
+   "<h3 class=\"sub\">Before food</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء للفرط في الصلاة عليه</h3>",
+   "<h3 class=\"sub\">For a child who died, in the funeral prayer</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء للمتزوج</h3>",
+   "<h3 class=\"sub\">For a newly married person</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء للمريض في عيادته</h3>",
+   "<h3 class=\"sub\">For the sick when visiting them</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء للميت في الصلاة عليه</h3>",
+   "<h3 class=\"sub\">For the dead in the funeral prayer</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء لمن أقرض عند القضاء</h3>",
+   "<h3 class=\"sub\">For a lender when repaying</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء لمن سببته</h3>",
+   "<h3 class=\"sub\">For someone you have reviled</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء لمن صنع إليك معروفا</h3>",
+   "<h3 class=\"sub\">For someone who has done you a kindness</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء لمن عرض عليك ماله</h3>",
+   "<h3 class=\"sub\">For someone who offers you his wealth</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء لمن قال إني أحبك في الله</h3>",
+   "<h3 class=\"sub\">For one who says: I love you for the sake of Allah</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء لمن قال بارك الله فيك</h3>",
+   "<h3 class=\"sub\">For one who says: may Allah bless you</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء لمن قال غفر الله لك</h3>",
+   "<h3 class=\"sub\">For one who says: may Allah forgive you</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء لمن لبس ثوبا جديدا</h3>",
+   "<h3 class=\"sub\">For someone wearing a new garment</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدعاء يوم عرفة</h3>",
+   "<h3 class=\"sub\">On the day of Arafah</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الدُّعاءُ عِنْدَ سَمَاعِ صِياحِ الدِّيكِ ونَهِيقِ الْحِمَارِ</h3>",
+   "<h3 class=\"sub\">On hearing a cock crow or a donkey bray</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الذكر بعد الفراغ من الوضوء</h3>",
+   "<h3 class=\"sub\">After finishing wudu</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الذكر بعد نزول المطر</h3>",
+   "<h3 class=\"sub\">After the rain has fallen</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الذكر عقب السلام من الوتر</h3>",
+   "<h3 class=\"sub\">After the salaam of the witr prayer</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الذكر عند الخروج من المنزل</h3>",
+   "<h3 class=\"sub\">On leaving the house</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الذكر عند المشعر الحرام</h3>",
+   "<h3 class=\"sub\">At the Sacred Monument</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الذكر عند دخول المنزل</h3>",
+   "<h3 class=\"sub\">On entering the house</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الذكر قبل الوضوء</h3>",
+   "<h3 class=\"sub\">Before wudu</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">الصلاة على النبي بعد التشهد</h3>",
+   "<h3 class=\"sub\">Blessing the Prophet after the tashahhud</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">تلقين المحتضر</h3>",
+   "<h3 class=\"sub\">Prompting one who is dying</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">تهنئة المولود له وجوابه</h3>",
+   "<h3 class=\"sub\">Congratulating a new parent, and the reply</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الاستفتاح</h3>",
+   "<h3 class=\"sub\">The opening supplication</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء التعجب والأمر السار</h3>",
+   "<h3 class=\"sub\">On something amazing or pleasing</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء التعزية</h3>",
+   "<h3 class=\"sub\">Offering condolences</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الجلسة بين السجدتين</h3>",
+   "<h3 class=\"sub\">Sitting between the two prostrations</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الخروج من الخلاء</h3>",
+   "<h3 class=\"sub\">On leaving the toilet</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الخروج من المسجد</h3>",
+   "<h3 class=\"sub\">On leaving the mosque</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الخوف من الشرك</h3>",
+   "<h3 class=\"sub\">Fearing falling into shirk</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الذهاب إلى المسجد</h3>",
+   "<h3 class=\"sub\">On going to the mosque</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الرعد</h3>",
+   "<h3 class=\"sub\">On hearing thunder</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الرفع من الركوع</h3>",
+   "<h3 class=\"sub\">Rising from bowing</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الركوب</h3>",
+   "<h3 class=\"sub\">On mounting a ride</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الركوع</h3>",
+   "<h3 class=\"sub\">In bowing</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الريح</h3>",
+   "<h3 class=\"sub\">On a strong wind</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء السجود</h3>",
+   "<h3 class=\"sub\">In prostration</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء السفر</h3>",
+   "<h3 class=\"sub\">On setting out on a journey</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الصائم إذا حضر الطعام ولم يفطر</h3>",
+   "<h3 class=\"sub\">A fasting person when food is served before sunset</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الضيف لصاحب الطعام</h3>",
+   "<h3 class=\"sub\">A guest for his host</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء العطاس</h3>",
+   "<h3 class=\"sub\">On sneezing</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الغضب</h3>",
+   "<h3 class=\"sub\">On anger</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الفزع في النوم و من بُلِيَ بالوحشة</h3>",
+   "<h3 class=\"sub\">On fright in sleep, and for one troubled by loneliness</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الكرب</h3>",
+   "<h3 class=\"sub\">In distress</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء المتزوج و شراء الدابة</h3>",
+   "<h3 class=\"sub\">For the newly married, and on buying an animal</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء المريض الذي يئس من حياته</h3>",
+   "<h3 class=\"sub\">For a sick person who has lost hope of life</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء المسافر إذا أسحر</h3>",
+   "<h3 class=\"sub\">For the traveller in the last part of the night</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء المسافر للمقيم</h3>",
+   "<h3 class=\"sub\">The traveller for those at home</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء المقيم للمسافر</h3>",
+   "<h3 class=\"sub\">Those at home for the traveller</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الهم والحزن</h3>",
+   "<h3 class=\"sub\">In worry and sorrow</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الوسوسة في الصلاة و القراءة</h3>",
+   "<h3 class=\"sub\">On whisperings during the prayer or recitation</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء الوقوف على الصفا والمروة</h3>",
+   "<h3 class=\"sub\">Standing on Safa and Marwa</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء دخول الخلاء</h3>",
+   "<h3 class=\"sub\">On entering the toilet</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء دخول السوق</h3>",
+   "<h3 class=\"sub\">On entering the market</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء دخول القرية أو البلدة</h3>",
+   "<h3 class=\"sub\">On entering a village or town</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء دخول المسجد</h3>",
+   "<h3 class=\"sub\">On entering the mosque</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء رؤية الهلال</h3>",
+   "<h3 class=\"sub\">On seeing the new moon</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء زيارة القبور</h3>",
+   "<h3 class=\"sub\">When visiting the graves</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء سجود التلاوة</h3>",
+   "<h3 class=\"sub\">In the prostration of recitation</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء صلاة الاستخارة</h3>",
+   "<h3 class=\"sub\">The prayer of seeking guidance</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء طرد الشيطان و وساوسه</h3>",
+   "<h3 class=\"sub\">Against Satan and his whisperings</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء قضاء الدين</h3>",
+   "<h3 class=\"sub\">On paying off a debt</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء قنوت الوتر</h3>",
+   "<h3 class=\"sub\">The qunut of the witr prayer</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء كراهية الطيرة</h3>",
+   "<h3 class=\"sub\">Against believing in bad omens</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء لقاء العدو و ذي السلطان</h3>",
+   "<h3 class=\"sub\">On meeting an enemy or a ruler</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء من أصابه وسوسة في الإيمان</h3>",
+   "<h3 class=\"sub\">For one troubled by doubts in faith</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء من أصيب بمصيبة</h3>",
+   "<h3 class=\"sub\">For one struck by a calamity</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء من استصعب عليه أمر</h3>",
+   "<h3 class=\"sub\">When a matter becomes hard</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء من خاف ظلم السلطان</h3>",
+   "<h3 class=\"sub\">For one who fears a ruler's injustice</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء من خشي أن يصيب شيئا بعينه</h3>",
+   "<h3 class=\"sub\">For one who fears the evil eye</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء من رأى مبتلى</h3>",
+   "<h3 class=\"sub\">On seeing someone afflicted</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء نباح الكلاب بالليل</h3>",
+   "<h3 class=\"sub\">On dogs barking at night</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء ُلبْس الثوب</h3>",
+   "<h3 class=\"sub\">On putting on a garment</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">دعاء ُلبْس الثوب الجديد</h3>",
+   "<h3 class=\"sub\">On putting on a new garment</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ذكر الرجوع من السفر</h3>",
+   "<h3 class=\"sub\">On returning from a journey</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">فضل التسبيح و التحميد، و التهليل، و التكبير</h3>",
+   "<h3 class=\"sub\">The merit of tasbih, tahmid, tahlil and takbir</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">فضل الصلاة على النبي صلى الله عليه و سلم</h3>",
+   "<h3 class=\"sub\">The merit of blessing the Prophet, peace be upon him</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">فضل عيادة المريض</h3>",
+   "<h3 class=\"sub\">The merit of visiting the sick</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">كفارة المجلس</h3>",
+   "<h3 class=\"sub\">The expiation for a gathering</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">كيف كان النبي يسبح</h3>",
+   "<h3 class=\"sub\">How the Prophet glorified Allah</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">كيف يرد السلام على الكافر إذا سلم</h3>",
+   "<h3 class=\"sub\">How to return the greeting of a non-Muslim</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">كيف يلبي المحرم في الحج أو العمرة</h3>",
+   "<h3 class=\"sub\">How one in ihram says the talbiyah</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يعصم الله به من الدجال</h3>",
+   "<h3 class=\"sub\">What Allah protects with against the Dajjal</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يعوذ به الأولاد</h3>",
+   "<h3 class=\"sub\">What children are protected with</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يفعل من أتاه أمر يسره</h3>",
+   "<h3 class=\"sub\">What to do when something pleasing happens</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يفعل من رأى الرؤيا أو الحلم</h3>",
+   "<h3 class=\"sub\">What to do about a dream or a vision</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يقال عند الفزع</h3>",
+   "<h3 class=\"sub\">What to say on being frightened</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يقال في المجلس</h3>",
+   "<h3 class=\"sub\">What to say in a gathering</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يقال للكافر إذا عطس فحمد الله</h3>",
+   "<h3 class=\"sub\">What to say to a non-Muslim who sneezes and praises Allah</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يقول إذا وضع ثوبه</h3>",
+   "<h3 class=\"sub\">What to say when putting down a garment</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يقول الصائم إذا سابه أحد</h3>",
+   "<h3 class=\"sub\">What the fasting person says when insulted</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يقول المسلم إذا زكي</h3>",
+   "<h3 class=\"sub\">What to say when praised</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يقول المسلم إذا مدح المسلم</h3>",
+   "<h3 class=\"sub\">What a Muslim says when praising another</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يقول عند الذبح أو النحر</h3>",
+   "<h3 class=\"sub\">What to say at slaughter or sacrifice</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يقول لرد كيد مردة الشياطين</h3>",
+   "<h3 class=\"sub\">What to say against the plots of the rebellious devils</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يقول من أتاه أمر يسره أو يكرهه</h3>",
+   "<h3 class=\"sub\">What to say when something pleasing or disliked happens</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يقول من أحس وجعا في جسده</h3>",
+   "<h3 class=\"sub\">What to say when pain is felt in the body</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يقول من خاف قوما</h3>",
+   "<h3 class=\"sub\">What to say when afraid of a people</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">ما يقول ويفعل من أذنب ذنبا</h3>",
+   "<h3 class=\"sub\">What to say and do after committing a sin</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">من أدعية الاستسقاء</h3>",
+   "<h3 class=\"sub\">Supplications for rain</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">من أدعية الاستصحاء</h3>",
+   "<h3 class=\"sub\">Supplications for the rain to stop</h3>"
+  ],
+  [
+   "<h3 class=\"sub\">من أنواع الخير والآداب الجامعة</h3>",
+   "<h3 class=\"sub\">Kinds of good and all-embracing manners</h3>"
+  ],
+  [
+   "<h1>أدعية المريض والميت</h1>",
+   "<h1>The supplications of the sick and of the dead</h1>"
+  ],
+  [
+   "› أدعية المريض والميت",
+   "› The supplications of the sick and of the dead"
+  ],
+  [
+   "— سعيد بن علي بن وهف القحطاني. وتخريج كل ذكر مذكور معه كما في الأصل.",
+   "— Sa'id ibn Ali ibn Wahf al-Qahtani. Each remembrance is given with its grading exactly as in the original."
+  ]
+ ],
+ "attr_strings": {
+  "حصن المسلم من أذكار الكتاب والسنة — سعيد بن علي بن وهف القحطاني": "Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani"
+ },
+ "title": "The supplications of the sick and of the dead | Jannat Al-Qur'an",
+ "description": "The supplications of the sick and of the dead from Hisn al-Muslim, with the grading of each one."
+}

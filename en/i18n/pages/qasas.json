@@ -1,0 +1,25 @@
+{
+ "id": "qasas",
+ "ar_file": "qasas/index.html",
+ "ar_path": "/qasas/",
+ "en_path": "/en/qasas/",
+ "status": "translated",
+ "strings": {
+  "قصص الأنبياء | جنة القرءان": "Stories of the Prophets | Jannat Al-Qur'an",
+  "جنة القرءان": "Jannat Al-Qur'an",
+  "› قصص الأنبياء": "› Stories of the Prophets",
+  "قصص الأنبياء": "Stories of the Prophets",
+  "قصة كل نبي من آيات القرآن نفسه، بالترتيب وبمواضع الآيات.": "The story of each prophet told from the verses of the Qur'an itself, in order and with the places of the verses.",
+  "الرئيسية": "Home",
+  "قصة كل نبي من آيات القرآن نفسه: اختر النبي ثم اقرأ الآيات التي تحكي قصته، ومعها زر تفسير المقطع.": "Each prophet's story from the Qur'an's own verses: pick a prophet, then read the verses that tell his story, with a button to the tafsir of the passage.",
+  "سماع ومشاهدة السلسلة كاملة عند صاحبها:": "Watch and listen to the full series at its source:",
+  "قناة د. طارق السويدان الرسمية على يوتيوب ↗": "Dr. Tareq Al-Suwaidan's official YouTube channel ↗",
+  "و": "and",
+  "صفحة البرنامج في موقعه الرسمي ↗": "the programme's page on his official site ↗",
+  ". الموقع لا يستضيف أي فيديو أو صوت من السلسلة، والروابط تنقل إلى مصدرها الرسمي.": ". This site hosts no video or audio from the series; the links take you to the official source.",
+  "نسخة ثابتة من قسم «قصص الأنبياء» في تطبيق جنة القرءان. المصادر مكتوبة جوه المحتوى.": "A static copy of the Stories of the Prophets section of the Jannat Al-Qur'an app. Sources are given inside the content.",
+  "تطبيق الأندرويد": "Android app"
+ },
+ "title": "Stories of the Prophets | Jannat Al-Qur'an",
+ "description": "The story of each prophet told from the verses of the Qur'an itself, in order and with the places of the verses."
+}

@@ -1,0 +1,30 @@
+{
+ "id": "ayah-week-2026-12-18",
+ "ar_file": "ayah-week/2026-12-18.html",
+ "ar_path": "/ayah-week/2026-12-18.html",
+ "en_path": "/en/ayah-week/2026-12-18.html",
+ "status": "translated",
+ "title": "Verse of the week: Surah al-Kahf — verse 10 | Jannat Al-Qur'an",
+ "description": "The verse of the week from Surah al-Kahf with Tafsir al-Muyassar, a reflection question and an image card to share.",
+ "strings": {
+  "آية الأسبوع: سُورَةُ الكَهۡفِ — الآية ١٠ | جنة القرءان": "Verse of the week: Surah al-Kahf — verse 10 | Jannat Al-Qur'an",
+  "جنة القرءان": "Jannat Al-Qur'an",
+  "آية الأسبوع": "Verse of the week",
+  "سورة سُورَةُ الكَهۡفِ — الآية ١٠ · أسبوع ١٨ ديسمبر ٢٠٢٦": "Surah al-Kahf — verse 10 · week of 18 December 2026",
+  "تفسير الميسر": "Tafsir al-Muyassar",
+  "المصدر: التفسير الميسر — quranenc.com": "Source: Tafsir al-Muyassar — quranenc.com",
+  "سؤال تدبر": "Reflection question",
+  "بطاقة للمشاركة": "A card to share",
+  "كل الأسابيع ›": "All weeks ›",
+  "سورة الكهف كاملة ›": "Surah al-Kahf in full ›",
+  "النص بالرسم العثماني كما في المصحف · جنة القرءان": "Text in the Uthmani script as in the mushaf · Jannat Al-Qur'an"
+ },
+ "blocks": {
+  "إِذْ أَوَى ٱلْفِتْيَةُ إِلَى ٱلْكَهْفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا": "<div class=\"ar\" lang=\"ar\" dir=\"rtl\">إِذْ أَوَى ٱلْفِتْيَةُ إِلَى ٱلْكَهْفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا</div><div class=\"tr\" lang=\"en\" dir=\"ltr\" style=\"margin-top:10px;font-size:17px;line-height:1.7\">When the young men fled for refuge to the Cave and said: Our Lord! Give us mercy from Thy presence, and shape for us right conduct in our plight.</div><div class=\"tr-credit\" lang=\"en\" dir=\"ltr\" style=\"margin-top:6px;font-size:12px;opacity:.8\">Translation: Mohammed Marmaduke Pickthall, The Meaning of the Glorious Koran (1930). Public domain.</div>"
+ },
+ "allow_arabic": [
+  "إِذْ أَوَى ٱلْفِتْيَةُ إِلَى ٱلْكَهْفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا",
+  "اذكر -أيها الرسول- حين لجأ الشبَّان المؤمنون إلى الكهف؛ خشية من فتنة قومهم لهم، وإرغامهم على عبادة الأصنام، فقالوا: ربنا أعطنا مِن عندك رحمة، تثبتنا بها، وتحفظنا من الشر، ويسِّر لنا الطريق الصواب الذي يوصلنا إلى العمل الذي تحب، فنكون راشدين غير ضالين.",
+  "الفتية سألوا الله ثلاثًا: رحمة من عنده، وتثبيتًا، وتيسيرًا للأمر الرشد. اكتب في سطر: إيه أصغر قرار في يومك تقدر تبدأه بنفس الدعاء؟"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "ayah-week",
+ "ar_file": "ayah-week/index.html",
+ "ar_path": "/ayah-week/",
+ "en_path": "/en/ayah-week/",
+ "status": "translated",
+ "title": "Verse of the week — archive | Jannat Al-Qur'an",
+ "description": "The verse of the week archive: every week a verse with its tafsir and a reflection question, and every week a fixed page at its own link.",
+ "strings": {
+  "آية الأسبوع — الأرشيف | جنة القرءان": "Verse of the week — archive | Jannat Al-Qur'an",
+  "جنة القرءان": "Jannat Al-Qur'an",
+  "آية الأسبوع — الأرشيف": "Verse of the week — archive",
+  "كل أسبوع صفحة جديدة، والقديمة تفضل موجودة برابطها.": "Every week a new page, and the old ones stay at their own link.",
+  "١٨ ديسمبر ٢٠٢٦ — سورة الكهف، الآية ١٠": "18 December 2026 — Surah al-Kahf, verse 10",
+  "ربنا آتنا من لدنك رحمة وهيّئ لنا من أمرنا رشدًا": "ربنا آتنا من لدنك رحمة وهيّئ لنا من أمرنا رشدًا",
+  "النص بالرسم العثماني كما في المصحف · جنة القرءان": "Text in the Uthmani script as in the mushaf · Jannat Al-Qur'an"
+ },
+ "allow_arabic": [
+  "ربنا آتنا من لدنك رحمة وهيّئ لنا من أمرنا رشدًا"
+ ],
+ "blocks": {
+  "ربنا آتنا من لدنك رحمة وهيّئ لنا من أمرنا رشدًا": "<div class=\"ar\" lang=\"ar\" dir=\"rtl\">ربنا آتنا من لدنك رحمة وهيّئ لنا من أمرنا رشدًا</div><div class=\"tr\" lang=\"en\" dir=\"ltr\" style=\"margin-top:10px;font-size:17px;line-height:1.7\">When the young men fled for refuge to the Cave and said: Our Lord! Give us mercy from Thy presence, and shape for us right conduct in our plight.</div><div class=\"tr-credit\" lang=\"en\" dir=\"ltr\" style=\"margin-top:6px;font-size:13px;opacity:.8\">Translation: Mohammed Marmaduke Pickthall, The Meaning of the Glorious Koran (1930). Public domain.</div>"
+ }
+}

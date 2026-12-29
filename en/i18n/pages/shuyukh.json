@@ -1,0 +1,15 @@
+{
+ "id": "shuyukh",
+ "ar_file": "shuyukh/index.html",
+ "ar_path": "/shuyukh/",
+ "en_path": "/en/shuyukh/",
+ "status": "translated",
+ "title": "Scholars encyclopedia | Jannat Al-Qur'an",
+ "description": "The scholars encyclopedia: biographies of the ummah's notable figures.",
+ "strings": {
+  "موسوعة الشيوخ — جنة القرءان": "Scholars encyclopedia | Jannat Al-Qur'an",
+  "العودة إلى جنة القرءان": "Back to Jannat Al-Qur'an",
+  "موسوعة الشيوخ": "Scholars encyclopedia",
+  "تُنشأ النسخة الكاملة تلقائيًا من مستودع موسوعة الشيوخ أثناء بناء موقع جنة القرءان.": "The full version is generated automatically from the scholars encyclopedia repository while the Jannat Al-Qur'an site is built."
+ }
+}

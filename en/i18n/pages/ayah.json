@@ -1,0 +1,17 @@
+{
+ "id": "ayah",
+ "ar_file": "ayah/index.html",
+ "ar_path": "/ayah/",
+ "en_path": "/en/ayah/",
+ "status": "translated",
+ "title": "Verse tafsir | Jannat Al-Qur'an",
+ "description": "The verse tafsir now lives inside the tafsir section.",
+ "strings": {
+  "تفسير الآية | جنة القرءان": "Verse tafsir | Jannat Al-Qur'an",
+  "جنة القرءان": "Jannat Al-Qur'an",
+  "التفسير": "Tafsir",
+  "تفسير الآية بقى جوه قسم التفسير.": "The verse tafsir is now inside the tafsir section.",
+  "افتح التفسير ←": "Open the tafsir ←",
+  "إذا لم تُفتح الصفحة تلقائيًا، فاضغط على الرابط أعلاه.": "If the page does not open by itself, tap the link above."
+ }
+}

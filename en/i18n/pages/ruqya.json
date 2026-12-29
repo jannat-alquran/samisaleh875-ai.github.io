@@ -1,0 +1,16 @@
+{
+ "id": "ruqya",
+ "ar_file": "ruqya/index.html",
+ "ar_path": "/ruqya/",
+ "en_path": "/en/ruqya/",
+ "status": "translated",
+ "strings": {
+  "جاري التحويل… | جنة القرءان": "Moved: the page has a new address | Jannat Al-Qur'an",
+  "الصفحة اتنقلت لمكانها الصح.": "This page has moved to its right place.",
+  "افتح الصفحة": "Open the page",
+  "اضغط هنا لو التحويل ما اشتغلش": "Tap here if the redirect did not work",
+  "جنة القرءان": "Jannat Al-Qur'an"
+ },
+ "title": "Moved: the page has a new address | Jannat Al-Qur'an",
+ "description": "This page has moved to its right place on the site."
+}

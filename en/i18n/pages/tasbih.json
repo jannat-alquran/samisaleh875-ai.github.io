@@ -1,0 +1,32 @@
+{
+ "id": "tasbih",
+ "ar_file": "tasbih/index.html",
+ "ar_path": "/tasbih/",
+ "en_path": "/en/tasbih/",
+ "status": "translated",
+ "title": "Tasbih counter — count on your device | Jannat Al-Qur'an",
+ "description": "A simple digital tasbih: choose the dhikr, tap to count, and the count is saved on your device.",
+ "strings": {
+  "المسبحة — عدّ التسبيح على جهازك — جنة القرءان": "Tasbih counter — count on your device | Jannat Al-Qur'an",
+  "جنة القرءان": "Jannat Al-Qur'an",
+  "المسبحة": "Tasbih counter",
+  "اختر الذكر وشكل العدّاد، واضغط العدّ. العدد والصوت والشكل محفوظين على جهازك.": "Choose the dhikr and the style of the counter, then tap to count. The count, the sound and the style are saved on your device.",
+  "سبحان الله": "Glory be to Allah",
+  "الحمد لله": "All praise is for Allah",
+  "الله أكبر": "Allah is the Greatest",
+  "لا إله إلا الله": "There is no god but Allah",
+  "أستغفر الله": "I seek Allah's forgiveness",
+  "لا حول ولا قوة إلا بالله": "There is no power and no strength except with Allah",
+  "كلاسيكي": "Classic",
+  "خشبي": "Wooden",
+  "رخام": "Marble",
+  "ليلي": "Night",
+  "٠": "0",
+  "اضغط للتسبيح": "Tap to count",
+  "🔊 الصوت: مفتوح": "🔊 Sound: on",
+  "تصفير العدّ": "Reset the count",
+  "الذكر اللي بعده": "Next dhikr",
+  "الهدف ٣٣ لكل ذكر افتراضيًا، والعدّ بيحفظ تلقائيًا. المسبحة أداة عدّ فقط، والذكر نفسه هو العمل.": "The target is 33 for each dhikr by default, and the count saves automatically. The tasbih is only a counting tool; the dhikr itself is the deed.",
+  "النص بالرسم العثماني كما في المصحف · جنة القرءان": "Text in the Uthmani script as in the mushaf · Jannat Al-Qur'an"
+ }
+}

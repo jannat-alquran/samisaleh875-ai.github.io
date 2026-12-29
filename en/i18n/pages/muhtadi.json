@@ -1,0 +1,41 @@
+{
+ "id": "muhtadi",
+ "ar_file": "muhtadi/index.html",
+ "ar_path": "/muhtadi/",
+ "en_path": "/en/muhtadi/",
+ "status": "translated",
+ "title": "Portal for new Muslims | Jannat Al-Qur'an",
+ "description": "Whoever wants to enter Islam needs no one's permission. Here are simple steps, with the evidences.",
+ "strings": {
+  "بوابة المهتدين الجدد | جنة القرءان": "Portal for new Muslims | Jannat Al-Qur'an",
+  "جنة القرءان": "Jannat Al-Qur'an",
+  "› بوابة المهتدين الجدد": "› Portal for new Muslims",
+  "بوابة المهتدين الجدد": "Portal for new Muslims",
+  "من يريد الدخول في الإسلام لا يحتاج إذنًا من أحد، وهنا خطوات مبسّطة مع الأدلة.": "Whoever wants to enter Islam needs no one's permission. Here are simple steps, with the evidences.",
+  "الرئيسية": "Home",
+  "١. الشهادتان": "1. The two testimonies",
+  "٢. الاغتسال": "2. The full bath",
+  "٣. تعلّم الفرائض على مهل": "3. Learning the obligations at an easy pace",
+  "٤. ابدأ بالصلاة": "4. Start with the prayer",
+  "٥. تعلّم القرآن بالتدريج": "5. Learn the Qur'an gradually",
+  "٦. اسأل أهل العلم ولا تسأل وحدك": "6. Ask the people of knowledge, do not ask alone",
+  "المصدر:": "Source:",
+  "بوابة دار الإفتاء": "the Dar al-Ifta portal",
+  "للتفاصيل والفتوى.": "for details and fatwa.",
+  "نسخة ثابتة من قسم «بوابة المهتدين الجدد» في تطبيق جنة القرءان. المصادر مكتوبة جوه المحتوى.": "A fixed copy of the \"Portal for new Muslims\" section of the Jannat Al-Qur'an app. The sources are named within the content."
+ },
+ "allow_arabic": [
+  "من يريد الدخول في الإسلام لا يحتاج إذنًا من أحد، ولا مكانًا معيّنًا، ولا شهادة من جهة: يكفيه أن ينطق بالشهادتين صادقًا، ثم يتعلّم على مهل. وهذه بداية مرتّبة.",
+  "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللهِ",
+  "معناها: لا معبود بحق إلا الله وحده، ومحمد رسول الله أرسله بالهدى. تُقال باللسان مع تصديق القلب، ويُستحب أن يشهد عليها شهود.",
+  "بعد الشهادتين يُستحب الغُسل الكامل بنية الطهارة استعدادًا للصلاة.",
+  "الصلوات الخمس، والزكاة، وصوم رمضان، وحج البيت لمن استطاع إليه سبيلًا. لا تُلزم نفسك بكل شيء في يوم واحد؛ التعلّم تدريجي والله غفور رحيم.",
+  "اعرف مواقيت الصلاة والقبلة، ثم تعلّم الوضوء والصلوات الخمس واحدة واحدة.",
+  "ابدأ بسورة الفاتحة وقصار السور: اقرأ النص العثماني، واسمع التلاوة، واقرأ التفسير الميسّر لفهم المعنى.",
+  "ما يشتبه عليك في العبادة أو في حياتك اليومية اسأل عنه جهة فتوى موثوقة، وابحث عن رفقة صالحة تعينك.",
+  "التسجيل الرسمي ليس شرطًا لدخول الإسلام؛ ومن أراد تسجيل إسلامه رسميًا فمراجعة الجهة الحكومية المختصة تُسهّل إجراءاته.",
+  "دار الإفتاء المصرية — How to become a Muslim",
+  "، و"
+ ],
+ "arabic_note": true
+}

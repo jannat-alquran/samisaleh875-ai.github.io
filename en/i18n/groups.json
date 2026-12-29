@@ -1,0 +1,47 @@
+{
+ "hadith_books": {
+  "صحيح البخاري": "Sahih al-Bukhari",
+  "صحيح مسلم": "Sahih Muslim",
+  "سنن أبي داود": "Sunan Abu Dawud",
+  "سنن ابن ماجه": "Sunan Ibn Majah",
+  "موطأ مالك": "Muwatta Malik",
+  "سنن النسائي": "Sunan an-Nasa'i",
+  "الأربعين النووية": "The Forty of al-Nawawi",
+  "الأحاديث القدسية": "The sacred hadiths",
+  "جامع الترمذي": "Jami' at-Tirmidhi"
+ },
+ "grading": {
+  "صحيح": "Authentic",
+  "حسن": "Good",
+  "ضعيف": "Weak",
+  "صحيح أو حسن": "Authentic or good",
+  "موضوع": "Fabricated",
+  "حسن صحيح": "Good, authentic",
+  "صحيح لغيره": "Authentic through another chain"
+ },
+ "ulama_labels": {
+  "التصنيف": "Category",
+  "البلد": "Country",
+  "المذهب": "School",
+  "الميلاد": "Born",
+  "الوفاة": "Died",
+  "أشهر التسجيلات": "Best-known recordings",
+  "المصدر": "Source",
+  "الاسم الكامل": "Full name",
+  "الكنية": "Kunya",
+  "أشهر الكتب": "Best-known books",
+  "تلاميذه": "His students",
+  "شيوخه": "His teachers",
+  "النبذة": "Biography"
+ },
+ "common": {
+  "الموسوعة": "The encyclopedia",
+  "موسوعة العلماء": "Scholars encyclopedia",
+  "قراء": "Reciters",
+  "المصدر": "Source",
+  "الرئيسية": "Home",
+  "التنقل": "Navigation",
+  "كل الأقسام": "All sections",
+  "النص العربي هو الأصل": "The Arabic text is the original"
+ }
+}

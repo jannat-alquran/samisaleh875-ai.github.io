@@ -154,5 +154,9 @@
  "nav.allLinks": {
   "ar": "كل روابطي",
   "en": "All my links"
+ },
+ "nav.android_app": {
+  "ar": "تطبيق الأندرويد",
+  "en": "Android app"
  }
 }

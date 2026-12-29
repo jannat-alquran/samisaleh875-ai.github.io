@@ -1,0 +1,23 @@
+{
+ "id": "kids-qisas",
+ "ar_file": "kids/qisas/index.html",
+ "ar_path": "/kids/qisas/",
+ "en_path": "/en/kids/qisas/",
+ "status": "translated",
+ "strings": {
+  "قصص الأنبياء للأطفال | جنة القرءان": "Stories of the Prophets for children | Jannat Al-Qur'an",
+  "جنة القرءان": "Jannat Al-Qur'an",
+  "ركن الأطفال": "Children's corner",
+  "› قصص الأنبياء": "› Stories of the Prophets",
+  "📖 قصص الأنبياء": "📖 Stories of the Prophets",
+  "قصص من القرآن بكلام سهل للأطفال. كل قصة في صفحة، ومصدرها مكتوب تحتها.": "Stories from the Qur'an in simple words for children. Each story has its own page, with its source written below it.",
+  "قصة آدم عليه السلام": "The story of Adam, peace be upon him",
+  "قصة قصيرة بكلام سهل، ومصدرها من القرآن.": "A short story in simple words, sourced from the Qur'an.",
+  "قصة نوح عليه السلام": "The story of Noah, peace be upon him",
+  "قصة إبراهيم عليه السلام": "The story of Abraham, peace be upon him",
+  "قصص الأنبياء للأطفال بكلام سهل ومصادرها من القرآن: آدم ونوح وإبراهيم عليهم السلام.": "Stories of the Prophets for children in simple words, sourced from the Qur'an: Adam, Noah and Abraham, peace be upon them.",
+  "تطبيق الأندرويد": "Android app"
+ },
+ "title": "Stories of the Prophets for children | Jannat Al-Qur'an",
+ "description": "Stories of the Prophets for children in simple words, sourced from the Qur'an: Adam, Nuh and Ibrahim, peace be upon them."
+}

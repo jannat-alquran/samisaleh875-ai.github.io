@@ -1,0 +1,23 @@
+{
+ "id": "problems",
+ "ar_file": "problems/index.html",
+ "ar_path": "/problems/",
+ "en_path": "/en/problems/",
+ "status": "translated",
+ "title": "When something is weighing on you | Jannat Al-Qur'an",
+ "description": "Twenty-six things people carry, each with a short word of guidance and a verse to hold on to.",
+ "strings": {
+  "ابحث بمشكلتك": "Search by what you are facing",
+  "اكتب اللي حاسس بيه بكلامك، وهتلاقي كلام بسيط وآية تخص اللي إنت فيه.": "Write what you are feeling in your own words, and you will find a few simple words and a verse that speaks to it.",
+  "كل الآيات من المصحف العثماني": "All verses from the Uthmani mushaf",
+  "مفيش حاجة بالكلمة دي. جرّب كلمة تانية زي «خوف» أو «رزق» أو «صبر»، أو ابدأ من قسم": "Nothing matches that word. Try another word, such as “fear”, “provision” or “patience”, or start from the section",
+  "الأذكار": "Remembrances",
+  "دفتر التدبر": "The reflection journal",
+  "بطاقات الآيات": "Verse cards",
+  "الكلام هنا نصيحة عامة ومش فتوى. في الأحكام والمسائل الشخصية، ارجع لأهل العلم الثقات، وفي الحالات النفسية الصعبة استشر طبيبًا.": "What is here is general advice, not a fatwa. For rulings and personal matters, go to trustworthy scholars, and in difficult psychological cases consult a doctor.",
+  "الرئيسية": "Home"
+ },
+ "attr_strings": {
+  "اكتب مشكلتك": "Write what you are facing"
+ }
+}

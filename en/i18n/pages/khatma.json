@@ -1,0 +1,29 @@
+{
+ "id": "khatma",
+ "ar_file": "khatma/index.html",
+ "ar_path": "/khatma/",
+ "en_path": "/en/khatma/",
+ "status": "translated",
+ "title": "Family khatmah — share out the juz' and follow the completion | Jannat Al-Qur'an",
+ "description": "Family khatmah: write the names of the family, share out the thirty juz' of the Qur'an among them, and follow who has finished.",
+ "strings": {
+  "ختمة العيلة — وزّع الأجزاء وتابعوا الختمة | جنة القرءان": "Family khatmah — share out the juz' and follow the completion | Jannat Al-Qur'an",
+  "ختمة العيلة": "Family khatmah",
+  "اكتب أسماء أهل البيت، وزّع عليهم أجزاء القرآن التلاتين، وتابعوا مين خلّص.": "Write the names of the family, share out the thirty juz' of the Qur'an among them, and follow who has finished.",
+  "تنبيه مهم: الختمة بتتحفظ في اللينك نفسه، ومفيش كلمة سر. أي حد معاه اللينك يقدر يفتحه ويعدّل فيه. ابعت اللينك لأهل البيت بس.": "Important: the khatmah is saved in the link itself, with no password. Anyone with the link can open it and edit it. Send the link only to your family.",
+  "تقدّم الختمة": "Khatmah progress",
+  "لسه مفيش حد اتضاف.": "Nobody has been added yet.",
+  "اعمل لينك المشاركة": "Make the sharing link",
+  "انسخ اللينك": "Copy the link",
+  "ابدأ ختمة جديدة": "Start a new khatmah",
+  "ده اللينك اللي تبعته لأهل البيت. أي تعديل بعد كده محتاج لينك جديد، فاضغط «اعمل لينك المشاركة» تاني وابعته.": "This is the link you send to your family. Any edit after that needs a new link, so press \"Make the sharing link\" again and send it.",
+  "أهل الختمة": "Members of the khatmah",
+  "ضيف": "Add",
+  "إزاي بيشتغل": "How it works",
+  "الموقع ساكن ومفيش سيرفر بيحفظ حاجة، فحالة الختمة بتتحفظ جوه اللينك نفسه: تكتب الأسماء وتعلّم الأجزاء، وتضغط «اعمل لينك المشاركة»، وتبعته لأهل البيت. اللي يفتح اللينك يشوف نفس الحالة ويكمّل، وبعد ما يعلّم اللي خلّصه يعمل لينك جديد ويبعته تاني. اللي على الجهاز بس محفوظ كمان لو قفلت الصفحة.": "The site is static and no server stores anything, so the state of the khatmah is saved inside the link itself: you write the names and mark the juz', press \"Make the sharing link\", and send it to your family. Whoever opens the link sees the same state and carries on; when they mark what they have finished they make a new link and send it back. What is on the device is saved too, if you close the page.",
+  "الرئيسية": "Home",
+  "مراجعة التسميع": "Recitation review",
+  "مخطط رمضان": "Ramadan planner",
+  "اتصل بنا": "Contact us"
+ }
+}

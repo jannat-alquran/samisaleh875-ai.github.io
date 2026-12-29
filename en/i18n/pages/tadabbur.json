@@ -1,0 +1,78 @@
+{
+ "id": "tadabbur",
+ "ar_file": "tadabbur/index.html",
+ "ar_path": "/tadabbur/",
+ "en_path": "/en/tadabbur/",
+ "status": "translated",
+ "title": "The reflection journal | Jannat Al-Qur'an",
+ "description": "Pick a verse, write what you understood from it in your own words, and it is saved on your device alone. No account, and nothing leaves your device.",
+ "strings": {
+  "جنة القرءان": "Jannat Al-Qur'an",
+  "› دفتر التدبر": "› The reflection journal",
+  "دفتر التدبر": "The reflection journal",
+  "اختر آية، اكتب اللي فهمته منها بكلامك، ويتحفظ في جهازك انت لوحدك. مفيش حساب، ومفيش حاجة بتطلع من جهازك.": "Pick a verse, write what you understood from it in your own words, and it is saved on your device alone. No account, and nothing leaves your device.",
+  "سؤال النهارده:": "Today's question:",
+  "١) اختر آية": "1) Pick a verse",
+  "٢) اكتب تدبرك": "2) Write your reflection",
+  "💾 احفظ التدبر": "💾 Save the reflection",
+  "مسح الكتابة": "Clear the writing",
+  "٣) تدبراتك المحفوظة (": "3) Your saved reflections (",
+  "دفتر التدبر — إيه الفكرة": "The reflection journal: what it is",
+  "الدفتر بيديك آية كل مرة، وتكتب تحتها تدبرك في سطرين، ويتحفظ على جهازك وحده بدون حساب ولا إرسال. والأ": "The journal gives you a verse each time; you write your reflection under it in two lines, and it is saved on your device alone, with no account and nothing sent. And the",
+  "إيه اللي في الآية دي يخصّك انت دلوقتي في يومك؟": "What in this verse concerns you, today, in your own day?",
+  "إيه عمل واحد تقدر تعمله النهارده بسبب الآية دي؟": "What one action can you do today because of this verse?",
+  "إيه حاجة في الآية دي محتاج تسأل عنها أو تفهمها أكتر؟": "What in this verse do you need to ask about or understand better?",
+  "لو الآية دي اتعملت في بيتك، هيتغيّر إيه؟": "If this verse were lived in your home, what would change?",
+  "إيه نعمة في الآية دي نسيت تشكر الله عليها؟": "What blessing in this verse have you forgotten to thank Allah for?",
+  "إيه خوف أو همّ في قلبك والآية دي بتطمّنك فيه؟": "What fear or worry in your heart does this verse reassure you about?",
+  "إيه وعد في الآية دي تحب تفتكره لما تضيق؟": "What promise in this verse would you like to remember when things get tight?",
+  "مين شخص تحب تكلّمه في معنى الآية دي؟": "Who would you like to speak to about the meaning of this verse?",
+  "إيه عادة صغيرة تحب تبدأها من بكرة وتكون من الآية دي؟": "What small habit would you like to start tomorrow, taken from this verse?",
+  "إيه آية تانية الآية دي فكّرتك بيها؟": "What other verse does this one remind you of?",
+  "آيات جاهزة للتدبر": "Verses ready for reflection",
+  "دي الآيات اللي الدفتر بيعرضها للاختيار، وكل واحدة بلينك على سورتها في المصحف:": "These are the verses the journal offers you to choose from, each with a link to its surah in the mushaf:",
+  "اقرأ السورة": "Read the surah",
+  "الدفتر بيديك آية كل مرة، وتكتب تحتها تدبرك في سطرين، ويتحفظ على جهازك وحده بدون حساب ولا إرسال. والأسئلة اللي بيسألها كل يوم عشرة، بتتغيّر بالدور:": "The journal gives you a verse each time; you write your reflection under it in two lines, and it is saved on your device alone, with no account and nothing sent. It asks ten questions, and they rotate:",
+  "ولو حبيت تسمع أو تفسّر:": "And if you want to listen or read a tafsir:",
+  "القرّاء": "The reciters",
+  "المصحف كاملًا": "The full mushaf",
+  "الأذكار": "Remembrances",
+  "الحديث": "Hadith",
+  "كل الأقسام": "All sections",
+  "٤) نسخة احتياطية": "4) A backup",
+  "التدبرات محفوظة في المتصفح بس. لو مسحت بيانات المتصفح هتضيع، فخد نسخة من وقت للتاني.": "Reflections are saved in the browser only. If you clear the browser's data they are lost, so take a backup from time to time.",
+  "⬇ نزّل نسخة احتياطية": "⬇ Download a backup",
+  "⬆ استرجع من نسخة": "⬆ Restore from a backup",
+  "الرئيسية": "Home",
+  "سياسة الخصوصية": "Privacy policy",
+  "الشروط والأحكام": "Terms and conditions",
+  "اتصل بنا": "Contact us",
+  "حقوق الملكية": "Copyright"
+ },
+ "post_regex": [
+  [
+   ">الرئيسية<",
+   ">Home<"
+  ],
+  [
+   ">سياسة الخصوصية<",
+   ">Privacy policy<"
+  ],
+  [
+   ">الشروط والأحكام<",
+   ">Terms and conditions<"
+  ],
+  [
+   ">اتصل بنا<",
+   ">Contact us<"
+  ],
+  [
+   ">حقوق الملكية<",
+   ">Copyright<"
+  ]
+ ],
+ "placeholder_short": {
+  "*": "Write your reflection…"
+ },
+ "lift": []
+}

@@ -1,0 +1,26 @@
+{
+ "id": "balad",
+ "ar_file": "balad/index.html",
+ "ar_path": "/balad/",
+ "en_path": "/en/balad/",
+ "status": "translated",
+ "title": "Your country portal — official fatwa authority and prayer times | Jannat Al-Qur'an",
+ "description": "Choose your country to see its official fatwa authority and today's prayer times in its capital.",
+ "strings": {
+  "بوابة بلدك — جهة الفتوى الرسمية ومواقيت الصلاة — جنة القرءان": "Your country portal — official fatwa authority and prayer times | Jannat Al-Qur'an",
+  "جنة القرءان": "Jannat Al-Qur'an",
+  "بوابة بلدك": "Your country portal",
+  "اختر بلدك: تشوف جهة الفتوى الرسمية فيه، ومواقيت الصلاة اليوم في عاصمته.": "Choose your country to see its official fatwa authority and today's prayer times in its capital.",
+  "البلد": "Country",
+  "مصر": "Egypt",
+  "السعودية": "Saudi Arabia",
+  "الأردن": "Jordan",
+  "المغرب": "Morocco",
+  "تركيا": "Türkiye",
+  "إندونيسيا": "Indonesia",
+  "الإمارات": "United Arab Emirates",
+  "قطر": "Qatar",
+  "جهات الفتوى المذكورة هي الجهات الرسمية في بلدها، والروابط مفحوصة. المواقيت من خدمة AlAdhan وتُحسب بطريقة البلد، وتظل تقديرية فالأفضل مطابقتها مع مسجدك.": "The fatwa authorities listed are the official ones in their countries, and the links have been checked. Prayer times come from the AlAdhan service and are calculated by each country's method; they remain estimates, so it is best to check them against your own mosque.",
+  "النص بالرسم العثماني كما في المصحف · جنة القرءان": "Text in the Uthmani script as in the mushaf · Jannat Al-Qur'an"
+ }
+}
