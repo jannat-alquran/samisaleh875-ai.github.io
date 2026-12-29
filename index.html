@@ -1313,7 +1313,7 @@ b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='ligh
   var box=document.getElementById('jndTimes'); if(!box) return [];
   var out=[];
   ['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].forEach(function(k){
-   var r=box.querySelector('[data-k="'+k+'"]'); if(!r) return;
+   var r=box.querySelector('[data-jnk="'+k+'"]')||box.querySelector('[data-k="'+k+'"]'); if(!r) return;
    var h=r.querySelector('.h'), p=r.querySelector('.p');
    if(!h||!p) return;
    var t=h.textContent.replace(/[^0-9٠-٩:]/g,'');
