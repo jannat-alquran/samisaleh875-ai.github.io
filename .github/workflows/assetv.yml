@@ -21,7 +21,7 @@ jobs:
             if [ "$before" != "$after" ]; then n=$((n+1)); fi
           done
           echo "صفحات اتغيرت: $n"
-          echo "عينات:"; grep -oh 'src="/[^"]*?v=20261229d"' index.html | head -5
+          echo "عينات:"; grep -oh 'src="/[^"]*?v=20261229d"' index.html | head -5 || true
           git config user.name "sami-bot"; git config user.email "sami-bot@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "لا تغيير"; else git commit -m "كاش: ?v= على كل ملف محلي"; git push; fi
