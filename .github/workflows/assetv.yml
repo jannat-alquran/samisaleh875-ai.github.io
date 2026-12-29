@@ -1,0 +1,27 @@
+name: assetv
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ?v= على كل ملف محلي
+        run: |
+          set -euo pipefail
+          n=0
+          for f in $(git ls-files '*.html'); do
+            before=$(md5sum "$f" | cut -d' ' -f1)
+            sed -i -E 's#(<script[^>]*src="/[^"?]*)(")#\1?v=20261229d\2#g' "$f"
+            sed -i -E 's#(<link[^>]*href="/[^"?]*)(")#\1?v=20261229d\2#g' "$f"
+            sed -i -E 's#(<img[^>]*src="/[^"?]*)(")#\1?v=20261229d\2#g' "$f"
+            after=$(md5sum "$f" | cut -d' ' -f1)
+            if [ "$before" != "$after" ]; then n=$((n+1)); fi
+          done
+          echo "صفحات اتغيرت: $n"
+          echo "عينات:"; grep -oh 'src="/[^"]*?v=20261229d"' index.html | head -5
+          git config user.name "sami-bot"; git config user.email "sami-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "لا تغيير"; else git commit -m "كاش: ?v= على كل ملف محلي"; git push; fi
