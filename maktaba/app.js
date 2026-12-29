@@ -244,6 +244,7 @@
     var tags = "";
     if (r[4]) tags += '<span class="tag">' + esc(r[4]) + "</span>";
     if (r[5]) tags += '<span class="tag r">' + esc(r[5]) + "</span>";
+    if (r[8]) tags += '<span class="tag flag">قد يحتاج فتح من متصفح</span>';
     var btn = url
       ? '<a class="go btn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">تحميل/قراءة على المصدر ←</a>'
       : '<span class="tag r">الرابط غير متاح</span>';
